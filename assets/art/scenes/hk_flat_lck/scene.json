@@ -1,0 +1,46 @@
+{
+  "id": "hk_flat_lck",
+  "title": {
+    "ja": "ライチーコックの部屋",
+    "en": "A flat in Lai Chi Kok"
+  },
+  "stamp": "HK 2013-06-10",
+  "tzLabel": "HKT",
+  "focus": [
+    0.42,
+    0.45
+  ],
+  "fx": {
+    "motes": 30,
+    "moteColor": "rgba(240,240,220,",
+    "moteAlpha": 0.35
+  },
+  "grade": "linear-gradient(180deg,rgba(190,220,170,.14),rgba(20,30,20,.4))",
+  "gradeBlend": "multiply",
+  "states": [
+    "cube",
+    "family",
+    "papers",
+    "rain",
+    "tv_on"
+  ],
+  "layers": [
+    {
+      "file": "back.svg",
+      "depth": 0.12
+    },
+    {
+      "file": "mid.svg",
+      "depth": 0.5
+    },
+    {
+      "file": "front.svg",
+      "depth": 1.05
+    }
+  ],
+  "version": "0.6.0",
+  "viewBox": [
+    1600,
+    900
+  ]
+}

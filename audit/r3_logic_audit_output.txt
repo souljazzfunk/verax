@@ -1,0 +1,114 @@
+golden path -> END_TRUE heat 45 | think targets probed: 37
+deduction questions: 32; right answer is the longest option in 20
+single wrong choices on the golden path: 100
+   PROCEEDS pr_01_tunnel "What is happening to this person?" -> "They're looking for a new job" (heat -2) => stuck: wait:wait_next: unavailable @pr_01_tunnel final heat 28 vs 45
+   PROCEEDS pr_01_tunnel "What is happening to this person?" -> "They're getting ready to move house" (heat -2) => stuck: wait:wait_next: unavailable @pr_01_tunnel final heat 28 vs 45
+   PROCEEDS pr_01_tunnel "What to type into the search box?" -> "An ex's email address" (heat +15) => END_TRUE final heat 45 vs 45
+   PROCEEDS pr_01_tunnel "What to type into the search box?" -> "A well-known journalist's address" (heat +15) => END_TRUE final heat 45 vs 45
+   PROCEEDS pr_02_break "Who stops it?" -> "The congressional intelligence committees" (heat +0) => stuck: wait:wait_go: unavailable @pr_02_break final heat 28 vs 45
+   PROCEEDS pr_02_break "Who stops it?" -> "The courts" (heat +0) => stuck: wait:wait_go: unavailable @pr_02_break final heat 28 vs 45
+   PROCEEDS h_home "Who gets it?" -> "A reporter at a big paper" (heat +0) => stuck: think:i_network_is_evidence: unavailable @h_home final heat 28 vs 45
+   PROCEEDS h_home "Who gets it?" -> "A congressional intelligence committee's office" (heat +0) => stuck: think:i_network_is_evidence: unavailable @h_home final heat 28 vs 45
+   RE-ASKED h_spot_mall "Which machine?" -> "The work terminal" (heat +0)
+   RE-ASKED h_spot_mall "Which machine?" -> "Your everyday laptop" (heat +0)
+   PROCEEDS h_spot_mall "Route?" -> "Connect directly" (heat +20) => END_TRUE final heat 46 vs 45
+   PROCEEDS h_spot_mall "The first message" -> "Write out what you have seen and send it" (heat +0) => stuck: move:leave: pending @h_spot_mall final heat 25 vs 45
+   PROCEEDS h_spot_univ "Before sending" -> "Just send it" (heat -1) => stuck: look:check_keys: unavailable @h_home final heat 18 vs 45
+   PROCEEDS h_spot_harbor "Which key for the first sample?" -> "Key B" (heat +0) => stuck: wait:wait_work: unavailable @h_home final heat 17 vs 45
+   PROCEEDS h_spot_harbor "Which key for the first sample?" -> "Not yet" (heat +0) => stuck: wait:wait_work: unavailable @h_home final heat 17 vs 45
+   PROCEEDS h_home "Card 1: A secret court order making a phone company hand over every call record" -> "Tear it up here" (heat +31) => END_TRUE final heat 45 vs 45
+   PROCEEDS h_home "Card 2: Slides on collection from internet companies (PRISM)" -> "Tear it up here" (heat +31) => END_TRUE final heat 45 vs 45
+   PROCEEDS h_home "Card 3: A map shading how much is collected from each country" -> "Tear it up here" (heat +31) => END_TRUE final heat 45 vs 45
+   PROCEEDS h_home "Card 4: A stranger's private photo, picked up in collection" -> "Give to the journalists" (heat +31) => END_TRUE final heat 45 vs 45
+   PROCEEDS h_home "Card 5: A list naming field personnel (contents never shown)" -> "Give to the journalists" (heat +46) => END_TRUE final heat 60 vs 45
+   ARC      h_home "Who decides what gets published?" -> "Dump it all online yourself" => fa_villain_hi -> BAD_DUMP
+   ARC      h_home "Where to fly?" -> "Meet the journalists inside the US" => fa_arrested_hi -> LOSS_ARRESTED_US
+   ARC      h_home "Where to fly?" -> "An allied country (the Guardian's London)" => fa_arrested_hi -> LOSS_ARRESTED_UK
+   ARC      h_home "Where to fly?" -> "A European country" => fa_extradited_hi -> LOSS_EXTRADITED_EUROPE
+   ARC      h_home "Where to fly?" -> "Iceland" => fa_extradited_hi -> LOSS_EXTRADITED_ICELAND
+   ARC      h_home "Where to fly?" -> "A country in Latin America or Africa" => fa_arrested_hi -> LOSS_SEIZED_LATAM
+   ARC      h_home "Where to fly?" -> "China or Russia" => fa_villain_hi -> LOSS_DISCREDITED
+   PROCEEDS h_home "Where to fly?" -> "A country in the Middle East" (heat -1) => stuck: 0: no-choice @h_spot_roof final heat 10 vs 45
+   PROCEEDS h_spot_roof "When does the first story run?" -> "Before you leave: get the public on side first" (heat +5) => stuck: 0: no-choice @h_spot_roof final heat 15 vs 45
+   PROCEEDS h_spot_roof "When does the first story run?" -> "Leave it to the journalists" (heat +28) => stuck: think:i_plan_holds: unavailable @c2_05b_prism final heat 38 vs 45
+   PROCEEDS h_spot_roof "When does my name come out?" -> "With the first story" (heat +38) => END_TRUE final heat 45 vs 45
+   PROCEEDS h_spot_roof "When does my name come out?" -> "Never" (heat +38) => END_TRUE final heat 45 vs 45
+   PROCEEDS h_spot_town "What to promise Gellman?" -> "Everything, to his paper" (heat +39) => END_TRUE final heat 45 vs 45
+   PROCEEDS h_home "What goes in the reason field?" -> "A short holiday (back soon)" (heat +48) => END_TRUE final heat 58 vs 45
+   PROCEEDS h_home "What goes in the reason field?" -> "Quit without a reason" (heat +53) => END_TRUE final heat 63 vs 45
+   PROCEEDS h_home "What to leave behind?" -> "Tell her the truth" (heat +0) => stuck: wait:depart: pending @h_home final heat 7 vs 45
+   PROCEEDS c2_01_room "The gap under the door?" -> "Leave it" (heat +40) => END_TRUE final heat 45 vs 45
+   PROCEEDS c2_01_room "Still give everything to the Post?" -> "Give the Washington Post everything and wait" (heat +47) => END_TRUE final heat 50 vs 45
+   PROCEEDS c2_01_room "Where should the meeting be?" -> "The middle of the hotel lobby" (heat +5) => stuck: 2: no-choice @c2_01_room final heat 8 vs 45
+   PROCEEDS c2_01_room "Where should the meeting be?" -> "Give them the room number" (heat +8) => stuck: 2: no-choice @c2_01_room final heat 11 vs 45
+   PROCEEDS c2_01_room "If we miss each other at 10:00?" -> "Keep waiting until they come" (heat +5) => stuck: 3: no-choice @c2_01_room final heat 7 vs 45
+   PROCEEDS c2_01_room "If we miss each other at 10:00?" -> "Have them ring the room phone" (heat +8) => stuck: 3: no-choice @c2_01_room final heat 10 vs 45
+   PROCEEDS c2_01_room "What to hold as the signal?" -> "A newspaper under your arm" (heat +3) => stuck: 0: no-choice @c2_01_room final heat 4 vs 45
+   PROCEEDS c2_01_room "What to hold as the signal?" -> "A name badge on your chest" (heat +8) => stuck: 0: no-choice @c2_01_room final heat 9 vs 45
+   PROCEEDS c2_01_room "What to hold as the signal?" -> "A red rose in your lapel" (heat +5) => stuck: 0: no-choice @c2_01_room final heat 6 vs 45
+   PROCEEDS c2_01_room "The passphrase?" -> "Q: "Mr. Greenwald?" A: "Yes."" (heat +8) => stuck: wait:wait2: unavailable @c2_01_room final heat 8 vs 45
+   PROCEEDS c2_02_alligator "Nobody came. What now?" -> "Keep waiting here" (heat +5) => stuck: 0: no-choice @c2_02_alligator final heat 10 vs 45
+   PROCEEDS c2_02_alligator "Nobody came. What now?" -> "Walk the lobby looking for them" (heat +8) => stuck: 0: no-choice @c2_02_alligator final heat 13 vs 45
+   PROCEEDS c2_02_alligator "Nobody came. What now?" -> "Go back to the room and give up for today" (heat +0) => stuck: 0: no-choice @c2_02_alligator final heat 5 vs 45
+   PROCEEDS c2_02_alligator "The man approaches. "…What time does the restaurant open?"" -> ""No idea, sorry."" (heat +5) => stuck: move:go_decide: unavailable @c2_02_alligator final heat 8 vs 45
+   PROCEEDS c2_02_alligator "The man approaches. "…What time does the restaurant open?"" -> ""You're Mr. Greenwald, right?"" (heat +10) => stuck: move:go_decide: unavailable @c2_02_alligator final heat 13 vs 45
+   PROCEEDS c2_03_rules "The phones?" -> "Off, and into the fridge" (heat +42) => END_TRUE final heat 45 vs 45
+   PROCEEDS c2_03_rules "The phones?" -> "Leave them on the desk" (heat +49) => END_TRUE final heat 52 vs 45
+   PROCEEDS c2_03_rules "Enter the passphrase" -> "Just type" (heat +52) => END_TRUE final heat 52 vs 45
+   PROCEEDS c2_04_interview ""Why could a contractor see that much?"" -> ""I can't say. The documents speak for themselves."" (heat +0) => stuck: talk:why: unavailable @c2_04_interview final heat 0 vs 45
+   PROCEEDS c2_04_interview ""Why could a contractor see that much?"" -> "Make your position sound bigger than it was" (heat +0) => stuck: talk:why: unavailable @c2_04_interview final heat 0 vs 45
+   PROCEEDS c2_04_interview ""Why now? Why you?"" -> ""I want to teach the NSA a lesson."" (heat +0) => stuck: talk:you: unavailable @c2_04_interview final heat 0 vs 45
+   PROCEEDS c2_04_interview ""Why now? Why you?"" -> ""I want my name in the history books."" (heat +0) => stuck: talk:you: unavailable @c2_04_interview final heat 0 vs 45
+   PROCEEDS c2_04_interview ""What do you want to happen to you?"" -> ""I want to be welcomed as a hero."" (heat +0) => stuck: talk:macaskill: unavailable @c2_04_interview final heat 0 vs 45
+   PROCEEDS c2_04_interview ""And before that?"" -> ""I can't say."" (heat +0) => stuck: show:ids: unavailable @c2_04_interview final heat 0 vs 45
+   PROCEEDS c2_07_reveal "Give my name on camera?" -> "Not yet. Ask her to stop the camera" (heat +0) => stuck: wait:next: unavailable @c2_07_reveal final heat 15 vs 45
+   PROCEEDS c2_08_escape "How to reach them?" -> "The room phone, to the journalists' room" (heat +15) => END_TRUE final heat 50 vs 45
+   PROCEEDS c2_08_escape "What to take?" -> "Everything" (heat +17) => END_TRUE final heat 52 vs 45
+   PROCEEDS c2_08_escape "How?" -> "Go down and do it at the front desk" (heat +20) => stuck: 1: no-choice @c3_01_lawyer final heat 53 vs 45
+   PROCEEDS c2_08_escape "How?" -> "Vanish without a word" (heat +32) => END_TRUE final heat 65 vs 45
+   PROCEEDS c2_08_escape "Which way out?" -> "Guest lift, through the lobby" (heat +34) => END_TRUE final heat 67 vs 45
+   PROCEEDS c2_08_escape "Which way out?" -> "Wait until the reporters leave" (heat +54) => END_TRUE final heat 87 vs 45
+   ARC      c3_03_fight "Fight in Hong Kong, or leave?" -> "Fight in Hong Kong's courts" => fa_extradited_hk -> LOSS_EXTRADITED
+   ARC      c3_03_fight "Fight in Hong Kong, or leave?" -> "Ask Beijing for protection" => fa_villain_hk -> LOSS_COMPROMISED_CHINA
+   PROCEEDS c3_06_thirty "The memory cards?" -> "Encrypt one and keep it" (heat +10) => stuck: talk:answer: pending @fa_villain_ru final heat 51 vs 45
+   PROCEEDS c3_06_thirty "The memory cards?" -> "Take them all" (heat +10) => stuck: talk:answer: pending @fa_villain_ru final heat 51 vs 45
+   PROCEEDS c3_06_thirty "The laptop?" -> "Take it as it is" (heat +10) => stuck: talk:answer: pending @fa_villain_ru final heat 51 vs 45
+   PROCEEDS c3_06_thirty "The laptop?" -> "Leave it in this flat" (heat +19) => END_TRUE final heat 60 vs 45
+   PROCEEDS c3_06_thirty "Who does it, and when?" -> "Ask the man who owns the flat" (heat +14) => END_TRUE final heat 55 vs 45
+   PROCEEDS c3_06_thirty "Who does it, and when?" -> "Give it to the lawyers" (heat +14) => END_TRUE final heat 55 vs 45
+   ARC      c3_06_thirty "Which route out?" -> "Via Europe to Iceland" => fa_arrested_hk -> LOSS_ARRESTED_ROUTE
+   ARC      c3_06_thirty "Which route out?" -> "Gulf/Europe hubs to Latin America" => fa_arrested_hk -> LOSS_ARRESTED_ROUTE
+   PROCEEDS c3_07_airport "What to hand over?" -> "The passport and the Ecuadorian safe-conduct" (heat +19) => END_TRUE final heat 60 vs 45
+   PROCEEDS c3_07_airport "What to hand over?" -> "Only the safe-conduct" (heat +19) => END_TRUE final heat 60 vs 45
+   ARC      c3_07_airport "What to hand over?" -> "Step out of the line" => fa_extradited_hk -> LOSS_EXTRADITED
+   RE-ASKED c3_07_airport "What to do?" -> "Ask, "Is there a problem?"" (heat +5)
+   ARC      c3_07_airport "What to do?" -> "Step out of the line" => fa_extradited_hk -> LOSS_EXTRADITED
+   RE-ASKED c3_07_airport "What to do?" -> "Ask, "Is there a problem?"" (heat +5)
+   ARC      c3_07_airport "What to do?" -> "Step out of the line" => fa_extradited_hk -> LOSS_EXTRADITED
+   PROCEEDS c3_07_airport "What to do?" -> "Ask, "Is there a problem?"" (heat +9) => END_TRUE final heat 50 vs 45
+   ARC      c3_07_airport "What to do?" -> "Step out of the line" => fa_extradited_hk -> LOSS_EXTRADITED
+   PROCEEDS c4_01_transfer "What to hand over?" -> "The passport and the Ecuadorian safe-conduct" (heat +4) => END_TRUE final heat 45 vs 45
+   PROCEEDS c4_01_transfer "What to hand over?" -> "Only the safe-conduct" (heat +9) => END_TRUE final heat 50 vs 45
+   PROCEEDS c4_01_transfer "What to hand over?" -> "Step out of the line" (heat +15) => stuck: 0: no-choice @c4_01_transfer final heat 56 vs 45
+   RE-ASKED c4_01_transfer "What to do?" -> "Ask, "Is there a problem?"" (heat +3)
+   PROCEEDS c4_01_transfer "What to do?" -> "Step out of the line" (heat +5) => stuck: 0: no-choice @c4_01_transfer final heat 56 vs 45
+   RE-ASKED c4_01_transfer "What to do?" -> "Ask, "Is there a problem?"" (heat +3)
+   PROCEEDS c4_01_transfer "What to do?" -> "Step out of the line" (heat +5) => stuck: 0: no-choice @c4_01_transfer final heat 56 vs 45
+   PROCEEDS c4_01_transfer "What to do?" -> "Ask, "Is there a problem?"" (heat -3) => END_TRUE final heat 48 vs 45
+   PROCEEDS c4_01_transfer "What to do?" -> "Step out of the line" (heat -1) => END_TRUE final heat 50 vs 45
+   ARC      c4_02_suits "How to answer the offer?" -> "Accept the offer" => fa_villain_ru -> LOSS_COMPROMISED
+   ARC      c4_02_suits "How to answer the offer?" -> "Bluff that you still hold the files" => fa_villain_ru -> LOSS_COMPROMISED
+   PROCEEDS c4_06_meeting "How to leave the transit zone?" -> "Ride a friendly president's jet" (heat +0) => stuck: look:tv: pending @c4_06_meeting final heat 45 vs 45
+   ARC      c4_06_meeting "How to leave the transit zone?" -> "Ask Russia for protection in exchange for information" => fa_villain_ru -> LOSS_COMPROMISED
+   ARC      c4_06b_holder "The Attorney General's letter: no death penalty, no torture, a one-way passport home" -> "Accept and fly home" => fa_arrested_ru -> LOSS_ARRESTED_HOLDER
+arcs reached: {"fa_villain_hi":["BAD_DUMP","LOSS_DISCREDITED"],"fa_arrested_hi":["LOSS_ARRESTED_US","LOSS_ARRESTED_UK","LOSS_SEIZED_LATAM"],"fa_extradited_hi":["LOSS_EXTRADITED_EUROPE","LOSS_EXTRADITED_ICELAND"],"fa_extradited_hk":["LOSS_EXTRADITED"],"fa_villain_hk":["LOSS_COMPROMISED_CHINA"],"fa_arrested_hk":["LOSS_ARRESTED_ROUTE"],"fa_villain_ru":["LOSS_COMPROMISED"],"fa_arrested_ru":["LOSS_ARRESTED_HOLDER"]}
+trade offer along the transit loop: c4_04_nowhere@2013-06-25:offer c4_04_nowhere@2013-06-27:offer c4_04_nowhere@2013-06-29:offer c4_04_nowhere@2013-07-01:offer c4_04_nowhere@2013-07-02:offer c4_05_morales@2013-07-03:offer c4_05_morales@2013-07-06:offer c4_05_morales@2013-07-09:offer c4_05_morales@2013-07-12:offer
+mb8 needs (incl. its reasoning): [{"all":[{"all":["clapper_done","!mb8","ev_leak_hunt_speed"]},"inf_i_hk_buys_time"]},{"all":[{"all":["ev_hk_extradition_law","ev_five_eyes_doc","!inf_i_hk_buys_time"]},{"all":["clapper_done","!mb8","ev_leak_hunt_speed"]}]}]
+S3	EV_LINDSAY_NOTE	granted 2013-05-19 (local), canon available_from 2013-05-20
+S3	EV_NSA_POLICE_VISIT	granted 2013-06-06 (local), canon available_from 2013-06-07
+S3	EV_JAMES_ERROR	granted 2013-06-24 (local), canon available_from 2013-06-25
+S3	EV_SAFE_CONDUCT_VOID	granted 2013-06-29 (local), canon available_from 2013-06-30
+S3	EV_HOLDER_LETTER	granted 2013-07-24 (local), canon available_from 2013-07-26
+S3	MOVE-DATE	h_airport move:board: 2013-05-20 -> 2013-05-21 (c2_01_room, a flight across time zones)
+S3	I_SECOND_DOCUMENT	c3_06_thirty: credit on grade-F EV_PASSPORT_WARNING
+# S0=0 S1=0 S2=0 S3=7

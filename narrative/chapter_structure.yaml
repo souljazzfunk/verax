@@ -1,0 +1,65 @@
+id: NAR-CHAPTERS-001
+version: 0.1
+status: draft — pending canon
+owner: 03 Scenario Writer
+timezone_note: scene clocks use local time of the location; UI may show JST
+chapters:
+  - id: P
+    title: {ja: "序章 故意にではなく", en: "Prologue: Not Wittingly"}
+    dates: ["2013-03-12"]
+    locations: [kunia_tunnel_breakroom, kunia_tunnel_desk]
+    scenes:
+      - {id: P-01, purpose: hook, beat: "TV in break room shows hearing", tags: [F]}
+      - {id: P-02, purpose: decision, beat: "THINK at desk -> resolve", tags: [D]}
+  - id: C1
+    title: {ja: "第1章 キンキナトゥス", en: "Chapter 1: Cincinnatus"}
+    dates: ["2013-03-15", "2013-05-20"]
+    locations: [kunia_tunnel, waipahu_house, honolulu_airport]
+    scenes:
+      - {id: C1-01, purpose: contact_attempt_1, tags: [F, D]}
+      - {id: C1-02, purpose: contact_attempt_2_poitras, tags: [F, D]}
+      - {id: C1-03, purpose: workplace_suspicion, tags: [D, B]}
+      - {id: C1-04, purpose: leave_request, tags: [F]}
+      - {id: C1-05, purpose: the_note, tags: [F, D]}
+      - {id: C1-06, purpose: departure, tags: [F]}
+  - id: C2
+    title: {ja: "第2章 1014号室", en: "Chapter 2: Room 1014"}
+    dates: ["2013-05-20", "2013-06-10"]
+    locations: [mira_room_1014, mira_mall_alligator, mira_lobby]
+    scenes:
+      - {id: C2-01, purpose: waiting, tags: [D]}
+      - {id: C2-02, purpose: rendezvous_failed_first, tags: [F]}
+      - {id: C2-03, purpose: rendezvous_cube, tags: [F]}
+      - {id: C2-04, purpose: proving_identity, tags: [D]}
+      - {id: C2-05, purpose: room_opsec_routine, tags: [F, D]}
+      - {id: C2-06, purpose: first_story_runs, tags: [F]}
+      - {id: C2-07, purpose: fire_alarm, tags: [F]}
+      - {id: C2-08, purpose: identity_reveal_decision, tags: [F, D]}
+      - {id: C2-09, purpose: checkout_escape, tags: [F, B]}
+  - id: C3
+    title: {ja: "第3章 何も持たない人々", en: "Chapter 3: The Ones Who Had Nothing"}
+    dates: ["2013-06-10", "2013-06-23"]
+    locations: [lawyer_office, safe_flat_a, safe_flat_b, safe_flat_c, hkia]
+    scenes:
+      - {id: C3-01, purpose: first_safe_flat, tags: [F, D]}
+      - {id: C3-02, purpose: news_inference, tags: [F]}
+      - {id: C3-03, purpose: move_between_flats, tags: [D, B]}
+      - {id: C3-04, purpose: charges_unsealed, tags: [F]}
+      - {id: C3-05, purpose: travel_document, tags: [F, D]}
+      - {id: C3-06, purpose: departure_su213, tags: [F, B]}
+  - id: C4
+    title: {ja: "第4章 17A席", en: "Chapter 4: Seat 17A"}
+    dates: ["2013-06-23", "2013-08-01"]
+    locations: [svo_transit_zone, svo_capsule_hotel_tbd, svo_meeting_room]
+    scenes:
+      - {id: C4-01, purpose: passport_invalid, tags: [F]}
+      - {id: C4-02, purpose: empty_seat_havana, tags: [F]}
+      - {id: C4-03, purpose: route_map_puzzle, tags: [D, B]}
+      - {id: C4-04, purpose: morales_incident, tags: [F]}
+      - {id: C4-05, purpose: rights_groups_meeting, tags: [F, D]}
+      - {id: C4-06, purpose: asylum_granted, tags: [F]}
+  - id: E
+    title: {ja: "終章", en: "Epilogue"}
+    dates: ["2013-08-01"]
+    scenes:
+      - {id: E-01, purpose: newsreel_consequences, tags: [F]}

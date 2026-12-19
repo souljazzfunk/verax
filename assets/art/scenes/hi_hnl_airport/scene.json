@@ -1,0 +1,38 @@
+{
+  "id": "hi_hnl_airport",
+  "title": {
+    "ja": "ホノルル国際空港",
+    "en": "Honolulu International Airport"
+  },
+  "stamp": "HNL 2013-05-20",
+  "tzLabel": "HST",
+  "focus": [
+    0.5,
+    0.4
+  ],
+  "fx": {
+    "motes": 30
+  },
+  "grade": "linear-gradient(180deg,rgba(255,240,200,.15),rgba(60,90,110,.15))",
+  "gradeBlend": "soft-light",
+  "states": [],
+  "layers": [
+    {
+      "file": "back.svg",
+      "depth": 0.12
+    },
+    {
+      "file": "mid.svg",
+      "depth": 0.5
+    },
+    {
+      "file": "front.svg",
+      "depth": 1.05
+    }
+  ],
+  "version": "0.3.0",
+  "viewBox": [
+    1600,
+    900
+  ]
+}

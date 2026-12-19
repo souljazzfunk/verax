@@ -1,0 +1,46 @@
+{
+  "id": "hi_island_map",
+  "title": {
+    "ja": "オアフ島の地図",
+    "en": "Map of Oahu"
+  },
+  "stamp": "OAHU 2013-04",
+  "tzLabel": "HST",
+  "focus": [
+    0.4,
+    0.42
+  ],
+  "fx": {
+    "motes": 40,
+    "moteColor": "rgba(120,220,240,",
+    "moteAlpha": 0.5
+  },
+  "grade": "",
+  "gradeBlend": "soft-light",
+  "states": [
+    "used_home",
+    "used_hotel",
+    "used_library",
+    "used_mall"
+  ],
+  "layers": [
+    {
+      "file": "back.svg",
+      "depth": 0.12
+    },
+    {
+      "file": "mid.svg",
+      "depth": 0.5
+    },
+    {
+      "file": "front.svg",
+      "depth": 1.05
+    }
+  ],
+  "version": "0.5.0",
+  "viewBox": [
+    1600,
+    900
+  ],
+  "source": "Natural Earth 10m (public domain) via world-atlas 2.0.2; ridges and freeways approximate"
+}

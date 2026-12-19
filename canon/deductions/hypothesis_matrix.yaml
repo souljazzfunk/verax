@@ -1,0 +1,252 @@
+# hypothesis_matrix.yaml
+# Owner: 02 Mystery Architect   ID: CANON-HYPOTHESES   Version: 0.4.4 (2026-12-15 JST)
+# In a whodunit this lists suspects. Here it lists ROUTES (decisions) at each gate.
+# Exactly one option per gate is historical (H). Wrong options each have:
+#   - a reason the world makes them tempting (lure)
+#   - the evidence that lets a careful player reject them BEFORE choosing (rejected_by)
+#   - the loss they lead to (outcome) and whether that consequence is real or game fiction (grade)
+# Some gates allow more than one SAFE option (alt_safe) so the player is rewarded for logic, not for
+# guessing the developer's script (Game Design principle).
+
+gates:
+  # ======================= Prologue / C1 =======================
+  - gate: G1_CHANNEL
+    chapter: C1
+    date: 2013-01-11
+    flashback: true   # played after the 3/12 prologue ("three months earlier", R2 spec §0); player holds chapter-P clues
+    question: {ja: "誰に、どうやって渡すか", en: "Who gets the documents, and how?"}
+    options:
+      - id: H1_INTERNAL
+        text: {ja: "監察総監に内部告発する", en: "Report to the Inspector General"}
+        lure: "the legal route; Clapper might be corrected"
+        rejected_by: [EV_DRAKE_FILE, EV_CLAPPER_TESTIMONY]
+        outcome: LOSS_BURIED
+        grade: F   # he did send one OGC email (TL012); full internal route is counterfactual
+      - id: H1_GREENWALD_PLAIN
+        text: {ja: "グリーンウォルドに平文で送る", en: "Email Greenwald in plain text"}
+        lure: "he is the journalist you trust most"
+        rejected_by: [EV_PRISM_SLIDES, EV_XKS_TRAINING, EV_CINCINNATUS_THREAD]
+        outcome: LOSS_TRACED
+        grade: F
+      - id: H1_SEND_UNVERIFIED
+        text: {ja: "ポイトラスから返事が来たら、すぐに文書を送る", en: "Send documents as soon as 'Poitras' replies"}
+        lure: "she answered; it must be her"
+        rejected_by: [EV_KEY_FINGERPRINT, EV_XKS_TRAINING]
+        outcome: LOSS_HAWAII_INTERCEPT
+        grade: F
+      - id: H1_POITRAS
+        text: {ja: "ポイトラスに暗号で接触し、鍵を別経路で照合してから進める", en: "Reach Poitras with encryption; verify her key by a second channel before sending anything"}
+        historical: true
+        requires_inference: [I_CRYPTO_REQUIRED, I_POITRAS_SAFE, I_INTERNAL_FUTILE, I_VERIFY_THEN_SEND]
+        note: "I_INTERNAL_FUTILE now needs only EV_DRAKE_FILE (2011); Clapper is optional, so story time stays honest (LA-008)."
+        grade: A
+  - gate: G1c_SELECTION
+    chapter: C1
+    date: 2013-04-15
+    date_note: "Approximate (2013-03..05). Narrative abstraction of his stated principle; no technique shown (D-008)."
+    question: {ja: "記者に何を渡すか", en: "What do you hand the journalists?"}
+    options:
+      - {id: H1c_ALL, text: {ja: "読めたものは全部渡す", en: "Everything you could read"}, lure: "more proof, more impact", rejected_by: [EV_CABLEGATE_LESSON], outcome: SOFT_FAIL_DUMP, grade: F}
+      - {id: H1c_PUBLISH_MYSELF, text: {ja: "自分でネットに公開する", en: "Post it online yourself"}, rejected_by: [EV_CABLEGATE_LESSON, EV_POST_PRACTICE], outcome: SOFT_FAIL_DUMP, grade: F}
+      - {id: H1c_CURATE, text: {ja: "公益に関わるものに絞り、何を報じるかは記者に委ねる", en: "Only what bears on the public interest; journalists decide what to publish"}, historical: true, requires_inference: [I_LET_JOURNALISTS_JUDGE], grade: B, note: "LA-039: 'only public-interest documents' is Snowden's claim; HPSCI disputes it."}
+  - gate: G3c_CARRY
+    chapter: C1
+    date: 2013-05-01
+    date_note: "Approximate. Must precede G3b_LEAVE (05-10). Carrying is shown only as 'gets it out of the building' (memoir: sock/cheek/pocket, B; D-005r). No technique."
+    question: {ja: "持ち出しはいつ終えるか", en: "When do you finish getting it out?"}
+    options:
+      - {id: H3c_AFTER_LEAVE, text: {ja: "休職を申請してから、残りを持ち出す", en: "Request leave first, finish carrying afterwards"}, lure: "leave buys time", rejected_by: [EV_LEAVE_ACCESS_REVIEW, EV_HEARTBEAT_LOGS], outcome: LOSS_HAWAII_AUDIT, grade: F}
+      - {id: H3c_BEFORE_LEAVE, text: {ja: "持ち出しを終えてから休職を申請する", en: "Finish before you request leave"}, historical: true, requires_inference: [I_CARRY_BEFORE_LEAVE], grade: B}
+  - gate: G1d_PLAN
+    chapter: C1
+    date: 2013-05-15
+    date_note: "Mid-May, grade B/D. Settles ONLY: destination is told on arrival, the signal protocol will be set then, and no publication until he has left. The HK invitation and rendezvous details are fixed ~05-24 in C2 (historical). Gellman first contact 05-16 (TL013) follows."
+    question: {ja: "公開の段取り：最初の記事はいつ出してもらうか", en: "The plan: when may the first story run?"}
+    options:
+      - {id: H1d_BEFORE_EXIT, text: {ja: "出国前に。世論を味方にしてから動く", en: "Before you leave, to have the public on your side"}, lure: "public support as protection", rejected_by: [EV_LEAK_HUNT_SPEED, EV_DRAKE_FILE], outcome: LOSS_HAWAII_SUSPECT, grade: F}
+      - {id: H1d_JOURNALISTS_DECIDE, text: {ja: "記者に任せる", en: "Leave it to the journalists"}, rejected_by: [EV_LEAK_HUNT_SPEED], outcome: HEAT_UP, grade: F, note: "Stories run unannounced in HK; he is unprepared (05 spec: HEAT +15)."}
+      - {id: H1d_AFTER_MEET, text: {ja: "自分が国を出て、記者と会ってから", en: "After you are out of the country and have met them"}, historical: true, requires_inference: [I_PUBLISH_AFTER_EXIT, I_WHERE_FIRST], grade: B}
+  - gate: G1b_POST
+    chapter: C2
+    date: 2013-05-24
+    date_note: "Moved to C2 (Room 1014): first Gellman contact 05-16 from Hawaii, but the Post's refusal of the 72-hour demand reached him in Hong Kong. Played before the 06-03 rendezvous."
+    question: {ja: "ワシントン・ポストにすべてを託すか", en: "Do you still give everything to the Washington Post?"}
+    options:
+      - {id: H1b_POST_ALL, text: {ja: "ポストに全部渡し、掲載を待つ", en: "Give the Post everything and wait"}, lure: "big US paper, legally careful", rejected_by: [EV_POST_72H_REFUSAL, EV_POST_PRACTICE], outcome: SOFT_FAIL_DELAY, grade: F,
+         note: "The refusal is learnt in the May negotiation BEFORE this choice, so it is not circular (LA-004)."}
+      - {id: H1b_SPLIT, text: {ja: "主軸はポイトラスとグリーンウォルド。ゲルマンにはPRISMだけ", en: "Lead with Poitras and Greenwald; Gellman gets PRISM only"}, historical: true, requires_inference: [I_PUBLISH_ON_TIME], grade: A}
+  - gate: G2_NETWORK
+    chapter: C1
+    date: 2012-12-01
+    flashback: true   # played after the 3/12 prologue ("three months earlier", R2 spec §0); player holds chapter-P clues
+    question: {ja: "どこから通信するか", en: "Where do you connect from?"}
+    options:
+      - {id: H2_WORK,   text: {ja: "職場の端末", en: "Work terminal"},   rejected_by: [EV_HEARTBEAT_LOGS, EV_XKS_TRAINING], outcome: LOSS_TRACED, grade: F}
+      - {id: H2_HOME,   text: {ja: "自宅のネット", en: "Home internet"}, rejected_by: [EV_XKS_TRAINING, EV_PRISM_SLIDES], outcome: LOSS_TRACED, grade: F}
+      - {id: H2_SAMESPOT, text: {ja: "毎回同じ公衆Wi-Fi", en: "Same public Wi-Fi every time"}, rejected_by: [EV_XKS_TRAINING], outcome: HEAT_UP, grade: F}
+      - {id: H2_WARDRIVE, text: {ja: "車で場所を変えながら匿名OSで", en: "Amnesic OS, from the car, a different open network each time"}, historical: true, requires_inference: [I_NETWORK_IS_EVIDENCE], grade: B}
+  - gate: G3_LINDSAY
+    chapter: C1
+    date: 2013-05-20
+    question: {ja: "リンジーに何を伝えるか", en: "What do you tell Lindsay?"}
+    options:
+      - {id: H3_TELL_ALL, text: {ja: "すべて話す", en: "Tell her everything"}, lure: "honesty; she deserves it", rejected_by: [EV_LINDSAY_NOTE, EV_NSA_POLICE_VISIT], outcome: LOSS_ENDANGERED, grade: F}
+      - {id: H3_TAKE_HER, text: {ja: "一緒に連れて行く", en: "Take her with you"}, rejected_by: [EV_LINDSAY_NOTE, EV_DRAKE_FILE], outcome: LOSS_ENDANGERED, grade: F}
+      - {id: H3_NOTE, text: {ja: "仕事で出張と書き置きを残す", en: "Leave a note: away for work"}, historical: true, requires_inference: [I_IGNORANCE_PROTECTS], grade: B}
+  - gate: G3b_LEAVE
+    chapter: C1
+    date: 2013-05-17
+    date_note: "v0.4.0 (R2): after G3c (carry) and G1d (plan). Leave was requested in May 2013 (A); exact day unknown."
+    question: {ja: "職場をどう離れるか", en: "How do you leave work?"}
+    options:
+      - {id: H3b_QUIT, text: {ja: "突然辞める", en: "Quit on the spot"}, rejected_by: [EV_HEARTBEAT_LOGS], outcome: HEAT_UP, grade: F, note: "exit interview, access review"}
+      - {id: H3b_VACATION, text: {ja: "休暇と偽って旅行に出る", en: "Claim a vacation"}, rejected_by: [EV_EPILEPSY_RECORD], outcome: HEAT_UP, grade: F, note: "short, checkable, return date fixed"}
+      - {id: H3b_MEDICAL, text: {ja: "持病の治療を理由に休職する", en: "Take medical leave for your (real) epilepsy"}, historical: true, requires_inference: [I_TRUE_COVER], grade: A}
+  - gate: G4_DESTINATION
+    chapter: C1
+    date: 2013-05-10
+    date_note: "v0.4.0 (R2): the destination is settled before the publication plan (G1d), so 'tell them where once I arrive' is possible. Exact decision date unknown; flight is 05-20 (A)."
+    question: {ja: "どこへ飛ぶか", en: "Where do you fly to meet the journalists?"}
+    options:
+      - {id: H4_UK,      text: {ja: "ロンドン（ガーディアン本社）", en: "London (Guardian HQ)"}, rejected_by: [EV_FIVE_EYES_DOC], outcome: LOSS_ARRESTED, grade: F}
+      - {id: H4_ICELAND, text: {ja: "アイスランド", en: "Iceland"}, lure: "press-freedom reputation (he did mention it publicly)", rejected_by: [EV_HK_EXTRADITION_LAW], outcome: LOSS_EXTRADITED, grade: F,
+         note: "LA-021: no warrant exists on 05-20, so no arrest in transit. The trap is Iceland itself: NATO member, 1902 US extradition treaty, no separate legal system to slow a request. After publication he is handed over (fiction)."}
+      - {id: H4_STAY_US, text: {ja: "米国内で記者と会う", en: "Meet journalists inside the US"}, rejected_by: [EV_DRAKE_FILE], outcome: LOSS_ARRESTED, grade: F}
+      - {id: H4_HK,      text: {ja: "香港", en: "Hong Kong"}, historical: true, requires_inference: [I_HK_BUYS_TIME], grade: A}
+
+  # ======================= C2 =======================
+  - gate: G5_ROOM
+    chapter: C2
+    date: 2013-06-03
+    question: {ja: "部屋に入った記者の携帯をどうするか", en: "The journalists' phones?"}
+    options:
+      - {id: H5_IGNORE, text: {ja: "そのまま", en: "Leave them"}, rejected_by: [EV_MINIBAR, EV_XKS_TRAINING], outcome: HEAT_UP, grade: F}
+      - {id: H5_AWAY, text: {ja: "携帯を遠ざけ、客室電話の線を抜く", en: "Get the phones away from the conversation; unplug the room phone"}, historical: true, requires_inference: [I_PHONES_ARE_MICS], grade: A,
+         note: "Exact method (minibar etc.) is grade C at the Mira per D-006; do not depict as fact. Batteries out / out of the room are both accepted."}
+  - gate: G4b_RENDEZVOUS
+    chapter: C2
+    date: 2013-06-03
+    question: {ja: "記者とどう落ち合うか", en: "How do you meet the journalists?"}
+    options:
+      - {id: H4b_ROOMPHONE, text: {ja: "記者の部屋に電話する", en: "Call their hotel room"}, rejected_by: [EV_XKS_TRAINING, EV_ALLIGATOR_PROTOCOL], outcome: HEAT_UP, grade: F}
+      - {id: H4b_LOBBY, text: {ja: "ロビーで名前を呼ぶ", en: "Find them in the lobby by name"}, rejected_by: [EV_ALLIGATOR_PROTOCOL], outcome: HEAT_UP, grade: F}
+      - {id: H4b_PROTOCOL, text: {ja: "ワニの前、キューブ、決めた問答。時間が合わなければ予備の時間に", en: "Alligator, cube, the agreed lines; fallback time if missed"}, historical: true, grade: B, note: "D-013: no requires_inference; the protocol is created by this choice. I_RECOGNITION is notebook reflection afterwards."}
+  - gate: G5b_PASSWORD
+    chapter: C2
+    date: 2013-06-03
+    question: {ja: "パスワードをどう入力するか", en: "How do you type your passwords?"}
+    options:
+      - {id: H5b_OPEN, text: {ja: "普通に打つ", en: "Just type"}, rejected_by: [EV_RED_HOOD], outcome: HEAT_UP, grade: F}
+      - {id: H5b_HOOD, text: {ja: "頭と画面を覆って打つ", en: "Under the hood, over head and screen"}, historical: true, requires_inference: [I_ROOM_IS_WATCHED], grade: A}
+  - gate: G5c_ALARM
+    chapter: C2
+    date: 2013-06-07
+    date_note: "Citizenfour does not date the alarm (TL019b); 06-07 matches the scenario's scene order. Treat as approximate."
+    question: {ja: "取材中に火災報知器が鳴った", en: "The fire alarm goes off mid-interview"}
+    options:
+      - {id: H5c_FLEE, text: {ja: "非常口から逃げる", en: "Run for the fire stairs"}, rejected_by: [EV_FIRE_ALARM], outcome: HEAT_UP, grade: F, note: "anti-paranoia beat: the threat was real, this alarm was not"}
+      - {id: H5c_CHECK, text: {ja: "フロントに電話して確認する", en: "Call the front desk and check"}, historical: true, requires_inference: [I_VERIFY_BEFORE_REACTING], grade: A}
+  - gate: G6_REVEAL
+    chapter: C2
+    date: 2013-06-09
+    question: {ja: "名乗り出るか", en: "Do you reveal your identity?"}
+    options:
+      - {id: H6_HIDE, text: {ja: "匿名を貫く", en: "Stay anonymous"}, lure: "safer for you", rejected_by: [EV_COLLEAGUE_SUSPICION], outcome: LOSS_TRACED, grade: F,
+         note: "Identity found by audit within days; story becomes 'a leaker caught', colleagues interrogated."}
+      - {id: H6_REVEAL_EARLY, text: {ja: "最初の記事と同時に名乗る", en: "Reveal with the first story"}, rejected_by: [EV_COLLEAGUE_SUSPICION], outcome: SOFT_FAIL_STORY_ABOUT_YOU, grade: F,
+         note: "Coverage focuses on him, not on the programs. Greenwald/Snowden explicitly wanted documents first."}
+      - {id: H6_REVEAL_0609, text: {ja: "主要記事の後、自分の意思で名乗る", en: "Reveal by your own choice after the key stories"}, historical: true, requires_inference: [I_REVEAL_ON_OWN_TERMS, I_HUNT_BEGINS], grade: A}
+  - gate: G7_LEAVE_MIRA
+    chapter: C2
+    date: 2013-06-10
+    question: {ja: "名乗り出た後、ミラ・ホテルに留まるか", en: "After the video, stay at the Mira?"}
+    options:
+      - {id: H7_STAY, text: {ja: "留まる", en: "Stay"}, rejected_by: [EV_VIDEO_BACKGROUND, EV_PRESS_SWARM], outcome: LOSS_ARRESTED, grade: F}
+      - {id: H7_LOBBY, text: {ja: "正面ロビーから出る", en: "Walk out through the lobby"}, rejected_by: [EV_PRESS_SWARM], outcome: HEAT_UP, grade: F}
+      - {id: H7_DISCREET, text: {ja: "変装して人の多い時間に出る（弁護士の手配へ）", en: "Leave discreetly to the lawyers' safe flat"}, historical: true, requires_inference: [I_HOTEL_BURNED], grade: A}
+
+  # ======================= C3 =======================
+  - gate: G8_HK_STRATEGY
+    chapter: C3
+    date: 2013-06-21
+    question: {ja: "香港で戦うか、出るか", en: "Fight in Hong Kong, or leave?"}
+    options:
+      - {id: H8_FIGHT, text: {ja: "香港の裁判で引渡しと戦う", en: "Fight extradition in HK court"}, lure: "he said so to the SCMP on 06-12", rejected_by: [EV_TIBBO_ADVICE, EV_PROVISIONAL_ARREST], outcome: LOSS_EXTRADITED, grade: F,
+         note: "Detention without bail likely; outcome uncertain; years."}
+      - {id: H8_CHINA, text: {ja: "中国本土の保護を求める", en: "Ask Beijing for protection"}, rejected_by: [EV_SPY_NARRATIVE], outcome: LOSS_COMPROMISED, grade: F}
+      - {id: H8_LEAVE, text: {ja: "書類が整う前に出国する", en: "Leave before the paperwork is accepted"}, historical: true, requires_inference: [I_HK_BUYS_TIME, I_EXIT_WINDOW], grade: A}
+  - gate: G9_HOSTS
+    chapter: C3
+    date: 2013-06-10
+    question: {ja: "潜伏先でどう過ごすか", en: "How do you live in the safe flat?"}
+    options:
+      - {id: H9_GO_OUT, text: {ja: "外出して気分転換", en: "Go out for air"}, rejected_by: [EV_HELPERS_STATUS, EV_PRESS_SWARM], outcome: LOSS_ENDANGERED, grade: F}
+      - {id: H9_PHONE, text: {ja: "自分の携帯で連絡", en: "Use your own phone"}, rejected_by: [EV_XKS_TRAINING], outcome: LOSS_TRACED, grade: F}
+      - {id: H9_STAY_IN, text: {ja: "外に出ない。弁護士経由でのみ連絡", en: "Stay in; contact only via lawyers"}, historical: true, requires_inference: [I_HOSTS_AT_RISK], grade: A}
+  - gate: G10_DOCUMENTS
+    chapter: C3
+    date: 2013-06-22
+    question: {ja: "資料をどうするか", en: "What do you do with the documents?"}
+    options:
+      - {id: H10_KEEP, text: {ja: "保険として持っていく", en: "Keep a copy as insurance"}, lure: "leverage if things go wrong", rejected_by: [EV_SPY_NARRATIVE, EV_PUTIN_CONDITION], outcome: LOSS_COMPROMISED, grade: F}
+      - {id: H10_HANDOVER, text: {ja: "記者に全部渡し、自分は持たない", en: "Everything to the journalists; carry nothing"}, historical: true, requires_inference: [I_NO_LEVERAGE], grade: B}
+  - gate: G11_EXIT_ROUTE
+    chapter: C3
+    date: 2013-06-22
+    question: {ja: "どの経路で出るか", en: "Which route out?"}
+    options:
+      - {id: H11_EUROPE, text: {ja: "欧州経由、またはアイスランドの飛行機でアイスランドへ", en: "To Iceland, via Europe or on the offered jet"}, rejected_by: [EV_ICELAND_JET, EV_UK_AIRLINE_ALERT, EV_FIVE_EYES_DOC], outcome: LOSS_ARRESTED, grade: F}
+      - {id: H11_DIRECT_LATAM, text: {ja: "中東・欧州経由で中南米へ", en: "Gulf/Europe hubs to Latin America"}, rejected_by: [EV_HARRISON_ROUTE, EV_FIVE_EYES_DOC, EV_UK_AIRLINE_ALERT, EV_ROUTE_MAP], outcome: LOSS_ARRESTED, grade: F}
+      - {id: H11_MOSCOW_HAVANA, text: {ja: "モスクワ→ハバナ→キト（遠回りだが安全）", en: "Moscow -> Havana -> Quito (long but avoids US allies)"}, historical: true, requires_inference: [I_SECOND_DOCUMENT, I_AIRSPACE], grade: A}
+
+  # ======================= C4 =======================
+  - gate: G11a_COUNTER
+    chapter: C3
+    date: 2013-06-23
+    date_note: "HKIA departure counter before SU213 (TL036, A). SVO passport control (TL037) is a fixed-result mirror scene, not a gate."
+    question: {ja: "出国カウンター：何を出し、どう待つか", en: "Departure counter: what do you show, and how do you wait?"}
+    options:
+      - {id: H11a_SAFE_CONDUCT, text: {ja: "エクアドルの渡航証も出す", en: "Show the Ecuadorian document too"}, rejected_by: [EV_LAISSEZ_PASSER], outcome: HEAT_UP, grade: F}
+      - {id: H11a_ASK, text: {ja: "「何か問題が？」と聞く", en: "Ask 'Is there a problem?'"}, rejected_by: [EV_PROVISIONAL_ARREST], outcome: HEAT_UP, grade: F, note: "LA-037: asking an official exposes you; the desk call in G5c was a channel that could not."}
+      - {id: H11a_LEAVE_LINE, text: {ja: "列を離れる", en: "Step out of the line"}, rejected_by: [EV_PROVISIONAL_ARREST, EV_TIBBO_ADVICE], outcome: LOSS_EXTRADITED, grade: F, rejecting_inference: I_EXIT_WINDOW, note: "D-013: the window closes while the US papers are not yet accepted (05 spec LOSS_EXTRADITED_LATE maps here)."}
+      - {id: H11a_PASSPORT_WAIT, text: {ja: "米国の旅券だけを出し、黙って待つ", en: "Show only the US passport and wait in silence"}, historical: true, requires_inference: [I_SECOND_DOCUMENT, I_VERIFY_BEFORE_REACTING], grade: A}
+  - gate: G11b_LOUNGE
+    chapter: C4
+    date: 2013-06-23
+    question: {ja: "ラウンジの申し出を受けるか", en: "Accept the offer in the lounge?"}
+    options:
+      - {id: H11b_ACCEPT, text: {ja: "受け入れる", en: "Accept"}, lure: "a bed, a window, a way out of the cage", rejected_by: [EV_SPY_NARRATIVE, EV_LOUNGE_OFFER], outcome: LOSS_COMPROMISED, grade: F}
+      - {id: H11b_BLUFF, text: {ja: "資料を持っているふりで交渉する", en: "Bluff that you still hold the files"}, rejected_by: [EV_SPY_NARRATIVE], outcome: LOSS_COMPROMISED, grade: F, note: "turns him into exactly what Washington says he is"}
+      - {id: H11b_REFUSE, text: {ja: "何も持っていないと告げて断る", en: "Refuse: you carry nothing to give"}, historical: true, requires_inference: [I_NO_LEVERAGE], grade: B}
+  - gate: G12a_HAVANA
+    chapter: C4
+    date: 2013-06-24
+    question: {ja: "6/24 ハバナ行きSU150。17A席はあなたの名前で予約されている", en: "06-24: SU150 to Havana. Seat 17A is booked in your name"}
+    options:
+      - {id: H12a_FORCE, text: {ja: "何としても搭乗する", en: "Get on board somehow"}, rejected_by: [EV_PASSPORT_REVOKED, EV_TRANSIT_ZONE], outcome: LOSS_ARRESTED, grade: F,
+         note: "EV_HAVANA_SEAT is payoff only (LA-003)."}
+      - {id: H12a_STAY, text: {ja: "乗らない。書類が無効なまま動かない", en: "Do not board; with void papers, do not move"}, historical: true, requires_inference: [I_PAPERLESS], grade: A}
+  - gate: G12b_ASYLUM
+    chapter: C4
+    date: 2013-07-16
+    question: {ja: "7月、どうやってここを出るか", en: "July: how do you get out of here?"}
+    options:
+      - {id: H12b_PRES_PLANE, date: 2013-07-03, text: {ja: "友好国の大統領機に乗る", en: "Ride a friendly president's jet"}, rejected_by: [EV_MORALES_NEWS, EV_ROUTE_MAP, EV_FIVE_EYES_DOC], outcome: LOSS_INTERCEPTED, grade: F,
+         note: "Morales jet forced down 07-02 without him. Game Designer's END-LATAM IF-ending lives here (D-002), labelled F; never the true ending."}
+      - {id: H12b_RUSSIA_TRADE, date: 2013-07-01, text: {ja: "情報と引き換えにロシアに保護を求める", en: "Trade information for Russian protection"}, rejected_by: [EV_PUTIN_CONDITION, EV_SPY_NARRATIVE, EV_CARRY_RISK], outcome: LOSS_COMPROMISED, grade: F}
+      - {id: H12b_TEMP_ASYLUM, text: {ja: "全ての申し出を受けつつ、移動できるまでロシアに一時庇護を申請（7/12表明、7/16申請）", en: "Accept every offer; apply for temporary asylum in Russia until travel is possible (07-12 / 07-16)"}, historical: true, requires_inference: [I_AIRSPACE, I_NO_LEVERAGE, I_TRANSIT_TRAP], grade: A}
+  - gate: G12c_HOLDER
+    chapter: C4
+    date: 2013-07-26
+    date_note: "Letter dated 07-23 (TL045), made public 07-26; the gate uses the day he can learn of it."
+    question: {ja: "7/26 司法長官の書簡：死刑も拷問もない。米国直行の片道旅券を出す", en: "07-26: the Attorney General's letter. No death penalty, no torture; a one-way passport home"}
+    options:
+      - {id: H12c_ACCEPT, text: {ja: "受け入れて帰国する", en: "Accept and fly home"}, lure: "an end to the cage", rejected_by: [EV_DRAKE_FILE, EV_CLAPPER_TESTIMONY], outcome: LOSS_ARRESTED, grade: F,
+         note: "Fair: the letter is the temptation; the rejecting clues (Espionage Act allows no public-interest defence; promises from the same government) are held since C1 (LA-001)."}
+      - {id: H12c_WAIT, text: {ja: "断り、庇護の決定を待つ", en: "Decline; wait for the asylum decision"}, historical: true, requires_inference: [I_NO_FAIR_TRIAL], grade: A}
+
+outcome_types:
+  HEAT_UP: "not a loss; pursuer heat +; three HEAT_UPs in one chapter = that chapter's loss (Game Designer tunes)"
+  SOFT_FAIL_DELAY: "time passes; one pursuer clock advances"
+  SOFT_FAIL_STORY_ABOUT_YOU: "disclosure score down; story continues"
+  SOFT_FAIL_DUMP: "disclosure score down; seeds the BAD_DUMP ending (Game Designer); harm to named people becomes the story"

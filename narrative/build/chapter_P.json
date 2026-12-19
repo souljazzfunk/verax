@@ -1,0 +1,2197 @@
+{
+ "meta": {
+  "id": "snow-escape",
+  "version": "0.1.0",
+  "title": {
+   "ja": "ヴェラックス",
+   "en": "Verax"
+  },
+  "kicker": {
+   "ja": "実話に基づくアドベンチャー",
+   "en": "An adventure based on a true story"
+  },
+  "subtitle": {
+   "ja": "Verax ― 「真実を語る者」　2012年11月〜2013年8月1日",
+   "en": "“Truth-teller”  ·  November 2012 – August 1, 2013"
+  },
+  "start": "pr_01_tunnel",
+  "startTime": "2012-11-26T23:00:00Z",
+  "startItems": [],
+  "heat": {
+   "initial": 30,
+   "max": 100,
+   "captureEnding": "CHAPTER_CLEAR"
+  },
+  "defaultResponse": {
+   "ja": "今それをしても、心拍数が上がるだけだ。",
+   "en": "Doing that now would only raise the heart rate."
+  },
+  "titleMusic": "title",
+  "missionBoard": {
+   "if": {
+    "all": [
+     "h_intro",
+     {
+      "not": {
+       "visited": "h_depart"
+      }
+     }
+    ]
+   },
+   "tasks": [
+    {
+     "id": "MB1",
+     "label": {
+      "ja": "記者を選ぶ",
+      "en": "Choose the journalist"
+     },
+     "done": {
+      "all": [
+       "chose_journalist",
+       {
+        "any": [
+         "!x2_got",
+         "x3_sent"
+        ]
+       }
+      ]
+     },
+     "available": null
+    },
+    {
+     "id": "MB2",
+     "label": {
+      "ja": "安全な連絡手段を作る",
+      "en": "Set up a safe channel"
+     },
+     "done": {
+      "all": [
+       "x4_got",
+       "x5_checked"
+      ]
+     },
+     "available": "chose_journalist"
+    },
+    {
+     "id": "MB3",
+     "label": {
+      "ja": "記者の信頼を得る",
+      "en": "Earn their trust"
+     },
+     "done": "x6_got",
+     "available": "x4_got",
+     "note": {
+      "flag": "inf_i_verify_then_send",
+      "after": [
+       "MB2"
+      ],
+      "text": {
+       "ja": "文書は、相手の鍵を別の経路で照合してから送る",
+       "en": "Send documents only after checking their key another way"
+      }
+     }
+    },
+    {
+     "id": "MB4",
+     "label": {
+      "ja": "渡すものを絞る",
+      "en": "Decide what to hand over"
+     },
+     "done": "mb4",
+     "available": "clapper_done"
+    },
+    {
+     "id": "MB5",
+     "label": {
+      "ja": "職場の外へ持ち出す",
+      "en": "Get it out of the building"
+     },
+     "done": "mb5",
+     "available": "clapper_done"
+    },
+    {
+     "id": "MB6",
+     "label": {
+      "ja": "公開の段取りを決める",
+      "en": "Agree the publication plan"
+     },
+     "done": "mb6",
+     "available": "x6_got",
+     "note": {
+      "flag": "inf_i_publish_after_exit",
+      "text": {
+       "ja": "最初の記事は、国を出てから",
+       "en": "The first story runs after you have left the country"
+      }
+     }
+    },
+    {
+     "id": "MB7",
+     "label": {
+      "ja": "休職を申請する",
+      "en": "Request leave"
+     },
+     "done": "mb7",
+     "available": "clapper_done",
+     "note": {
+      "flag": "inf_i_carry_before_leave",
+      "after": [
+       "MB5"
+      ],
+      "text": {
+       "ja": "休職中は閲覧が止まり、記録が見直される",
+       "en": "On leave, access stops and the logs get reviewed"
+      }
+     }
+    },
+    {
+     "id": "MB8",
+     "label": {
+      "ja": "行き先を決める",
+      "en": "Choose where to go"
+     },
+     "done": "mb8",
+     "available": "clapper_done",
+     "note": {
+      "flag": "inf_i_where_first",
+      "before": [
+       "MB6"
+      ],
+      "text": {
+       "ja": "「着いたら知らせる」には、行き先が先に要る",
+       "en": "\"I'll tell you when I land\" needs the destination first"
+      }
+     }
+    },
+    {
+     "id": "MB9",
+     "label": {
+      "ja": "リンゼイに残す言葉",
+      "en": "What to leave Lindsay"
+     },
+     "done": "mb9",
+     "available": "clapper_done"
+    }
+   ]
+  }
+ },
+ "verbs": {
+  "wait": {
+   "ja": "待つ",
+   "en": "Wait"
+  },
+  "decide": {
+   "ja": "決める",
+   "en": "Decide"
+  }
+ },
+ "flags": {},
+ "counters": {
+  "trace": {
+   "initial": 0,
+   "min": 0,
+   "max": 100,
+   "track": true
+  },
+  "disclosure": {
+   "initial": 0,
+   "min": -100,
+   "max": 100
+  }
+ },
+ "characters": {
+  "ed": {
+   "name": {
+    "ja": "エド",
+    "en": "Ed"
+   }
+  },
+  "ed_inner": {
+   "name": {
+    "ja": "（エド）",
+    "en": "(Ed)"
+   }
+  },
+  "record": {
+   "name": {
+    "ja": "記録",
+    "en": "Record"
+   }
+  },
+  "tv": {
+   "name": {
+    "ja": "テレビ",
+    "en": "TV"
+   }
+  },
+  "greenwald": {
+   "name": {
+    "ja": "グリーンウォルド",
+    "en": "Greenwald"
+   }
+  },
+  "poitras": {
+   "name": {
+    "ja": "ポイトラス",
+    "en": "Poitras"
+   }
+  },
+  "macaskill": {
+   "name": {
+    "ja": "マカスキル",
+    "en": "MacAskill"
+   }
+  },
+  "gellman": {
+   "name": {
+    "ja": "ゲルマン",
+    "en": "Gellman"
+   }
+  },
+  "lindsay": {
+   "name": {
+    "ja": "リンゼイ",
+    "en": "Lindsay"
+   }
+  },
+  "tibbo": {
+   "name": {
+    "ja": "ティボ",
+    "en": "Tibbo"
+   }
+  },
+  "ho": {
+   "name": {
+    "ja": "ホー議員",
+    "en": "Albert Ho"
+   }
+  },
+  "harrison": {
+   "name": {
+    "ja": "ハリソン",
+    "en": "Harrison"
+   }
+  },
+  "kucherena": {
+   "name": {
+    "ja": "クチェレナ",
+    "en": "Kucherena"
+   }
+  },
+  "front_desk": {
+   "name": {
+    "ja": "フロント",
+    "en": "Front desk"
+   }
+  },
+  "suits": {
+   "name": {
+    "ja": "スーツの男",
+    "en": "Man in a suit"
+   }
+  },
+  "kay": {
+   "name": {
+    "ja": "ケイ",
+    "en": "Kay"
+   }
+  },
+  "maricel": {
+   "name": {
+    "ja": "マリセル",
+    "en": "Maricel"
+   }
+  },
+  "ravin": {
+   "name": {
+    "ja": "ラヴィン",
+    "en": "Ravin"
+   }
+  },
+  "dilini": {
+   "name": {
+    "ja": "ディルニ",
+    "en": "Dilini"
+   }
+  },
+  "saman": {
+   "name": {
+    "ja": "サマン",
+    "en": "Saman"
+   }
+  },
+  "wong": {
+   "name": {
+    "ja": "ウォン弁護士",
+    "en": "Mr. Wong"
+   }
+  },
+  "supervisor": {
+   "name": {
+    "ja": "上司",
+    "en": "Supervisor"
+   }
+  },
+  "neighbor": {
+   "name": {
+    "ja": "隣人",
+    "en": "Neighbor"
+   }
+  }
+ },
+ "items": {},
+ "scenes": {
+  "pr_01_tunnel": {
+   "location": {
+    "ja": "クニア地下施設",
+    "en": "Kunia \"Tunnel\""
+   },
+   "sublocation": {
+    "ja": "2012年11月　作業フロア",
+    "en": "Nov 2012 — operations floor"
+   },
+   "tz": "Pacific/Honolulu",
+   "checkpoint": true,
+   "onEnter": [
+    {
+     "if": {
+      "all": [
+       "hs_opsec",
+       "!hss_opsec"
+      ]
+     },
+     "then": [
+      {
+       "say": {
+        "ja": "（あの夜の手順は、どこか雑だったかもしれない。次からは一つずつ確かめよう）",
+        "en": "(That night's routine may have been sloppy somewhere. From now on, check every step.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hss_opsec": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "all": [
+       "hs_key",
+       "!hss_key"
+      ]
+     },
+     "then": [
+      {
+       "say": {
+        "ja": "（検索で出た鍵を、確かめずに使ってしまった。本人に確かめるべきだったかもしれない）",
+        "en": "(Used a key from a search without checking it. Maybe should have confirmed it with her.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hss_key": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "all": [
+       "hs_spot",
+       "!hss_spot"
+      ]
+     },
+     "then": [
+      {
+       "say": {
+        "ja": "（同じ場所に何度も通ったのは、軽率だったかもしれない）",
+        "en": "(Going back to the same spot may have been careless.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hss_spot": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "all": [
+       "hs_home",
+       "!hss_home"
+      ]
+     },
+     "then": [
+      {
+       "say": {
+        "ja": "（自宅の回線を使ったのは、たぶん間違いだった。回線そのものが証拠になる）",
+        "en": "(Using the home line was probably a mistake. The connection itself is evidence.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hss_home": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "all": [
+       "hs_tell",
+       "!hss_tell"
+      ]
+     },
+     "then": [
+      {
+       "say": {
+        "ja": "（話す相手を、間違えたかもしれない。あの一通で、時計が早まった気がする）",
+        "en": "(May have picked the wrong person to tell. It feels like that one letter sped up the clock.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hss_tell": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "all": [
+       "hs_drip",
+       "!hss_drip"
+      ]
+     },
+     "then": [
+      {
+       "say": {
+        "ja": "（働きながら小出しにするのは、危うかったかもしれない。記事が出るたびに、候補は絞られていく）",
+        "en": "(Leaking bit by bit while still at work may have been risky. Every story narrows the list of suspects.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hss_drip": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "all": [
+       "hs_ticket",
+       "!hss_ticket"
+      ]
+     },
+     "then": [
+      {
+       "say": {
+        "ja": "（航空券を早く買いすぎたかもしれない。予約記録は、見る気になれば誰でも見られる）",
+        "en": "(Maybe the ticket was bought too early. Anyone who looks can read a booking.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hss_ticket": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "all": [
+       "hs_outside",
+       "!hss_outside"
+      ]
+     },
+     "then": [
+      {
+       "say": {
+        "ja": "（待つ間に外へ出たのは、本当に必要だっただろうか）",
+        "en": "(Was going out while waiting really necessary?)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hss_outside": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "all": [
+       "hs_door",
+       "!hss_door"
+      ]
+     },
+     "then": [
+      {
+       "say": {
+        "ja": "（ドアの隙間を、そのままにしていた。もう少し用心深くてもよかったかもしれない）",
+        "en": "(Left the gap under the door as it was. Could have been more careful.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hss_door": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "all": [
+       "hs_sign",
+       "!hss_sign"
+      ]
+     },
+     "then": [
+      {
+       "say": {
+        "ja": "（目印選びで、余計な手間をかけた。あれが本番なら、危なかったかもしれない）",
+        "en": "(Fumbled the choice of signal. If that had been the real thing, it might have gone badly.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hss_sign": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "all": [
+       "hs_linger",
+       "!hss_linger"
+      ]
+     },
+     "then": [
+      {
+       "say": {
+        "ja": "（あの場所で、迷いすぎたかもしれない。人は、うろつく者を覚えている）",
+        "en": "(Dithered too long down there, maybe. People remember someone hanging around.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hss_linger": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "all": [
+       "hs_rv",
+       "!hss_rv"
+      ]
+     },
+     "then": [
+      {
+       "say": {
+        "ja": "（合言葉を外した。準備が足りなかったかもしれない）",
+        "en": "(Got the line wrong. Maybe preparation wasn't enough.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hss_rv": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "all": [
+       "hs_phones",
+       "!hss_phones"
+      ]
+     },
+     "then": [
+      {
+       "say": {
+        "ja": "（携帯を部屋に置いたまま話してしまった。もっと用心すべきだったかもしれない）",
+        "en": "(Talked with the phones still in the room. Should have been stricter.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hss_phones": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "all": [
+       "hs_typed",
+       "!hss_typed"
+      ]
+     },
+     "then": [
+      {
+       "say": {
+        "ja": "（覆いもせずにパスワードを打った。あれは、たぶん失敗だった）",
+        "en": "(Typed the passphrase uncovered. Probably a mistake.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hss_typed": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "all": [
+       "hs_corridor",
+       "!hss_corridor"
+      ]
+     },
+     "then": [
+      {
+       "say": {
+        "ja": "（警報で廊下に飛び出したのは、早すぎたかもしれない。確かめてから動くべきだった）",
+        "en": "(Rushing into the corridor at the alarm may have been too quick. Should have checked first.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hss_corridor": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "all": [
+       "hs_post",
+       "!hss_post"
+      ]
+     },
+     "then": [
+      {
+       "say": {
+        "ja": "（ワシントン・ポストに全部を預けて待ったのは、遠回りだったかもしれない）",
+        "en": "(Handing the Washington Post everything and waiting may have cost me time.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hss_post": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "all": [
+       "hs_lobby",
+       "!hss_lobby"
+      ]
+     },
+     "then": [
+      {
+       "say": {
+        "ja": "（変装もせずにロビーを通った。無謀だったかもしれない）",
+        "en": "(Walked through the lobby undisguised. May have been reckless.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hss_lobby": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "all": [
+       "hs_bags",
+       "!hss_bags"
+      ]
+     },
+     "then": [
+      {
+       "say": {
+        "ja": "（荷物が多すぎたかもしれない。大きな鞄は目に残る）",
+        "en": "(Maybe too much baggage. A big bag sticks in people's memory.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hss_bags": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "all": [
+       "hs_stay",
+       "!hss_stay"
+      ]
+     },
+     "then": [
+      {
+       "say": {
+        "ja": "（あのホテルに、長居しすぎたかもしれない）",
+        "en": "(Stayed at that hotel too long, maybe.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hss_stay": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "all": [
+       "hs_left",
+       "!hss_left"
+      ]
+     },
+     "then": [
+      {
+       "say": {
+        "ja": "（ノートPCを、あの部屋に置いてきた。彼に迷惑がかからなければいいが）",
+        "en": "(Left the laptop in that flat. Hope it doesn't come back on him.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hss_left": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "all": [
+       "hs_counter",
+       "!hss_counter"
+      ]
+     },
+     "then": [
+      {
+       "say": {
+        "ja": "（あのとき、係員に話しかけたのは余計だったかもしれない）",
+        "en": "(Speaking to the agent back there may have been one thing too many.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hss_counter": true
+       }
+      }
+     ]
+    },
+    {
+     "say": {
+      "ja": "2012年11月。ハワイ、オアフ島。パイナップル畑の下に掘られた、古いトンネル。",
+      "en": "November 2012. Oahu, Hawaii. An old tunnel dug under the pineapple fields."
+     }
+    },
+    {
+     "say": {
+      "ja": "ここはNSAの施設だ。外部の会社から派遣された、二十九歳のシステム管理者。仕事柄、局内の資料の多くに目を通せる。",
+      "en": "This is an NSA site. A 29-year-old systems administrator, placed here by an outside contractor. The job means access to most of what's stored inside."
+     }
+    },
+    {
+     "say": {
+      "ja": "（読めてしまう、というのは厄介だ。一度読んだものは、忘れられない）",
+      "en": "(Being able to read it is the trouble. What's been read can't be unread.)"
+     },
+     "speaker": "ed_inner"
+    },
+    {
+     "say": {
+      "ja": "モニターの横に、三つのファイル。今週、どうしても頭から離れないものだ。",
+      "en": "Three files sit beside the monitors. This week they won't leave my head."
+     }
+    }
+   ],
+   "commands": [
+    {
+     "verb": "look",
+     "targets": [
+      {
+       "id": "calls",
+       "label": {
+        "ja": "ファイル1：通話記録の命令",
+        "en": "File 1: the call-records order"
+       },
+       "actions": [
+        {
+         "say": {
+          "ja": "一つ目。秘密の裁判所の命令。電話会社に、通話の記録を『すべて』毎日差し出させる。誰が、誰に、いつ、何分かけたか。中身は含まない。",
+          "en": "One: a secret court order. It makes a phone company hand over ALL its call records, every day. Who called whom, when, for how long. No content."
+         }
+        },
+        {
+         "say": {
+          "ja": "根拠は愛国者法215条。命令は九十日ごとに更新され、公の場で議論されたことはない。",
+          "en": "The legal basis is Section 215 of the Patriot Act. The order is renewed every ninety days and has never been debated in public."
+         }
+        },
+        {
+         "say": {
+          "ja": "（『中身は聞いていない』。そう言えば、誰もが安心する。でも、記録だけで何が分かる？）",
+          "en": "(\"We don't listen to the calls.\" Say that, and everyone relaxes. But what do the records alone reveal?)"
+         },
+         "speaker": "ed_inner"
+        },
+        {
+         "say": {
+          "ja": "試しに、匿名化された一人分の記録を眺める。名前はない。番号の種類と、時刻と、長さだけ。",
+          "en": "As a test, looking at one anonymised person's records. No name. Just the kind of number, the time, and the length."
+         }
+        },
+        {
+         "say": {
+          "ja": "月曜 9:02 がん専門病院（12分）。月曜 9:40 生命保険会社（21分）。火曜 23:10 遠くに住む姉（48分）。水曜 10:00 遺言を扱う法律事務所（30分）。",
+          "en": "Mon 9:02, a cancer clinic (12 min). Mon 9:40, a life-insurance company (21 min). Tue 23:10, a sister in another state (48 min). Wed 10:00, a law firm that handles wills (30 min)."
+         }
+        },
+        {
+         "prompt": {
+          "ja": "この人に、何が起きている？",
+          "en": "What is happening to this person?"
+         },
+         "choice": [
+          {
+           "label": {
+            "ja": "転職活動をしている",
+            "en": "They're looking for a new job"
+           },
+           "actions": [
+            {
+             "say": {
+              "ja": "（……そうとも読める。でも、この四本の電話の並びは、もっと重いことを言っている）",
+              "en": "(…It could be read that way. But these four calls, in this order, say something heavier.)"
+             },
+             "speaker": "ed_inner"
+            },
+            {
+             "set": {
+              "meta_retry": true
+             }
+            }
+           ]
+          },
+          {
+           "label": {
+            "ja": "重い病気を告げられた",
+            "en": "They've been given a serious diagnosis"
+           },
+           "actions": [
+            {
+             "say": {
+              "ja": "（一言も聞いていない。それでも、この人の一番つらい一週間が、全部ここにある）",
+              "en": "(Not a single word overheard. And still, this person's worst week is all here.)"
+             },
+             "speaker": "ed_inner"
+            },
+            {
+             "say": {
+              "ja": "（これが、この国の、ほとんどすべての人について集められている）",
+              "en": "(And this is being collected on almost everyone in the country.)"
+             },
+             "speaker": "ed_inner"
+            },
+            {
+             "if": "!ev_bulk_phone_records",
+             "then": [
+              {
+               "set": {
+                "ev_bulk_phone_records": true
+               }
+              },
+              {
+               "note": {
+                "id": "EV_BULK_PHONE_RECORDS",
+                "text": {
+                 "ja": "秘密の裁判所の命令で、電話会社は全通話の記録を毎日差し出している（215条）",
+                 "en": "Under a secret court order, phone companies hand over every call record daily (Section 215)"
+                },
+                "kind": "fact",
+                "confidence": "confirmed"
+               }
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": {
+            "ja": "引っ越しの準備をしている",
+            "en": "They're getting ready to move house"
+           },
+           "actions": [
+            {
+             "say": {
+              "ja": "（……そうとも読める。でも、この四本の電話の並びは、もっと重いことを言っている）",
+              "en": "(…It could be read that way. But these four calls, in this order, say something heavier.)"
+             },
+             "speaker": "ed_inner"
+            },
+            {
+             "set": {
+              "meta_retry": true
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "if": "!ev_bulk_phone_records",
+       "after": "!ev_bulk_phone_records"
+      },
+      {
+       "id": "prism",
+       "label": {
+        "ja": "ファイル2：PRISMのスライド",
+        "en": "File 2: the PRISM slides"
+       },
+       "actions": [
+        {
+         "say": {
+          "ja": "二つ目。PRISMという計画のスライド。マイクロソフト、ヤフー、グーグル、フェイスブック、パルトーク、ユーチューブ、スカイプ、AOL、アップル。九社のロゴと、それぞれの『参加』の年。",
+          "en": "Two: slides on a program called PRISM. Microsoft, Yahoo, Google, Facebook, PalTalk, YouTube, Skype, AOL, Apple. Nine logos, each with the year it 'joined'."
+         }
+        },
+        {
+         "say": {
+          "ja": "スライドは『これらの企業のサーバーから直接』収集すると書いている。企業の側は、のちにそれを否定する。",
+          "en": "The slides say collection comes 'directly from the servers' of these companies. The companies will later deny that."
+         }
+        },
+        {
+         "say": {
+          "ja": "（メール、写真、チャット、通話。世界中の人が、ここに人生を預けている。その預け先が、こちらと繋がっている）",
+          "en": "(Mail, photos, chats, calls. People everywhere keep their lives with these companies. And the companies are wired to us.)"
+         },
+         "speaker": "ed_inner"
+        },
+        {
+         "if": "!ev_prism_slides",
+         "then": [
+          {
+           "set": {
+            "ev_prism_slides": true
+           }
+          },
+          {
+           "note": {
+            "id": "EV_PRISM_SLIDES",
+            "text": {
+             "ja": "大手ネット企業ごとの「収集開始日」が並ぶスライド",
+             "en": "Slides listing a collection start date for each internet company"
+            },
+            "kind": "fact",
+            "confidence": "confirmed"
+           }
+          }
+         ]
+        }
+       ],
+       "if": "!ev_prism_slides",
+       "after": "!ev_prism_slides"
+      },
+      {
+       "id": "xks",
+       "label": {
+        "ja": "ファイル3：分析官の検索画面",
+        "en": "File 3: the analysts' search screen"
+       },
+       "actions": [
+        {
+         "say": {
+          "ja": "三つ目。分析官が使う検索画面。メールアドレスを一つ入れて、理由の欄を埋めれば、その人のメール、チャット、閲覧履歴が引ける。",
+          "en": "Three: the search screen analysts use. Type in one email address, fill in a reason, and that person's email, chats and browsing history come up."
+         }
+        },
+        {
+         "say": {
+          "ja": "理由の欄に、令状はいらない。上司の承認も、その場ではいらない。",
+          "en": "The reason field asks for no warrant. No supervisor signs off on the spot."
+         }
+        },
+        {
+         "say": {
+          "ja": "（試しに、誰かを入れてみるか？）",
+          "en": "(Try it on someone?)"
+         },
+         "speaker": "ed_inner"
+        },
+        {
+         "prompt": {
+          "ja": "検索欄に、何を入れる？",
+          "en": "What to type into the search box?"
+         },
+         "choice": [
+          {
+           "label": {
+            "ja": "何も入れない。手を離す",
+            "en": "Nothing. Take your hands off the keyboard"
+           },
+           "actions": [
+            {
+             "say": {
+              "ja": "（入力欄から手を離す。できる、ということと、していい、ということは違う）",
+              "en": "(Hands off the keyboard. Being able to and being allowed to are not the same thing.)"
+             },
+             "speaker": "ed_inner"
+            },
+            {
+             "heat": -2,
+             "reason": {
+              "ja": "検索をしなかった",
+              "en": "Did not run the search"
+             }
+            }
+           ]
+          },
+          {
+           "label": {
+            "ja": "昔の恋人のアドレス",
+            "en": "An ex's email address"
+           },
+           "actions": [
+            {
+             "say": {
+              "ja": "（……画面に、検索結果が並ぶ。この一行は、ログにも残る。何をしているんだ）",
+              "en": "(…The results fill the screen. And this search is in the logs too. What am I doing?)"
+             },
+             "speaker": "ed_inner"
+            },
+            {
+             "inc": {
+              "trace": 8
+             },
+             "heat": 8,
+             "cause": {
+              "ja": "私的な検索を記録に残した",
+              "en": "Left a personal search in the logs"
+             },
+             "set": {
+              "hs_opsec": true
+             }
+            }
+           ]
+          },
+          {
+           "label": {
+            "ja": "有名な記者のアドレス",
+            "en": "A well-known journalist's address"
+           },
+           "actions": [
+            {
+             "say": {
+              "ja": "（記者の名前でも、議員の名前でも、同じように引ける。止めるものは、何もない）",
+              "en": "(A journalist's name, a senator's name: it works just the same. Nothing stops it.)"
+             },
+             "speaker": "ed_inner"
+            },
+            {
+             "inc": {
+              "trace": 5
+             },
+             "heat": 5,
+             "cause": {
+              "ja": "記者を検索した",
+              "en": "Searched a journalist"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "say": {
+          "ja": "実際に、恋人や元の配偶者を検索した分析官がいたことが、のちに局の監察官の報告で明らかになる。局内では『LOVEINT』という冗談めいた呼び名まである。",
+          "en": "Analysts really did search lovers and ex-spouses; the agency's own inspector general would later document cases. Inside, there's even a joking name for it: LOVEINT."
+         }
+        },
+        {
+         "if": "!ev_xks_training",
+         "then": [
+          {
+           "set": {
+            "ev_xks_training": true
+           }
+          },
+          {
+           "note": {
+            "id": "EV_XKS_TRAINING",
+            "text": {
+             "ja": "メールアドレス一つで、メール・チャット・閲覧履歴を検索できる",
+             "en": "One email address is enough to search mail, chats and browsing"
+            },
+            "kind": "fact",
+            "confidence": "confirmed"
+           }
+          }
+         ]
+        },
+        {
+         "if": "!ev_loveint",
+         "then": [
+          {
+           "set": {
+            "ev_loveint": true
+           }
+          },
+          {
+           "note": {
+            "id": "EV_LOVEINT",
+            "text": {
+             "ja": "検索画面で恋人や元配偶者を調べた分析官がいた（LOVEINT）",
+             "en": "Analysts used the search screen on lovers and exes (LOVEINT)"
+            },
+            "kind": "fact",
+            "confidence": "confirmed"
+           }
+          }
+         ]
+        }
+       ],
+       "if": "!ev_xks_training",
+       "after": "!ev_xks_training"
+      },
+      {
+       "id": "logs",
+       "label": {
+        "ja": "自分が作った記録の仕組み",
+        "en": "The logging system you built"
+       },
+       "actions": [
+        {
+         "say": {
+          "ja": "自分で組んだ集約システムが、各地の報告書を一枚の画面に集めている。",
+          "en": "A self-built aggregation system pulls reports from everywhere onto one screen."
+         }
+        },
+        {
+         "say": {
+          "ja": "（局のどこで、誰が、何を開いたか。それを一か所に集める仕組みだ）",
+          "en": "(Who opened what, anywhere in the agency, gathered in one place. That's what it does.)"
+         },
+         "speaker": "ed_inner"
+        },
+        {
+         "if": "!ev_heartbeat_logs",
+         "then": [
+          {
+           "set": {
+            "ev_heartbeat_logs": true
+           }
+          },
+          {
+           "note": {
+            "id": "EV_HEARTBEAT_LOGS",
+            "text": {
+             "ja": "自分が作った集約システムには、閲覧のすべてが記録される",
+             "en": "The aggregation system I built logs every read"
+            },
+            "kind": "fact",
+            "confidence": "claim"
+           }
+          }
+         ]
+        }
+       ],
+       "once": true
+      },
+      {
+       "id": "partners",
+       "label": {
+        "ja": "同盟機関のページ",
+        "en": "Partners page"
+       },
+       "actions": [
+        {
+         "say": {
+          "ja": "英国、カナダ、オーストラリア、ニュージーランド。生の傍受データを共有する、四つの同盟機関。",
+          "en": "Britain, Canada, Australia, New Zealand: four partner agencies sharing raw intercepts."
+         }
+        },
+        {
+         "say": {
+          "ja": "（この国々の空港は、どれも、この建物の延長だ）",
+          "en": "(Every airport in those countries is an extension of this building.)"
+         },
+         "speaker": "ed_inner"
+        },
+        {
+         "if": "!ev_five_eyes_doc",
+         "then": [
+          {
+           "set": {
+            "ev_five_eyes_doc": true
+           }
+          },
+          {
+           "note": {
+            "id": "EV_FIVE_EYES_DOC",
+            "text": {
+             "ja": "英・加・豪・NZは生の傍受データをNSAと共有している",
+             "en": "UK, Canada, Australia and NZ share raw intercepts with the NSA"
+            },
+            "kind": "fact",
+            "confidence": "confirmed"
+           }
+          }
+         ]
+        }
+       ],
+       "once": true
+      }
+     ]
+    },
+    {
+     "verb": "think",
+     "targets": [
+      {
+       "id": "yokota",
+       "label": {
+        "ja": "横田のことを思い出す",
+        "en": "Remember Yokota"
+       },
+       "actions": [
+        {
+         "say": {
+          "ja": "（横田にいたころの仕事も、似たようなものだった。人の『生活のパターン』を描き出すこと）",
+          "en": "(My work at Yokota was something like this: drawing out a person's 'pattern of life'.)"
+         },
+         "speaker": "ed_inner"
+        },
+        {
+         "say": {
+          "ja": "東京の西、横田。契約社員として、NSAの施設で働いていた。",
+          "en": "Yokota, west of Tokyo. A contractor at an NSA facility."
+         }
+        },
+        {
+         "say": {
+          "ja": "中国の大規模監視について、説明資料を作る仕事を任された。",
+          "en": "Asked to brief on China's mass surveillance."
+         }
+        },
+        {
+         "say": {
+          "ja": "（調べれば調べるほど、思った。僕たちに、同じことができないはずがない）",
+          "en": "(The deeper the digging, the stronger the thought: there's no way we can't do the same.)"
+         },
+         "speaker": "ed_inner"
+        },
+        {
+         "say": {
+          "ja": "（そして、できることは、たいてい、やっている）",
+          "en": "(And what we can do, we usually do.)"
+         },
+         "speaker": "ed_inner"
+        }
+       ],
+       "once": true
+      }
+     ]
+    },
+    {
+     "verb": "move",
+     "targets": [
+      {
+       "id": "next",
+       "label": {
+        "ja": "休憩室へ",
+        "en": "To the break room"
+       },
+       "actions": [
+        {
+         "goto": "pr_02_break"
+        }
+       ],
+       "if": {
+        "all": [
+         {
+          "all": [
+           "ev_bulk_phone_records",
+           "ev_prism_slides",
+           "ev_xks_training"
+          ]
+         },
+         {
+          "time": {
+           "gte": "2012-11-28T10:00:00Z"
+          }
+         }
+        ]
+       },
+       "after": {
+        "all": [
+         {
+          "all": [
+           "ev_bulk_phone_records",
+           "ev_prism_slides",
+           "ev_xks_training"
+          ]
+         },
+         {
+          "time": {
+           "gte": "2012-11-28T10:00:00Z"
+          }
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "verb": "wait",
+     "targets": [
+      {
+       "id": "wait_next",
+       "label": {
+        "ja": "11月28日まで待つ",
+        "en": "Wait until November 28"
+       },
+       "actions": [
+        {
+         "clockTo": "2012-11-28T22:10:00Z"
+        },
+        {
+         "say": {
+          "ja": "―― 2012年11月28日 ――",
+          "en": "— November 28, 2012 —"
+         }
+        }
+       ],
+       "if": {
+        "all": [
+         {
+          "all": [
+           "ev_bulk_phone_records",
+           "ev_prism_slides",
+           "ev_xks_training"
+          ]
+         },
+         {
+          "time": {
+           "lt": "2012-11-28T10:00:00Z"
+          }
+         }
+        ]
+       },
+       "after": {
+        "all": [
+         {
+          "all": [
+           "ev_bulk_phone_records",
+           "ev_prism_slides",
+           "ev_xks_training"
+          ]
+         },
+         {
+          "time": {
+           "lt": "2012-11-28T10:00:00Z"
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "art": "hi_kunia_dusk",
+   "music": "facility",
+   "ambience": "office_hum",
+   "clockAt": "2012-11-26T23:00:00Z",
+   "clockMode": "set"
+  },
+  "pr_02_break": {
+   "location": {
+    "ja": "クニア地下施設",
+    "en": "Kunia \"Tunnel\""
+   },
+   "sublocation": {
+    "ja": "休憩室",
+    "en": "Break room"
+   },
+   "tz": "Pacific/Honolulu",
+   "checkpoint": true,
+   "onEnter": [
+    {
+     "if": {
+      "all": [
+       "hs_opsec",
+       "!hss_opsec"
+      ]
+     },
+     "then": [
+      {
+       "say": {
+        "ja": "（あの夜の手順は、どこか雑だったかもしれない。次からは一つずつ確かめよう）",
+        "en": "(That night's routine may have been sloppy somewhere. From now on, check every step.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hss_opsec": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "all": [
+       "hs_key",
+       "!hss_key"
+      ]
+     },
+     "then": [
+      {
+       "say": {
+        "ja": "（検索で出た鍵を、確かめずに使ってしまった。本人に確かめるべきだったかもしれない）",
+        "en": "(Used a key from a search without checking it. Maybe should have confirmed it with her.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hss_key": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "all": [
+       "hs_spot",
+       "!hss_spot"
+      ]
+     },
+     "then": [
+      {
+       "say": {
+        "ja": "（同じ場所に何度も通ったのは、軽率だったかもしれない）",
+        "en": "(Going back to the same spot may have been careless.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hss_spot": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "all": [
+       "hs_home",
+       "!hss_home"
+      ]
+     },
+     "then": [
+      {
+       "say": {
+        "ja": "（自宅の回線を使ったのは、たぶん間違いだった。回線そのものが証拠になる）",
+        "en": "(Using the home line was probably a mistake. The connection itself is evidence.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hss_home": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "all": [
+       "hs_tell",
+       "!hss_tell"
+      ]
+     },
+     "then": [
+      {
+       "say": {
+        "ja": "（話す相手を、間違えたかもしれない。あの一通で、時計が早まった気がする）",
+        "en": "(May have picked the wrong person to tell. It feels like that one letter sped up the clock.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hss_tell": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "all": [
+       "hs_drip",
+       "!hss_drip"
+      ]
+     },
+     "then": [
+      {
+       "say": {
+        "ja": "（働きながら小出しにするのは、危うかったかもしれない。記事が出るたびに、候補は絞られていく）",
+        "en": "(Leaking bit by bit while still at work may have been risky. Every story narrows the list of suspects.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hss_drip": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "all": [
+       "hs_ticket",
+       "!hss_ticket"
+      ]
+     },
+     "then": [
+      {
+       "say": {
+        "ja": "（航空券を早く買いすぎたかもしれない。予約記録は、見る気になれば誰でも見られる）",
+        "en": "(Maybe the ticket was bought too early. Anyone who looks can read a booking.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hss_ticket": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "all": [
+       "hs_outside",
+       "!hss_outside"
+      ]
+     },
+     "then": [
+      {
+       "say": {
+        "ja": "（待つ間に外へ出たのは、本当に必要だっただろうか）",
+        "en": "(Was going out while waiting really necessary?)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hss_outside": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "all": [
+       "hs_door",
+       "!hss_door"
+      ]
+     },
+     "then": [
+      {
+       "say": {
+        "ja": "（ドアの隙間を、そのままにしていた。もう少し用心深くてもよかったかもしれない）",
+        "en": "(Left the gap under the door as it was. Could have been more careful.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hss_door": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "all": [
+       "hs_sign",
+       "!hss_sign"
+      ]
+     },
+     "then": [
+      {
+       "say": {
+        "ja": "（目印選びで、余計な手間をかけた。あれが本番なら、危なかったかもしれない）",
+        "en": "(Fumbled the choice of signal. If that had been the real thing, it might have gone badly.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hss_sign": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "all": [
+       "hs_linger",
+       "!hss_linger"
+      ]
+     },
+     "then": [
+      {
+       "say": {
+        "ja": "（あの場所で、迷いすぎたかもしれない。人は、うろつく者を覚えている）",
+        "en": "(Dithered too long down there, maybe. People remember someone hanging around.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hss_linger": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "all": [
+       "hs_rv",
+       "!hss_rv"
+      ]
+     },
+     "then": [
+      {
+       "say": {
+        "ja": "（合言葉を外した。準備が足りなかったかもしれない）",
+        "en": "(Got the line wrong. Maybe preparation wasn't enough.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hss_rv": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "all": [
+       "hs_phones",
+       "!hss_phones"
+      ]
+     },
+     "then": [
+      {
+       "say": {
+        "ja": "（携帯を部屋に置いたまま話してしまった。もっと用心すべきだったかもしれない）",
+        "en": "(Talked with the phones still in the room. Should have been stricter.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hss_phones": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "all": [
+       "hs_typed",
+       "!hss_typed"
+      ]
+     },
+     "then": [
+      {
+       "say": {
+        "ja": "（覆いもせずにパスワードを打った。あれは、たぶん失敗だった）",
+        "en": "(Typed the passphrase uncovered. Probably a mistake.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hss_typed": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "all": [
+       "hs_corridor",
+       "!hss_corridor"
+      ]
+     },
+     "then": [
+      {
+       "say": {
+        "ja": "（警報で廊下に飛び出したのは、早すぎたかもしれない。確かめてから動くべきだった）",
+        "en": "(Rushing into the corridor at the alarm may have been too quick. Should have checked first.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hss_corridor": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "all": [
+       "hs_post",
+       "!hss_post"
+      ]
+     },
+     "then": [
+      {
+       "say": {
+        "ja": "（ワシントン・ポストに全部を預けて待ったのは、遠回りだったかもしれない）",
+        "en": "(Handing the Washington Post everything and waiting may have cost me time.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hss_post": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "all": [
+       "hs_lobby",
+       "!hss_lobby"
+      ]
+     },
+     "then": [
+      {
+       "say": {
+        "ja": "（変装もせずにロビーを通った。無謀だったかもしれない）",
+        "en": "(Walked through the lobby undisguised. May have been reckless.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hss_lobby": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "all": [
+       "hs_bags",
+       "!hss_bags"
+      ]
+     },
+     "then": [
+      {
+       "say": {
+        "ja": "（荷物が多すぎたかもしれない。大きな鞄は目に残る）",
+        "en": "(Maybe too much baggage. A big bag sticks in people's memory.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hss_bags": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "all": [
+       "hs_stay",
+       "!hss_stay"
+      ]
+     },
+     "then": [
+      {
+       "say": {
+        "ja": "（あのホテルに、長居しすぎたかもしれない）",
+        "en": "(Stayed at that hotel too long, maybe.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hss_stay": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "all": [
+       "hs_left",
+       "!hss_left"
+      ]
+     },
+     "then": [
+      {
+       "say": {
+        "ja": "（ノートPCを、あの部屋に置いてきた。彼に迷惑がかからなければいいが）",
+        "en": "(Left the laptop in that flat. Hope it doesn't come back on him.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hss_left": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "all": [
+       "hs_counter",
+       "!hss_counter"
+      ]
+     },
+     "then": [
+      {
+       "say": {
+        "ja": "（あのとき、係員に話しかけたのは余計だったかもしれない）",
+        "en": "(Speaking to the agent back there may have been one thing too many.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hss_counter": true
+       }
+      }
+     ]
+    },
+    {
+     "say": {
+      "ja": "休憩室。同僚がコーヒーを片手に、検索画面で見た誰かの写真を笑っている。",
+      "en": "The break room. A coworker, coffee in hand, is laughing about some photo he came across in a search."
+     }
+    },
+    {
+     "say": {
+      "ja": "気にするなよ。それが仕事だろ。どうせ誰も見てないさ。",
+      "en": "Don't overthink it. It's the job. Nobody's watching anyway."
+     },
+     "speaker": "kay"
+    },
+    {
+     "say": {
+      "ja": "（見ているのは、僕らだ）",
+      "en": "(We're the ones watching.)"
+     },
+     "speaker": "ed_inner"
+    }
+   ],
+   "commands": [
+    {
+     "verb": "look",
+     "targets": [
+      {
+       "id": "clipping",
+       "label": {
+        "ja": "ニュースの切り抜き",
+        "en": "News clipping"
+       },
+       "actions": [
+        {
+         "say": {
+          "ja": "ニュースの切り抜き。トーマス・ドレイク。局の無駄と違法を内部で訴え、やがて自宅を捜索され、スパイ防止法で起訴された元幹部。",
+          "en": "A news clipping: Thomas Drake, a former senior official who reported waste and illegality inside the agency. His home was raided, and he was charged under the Espionage Act."
+         }
+        },
+        {
+         "say": {
+          "ja": "（内側の正しい手順を踏んだ人の、その後）",
+          "en": "(That's what happened to someone who used the proper internal channels.)"
+         },
+         "speaker": "ed_inner"
+        },
+        {
+         "if": "!ev_drake_file",
+         "then": [
+          {
+           "set": {
+            "ev_drake_file": true
+           }
+          },
+          {
+           "note": {
+            "id": "EV_DRAKE_FILE",
+            "text": {
+             "ja": "内部の手続きを踏んだドレイクは、家宅捜索と起訴を受けた",
+             "en": "Drake went through channels and got a raid and an indictment"
+            },
+            "kind": "fact",
+            "confidence": "confirmed"
+           }
+          }
+         ]
+        }
+       ],
+       "once": true
+      }
+     ]
+    },
+    {
+     "verb": "think",
+     "targets": [
+      {
+       "id": "who",
+       "label": {
+        "ja": "誰が、これを止める？",
+        "en": "Who stops this?"
+       },
+       "actions": [
+        {
+         "say": {
+          "ja": "（誰が、これを止める？）",
+          "en": "(Who stops this?)"
+         },
+         "speaker": "ed_inner"
+        },
+        {
+         "prompt": {
+          "ja": "誰が止める？",
+          "en": "Who stops it?"
+         },
+         "choice": [
+          {
+           "label": {
+            "ja": "議会の情報委員会",
+            "en": "The congressional intelligence committees"
+           },
+           "actions": [
+            {
+             "say": {
+              "ja": "（議会の委員会は、秘密の説明を受けている。でも、受けた中身を公の場で口にはできない）",
+              "en": "(The congressional committees get secret briefings. But they can't say a word of it in public.)"
+             },
+             "speaker": "ed_inner"
+            }
+           ]
+          },
+          {
+           "label": {
+            "ja": "裁判所",
+            "en": "The courts"
+           },
+           "actions": [
+            {
+             "say": {
+              "ja": "（裁判所は、秘密の裁判所だ。反対側の弁護士はいない。命令を出しているのが、そこだ）",
+              "en": "(The court is a secret court. No lawyer argues the other side. It's the one issuing the orders.)"
+             },
+             "speaker": "ed_inner"
+            }
+           ]
+          },
+          {
+           "label": {
+            "ja": "誰も止めない。だから、自分が記者に渡す",
+            "en": "Nobody will. So you take it to journalists"
+           },
+           "actions": [
+            {
+             "say": {
+              "ja": "（誰かが声を上げるのを待っていても、誰も上げない。……なら、僕が上げる。ただし、捕まらずに、最後まで）",
+              "en": "(Wait for someone else to speak up and nobody ever will. …Then I will. But without getting caught, all the way to the end.)"
+             },
+             "speaker": "ed_inner"
+            },
+            {
+             "say": {
+              "ja": "（議論すべきなのは、国民だ。そのためには、記者に渡すしかない）",
+              "en": "(The public should be having this debate. For that, it has to go to journalists.)"
+             },
+             "speaker": "ed_inner"
+            },
+            {
+             "set": {
+              "resolve": true
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "if": {
+        "all": [
+         "ev_drake_file",
+         "!resolve"
+        ]
+       },
+       "after": {
+        "all": [
+         "ev_drake_file",
+         "!resolve"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "verb": "move",
+     "targets": [
+      {
+       "id": "go",
+       "label": {
+        "ja": "家に帰る",
+        "en": "Head home"
+       },
+       "actions": [
+        {
+         "fade": "out",
+         "ms": 1200
+        },
+        {
+         "say": {
+          "ja": "2012年12月1日。夜。トンネルを出て、家に帰る。",
+          "en": "December 1, 2012. Night. Out of the tunnel and home."
+         }
+        },
+        {
+         "ending": "CHAPTER_CLEAR"
+        }
+       ],
+       "if": {
+        "all": [
+         "resolve",
+         {
+          "time": {
+           "gte": "2012-12-01T10:00:00Z"
+          }
+         }
+        ]
+       },
+       "after": {
+        "all": [
+         "resolve",
+         {
+          "time": {
+           "gte": "2012-12-01T10:00:00Z"
+          }
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "verb": "wait",
+     "targets": [
+      {
+       "id": "wait_go",
+       "label": {
+        "ja": "12月1日まで待つ",
+        "en": "Wait until December 1"
+       },
+       "actions": [
+        {
+         "clockTo": "2012-12-01T19:30:00-10:00"
+        },
+        {
+         "say": {
+          "ja": "―― 2012年12月1日 ――",
+          "en": "— December 1, 2012 —"
+         }
+        }
+       ],
+       "if": {
+        "all": [
+         "resolve",
+         {
+          "time": {
+           "lt": "2012-12-01T10:00:00Z"
+          }
+         }
+        ]
+       },
+       "after": {
+        "all": [
+         "resolve",
+         {
+          "time": {
+           "lt": "2012-12-01T10:00:00Z"
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "art": "hi_kunia_dusk",
+   "music": "facility",
+   "ambience": "office_hum",
+   "clockAt": "2012-11-28T22:10:00Z",
+   "clockMode": "set"
+  }
+ },
+ "triggers": [],
+ "endings": {
+  "CHAPTER_CLEAR": {
+   "type": "neutral",
+   "title": {
+    "ja": "章クリア",
+    "en": "Chapter clear"
+   },
+   "text": {
+    "ja": "（検証用）",
+    "en": "(validation only)"
+   }
+  }
+ }
+}

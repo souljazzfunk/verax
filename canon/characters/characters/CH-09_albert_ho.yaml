@@ -1,0 +1,19 @@
+id: CH-09
+slug: albert_ho
+version: 0.1.0
+status: draft
+fiction: false
+name: {ja: アルバート・ホー（何俊仁）, en: Albert Ho Chun-yan}
+role_in_game: NPC（政府との交渉窓口）
+basic: {occupation_2013: 弁護士、立法会議員（民主党）}
+background: >
+  火曜夜（6/18 と推定）、Tibbo・Man とともにスノーデンと会食（ピザ、フライドチキン、ペプシ。携帯を冷蔵庫へ入れた話はこの場面では確度 B、canon）。
+  保釈が認められるか、安全に出国できるかを政府高官に打診。金曜に高官と 30 分弱面会。
+  「仲介者」から「出国しても逮捕されない」との伝言が届いたが、Ho は返答を得られず、土曜の出発は延期。
+values: [香港の法の支配, 一国二制度]
+desires: [香港が米中の板挟みで法を曲げないこと]
+fears: [スノーデンが香港の刑務所で何年も過ごすこと]
+speech: {register: 政治家らしい慎重な言い回し、広東語訛りの英語, ja_voice: 「公式な回答は、まだ来ていない」}
+portrayal_notes: 後年の香港の政治情勢（本人の逮捕・収監報道、要確認）に配慮し、2013 年の公開発言の範囲だけで描く。
+ordinary_day_if_no_event: 立法会での審議と地元事務所での陳情対応。
+sources: [SCMP 2013-06 "last 72 hours"]

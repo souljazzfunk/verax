@@ -1,0 +1,19 @@
+id: OFF-01
+slug: offstage_officials
+version: 0.1.0
+status: draft
+fiction: false
+name: {ja: 画面外の実在人物（ニュースのみ）, en: Offstage officials (news only)}
+role_in_game: 直接会話不可。テレビ、新聞、ラジオの見出しと公式発言の引用だけで登場
+members:
+  - {name: James Clapper, ja: ジェームズ・クラッパー, fact: 2013-03-12 上院での証言（「故意には収集していない」）。スノーデンの「限界点」}
+  - {name: Keith Alexander, ja: キース・アレクサンダー, fact: NSA 長官。文書数を 5〜20 万と推計}
+  - {name: Eric Holder, ja: エリック・ホルダー, fact: 司法長官。香港の Rimsky Yuen 司法長官に電話（報道）。7/23 ロシア法相宛書簡}
+  - {name: Rimsky Yuen, ja: 袁國強, fact: 香港律政司長}
+  - {name: Barack Obama, ja: バラク・オバマ, fact: 大統領。公式発言のみ引用}
+  - {name: John Kerry, ja: ジョン・ケリー, fact: 国務長官。パスポートは起訴公表後 2 時間以内に失効と発言}
+  - {name: Joe Biden, ja: ジョー・バイデン, fact: 副大統領。コレア大統領に電話（報道）}
+  - {name: Rafael Correa, ja: ラファエル・コレア, fact: エクアドル大統領。渡航文書を「誤り」と}
+  - {name: Vladimir Putin, ja: ウラジーミル・プーチン, fact: 「望まれないクリスマスプレゼント」}
+  - {name: Evo Morales, ja: エボ・モラレス, fact: 7/2 大統領機がウィーンに着陸させられる}
+rule: 発言は公表された記録からの逐語引用のみ。引用元と日付をデータに持つ。創作台詞を与えない。

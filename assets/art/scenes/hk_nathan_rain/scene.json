@@ -1,0 +1,41 @@
+{
+  "id": "hk_nathan_rain",
+  "title": {
+    "ja": "彌敦道・雨",
+    "en": "Nathan Road, rain"
+  },
+  "stamp": "HK 2013-06-23",
+  "focus": [0.45, 0.6],
+  "tzLabel": "HKT",
+  "fx": {
+    "rain": 260,
+    "wind": 0.12,
+    "splash": [
+      0.74,
+      0.98
+    ],
+    "lightning": 0
+  },
+  "grade": "linear-gradient(180deg,rgba(255,60,140,.10),rgba(40,200,230,.12))",
+  "gradeBlend": "screen",
+  "layers": [
+    {
+      "file": "back.svg",
+      "depth": 0.1
+    },
+    {
+      "file": "mid.svg",
+      "depth": 0.5
+    },
+    {
+      "file": "front.svg",
+      "depth": 1
+    }
+  ],
+  "version": "0.2.0",
+  "viewBox": [
+    1600,
+    900
+  ],
+  "bleed": "4% each edge (layers drawn edge to edge, renderer scales 1.06+)"
+}

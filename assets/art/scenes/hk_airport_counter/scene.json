@@ -1,0 +1,46 @@
+{
+  "id": "hk_airport_counter",
+  "title": {
+    "ja": "香港国際空港・出国審査",
+    "en": "HKG — departure immigration"
+  },
+  "stamp": "HKG 2013-06-23 09:50",
+  "tzLabel": "HKT",
+  "focus": [
+    0.38,
+    0.4
+  ],
+  "fx": {
+    "motes": 30,
+    "moteColor": "rgba(200,245,255,",
+    "moteAlpha": 0.35
+  },
+  "grade": "linear-gradient(180deg,rgba(120,210,225,.14),rgba(10,30,36,.35))",
+  "gradeBlend": "soft-light",
+  "states": [
+    "checking",
+    "cleared",
+    "denied",
+    "lawyer_far",
+    "passport"
+  ],
+  "layers": [
+    {
+      "file": "back.svg",
+      "depth": 0.12
+    },
+    {
+      "file": "mid.svg",
+      "depth": 0.5
+    },
+    {
+      "file": "front.svg",
+      "depth": 1.05
+    }
+  ],
+  "version": "0.6.0",
+  "viewBox": [
+    1600,
+    900
+  ]
+}

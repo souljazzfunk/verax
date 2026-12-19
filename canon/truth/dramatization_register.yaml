@@ -1,0 +1,16 @@
+# dramatization_register.yaml
+# Owner: 02 Mystery Architect   ID: CANON-DRAMATIZATION   Version: 0.4.2 (2026-12-16 JST)
+# Things the game shows that are NOT established history. 03's tag "D" = canon grade F.
+# Each item: what is invented, what real fact it hangs on (if any), and where it is used.
+# Rule: none of these may be the sole ground for a historical (true) choice (Logic Auditor LA-038).
+
+items:
+  - {id: DR01, what: "The metadata-puzzle person (fictional citizen whose life is reconstructed from call records)", grade: F, anchor: EV_BULK_PHONE_RECORDS, use: "Prologue pillar 1"}
+  - {id: DR02, what: "Yokota 'pattern of life' recollection", grade: B, anchor: "TL002; memoir says Japan is where he first saw the full picture (B)", use: "optional Japan hook"}
+  - {id: DR03, what: "Key-fingerprint decoy 'key B' one character off", grade: F, anchor: EV_KEY_FINGERPRINT (B), use: "Hawaii puzzle"}
+  - {id: DR04, what: "Tibbo first named during the Mira escape", grade: F, anchor: "TL026 (Tibbo arranged the safe flats, A); exact moment of first contact unknown", use: "R2-12 foreshadowing"}
+  - {id: DR05, what: "Move reasons: the caretaker's question before Sham Shui Po; Kennedy Town chosen for the airport road", grade: F, anchor: TL026b (order, C), use: "R2-12 move reasons"}
+  - {id: DR06, what: "Reveal video filmed on 06-09 (local)", grade: F, anchor: "TL025 fixes only the release (06-10 03:00 HKT, A)", use: "C2 reveal scene"}
+  - {id: DR07, what: "Poitras: 'tell me where a week ahead'", grade: F, anchor: TL012b ('4-6 weeks', A), use: "I_WHERE_FIRST clue"}
+  - {id: DR08, what: "Leave-access briefing wording", grade: F, anchor: "knowledge_matrix NSA stage 1 (B)", use: "EV_LEAVE_ACCESS_REVIEW, shown as 'Game rule'"}
+  - {id: DR09, what: "Hawaii losses (INTERCEPT, AUDIT, SUSPECT) and all other LOSS_* outcomes", grade: F, anchor: case_truth.loss_conditions, use: "fail epilogues, labelled 'what if'"}

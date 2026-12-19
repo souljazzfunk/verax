@@ -1,0 +1,43 @@
+{
+  "id": "hi_tunnel_ops",
+  "title": {
+    "ja": "トンネル・作業フロア",
+    "en": "The Tunnel, operations floor"
+  },
+  "stamp": "HI 2013-03-13",
+  "tzLabel": "HST",
+  "focus": [
+    0.5,
+    0.45
+  ],
+  "fx": {
+    "motes": 40,
+    "moteColor": "rgba(220,255,240,",
+    "moteAlpha": 0.35
+  },
+  "grade": "linear-gradient(180deg,rgba(150,200,170,.16),rgba(10,20,15,.4))",
+  "gradeBlend": "multiply",
+  "states": [
+    "cube",
+    "readboard"
+  ],
+  "layers": [
+    {
+      "file": "back.svg",
+      "depth": 0.12
+    },
+    {
+      "file": "mid.svg",
+      "depth": 0.5
+    },
+    {
+      "file": "front.svg",
+      "depth": 1.05
+    }
+  ],
+  "version": "0.3.0",
+  "viewBox": [
+    1600,
+    900
+  ]
+}

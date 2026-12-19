@@ -1,0 +1,17 @@
+id: CH-17
+slug: anatoly_kucherena
+version: 0.1.0
+status: draft
+fiction: false
+name: {ja: アナトリー・クチェレナ, en: Anatoly Kucherena}
+age_in_2013: 52
+role_in_game: 終章 NPC（モスクワの弁護士）
+basic: {occupation_2013: モスクワの弁護士、ロシア連邦社会院メンバー、内務省社会評議会議長（2013〜）}
+background: >
+  7/12 の空港での人権団体・弁護士との面会を経て、7 月からスノーデンの代理人に。一時庇護の申請を担当。
+  7/24 に『罪と罰』とチェーホフの本を差し入れた（research/03、Logic Auditor 確認）。のちに小説『タコの時代』を出版。
+values: [ロシアの法制度内での実務]
+desires: [手続きを滞りなく進める]
+speech: {register: 饒舌、文学的比喩、ロシア語→通訳, ja_voice: 「ドストエフスキーを読みなさい。ロシアが分かる」}
+portrayal_notes: ロシア当局との関係は報道された事実の範囲で。推測で「工作員」として描かない。
+sources: [Wikipedia "Anatoly Kucherena", Moscow Times 2013-07]

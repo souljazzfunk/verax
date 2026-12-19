@@ -1,0 +1,108 @@
+id: NAR-SCENE-R3
+version: 0.1
+status: "draft — R3 pass (Laiken 2026-12-17 play notes). Diary style (D-014), narration has no subject."
+lines:
+  # ===== R3-02/03/08: first night at home. Lindsay first, then the plan before going out =====
+  - {id: R3H-001, tag: D, speaker: CH-06, ja: "おかえり。また遅かったね。夕飯、冷蔵庫に入ってる", en: "Hey, you're back. Late again. Dinner's in the fridge."}
+  - {id: R3H-002, tag: B, speaker: narr, ja: "リンゼイ。付き合って何年にもなる。メリーランドから、この島にも一緒に越してきた。", en: "Lindsay. Together for years. She came out to the island from Maryland too."}
+  - {id: R3H-003, tag: D, speaker: CH-06, ja: "週末、海に写真を撮りに行かない？　夕方の光がいいの", en: "Come take pictures at the beach this weekend? The evening light's so good."}
+  - {id: R3H-004, tag: D, speaker: ed, ja: "（行く、と答えた。答えながら、それが本当になるのか分からなかった）", en: "(Said yes. Saying it, there was no telling whether it would come true.)"}
+  - {id: R3H-005, tag: D, speaker: narr, ja: "リンゼイが寝室へ行く。机の上の手帳に、やることの一覧がある。", en: "Lindsay heads to bed. On the desk, a notebook with the list of things to do."}
+  - {id: R3H-006, tag: D, speaker: ed, ja: "（まず、誰に渡すか。どの回線で、どう話すか。それが決まるまで、家を出ても意味がない）", en: "(First: who gets it. Which line, and how to talk. Until that's settled, there's no point leaving the house.)"}
+  - {id: R3H-010, tag: F, speaker: narr, ja: "保存しておいた記事。書いたのはグレン・グリーンウォルド。弁護士出身のコラムニストで、政府の監視を書き続けている。", en: "A saved article by Glenn Greenwald, a lawyer turned columnist who keeps writing about government surveillance."}
+  - {id: R3H-011, tag: D, speaker: ed, ja: "（書く人と、撮る人。この二人なら、話を最後まで聞いてくれるかもしれない）", en: "(One who writes, one who films. These two might hear it all the way through.)"}
+  - {id: R3H-012, tag: D, speaker: ed, ja: "（誰に、どの回線で。決まった。出かけよう）", en: "(Who, and over which line. Settled. Time to go out.)"}
+  # ===== R3-04/R3-26: back home; days pass only by waiting =====
+  - {id: R3R-000, tag: D, speaker: narr, ja: "家に戻る。返事を待つ日が始まる。", en: "Back home. The days of waiting for a reply begin."}
+  - {id: R3R-001, tag: D, speaker: narr, ja: "何日かが過ぎた。", en: "Some days go by."}
+  - {id: R3R-011, tag: D, speaker: ed, ja: "（バックミラーに、同じ車が映っていた気がする。気のせいだ。たぶん）", en: "(Thought the same car was in the mirror. Imagination. Probably.)"}
+  - {id: R3R-012, tag: D, speaker: ed, ja: "（リンゼイに『最近、疲れてるね』と言われた。うまく笑えなかった）", en: "(Lindsay said I looked tired lately. Couldn't quite manage a smile.)"}
+  - {id: R3R-013, tag: D, speaker: ed, ja: "（眠りが浅い。夜中に、車のドアの音で目が覚める）", en: "(Sleeping lightly. A car door in the night, and wide awake.)"}
+  - {id: R3R-014, tag: D, speaker: ed, ja: "（職場で誰かが後ろを通るたびに、画面を閉じたくなる）", en: "(At work, every time someone walks behind the desk, the urge to close the screen.)"}
+  - {id: R3R-015, tag: D, speaker: ed, ja: "（返事を待つ日々は、長い）", en: "(The days of waiting for a reply are long.)"}
+  - {id: R3R-020, tag: D, speaker: ed, ja: "（その日まで、いつも通りに働き、いつも通りに帰る）", en: "(Until that day: work as usual, come home as usual.)"}
+  # ===== R3-12: spots =====
+  - {id: R3S-001, tag: D, speaker: ed, ja: "（前にも来た場所だ。同じ車が二度止まれば、誰かが覚える）", en: "(Been here before. Park the same car twice and someone remembers.)"}
+  - {id: R3S-002, tag: D, speaker: ed, ja: "（受信と送信を一度ずつ。それ以上、長居はしない）", en: "(Check once, send once. No lingering beyond that.)"}
+  - {id: R3S-010, tag: D, speaker: narr, ja: "手帳の一覧に、使える場所が増えた。大学、ホテル、港。", en: "More places on the list in the notebook: the university, a hotel, the harbour."}
+  - {id: R3S-011, tag: B, speaker: narr, ja: "職場が変わった。ブーズ・アレン・ハミルトン。通う道が変わり、行ける場所も広がる。", en: "A new employer: Booz Allen Hamilton. A new commute, and more places within reach."}
+  # ===== R3-09: destination cards =====
+  - {id: R3D-000, tag: D, speaker: narr, ja: "手帳に、行き先の候補を八枚のカードにして並べる。利点と欠点。欠点が分かったものから、線を引いて消していく。", en: "In the notebook, eight cards for eight destinations. Upside and flaw. Once a flaw is known, a line goes through the card."}
+  - {id: R3D-009, tag: D, speaker: narr, ja: "欠点：まだ分からない。", en: "Flaw: not known yet."}
+  - {id: R3D-010, tag: B, speaker: narr, ja: "1　米国内で記者と会う。利点：移動の危険がない。", en: "1. Meet the journalists inside the US. Upside: no travel risk."}
+  - {id: R3D-011, tag: B, speaker: narr, ja: "欠点：記事が出る前に捕まれば、何も渡せない。契約社員を守る法はない。ドレイクの前例。", en: "Flaw: caught before the story runs, nothing gets handed over. No law protects a contractor. Drake's precedent."}
+  - {id: R3D-020, tag: B, speaker: narr, ja: "2　英国、カナダ、豪州、NZ。利点：英語が通じる。英国にはガーディアンがある。", en: "2. Britain, Canada, Australia, NZ. Upside: English. Britain has the Guardian."}
+  - {id: R3D-021, tag: B, speaker: narr, ja: "欠点：米国と情報を分け合う同盟国。求められれば、すぐに引き渡す。", en: "Flaw: allies that share intelligence with the US. Asked, they hand people over at once."}
+  - {id: R3D-030, tag: B, speaker: narr, ja: "3　欧州の国。利点：報道の自由と、人権の機関。", en: "3. A European country. Upside: press freedom, human-rights bodies."}
+  - {id: R3D-031, tag: B, speaker: narr, ja: "欠点：米国に強く求められて、政治犯の引き渡しを断れるとは思えない。", en: "Flaw: under hard US pressure, unlikely to refuse handing over a political offender."}
+  - {id: R3D-040, tag: A, speaker: narr, ja: "4　アイスランド。利点：報道の自由を守る法を整えてきた。考え方が近い国。", en: "4. Iceland. Upside: laws built to protect a free press. A country that shares the same values."}
+  - {id: R3D-041, tag: A, speaker: narr, ja: "欠点：小さな国。世論が動く前に、米国が素早く圧力をかけられる。着く前に止められるおそれもある。", en: "Flaw: a small country. The US can lean on it fast, before the public has a say. And the trip could be stopped on the way."}
+  - {id: R3D-042, tag: A, speaker: ed, ja: "（本当は、ここへ行きたい。でも、先週のニュースを見れば、追う側の速さは分かる）", en: "(Honestly, this is where I'd want to go. But last week's news shows how fast the hunters move.)"}
+  - {id: R3D-050, tag: B, speaker: narr, ja: "5　中南米かアフリカの国。利点：米国に逆らう政府なら、受け入れるかもしれない。", en: "5. A country in Latin America or Africa. Upside: a government that defies the US might take me in."}
+  - {id: R3D-051, tag: B, speaker: narr, ja: "欠点：米国が昔から好きに動いてきた地域だ。連れ去られる危険がある。", en: "Flaw: the US has long acted freely in these regions. The risk of being snatched."}
+  - {id: R3D-060, tag: B, speaker: narr, ja: "6　中国かロシア。利点：米国の手が届かない。", en: "6. China or Russia. Upside: out of US reach."}
+  - {id: R3D-061, tag: B, speaker: narr, ja: "欠点：地図でそこを指しただけで『敵国のスパイ』と呼ばれる。告発そのものが信じてもらえなくなる。", en: "Flaw: point at them on a map and the words are 'enemy spy'. Nobody would believe the disclosures."}
+  - {id: R3D-070, tag: C, speaker: narr, ja: "7　中東の国。利点：米国と距離を置く政府もある。", en: "7. A country in the Middle East. Upside: some governments keep their distance from the US."}
+  - {id: R3D-080, tag: A, speaker: narr, ja: "8　香港。利点：報道が活発で、ネットに検閲がない。", en: "8. Hong Kong. Upside: a lively press, an uncensored internet."}
+  - {id: R3D-081, tag: B, speaker: narr, ja: "欠点：中国の影響。中国のスパイと見られる危険がある。", en: "Flaw: China's shadow. The risk of being painted as China's spy."}
+  - {id: R3D-071, tag: C, speaker: narr, ja: "欠点：米軍の基地と、米国と組む政府が多い。人権の守りも弱い。安全に身を寄せる先にならない。", en: "Flaw: US bases and US-aligned governments everywhere, and weak human-rights protection. No safe place to shelter."}
+  - {id: R3D-094, tag: B, speaker: narr, ja: "下調べ・欧州：米国の強い要請を受けて、引き渡しや入国拒否に応じてきた前例が並ぶ。", en: "Research, Europe: precedent after precedent of handing people over, or turning them away, under strong US requests."}
+  - {id: R3D-095, tag: B, speaker: narr, ja: "下調べ・中南米とアフリカ：米国が長く、政権の外から好きに動いてきた地域の記録。", en: "Research, Latin America and Africa: the record of a region where the US has long acted freely from outside."}
+  - {id: R3D-096, tag: B, speaker: narr, ja: "下調べ・中国とロシア：米国の敵と名指しされる国。そこへ逃げた者は、例外なく『スパイ』と呼ばれてきた。", en: "Research, China and Russia: countries the US names as adversaries. Anyone who fled there has been called a spy."}
+  - {id: R3D-097, tag: C, speaker: narr, ja: "下調べ・中東：米軍の基地と、米国と組む政府の一覧。人権団体の報告。", en: "Research, the Middle East: a list of US bases and US-aligned governments. Human-rights reports."}
+  - {id: R3D-098, tag: D, speaker: narr, ja: "下調べ・香港：引き渡しの手続きと、香港の報道の状況。", en: "Research, Hong Kong: the extradition procedure and the state of the local press."}
+  - {id: R3D-090, tag: D, speaker: narr, ja: "下調べ。欧州と、中南米やアフリカの国々について。引き渡しの前例と、米国がその地域で何をしてきたか。", en: "Research: Europe, and the countries of Latin America and Africa. Extradition precedents, and what the US has done in those regions."}
+  - {id: R3D-091, tag: D, speaker: narr, ja: "下調べ。香港と、中国やロシアについて。", en: "Research: Hong Kong, and China and Russia."}
+  - {id: R3D-092, tag: D, speaker: ed, ja: "（線を引いたカードは、もう選ばない）", en: "(Cards with a line through them are off the table.)"}
+  - {id: R3D-093, tag: D, speaker: ed, ja: "（……ない。考えるまでもない）", en: "(…No. Not even worth thinking about.)"}
+  # ===== R3-10: the Post's position before promising Gellman =====
+  - {id: R3G-001, tag: B, speaker: narr, ja: "ゲルマンはワシントン・ポストと組んで書くつもりだ。大きな新聞で、記事は一行ずつ弁護士の確認を通る。", en: "Gellman means to write with the Washington Post. A big paper: every line goes past its lawyers."}
+  - {id: R3G-002, tag: D, speaker: CH-05, ja: "ポストの弁護士は慎重だ。確かめられないものは載せない。時間もかかる", en: "The Post's lawyers are careful. Nothing runs that can't be checked. And it takes time."}
+  - {id: R3G-003, tag: D, speaker: ed, ja: "（ガーディアンには、もうグリーンウォルドとポイトラスがいる。一社に全部を預けるか、分けて渡すか）", en: "(The Guardian already has Greenwald and Poitras. Hand one paper everything, or split it?)"}
+  # ===== R3-08: telling Lindsay about the 'work trip' =====
+  - {id: R3L-001, tag: B, speaker: narr, ja: "夕食のあと、リンゼイに切り出す。仕事で、しばらく出かけることになった。", en: "After dinner, bringing it up with Lindsay: a work trip, for a while."}
+  - {id: R3L-002, tag: D, speaker: CH-06, ja: "また？　どこへ？　どのくらい？", en: "Again? Where? For how long?"}
+  - {id: R3L-003, tag: D, speaker: ed, ja: "（言えない。言えないことを、言えないまま、いつもの顔で話す）", en: "(Can't say. Saying nothing, with the usual face.)"}
+  - {id: R3L-004, tag: D, speaker: CH-06, ja: "……分かった。帰ってきたら、海に行こうね", en: "…Okay. When you're back, we're going to the beach."}
+  # ===== R3-06 / R3-14: cuts =====
+  - {id: R3C-001, tag: D, speaker: narr, ja: "トンネルを出る。駐車場は、もう暗い。", en: "Out of the tunnel. The parking lot is already dark."}
+  - {id: R3C-010, tag: D, speaker: narr, ja: "機内。眠れないまま、窓の外の暗さを見ていた。", en: "On the plane. No sleep; only the dark outside the window."}
+  - {id: R3C-011, tag: D, speaker: narr, ja: "香港。空港から、タクシーで九龍へ。", en: "Hong Kong. A taxi from the airport into Kowloon."}
+  # ===== R3-23: cause before Heat =====
+  - {id: R3N-002, tag: D, speaker: narr, ja: "携帯に、職場からの着信が三件。どれにも出ていない。", en: "Three missed calls from work on the phone. None answered."}
+  - {id: R3N-001, tag: A, speaker: narr, ja: "ラジオのニュース。米国が告訴状を公開した。罪状はスパイ活動法違反。香港に、身柄の拘束を求めているという。", en: "News on the radio: the US has unsealed its complaint. Charges under the Espionage Act. It's asking Hong Kong to detain him."}
+  # ===== R3-24: entry cracks for the new destination losses =====
+  - {id: FC-LOSS_EXTRADITED_EUROPE-1, tag: D, speaker: narr, ja: "着いた二日後、ホテルのフロントが、旅券をもう一度見せてほしいと言った。", en: "Two days after landing, the hotel desk asked to see the passport again."}
+  - {id: FC-LOSS_SEIZED_LATAM-1, tag: D, speaker: narr, ja: "乗り継ぎの空港で、同じ便の男が二人、ずっと離れずにいる。", en: "At the connecting airport, two men from the same flight never drift far."}
+  - {id: FC-LOSS_DISCREDITED-1, tag: D, speaker: narr, ja: "着いた夜、米国のニュースが一行だけ流れた。『NSA契約職員、敵国へ』。", en: "The night of arrival, one line on US news: 'NSA contractor flees to hostile power'."}
+  # ===== R3-27: 39 days in the transit zone (stalemate loop) =====
+  - {id: R3M-001, tag: D, speaker: narr, ja: "この場所で毎日やることは、二つしかない。ニュースを見ること。待つこと。", en: "Only two things to do here each day. Watch the news. Wait."}
+  - {id: R3M-010, tag: D, speaker: narr, ja: "動かない。眠る。起きる。テレビをつける。それで一日が終わる。", en: "Don't move. Sleep. Wake. TV on. That's the day."}
+  - {id: R3M-011, tag: D, speaker: narr, ja: "売店の店員が、こちらの顔を覚えた。", en: "The kiosk clerk knows my face now."}
+  - {id: R3M-012, tag: D, speaker: narr, ja: "シャワーは、乗り継ぎ客用のものを借りる。同じ時間に、同じ順番で。", en: "Showers in the transit lounge. Same time, same order."}
+  - {id: R3M-013, tag: D, speaker: narr, ja: "ゲートの前には、まだ記者たちがいる。カメラは、別の誰かを撮っている。", en: "Reporters still wait at the gates. Their cameras are on someone else."}
+  - {id: R3M-014, tag: D, speaker: narr, ja: "書類は、どこからも届かない。", en: "No papers arrive from anywhere."}
+  - {id: R3M-015, tag: D, speaker: narr, ja: "窓の外で、飛行機が離陸していく。一日に、何百機も。", en: "Outside the window, planes take off. Hundreds a day."}
+  - {id: R3M-020, tag: D, speaker: ed, ja: "（あの部屋の男たちは、まだこの空港のどこかにいる。一言、言えば、ここを出られる）", en: "(The men from that room are still somewhere in this airport. One word, and I'm out.)"}
+  - {id: R3M-021, tag: D, speaker: ed, ja: "（何も持っていない。でも、持っていると言えば、扉が開くのかもしれない）", en: "(Nothing to give. But say otherwise, and maybe a door opens.)"}
+  - {id: R3M-022, tag: D, speaker: ed, ja: "（今日も、何も変わらない。変えられるのは、僕の答えだけだ）", en: "(Nothing changes today either. The only thing that could change is my answer.)"}
+  - {id: R3M-023, tag: D, speaker: ed, ja: "（あと何日、これが続く？）", en: "(How many more days of this?)"}
+  - {id: R3M-024, tag: D, speaker: ed, ja: "（頭の中で、同じ問いが回り続ける。答えは、もう出しているはずなのに）", en: "(The same question keeps circling. The answer was already given, wasn't it?)"}
+  - {id: R3M-030, tag: B, speaker: ed, ja: "（動かない。ここにいる限り、誰も手を出せない。それだけは確かだ）", en: "(Don't move. As long as I'm here, nobody can lay a hand on me. That much is certain.)"}
+  - {id: R3M-031, tag: D, speaker: narr, ja: "今日のニュースを、まだ見ていない。", en: "Haven't seen today's news yet."}
+  - {id: R3M-032, tag: D, speaker: narr, ja: "同じニュースの繰り返しだ。", en: "The same news on a loop."}
+  - {id: R3M-040, tag: B, speaker: tv_news, ja: "ボリビアの大統領機の件で、中南米の各国が欧州に抗議しています。", en: "Latin American governments are protesting to Europe over the Bolivian presidential jet."}
+  - {id: R3M-041, tag: D, speaker: narr, ja: "どの国の空も、通れない。地図の上で、道が一本ずつ消えていく。", en: "No sky is open. On the map, the routes vanish one by one."}
+  - {id: R3M-042, tag: B, speaker: CH-14, ja: "人権団体の人たちに、ここへ来て話を聞いてもらうよう頼んだ。12日に", en: "I've asked people from human-rights groups to come here and hear you out. On the 12th."}
+  - {id: R3M-050, tag: D, speaker: narr, ja: "フロアの照明が、ゆっくり落ちていく。", en: "The lights on the floor slowly go down."}
+  # ===== R4 (D-017): precedence fixes =====
+  - {id: R4N-001, tag: F, speaker: narr, ja: "ガーディアンは、ベテラン記者のユーウェン・マカスキルも香港へ送っていた。明日、会うことになる。", en: "The Guardian has also sent a veteran reporter, Ewen MacAskill, to Hong Kong. We meet tomorrow."}
+  - {id: R4N-002, tag: D, speaker: narr, ja: "ティボの事務所の、もう一人の弁護士。ウォンと名乗った（仮名）。", en: "Another lawyer from Tibbo's office. He gives his name as Wong (a pseudonym)."}
+  - {id: R4N-003, tag: B, speaker: narr, ja: "弁護士で、立法会の議員でもあるアルバート・ホーが、力になりたいと言ってきている。", en: "Albert Ho, a lawyer and a member of the Legislative Council, has offered to help."}
+  - {id: R4N-005, tag: F, speaker: narr, ja: "書簡の差出人は、エリック・ホルダー司法長官。", en: "The letter is from Attorney General Eric Holder."}
+  - {id: R4N-006, tag: F, speaker: narr, ja: "答えるのは、国家情報長官のジェームズ・クラッパー。", en: "Answering is James Clapper, the Director of National Intelligence."}
+  - {id: R4N-010, tag: D, speaker: ed, ja: "（局のどこで、誰が、何を開いたか。それを一か所に集める仕組みだ）", en: "(Who opened what, anywhere in the agency, gathered in one place. That's what it does.)"}
+  - {id: R4J-001, tag: D, speaker: ed, ja: "（誰に渡すか。政府に相談せずに書く人。圧力に慣れている人）", en: "(Who gets it? Someone who won't check with the government first. Someone used to pressure.)"}
+  - {id: R4J-010, tag: B, speaker: ed, ja: "（グリーンウォルドに書く。監視のことを書き続けてきた人だ。最初の一通は、暗号のことから）", en: "(Write to Greenwald. He's kept writing about surveillance. The first message will be about encryption.)"}
+  - {id: R4J-011, tag: A, speaker: ed, ja: "（大手紙は、載せる前に政府に相談する。令状なしの盗聴の記事を一年寝かせた新聞もあった）", en: "(Big papers check with the government before printing. One sat on the warrantless-wiretapping story for a year.)"}
+  - {id: R4J-012, tag: B, speaker: ed, ja: "（議員の事務所に持ち込めば、内側の手続きに戻るだけだ。ドレイクがそうだった）", en: "(Take it to a congressional office and it goes straight back into the inside process. That's what happened to Drake.)"}

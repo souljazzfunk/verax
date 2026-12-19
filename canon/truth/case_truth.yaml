@@ -1,0 +1,124 @@
+# case_truth.yaml
+# Owner: 02 Mystery Architect   ID: CANON-TRUTH   Version: 0.4.0 (2026-12-15 JST)
+# Status: PROPOSAL for Phase 1 gate (Laiken approves). Other members may READ, not edit.
+#
+# How "case truth" is adapted for this game
+# ------------------------------------------
+# A whodunit hides WHO did it. This game is a real-story escape, so the hidden thing is
+# not a culprit but the SAFE PATH: the one sequence of decisions that lets the player
+# (1) hand the documents to journalists, (2) get them published, and (3) reach a place
+# where no pursuer can legally or physically take him, without being identified early,
+# arrested, extradited, or turned into a bargaining chip.
+#
+# "Truth" = what really happened (historical canon) + the hidden rules of the world
+# (what each pursuer can detect, and when). The player deduces the safe path from clues,
+# exactly as a mystery player deduces the culprit from evidence.
+
+meta:
+  title_working_ja: "スノー・エスケープ（仮）"
+  title_working_en: "Snow Escape (working title)"
+  span: "2013-03-12 prologue (with playable flashbacks to 2012-12-01 first contact as Cincinnatus) .. 2013-08-01 (leaves Sheremetyevo with temporary asylum)"
+  scope_recommendation: >
+    Prologue + Chapters 1-4 as in master_timeline.yaml (aligned with Scenario Writer outline). The memoir years (CIA Geneva, Japan/Yokota) are used only as
+    flashback clues, not playable chapters, to keep 3-5 h play time.
+  fidelity_policy:
+    - Every canon fact carries a confidence grade: A (multiple reliable sources / official record),
+      B (single first-hand account: memoir, Greenwald, Poitras, Gellman), C (disputed), F (game fiction).
+    - F facts are allowed only for (a) consequences of WRONG choices the real Snowden did not make,
+      (b) minor connective tissue (a corridor, a taxi). They are never shown as history.
+    - Exfiltration of classified data stays at the narrative level already public in the memoir
+      (SD cards carried out in a sock, cheek or pocket). No real-world technical procedure is modelled.
+    - "Director D-004 - public figures by real name; HK host families, their children, Lindsay's private life and HK solicitors are pseudonymised or composite (canon uses HOST_1..HOST_3)."
+    - "Director D-005 (cube = HK signal only), D-006 (phones in minibar = rumor), D-008 (opsec at the level of judgement, no tool procedures), D-009 (Moscow 2013 = UTC+4) are binding on canon."
+
+protagonist:
+  id: CHR_ES
+  name: "Edward Snowden"
+  start_state: "29-year-old Booz Allen contractor, NSA Kunia Regional SIGINT Operations Center ('the Tunnel'), Oahu"
+  player_role: "Player controls Snowden's decisions. Narration is second person ('you')."
+
+win_condition:
+  id: WIN_TRUE
+  label_ja: "真のエンディング：記録は残る"
+  label_en: "True ending: The Record Stands"
+  all_of:
+    - "PUBLISHED: at least PRISM + Verizon order stories are published (historically 2013-06-05/06)"
+    - "SOURCE_ON_RECORD: identity revealed by his own choice (video 2013-06-10 03:00 HKT = 06-09 London), not by a leak or an arrest"
+    - "NO_COPIES: he carries no documents when entering Russia (claimed by Snowden, grade B)"
+    - "OUT_OF_REACH: leaves Sheremetyevo transit zone legally on 2013-08-01 with temporary asylum"
+  note: >
+    The true ending is bittersweet: he wanted Latin America, he got Moscow. The game must
+    let the player SEE that every other exit from the transit zone was a trap (see H-routes).
+
+loss_conditions:   # every one maps to a hypothesis in hypothesis_matrix.yaml
+  - {id: LOSS_TRACED,      ja: "特定",   en: "Traced",      meaning: "identified as the source before the documents are with journalists"}
+  - {id: LOSS_ARRESTED,    ja: "逮捕",   en: "Arrested",    meaning: "taken into custody in US or allied jurisdiction"}
+  - {id: LOSS_EXTRADITED,  ja: "引渡し", en: "Extradited",  meaning: "detained in Hong Kong / transit state and handed to the US"}
+  - {id: LOSS_BURIED,      ja: "黙殺",   en: "Buried",      meaning: "used only internal channels; disclosure never happens"}
+  - {id: LOSS_COMPROMISED, ja: "取引材料", en: "Bargaining chip", meaning: "carries documents into a foreign state or trades them; motive destroyed"}
+  - {id: LOSS_INTERCEPTED, ja: "強制着陸", en: "Forced down", meaning: "flies a route through hostile airspace (Morales scenario)"}
+  - {id: LOSS_ENDANGERED,  ja: "巻き添え", en: "Collateral", meaning: "exposes Lindsay, helpers or journalists as accomplices"}
+  # R2 (v0.4.0): three Hawaii endings. All grade F: consequences of choices the real Snowden did not make. UI must label them as fiction.
+  - {id: LOSS_HAWAII_INTERCEPT, ja: "傍受", en: "Intercepted", grade: F, meaning: "sends material before verifying the journalist's key by a second channel; the channel is read and he is identified in Hawaii"}
+  - {id: LOSS_HAWAII_AUDIT,     ja: "監査", en: "Audited",     grade: F, meaning: "keeps moving material after requesting leave; the absence-triggered access review finds it before he flies"}
+  - {id: LOSS_HAWAII_SUSPECT,   ja: "足止め", en: "Held at home", grade: F, meaning: "lets the first story run while he is still in the US; the leak hunt narrows to him before he can leave"}
+
+  # R2 note: G1d_PLAN in Hawaii settles only destination, the signal protocol, and 'no publication until I have left'.
+  # The HK meeting invitation, its date and the exact rendezvous are fixed after arrival (~05-24, historical) and stay in C2.
+
+core_truths:   # the hidden rules the player must infer. Each links to the evidence that teaches it.
+  - id: T01
+    statement: "The NSA can see anything that touches its own network or US provider accounts (PRISM, XKEYSCORE). A work machine or plain email is a confession."
+    grade: A
+    taught_by: [EV_PRISM_SLIDES, EV_XKS_TRAINING, EV_HEARTBEAT_LOGS]
+  - id: T02
+    statement: "Journalists only become a safe channel after they adopt encryption and verify keys. Greenwald did not, at first; Poitras did."
+    grade: A
+    taught_by: [EV_CINCINNATUS_THREAD, EV_GPG_VIDEO, EV_POITRAS_BINNEY_ARTICLE]
+  - id: T03
+    statement: "Internal channels do not protect a contractor; prior NSA whistleblowers (Drake, Binney) were raided or prosecuted."
+    grade: A
+    taught_by: [EV_DRAKE_FILE, EV_CLAPPER_TESTIMONY]
+  - id: T04
+    statement: "Any Five Eyes or EU state, or a small NATO state with a US treaty and no separate legal system (Iceland), will hand him over; havens that require you on their soil are unreachable from where he is."
+    grade: A
+    taught_by: [EV_FIVE_EYES_DOC, EV_UK_AIRLINE_ALERT, EV_HK_EXTRADITION_LAW, EV_ICELAND_JET]
+  - id: T05
+    statement: "Hong Kong has an extradition treaty with the US but a separate legal system that is slow and procedural; it buys days, not safety."
+    grade: A
+    taught_by: [EV_HK_EXTRADITION_LAW, EV_TIBBO_ADVICE, EV_PROVISIONAL_ARREST, EV_JAMES_ERROR]
+  - id: T06
+    statement: "Once his face is public, a known hotel is a trap; the press will find it before the police do."
+    grade: A
+    taught_by: [EV_VIDEO_BACKGROUND, EV_PRESS_SWARM]
+  - id: T07
+    statement: "A passport can be revoked while you are in the air; a second travel document (Ecuadorian laissez-passer) matters."
+    grade: A
+    taught_by: [EV_LAISSEZ_PASSER, EV_PASSPORT_REVOKED]
+  - id: T08
+    statement: "No direct commercial route from Moscow to Latin America avoids US-friendly airspace; even a presidential plane was forced down."
+    grade: A
+    taught_by: [EV_ROUTE_MAP, EV_MORALES_NEWS, EV_HAVANA_SEAT]
+  - id: T09
+    statement: "Carrying documents into Russia or China would make him an intelligence asset and prove the 'spy' narrative."
+    grade: B
+    taught_by: [EV_SPY_NARRATIVE, EV_CARRY_RISK, EV_PUTIN_CONDITION, EV_LOUNGE_OFFER]
+  - id: T10
+    statement: "Telling Lindsay the plan would make her legally complicit; protecting her means leaving her in the dark."
+    grade: B
+    taught_by: [EV_LINDSAY_NOTE, EV_NSA_POLICE_VISIT]
+  - id: T12
+    statement: "Order matters in Hawaii: material must be out before leave is requested, the key verified before anything is sent, and nothing published until he is out of the country."
+    grade: F   # the ordering rule is game design built on A/B facts (Heartbeat logs, Q Group noticed absence, AP leak hunt)
+    taught_by: [EV_LEAVE_ACCESS_REVIEW, EV_KEY_FINGERPRINT, EV_LEAK_HUNT_SPEED]
+  - id: T11
+    statement: "Asylum in most countries can only be requested on their territory; the transit zone is legally nowhere."
+    grade: A
+    taught_by: [EV_ASYLUM_REPLIES, EV_TRANSIT_ZONE]
+
+historical_unknowns:   # do NOT resolve these as fact in game text
+  - "Whether Russian diplomats met him in Hong Kong (Putin said yes, Wizner/Kucherena no) — grade C"
+  - "Whether Cuba blocked the Havana flight or Russia never meant to let him go — grade C"
+  - "Exact number of documents (estimates 9,000 to 1.7 million) — grade C"
+  - "Whether he obtained colleagues' credentials (NSA memo says yes, he denies) — grade C"
+  - "Exact HNL->HKG routing on 2013-05-20 — unknown"

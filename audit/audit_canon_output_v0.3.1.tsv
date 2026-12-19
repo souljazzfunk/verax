@@ -1,0 +1,6 @@
+S3	H10_KEEP	EV_PUTIN_CONDITION (2013-07-01) arrives after option date 2013-06-22: payoff only
+S3	H11_DIRECT_LATAM	EV_ROUTE_MAP (2013-06-23) arrives after option date 2013-06-22: payoff only
+S3	H1_INTERNAL	EV_CLAPPER_TESTIMONY (2013-03-12) arrives after option date 2013-01-11: payoff only
+S3	H3_TELL_ALL	EV_NSA_POLICE_VISIT (2013-06-07) arrives after option date 2013-05-20: payoff only
+S3	H8_FIGHT	EV_PROVISIONAL_ARREST (2013-06-22) arrives after option date 2013-06-21: payoff only
+# total=5 S0=0 S1=0 S2=0 S3=5

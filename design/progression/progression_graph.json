@@ -1,0 +1,346 @@
+{
+  "id": "GD-PROG-001",
+  "version": "0.3.2",
+  "owner": "05 Game Designer",
+  "updated": "2026-12-15 JST",
+  "note": "ノード=パズル/節目。edges.requires を満たせば順序自由（非線形）。puzzle id は design/mechanics/puzzle_design.yaml と対応",
+  "nodes": [
+    {
+      "id": "PZ-00-TESTIMONY",
+      "act": "prologue",
+      "date": "2013-03-12"
+    },
+    {
+      "id": "PZ-00-FIRSTSESSION",
+      "act": "prologue",
+      "canon_gates": [
+        "G2_NETWORK"
+      ]
+    },
+    {
+      "id": "PZ-01-CINCINNATUS",
+      "act": 1,
+      "canon_gates": [
+        "G1_CHANNEL"
+      ]
+    },
+    {
+      "id": "PZ-01-KEYCHECK",
+      "act": 1,
+      "canon_gates": [
+        "G1_CHANNEL"
+      ]
+    },
+    {
+      "id": "PZ-01-WARDRIVE",
+      "act": 1,
+      "canon_gates": [
+        "G2_NETWORK"
+      ]
+    },
+    {
+      "id": "PZ-01-SELECTION",
+      "act": 1
+    },
+    {
+      "id": "PZ-01-DEPARTURE",
+      "act": 1,
+      "date": "2013-05-20",
+      "milestone": true,
+      "canon_gates": [
+        "G3b_LEAVE",
+        "G3_LINDSAY",
+        "G4_DESTINATION"
+      ]
+    },
+    {
+      "id": "AUD-1",
+      "kind": "audit",
+      "date": "2013-05-20"
+    },
+    {
+      "id": "PZ-02-POST",
+      "act": 2,
+      "date": "2013-05-24",
+      "canon_gates": [
+        "G1b_POST"
+      ],
+      "location": "Room 1014",
+      "note": "Post の72時間拒否が香港で届く。Post に全部 vs Poitras/Greenwald 主軸・Gellman は PRISM のみ"
+    },
+    {
+      "id": "PZ-02-RENDEZVOUS",
+      "act": 2,
+      "date": "2013-06-02",
+      "canon_gates": [
+        "G4b_RENDEZVOUS"
+      ]
+    },
+    {
+      "id": "PZ-02-ROOM1014",
+      "act": 2,
+      "canon_gates": [
+        "G5_ROOM",
+        "G5b_PASSWORD",
+        "G5c_ALARM"
+      ]
+    },
+    {
+      "id": "PUB-0605",
+      "kind": "event",
+      "date": "2013-06-05"
+    },
+    {
+      "id": "AUD-1b",
+      "kind": "audit",
+      "date": "2013-06-05"
+    },
+    {
+      "id": "PZ-02-REVEAL",
+      "act": 2,
+      "date": "2013-06-09",
+      "milestone": true,
+      "canon_gates": [
+        "G6_REVEAL"
+      ]
+    },
+    {
+      "id": "AUD-2",
+      "kind": "audit",
+      "date": "2013-06-09"
+    },
+    {
+      "id": "PZ-02-CHECKOUT",
+      "act": 2,
+      "canon_gates": [
+        "G7_LEAVE_MIRA"
+      ]
+    },
+    {
+      "id": "PZ-03-SAFEHOUSE",
+      "act": 3,
+      "canon_gates": [
+        "G9_HOSTS"
+      ]
+    },
+    {
+      "id": "PZ-03-ROUTE",
+      "act": 3,
+      "canon_gates": [
+        "G11_EXIT_ROUTE"
+      ]
+    },
+    {
+      "id": "AUD-2b",
+      "kind": "audit",
+      "date": "2013-06-15"
+    },
+    {
+      "id": "AUD-3",
+      "kind": "audit",
+      "date": "2013-06-21"
+    },
+    {
+      "id": "PZ-03-DEADLINE",
+      "act": 3,
+      "date": "2013-06-23",
+      "milestone": true,
+      "canon_gates": [
+        "G8_HK_STRATEGY",
+        "G11b_LOUNGE"
+      ]
+    },
+    {
+      "id": "PZ-04-NOLEVERAGE",
+      "act": 4,
+      "canon_gates": [
+        "G10_DOCUMENTS"
+      ]
+    },
+    {
+      "id": "PZ-04-HAVANA",
+      "act": 4,
+      "date": "2013-06-24",
+      "canon_gates": [
+        "G12a_HAVANA"
+      ]
+    },
+    {
+      "id": "PZ-04-ASYLUM",
+      "act": 4,
+      "date": "2013-07-16",
+      "canon_gates": [
+        "G12b_ASYLUM"
+      ]
+    },
+    {
+      "id": "PZ-04-HOLDER",
+      "act": 4,
+      "date": "2013-07-26",
+      "canon_gates": [
+        "G12c_HOLDER"
+      ]
+    },
+    {
+      "id": "END",
+      "kind": "ending",
+      "date": "2013-08-01"
+    }
+  ],
+  "edges": [
+    {
+      "from": "PZ-00-TESTIMONY",
+      "to": "PZ-00-FIRSTSESSION"
+    },
+    {
+      "from": "PZ-00-FIRSTSESSION",
+      "to": "PZ-01-CINCINNATUS"
+    },
+    {
+      "from": "PZ-01-CINCINNATUS",
+      "to": "PZ-01-KEYCHECK"
+    },
+    {
+      "from": "PZ-00-FIRSTSESSION",
+      "to": "PZ-01-WARDRIVE"
+    },
+    {
+      "from": "PZ-00-FIRSTSESSION",
+      "to": "PZ-01-SELECTION"
+    },
+    {
+      "from": [
+        "PZ-01-KEYCHECK",
+        "PZ-01-WARDRIVE",
+        "PZ-01-SELECTION"
+      ],
+      "to": "PZ-01-DEPARTURE",
+      "type": "all"
+    },
+    {
+      "from": "PZ-01-DEPARTURE",
+      "to": "AUD-1"
+    },
+    {
+      "from": "AUD-1",
+      "to": "PZ-02-POST"
+    },
+    {
+      "from": "PZ-02-POST",
+      "to": "PZ-02-RENDEZVOUS"
+    },
+    {
+      "from": "PZ-02-RENDEZVOUS",
+      "to": "PZ-02-ROOM1014"
+    },
+    {
+      "from": "PZ-02-ROOM1014",
+      "to": "PUB-0605"
+    },
+    {
+      "from": "PUB-0605",
+      "to": "AUD-1b"
+    },
+    {
+      "from": "PZ-02-REVEAL",
+      "to": "AUD-2"
+    },
+    {
+      "from": "AUD-2",
+      "to": "PZ-02-CHECKOUT"
+    },
+    {
+      "from": "PZ-02-CHECKOUT",
+      "to": "PZ-03-SAFEHOUSE"
+    },
+    {
+      "from": "PZ-02-CHECKOUT",
+      "to": "PZ-03-ROUTE"
+    },
+    {
+      "from": [
+        "PZ-03-SAFEHOUSE",
+        "PZ-03-ROUTE"
+      ],
+      "to": "AUD-2b",
+      "type": "all"
+    },
+    {
+      "from": "AUD-3",
+      "to": "PZ-03-DEADLINE"
+    },
+    {
+      "from": "PZ-03-DEADLINE",
+      "to": "PZ-04-NOLEVERAGE"
+    },
+    {
+      "from": "AUD-1b",
+      "to": "PZ-02-REVEAL"
+    },
+    {
+      "from": "AUD-2b",
+      "to": "AUD-3"
+    },
+    {
+      "from": "PZ-04-NOLEVERAGE",
+      "to": "PZ-04-HAVANA"
+    },
+    {
+      "from": "PZ-04-HAVANA",
+      "to": "PZ-04-ASYLUM"
+    },
+    {
+      "from": "PZ-04-ASYLUM",
+      "to": "PZ-04-HOLDER"
+    },
+    {
+      "from": "PZ-04-HOLDER",
+      "to": "END"
+    }
+  ],
+  "fail_states": [
+    {
+      "id": "BAD-CAPTURE",
+      "when": "heat >= 100",
+      "reachable_from": "any"
+    },
+    {
+      "id": "BAD-ETHICS",
+      "when": "any fatal flag",
+      "reachable_from": [
+        "PZ-01-SELECTION",
+        "PZ-02-POST",
+        "PZ-02-ROOM1014",
+        "PZ-03-SAFEHOUSE",
+        "PZ-04-ASYLUM"
+      ]
+    },
+    {
+      "id": "BAD-TIME",
+      "when": "date > 2013-06-23 and not departed",
+      "reachable_from": [
+        "PZ-03-DEADLINE"
+      ]
+    }
+  ],
+  "branches": [
+    {
+      "id": "END-LATAM",
+      "from": "PZ-04-ASYLUM",
+      "canon_gate": "G12b_ASYLUM",
+      "canon_option": "H12b_PRES_PLANE",
+      "label": "非史実 IF（明示ラベル必須, D-002）"
+    }
+  ],
+  "canon_ref": "canon v0.3.0 deductions/deduction_graph.json",
+  "clue_notes": {
+    "new_in_canon_v0.3": [
+      "EV_HNL_DEPARTURES (C1)",
+      "EV_POST_PRACTICE (C1)",
+      "EV_ICELAND_JET (C3)",
+      "EV_CARRY_RISK (C3)"
+    ],
+    "moved": "EV_JAMES_ERROR → C4 payoff",
+    "hint_timing": "ヒント Lv2 以降は clue.available_from 以後のみ参照する"
+  }
+}

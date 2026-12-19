@@ -1,0 +1,29 @@
+id: CH-10
+slug: vanessa_rodel
+version: 0.1.0
+status: draft
+fiction: false
+name: {ja: ヴァネッサ・ロデル, en: Vanessa Mae Bondalian Rodel}
+research_only: true
+display_policy:
+  in_game: composite   # DEC-CD-001: shown only through a renamed composite (see FX-06..FX-08)
+  real_name_in_game: false
+  credit: epilogue "実在の人々 / The real people" names the adults with public facts only; children are never named (DEC-CD-002)
+  reason: 当時も今も脆弱な立場の私人。物語に実名は不要。
+role_in_game: NPC（匿い手、深水埗）
+basic: {nationality: Philippines, status_2013: 香港の庇護申請者（元家事労働者）, household: 1 歳の娘}
+background: >
+  深水埗の小さなアパートで 4 日間（HKFP）匿う。寝室を明け渡し、自分と娘は別の部屋へ。
+  エッグマフィンとアイスティー、SCMP の新聞を買ってきた。家にネットがなく Tibbo が回線を用意。
+  2019 年、娘とともにカナダへ。
+values: [信仰, 娘, 恩義（Tibbo への）]
+desires: [娘の安全, 庇護認定]
+fears: [強制送還]
+secrets: [客の正体を最初は知らなかった（要検証）→ 創作時は「知らなかった」前提で扱い、確認を待つ]
+speech: {register: 温かく率直なフィリピン英語, ja_voice: 「ごはん、食べた？」}
+under_stress: 娘を守る行動を最優先
+ordinary_day_if_no_event: 就労を禁じられたまま、支援団体の配給と教会で一日を過ごす。
+portrayal_notes: >
+  実在の、しかも当時脆弱な立場にあった人々。危険や不利益を誇張しない。台詞は創作明記。
+  子どもは名前を出さない。
+sources: [Gulf News/NYT 2016, HKFP 2016, Maclean's]

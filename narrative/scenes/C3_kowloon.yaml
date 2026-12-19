@@ -1,0 +1,260 @@
+id: NAR-SCENE-C3
+version: 0.1
+status: draft — against canon v0.2.x (TL026..TL036, hypothesis gates G8–G11), CD-STYLE-001
+chapter: {ja: "第3章 何も持たない人々", en: "Chapter 3: The Ones Who Had Nothing"}
+span: "2013-06-10 ~12:00 HKT .. 2013-06-23 10:55 HKT (SU213)"
+pursuers: [PRESS, HKGOV, DOJ, ALLIES]
+host_order: "canon TL026b version A: FX-07 Lai Chi Kok (~1 week) -> FX-06 Sham Shui Po (4 days) -> FX-08 Kennedy Town (1 night, 06-21..22)"
+privacy_rule: "Hosts are fictional composites (D-004). Never give them hardship monologues about their own future (CD-STYLE-001). Their later asylum in Canada appears only in the epilogue as fact."
+
+title_card:
+  - {id: C3-000, tag: D, speaker: narr_newsreel, ja: "第3章　何も持たない人々", en: "Chapter 3 — The Ones Who Had Nothing"}
+
+scenes:
+# ─────────────────────────────────────────────
+- id: C3-01
+  title: {ja: "弁護士", en: "The Lawyer"}
+  clock: {ja: "6月10日（月）午後　九龍", en: "Mon, June 10, afternoon — Kowloon"}
+  location: hk_meeting_room
+  source: [TL026, TL027]
+  on_enter:
+    - {id: C3-01-001, tag: F, source: TL026, speaker: narr, ja: "ロバート・ティボ。香港で難民の弁護を続けてきたカナダ人弁護士。", en: "Robert Tibbo, a Canadian lawyer who has spent years defending refugees in Hong Kong."}
+    - {id: C3-01-002, tag: D, speaker: CH-07, ja: "選択肢は三つ。どれもリスクがある。一番小さいのはこれだ。", en: "Three options. All risky. This one least."}
+    - {id: C3-01-003, tag: D, speaker: CH-07, ja: "ホテルは使えない。知人の家も、記者の家も使えない。誰も、あなたを探そうとは思わない場所に行く。", en: "No hotels. No friends' places, no journalists' places. You go where nobody would think to look."}
+  interactions:
+    - trigger: ASK tibbo ABOUT where
+      grants_evidence: EV_TIBBO_ADVICE
+      lines:
+        - {id: C3-01-010, tag: D, speaker: CH-07, ja: "私の依頼人たちの家だ。庇護を申請している人たち。この街で、いちばん目に入らない人たちだ。", en: "My clients' homes. Asylum seekers. The most invisible people in this city."}
+        - {id: C3-01-011, tag: D, speaker: ed, ja: "（世界でいちばん探されている男を、世界でいちばん守られていない人たちが匿う）", en: "(The most hunted man in the world, hidden by the least protected people in it.)"}
+    - trigger: TALK solicitor
+      lines:
+        - {id: C3-01-020, tag: D, speaker: FX-09, ja: "警察が来たら、私が話す。君は何も言うな。", en: "If police come, I talk. You say nothing."}
+    - trigger: LOOK news (evening)
+      lines:
+        - {id: C3-01-030, tag: F, source: TL027, speaker: tv_news, ja: "ブーズ・アレン社は、スノーデン氏を解雇したと発表しました。", en: "Booz Allen says it has fired Mr. Snowden."}
+        - {id: C3-01-031, tag: D, speaker: ed, ja: "（そうだろうね）", en: "(Fair enough.)"}
+  move_rule: "Moves between flats happen only at night (TL026). Daytime MOVE -> heat +15, cause 'Moved across Kowloon in daylight'."
+  goto: C3-02
+
+# ─────────────────────────────────────────────
+- id: C3-02
+  title: {ja: "ライチーコックの部屋", en: "The Flat in Lai Chi Kok"}
+  clock: {ja: "6月10日 深夜〜　ライチーコック", en: "June 10, late night onward — Lai Chi Kok"}
+  location: safe_flat_fx07
+  puzzle: PZ-03-SAFEHOUSE
+  gate: G9_HOSTS
+  on_enter:
+    - {id: C3-02-001, tag: D, speaker: narr, ja: "古い集合住宅の一室。洗濯物。子どものおもちゃ。台所の匂い。", en: "A small flat in an old block. Laundry. A child's toys. The smell of cooking."}
+    - {id: C3-02-002, tag: D, speaker: FX-07, ja: "狭いけど、ここは安全です。", en: "It's small. But it's safe."}
+    - {id: C3-02-003, tag: D, speaker: FX-07_dilini, ja: "お茶、どうぞ。熱いから気をつけて。", en: "Tea. Careful, it's hot."}
+  interactions:
+    - trigger: LOOK room
+      lines:
+        - {id: C3-02-010, tag: D, speaker: narr, ja: "寝室は一つ。家族は、それを譲り、居間で寝るという。", en: "One bedroom. The family insists on giving it up. They'll sleep in the living room."}
+        - {id: C3-02-011, tag: D, speaker: ed, ja: "（断ろうとした。三回断って、三回負けた）", en: "(Tried to say no. Three times. Lost three times.)"}
+    - trigger: TALK ravin ABOUT status
+      grants_evidence: EV_HELPERS_STATUS
+      lines:
+        - {id: C3-02-020, tag: D, speaker: FX-07, ja: "書類は、もう何年も審査中です。待つのは、慣れています。", en: "Our papers have been under review for years. We're used to waiting."}
+        - {id: C3-02-021, tag: D, speaker: ed, ja: "（この人たちの在留は、役所の机の上の一枚の紙だ。僕がここにいると知られたら、その紙は……）", en: "(Their right to stay is one sheet of paper on an official's desk. If anyone learns I'm here, that paper…)"}
+    - trigger: THINK [EV_HELPERS_STATUS + EV_PRESS_SWARM]
+      produces_inference: I_HOSTS_AT_RISK
+      lines:
+        - {id: C3-02-030, tag: D, speaker: ed, ja: "（外に出ない。窓に近づかない。連絡は弁護士経由だけ。僕の不便は、彼らの安全だ）", en: "(Don't go out. Stay away from the window. Talk only through the lawyers. My inconvenience is their safety.)"}
+    - trigger: MOVE outside
+      option_id: H9_GO_OUT
+      effects: [{inc: {heat: 20}, cause: {ja: "潜伏先から外出した", en: "Went outside from the safe flat"}}, {set: {flag: F-EXPOSE-HELPERS_risk}}]
+      lines:
+        - {id: C3-02-040, tag: B, speaker: narr, ja: "路地の角の新聞スタンド。一面に、自分の顔。売り子が、こちらと新聞を見比べた。", en: "A newsstand at the corner. My face on the front page. The vendor looks from the paper to me."}
+    - trigger: USE own_phone
+      option_id: H9_PHONE
+      ending: LOSS_TRACED
+      lines:
+        - {id: C3-02-045, tag: B, speaker: ed, ja: "（一度だけ。リンゼイの声を……）", en: "(Just once. Just to hear Lindsay's voice…)"}
+    - trigger: LOOK newspaper (brought in by host)
+      lines:
+        - {id: C3-02-050, tag: B, source: TL026b, speaker: narr, ja: "ディルニが買ってきた新聞を広げ、手を止めた。一面の写真と、こちらの顔を、ゆっくり見比べる。", en: "Dilini unfolds the paper she bought and stops. She looks from the front-page photo to my face, slowly."}
+        - {id: C3-02-051, tag: D, speaker: FX-07_dilini, ja: "……お茶、もう一杯いかが？", en: "…More tea?"}
+        - {id: C3-02-052, tag: D, speaker: ed, ja: "（彼女は、何も聞かなかった）", en: "(She didn't ask a single question.)"}
+        - note: "OI-4: when hosts learned who he was is unconfirmed; this is D. 'A host sees his face on the SCMP front page' = B."
+  goto: C3-03
+
+# ─────────────────────────────────────────────
+- id: C3-03
+  title: {ja: "戦うか、出るか", en: "Fight or Leave"}
+  clock: {ja: "6月12日〜15日", en: "June 12–15"}
+  location: safe_flat_fx07
+  gate: G8_HK_STRATEGY
+  source: [TL028, TL029, TL030]
+  interactions:
+    - trigger: LOOK newspaper (06-12)
+      lines:
+        - {id: C3-03-010, tag: F, source: TL028, speaker: narr, ja: "サウスチャイナ・モーニング・ポストのインタビュー記事。香港に留まり、引渡しと法廷で戦う、と自分が語っている。", en: "My interview in the South China Morning Post. Said I'd stay and fight extradition in court."}
+        - {id: C3-03-011, tag: D, speaker: ed, ja: "（言った。あのときは、本気だった）", en: "(Said it, yes. Meant it at the time.)"}
+    - trigger: LOOK tv (commentary)
+      grants_evidence: EV_SPY_NARRATIVE
+      lines:
+        - {id: C3-03-015, tag: F, speaker: tv_news, ja: "（米国の評論家）香港にいるということは、北京のために働いているということでしょう。", en: "(US pundit) If he's in Hong Kong, he must be working for Beijing."}
+        - {id: C3-03-016, tag: D, speaker: ed, ja: "（物語は、もう書かれ始めている。僕抜きで）", en: "(The story is already being written. Without me.)"}
+    - trigger: LOOK news (06-14..15)
+      grants_evidence: [EV_PROVISIONAL_ARREST, EV_UK_AIRLINE_ALERT]
+      lines:
+        - {id: C3-03-020, tag: F, source: TL029, speaker: tv_news, ja: "英国政府は航空各社に、スノーデン氏を英国行きの便に乗せないよう通知しました。", en: "Britain has told airlines not to fly Mr. Snowden to the UK."}
+        - {id: C3-03-021, tag: F, source: TL030, moved_to: "C3-06 (06-22 HKT, LA-026)", speaker: tv_news, ja: "米国が香港政府に、身柄の仮拘束を要請したと報じられています。", en: "The US has reportedly asked Hong Kong to provisionally arrest him."}
+    - trigger: ASK tibbo ABOUT court
+      lines:
+        - {id: C3-03-030, tag: D, speaker: CH-07, ja: "戦えば、たぶん保釈なしで拘置される。裁判は何年もかかる。その間、あなたは何も話せない。", en: "If you fight, you'll likely be held without bail. It could take years. And you won't be able to say a word the whole time."}
+        - {id: C3-03-031, tag: D, speaker: CH-07, ja: "香港の手続きは、時間を稼げる。安全は買えない。", en: "Hong Kong's procedures buy you time. They don't buy you safety."}
+    - trigger: THINK [EV_TIBBO_ADVICE + EV_PROVISIONAL_ARREST]
+      note: "Flavor only; I_HK_BUYS_TIME itself comes from EV_HK_EXTRADITION_LAW + EV_FIVE_EYES_DOC (C1). If player lacks it, this line acts as hint."
+      lines:
+        - {id: C3-03-040, tag: D, speaker: ed, ja: "（香港は、壁じゃない。扉が閉まるまでの、時間だ）", en: "(Hong Kong isn't a wall. It's the time before a door closes.)"}
+  choices:
+    - {id: H8_FIGHT, ja: "香港の裁判で戦う", en: "Fight in Hong Kong's courts", ending: LOSS_EXTRADITED}
+    - {id: H8_CHINA, ja: "中国本土に保護を求める", en: "Ask Beijing for protection", ending: LOSS_COMPROMISED}
+    - {id: H8_LEAVE, ja: "書類が整う前に、出る方法を探す", en: "Find a way out before the paperwork is accepted", requires_inference: [I_HK_BUYS_TIME, I_EXIT_WINDOW], goto: C3-04}
+  choice_note: "H8_LEAVE needs I_EXIT_WINDOW too per canon; that inference is produced in C3-05. Present the choice here, resolve the gate in C3-05."
+
+# ─────────────────────────────────────────────
+- id: C3-04
+  title: {ja: "深水埗の母子", en: "Mother and Child in Sham Shui Po"}
+  clock: {ja: "6月17日ごろ 深夜　深水埗", en: "Around June 17, late night — Sham Shui Po"}
+  location: safe_flat_fx06
+  note: "Durations grade C; date approximate."
+  on_enter:
+    - {id: C3-04-001, tag: D, speaker: narr, ja: "夜中に移る。もっと狭い部屋。ベッドの脇に、小さな子どもの靴。", en: "Moving again in the dead of night. An even smaller room. Tiny shoes by the bed."}
+    - {id: C3-04-002, tag: D, speaker: FX-06, ja: "ごはん、食べた？ 顔色が悪いよ。", en: "Have you eaten? You look pale."}
+  interactions:
+    - trigger: TALK maricel
+      lines:
+        - {id: C3-04-010, tag: D, speaker: FX-06, ja: "この子が寝たら、テレビは小さくね。", en: "When she's asleep, keep the TV low, okay?"}
+        - {id: C3-04-011, tag: D, speaker: CH-01, ja: "テレビは、つけなくていいよ。", en: "I don't need the TV on."}
+        - {id: C3-04-012, tag: D, speaker: FX-06, ja: "じゃあ、何してるの、一日中？", en: "Then what do you do all day?"}
+        - {id: C3-04-013, tag: D, speaker: CH-01, ja: "……考えてる。", en: "…Think."}
+    - trigger: TALK child
+      lines:
+        - {id: C3-04-020, tag: D, speaker: narr, ja: "子どもが、手の中のルービックキューブをじっと見ている。", en: "The little girl stares at the Rubik's Cube in my hands."}
+        - {id: C3-04-021, tag: D, speaker: narr, ja: "揃えて、渡した。十八手。彼女は、それを崩して笑った。", en: "Solved it and handed it over. Eighteen moves. She scrambles it and laughs."}
+        - {id: C3-04-022, tag: D, speaker: ed, ja: "（目印の役目は、もう終わった）", en: "(It doesn't need to be a signal anymore.)"}
+        - note: "Pure D. Rubik's Cube use is signal-only per D-005; here it's a personal moment, no data/exfil link. Cut if Director objects."
+  goto: C3-05
+
+# ─────────────────────────────────────────────
+- id: C3-05
+  title: {ja: "書類の綻び", en: "The Flaw in the Paperwork"}
+  clock: {ja: "6月19日〜20日", en: "June 19–20"}
+  location: safe_flat_fx06
+  puzzle: PZ-03-DEADLINE
+  source: [TL030, TL031, TL032, TL035]
+  canon_v03_note: "C3-05-010..012 ('James') are NOT used in C3: public only 06-23..25 (LA-006). Reused as TV payoff in C4 (C4-03-030). Tibbo says C3-05-013 instead."
+  interactions:
+    - trigger: ASK tibbo ABOUT request
+      lines:
+        - {id: C3-05-010, tag: F, source: TL030, speaker: CH-07, ja: "米国の書類には、あなたのミドルネームが『ジェームズ』と書いてある。", en: "The US papers give your middle name as 'James'."}
+        - {id: C3-05-011, tag: F, source: TL030, speaker: CH-01, ja: "ジョセフだ。", en: "It's Joseph."}
+        - grants_evidence: EV_JAMES_ERROR
+        - {id: C3-05-012, tag: F, source: TL030, speaker: CH-07, ja: "旅券番号もない。香港政府は、説明を求めて書類を送り返した。", en: "No passport number either. Hong Kong has sent it back asking for clarification."}
+    - trigger: LOOK news (06-19)
+      lines:
+        - {id: C3-05-020, tag: F, source: TL031, speaker: tv_news, ja: "米司法長官が、香港の律政司長に電話をかけたと伝えられています。", en: "The US Attorney General has reportedly phoned Hong Kong's Secretary for Justice."}
+        - {id: C3-05-021, tag: D, speaker: ed, ja: "（向こうも、扉の隙間に気づいた）", en: "(They've noticed the gap in the door too.)"}
+    - trigger: TALK albert_ho
+      lines:
+        - {id: C3-05-030, tag: D, speaker: CH-09, ja: "公式な回答は、まだ来ていない。それが回答かもしれないが。", en: "No official answer yet. Which may be the answer."}
+    - trigger: TALK intermediary
+      grants_evidence: EV_INTERMEDIARY_MESSAGE
+      lines:
+        - {id: C3-05-040, tag: B, source: TL032, speaker: narr, ja: "弁護士の知人を通じて、伝言が届く。『政府は、あなたが出国するのを止めないと言っている』。", en: "A message arrives through a friend of the lawyers: 'The government says you are free to leave.'"}
+        - {id: C3-05-041, tag: D, speaker: ed, ja: "（誰が、誰に、いつ言った？ 分からない。分からない話は、半分だけ信じる）", en: "(Who said it, to whom, when? Unknown. Believe half of anything unknown.)"}
+    - trigger: TALK harrison   # by encrypted chat first, then in person
+      grants_evidence: [EV_LAISSEZ_PASSER, EV_HARRISON_ROUTE]
+      lines:
+        - {id: C3-05-050, tag: F, speaker: narr, ja: "ウィキリークスのサラ・ハリソンが、香港に来ている。", en: "Sarah Harrison of WikiLeaks is in Hong Kong."}
+        - {id: C3-05-051, tag: D, speaker: CH-14, ja: "書類はもう一枚、用意できる。エクアドルの渡航証。あなたの旅券が使えなくなっても、使える紙。", en: "We can get you a second document. An Ecuadorian safe-conduct. Paper that still works if your passport doesn't."}
+        - {id: C3-05-052, tag: D, speaker: CH-14, ja: "経路は遠回り。でも、米国の同盟国の空港は踏まない。", en: "The route's the long way round. But it never touches an airport of a US ally."}
+    - trigger: THINK [EV_PROVISIONAL_ARREST + EV_TIBBO_ADVICE + (EV_JAMES_ERROR | EV_INTERMEDIARY_MESSAGE | EV_HK_EXTRADITION_LAW)]
+      produces_inference: I_EXIT_WINDOW
+      lines:
+        - {id: C3-05-060, tag: D, speaker: ed, ja: "（書類が直される前。旅券がまだ生きているうち。窓は、数日しか開いていない）", en: "(Before the papers are fixed. While the passport still works. The window is open for days, not weeks.)"}
+  resolves_gate: G8_HK_STRATEGY
+
+# ─────────────────────────────────────────────
+- id: C3-06
+  title: {ja: "三十歳", en: "Thirty"}
+  clock: {ja: "6月21日（金）　ケネディタウン", en: "Fri, June 21 — Kennedy Town"}
+  location: safe_flat_fx08
+  source: [TL033, TL034]
+  gates: [G10_DOCUMENTS, G11_EXIT_ROUTE]
+  on_enter:
+    - {id: C3-06-001, tag: F, source: TL033, speaker: narr, ja: "三十歳の誕生日。弁護士の家で、ピザを囲む。", en: "Thirtieth birthday. Pizza at one of the lawyers' homes."}
+    - {id: C3-06-001b, tag: F, source: TL033, speaker: narr, ja: "夜、ケネディタウンの小さな部屋へ移る。ここで過ごすのは、一晩だけだ。", en: "That night, a move to a small room in Kennedy Town. One night only."}
+    - {id: C3-06-002, tag: D, speaker: FX-08, ja: "……寝る場所はある。明日は早いんだろう。", en: "There's a place to sleep. You leave early, yes?"}
+    - note: "Resolved with Mystery Architect: pizza at a lawyer's home (TL033, B), night at FX-08 Kennedy Town."
+  interactions:
+    - trigger: ASK tibbo ABOUT passport
+      grants_evidence: EV_PASSPORT_WARNING
+      lines:
+        - {id: C3-06-005, tag: D, speaker: CH-07, ja: "起訴が公になれば、国務省はいつでもあなたの旅券を取り消せる。知らせは来ない。", en: "Once the charges are public, State can cancel your passport at any hour. You won't be told."}
+    - trigger: THINK [EV_LAISSEZ_PASSER + EV_PASSPORT_WARNING]
+      produces_inference: I_SECOND_DOCUMENT
+      lines:
+        - {id: C3-06-006, tag: D, speaker: ed, ja: "（旅券は、空の上で消えるかもしれない。だから、二枚目の紙を持つ）", en: "(A passport can vanish in mid-air. So: carry a second piece of paper.)"}
+    - trigger: THINK [EV_FIVE_EYES_DOC + (EV_HARRISON_ROUTE | EV_UK_AIRLINE_ALERT)]
+      produces_inference: I_AIRSPACE
+      lines:
+        - {id: C3-06-007, tag: D, speaker: ed, ja: "（同盟国の空を一度でも通れば、終わりだ）", en: "(Cross an ally's airspace even once, and it's over.)"}
+    - trigger: LOOK news (night)
+      lines:
+        - {id: C3-06-010, tag: F, source: TL033, speaker: tv_news, ja: "米国で、スノーデン氏の訴追内容が公開されました。スパイ活動法違反など三つの罪です。", en: "US prosecutors have unsealed charges against Mr. Snowden: three counts, including under the Espionage Act."}
+        - {id: C3-06-011, tag: D, speaker: ed, ja: "（誕生日のプレゼントにしては、手が込んでいる）", en: "(Quite a birthday present.)"}
+    - trigger: EXAMINE laptop
+      gate: G10_DOCUMENTS
+      choices:
+        - {id: H10_KEEP, ja: "保険として、一部を持っていく", en: "Keep some as insurance", effects: [{set: {flag: carrying_documents}}], cause: {ja: "資料を手元に残した", en: "Kept documents on you"}}
+        - {id: H10_HANDOVER, ja: "全部、記者に渡した。自分は何も持たない", en: "It's all with the journalists. Carry nothing", requires_inference: [I_NO_LEVERAGE], effects: [{set: {flag: handover_all}}, {set: {flag: destroy_copies}}]}
+      handover_lines:
+        - {id: C3-06-020, tag: B, speaker: ed, ja: "（何も持っていなければ、誰も僕から何も取れない。拷問しても、取引しても）", en: "(Carry nothing, and no one can take anything from me. Not by force, not by deal.)"}
+        - {id: C3-06-021, tag: D, speaker: narr, ja: "最後の記憶媒体を、二度と読めない状態にした。", en: "The last storage device, made unreadable for good."}
+        - note: "Claimed by Snowden (grade B). No technical method shown."
+    - trigger: THINK [EV_SPY_NARRATIVE + EV_POITRAS_BINNEY_ARTICLE]
+      produces_inference: I_NO_LEVERAGE
+      lines:
+        - {id: C3-06-030, tag: D, speaker: ed, ja: "（持っていれば、『スパイ』になる。向こうが言いたい通りの男に）", en: "(Carry anything, and I become the 'spy'. Exactly the man they want me to be.)"}
+    - trigger: EXAMINE route_map
+      gate: G11_EXIT_ROUTE
+      note: "Map here is Harrison's sketch (EV_HARRISON_ROUTE). EV_ROUTE_MAP proper is a C4 clue per catalog."
+      choices:
+        - {id: H11_EUROPE, ja: "欧州経由でアイスランドへ", en: "Via Europe to Iceland", ending: LOSS_ARRESTED}
+        - {id: H11_DIRECT_LATAM, ja: "中東・欧州の乗り継ぎで中南米へ", en: "Gulf/Europe hubs to Latin America", ending: LOSS_ARRESTED}
+        - {id: H11_MOSCOW_HAVANA, ja: "モスクワ→ハバナ→キト。遠回りだが、同盟国を通らない", en: "Moscow → Havana → Quito. Long, but no US allies", requires_inference: [I_SECOND_DOCUMENT, I_AIRSPACE], goto: C3-07}
+  departure_note:
+    - {id: C3-06-040, tag: D, speaker: narr, ja: "朝。枕の下に、少しの現金を置いていく。", en: "Morning. A little cash left under the pillow."}
+    - note: "Character Designer FX-07 bible mentions '$200 under the pillow' for the Lai Chi Kok hosts. Move this line to C3-02 exit if that's canon; verify grade."
+
+# ─────────────────────────────────────────────
+- id: C3-07
+  title: {ja: "SU213便", en: "Flight SU213"}
+  clock: {ja: "6月23日（日）10:00ごろ　香港国際空港　小雨", en: "Sun, June 23, around 10:00 — Hong Kong International Airport, light rain"}
+  location: hkia
+  source: [TL036, TL034]
+  timer: {deadline: "2013-06-23T10:55+08:00"}
+  on_enter:
+    - {id: C3-07-001, tag: F, source: TL036, speaker: narr, ja: "曇り空、ときどき雨。アエロフロートのカウンター。", en: "Overcast, showers. The Aeroflot counter."}
+    - {id: C3-07-002, tag: D, speaker: CH-14, ja: "搭乗券はここ。私から離れないで。", en: "Boarding pass. Stay next to me."}
+  interactions:
+    - trigger: USE passport ON counter
+      lines:
+        - {id: C3-07-010, tag: F, source: TL036, speaker: narr, ja: "自分の米国旅券を出す。係員が画面を見る。一秒。二秒。", en: "The US passport handed over. The agent looks at the screen. One second. Two."}
+        - {id: C3-07-011, tag: D, speaker: narr, ja: "搭乗券が、出てきた。", en: "A boarding pass slides out."}
+        - note: "Whether the passport was already revoked is disputed (TL034, C). Show nothing that settles it."
+    - trigger: LOOK hall
+      lines:
+        - {id: C3-07-020, tag: D, speaker: narr, ja: "遠くの柱のそばに、弁護士事務所の男が一人。目が合っても、うなずきもしない。", en: "By a far pillar, a man from the law office. When eyes meet, he doesn't even nod."}
+        - note: "Jonathan Man watching = TL036 (B); shown as FX-09 Kenneth Wong."
+    - trigger: WAIT (miss boarding)
+      ending: LOSS_EXTRADITED
+  chapter_end:
+    - {id: C3-07-090, tag: F, source: TL036, speaker: narr_newsreel, ja: "6月23日午後4時すぎ、香港政府は声明を出した。彼は『合法的で通常の経路で』出国した、と。", en: "Just after 4 p.m. on June 23, the Hong Kong government said he had left 'through a lawful and normal channel'."}
+    - {id: C3-07-091, tag: D, speaker: ed, ja: "（機内で、窓の外の雲を見ていた。手には、何もない）", en: "(On the plane, watched the clouds out the window. Nothing in my hands.)"}
+  goto: C4-01

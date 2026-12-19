@@ -1,0 +1,148 @@
+id: NAR-SCENE-R2-A
+version: 0.1
+status: draft — R2 rewrite, prologue (what you've seen) and Hawaii (mission board, contact spots). Chronological. Laiken 2026-12-16.
+lines:
+  # ===== PROLOGUE: 2012-11/12, Kunia — three pillars, "nobody else will" =====
+  - {id: R2P-000, tag: D, speaker: narr, ja: "2012年11月。ハワイ、オアフ島。パイナップル畑の下に掘られた、古いトンネル。", en: "November 2012. Oahu, Hawaii. An old tunnel dug under the pineapple fields."}
+  - {id: R2P-001, tag: F, speaker: narr, ja: "ここはNSAの施設だ。外部の会社から派遣された、二十九歳のシステム管理者。仕事柄、局内の資料の多くに目を通せる。", en: "This is an NSA site. A 29-year-old systems administrator, placed here by an outside contractor. The job means access to most of what's stored inside."}
+  - {id: R2P-002, tag: D, speaker: ed, ja: "（読めてしまう、というのは厄介だ。一度読んだものは、忘れられない）", en: "(Being able to read it is the trouble. What's been read can't be unread.)"}
+  - {id: R2P-003, tag: D, speaker: narr, ja: "モニターの横に、三つのファイル。今週、どうしても頭から離れないものだ。", en: "Three files sit beside the monitors. This week they won't leave my head."}
+  # pillar 1 — bulk phone records (Section 215)
+  - {id: R2P-010, tag: F, speaker: narr, ja: "一つ目。秘密の裁判所の命令。電話会社に、通話の記録を『すべて』毎日差し出させる。誰が、誰に、いつ、何分かけたか。中身は含まない。", en: "One: a secret court order. It makes a phone company hand over ALL its call records, every day. Who called whom, when, for how long. No content."}
+  - {id: R2P-011, tag: F, speaker: narr, ja: "根拠は愛国者法215条。命令は九十日ごとに更新され、公の場で議論されたことはない。", en: "The legal basis is Section 215 of the Patriot Act. The order is renewed every ninety days and has never been debated in public."}
+  - {id: R2P-012, tag: D, speaker: ed, ja: "（『中身は聞いていない』。そう言えば、誰もが安心する。でも、記録だけで何が分かる？）", en: "(\"We don't listen to the calls.\" Say that, and everyone relaxes. But what do the records alone reveal?)"}
+  - {id: R2P-013, tag: D, speaker: narr, ja: "試しに、匿名化された一人分の記録を眺める。名前はない。番号の種類と、時刻と、長さだけ。", en: "As a test, looking at one anonymised person's records. No name. Just the kind of number, the time, and the length."}
+  - {id: R2P-014, tag: D, speaker: narr, ja: "月曜 9:02 がん専門病院（12分）。月曜 9:40 生命保険会社（21分）。火曜 23:10 遠くに住む姉（48分）。水曜 10:00 遺言を扱う法律事務所（30分）。", en: "Mon 9:02, a cancer clinic (12 min). Mon 9:40, a life-insurance company (21 min). Tue 23:10, a sister in another state (48 min). Wed 10:00, a law firm that handles wills (30 min)."}
+  - {id: R2P-015, tag: D, speaker: ed, ja: "（一言も聞いていない。それでも、この人の一番つらい一週間が、全部ここにある）", en: "(Not a single word overheard. And still, this person's worst week is all here.)"}
+  - {id: R2P-016, tag: D, speaker: ed, ja: "（これが、この国の、ほとんどすべての人について集められている）", en: "(And this is being collected on almost everyone in the country.)"}
+  - {id: R2P-017, tag: D, speaker: ed, ja: "（……そうとも読める。でも、この四本の電話の並びは、もっと重いことを言っている）", en: "(…It could be read that way. But these four calls, in this order, say something heavier.)"}
+  # pillar 2 — PRISM
+  - {id: R2P-020, tag: F, speaker: narr, ja: "二つ目。PRISMという計画のスライド。マイクロソフト、ヤフー、グーグル、フェイスブック、パルトーク、ユーチューブ、スカイプ、AOL、アップル。九社のロゴと、それぞれの『参加』の年。", en: "Two: slides on a program called PRISM. Microsoft, Yahoo, Google, Facebook, PalTalk, YouTube, Skype, AOL, Apple. Nine logos, each with the year it 'joined'."}
+  - {id: R2P-021, tag: F, speaker: narr, ja: "スライドは『これらの企業のサーバーから直接』収集すると書いている。企業の側は、のちにそれを否定する。", en: "The slides say collection comes 'directly from the servers' of these companies. The companies will later deny that."}
+  - {id: R2P-022, tag: D, speaker: ed, ja: "（メール、写真、チャット、通話。世界中の人が、ここに人生を預けている。その預け先が、こちらと繋がっている）", en: "(Mail, photos, chats, calls. People everywhere keep their lives with these companies. And the companies are wired to us.)"}
+  # pillar 3 — XKEYSCORE search form
+  - {id: R2P-030, tag: F, speaker: narr, ja: "三つ目。分析官が使う検索画面。メールアドレスを一つ入れて、理由の欄を埋めれば、その人のメール、チャット、閲覧履歴が引ける。", en: "Three: the search screen analysts use. Type in one email address, fill in a reason, and that person's email, chats and browsing history come up."}
+  - {id: R2P-031, tag: F, speaker: narr, ja: "理由の欄に、令状はいらない。上司の承認も、その場ではいらない。", en: "The reason field asks for no warrant. No supervisor signs off on the spot."}
+  - {id: R2P-032, tag: D, speaker: ed, ja: "（試しに、誰かを入れてみるか？）", en: "(Try it on someone?)"}
+  - {id: R2P-033, tag: F, speaker: narr, ja: "実際に、恋人や元の配偶者を検索した分析官がいたことが、のちに局の監察官の報告で明らかになる。局内では『LOVEINT』という冗談めいた呼び名まである。", en: "Analysts really did search lovers and ex-spouses; the agency's own inspector general would later document cases. Inside, there's even a joking name for it: LOVEINT."}
+  - {id: R2P-034, tag: D, speaker: ed, ja: "（入力欄から手を離す。できる、ということと、していい、ということは違う）", en: "(Hands off the keyboard. Being able to and being allowed to are not the same thing.)"}
+  - {id: R2P-035, tag: D, speaker: ed, ja: "（……画面に、検索結果が並ぶ。この一行は、ログにも残る。何をしているんだ）", en: "(…The results fill the screen. And this search is in the logs too. What am I doing?)"}
+  - {id: R2P-036, tag: D, speaker: ed, ja: "（記者の名前でも、議員の名前でも、同じように引ける。止めるものは、何もない）", en: "(A journalist's name, a senator's name: it works just the same. Nothing stops it.)"}
+  # Japan hook (optional)
+  - {id: R2P-040, tag: B, speaker: ed, ja: "（横田にいたころの仕事も、似たようなものだった。人の『生活のパターン』を描き出すこと）", en: "(My work at Yokota was something like this: drawing out a person's 'pattern of life'.)"}
+  # nobody else will
+  - {id: R2P-050, tag: D, speaker: narr, ja: "休憩室。同僚がコーヒーを片手に、検索画面で見た誰かの写真を笑っている。", en: "The break room. A coworker, coffee in hand, is laughing about some photo he came across in a search."}
+  - {id: R2P-051, tag: D, speaker: FX-05, ja: "気にするなよ。それが仕事だろ。どうせ誰も見てないさ。", en: "Don't overthink it. It's the job. Nobody's watching anyway."}
+  - {id: R2P-052, tag: D, speaker: ed, ja: "（見ているのは、僕らだ）", en: "(We're the ones watching.)"}
+  - {id: R2P-053, tag: F, speaker: narr, ja: "ニュースの切り抜き。トーマス・ドレイク。局の無駄と違法を内部で訴え、やがて自宅を捜索され、スパイ防止法で起訴された元幹部。", en: "A news clipping: Thomas Drake, a former senior official who reported waste and illegality inside the agency. His home was raided, and he was charged under the Espionage Act."}
+  - {id: R2P-054, tag: D, speaker: ed, ja: "（内側の正しい手順を踏んだ人の、その後）", en: "(That's what happened to someone who used the proper internal channels.)"}
+  - {id: R2P-060, tag: D, speaker: ed, ja: "（誰が、これを止める？）", en: "(Who stops this?)"}
+  - {id: R2P-061, tag: D, speaker: ed, ja: "（議会の委員会は、秘密の説明を受けている。でも、受けた中身を公の場で口にはできない）", en: "(The congressional committees get secret briefings. But they can't say a word of it in public.)"}
+  - {id: R2P-062, tag: D, speaker: ed, ja: "（裁判所は、秘密の裁判所だ。反対側の弁護士はいない。命令を出しているのが、そこだ）", en: "(The court is a secret court. No lawyer argues the other side. It's the one issuing the orders.)"}
+  - {id: R2P-063, tag: D, speaker: ed, ja: "（誰かが声を上げるのを待っていても、誰も上げない。……なら、僕が上げる。ただし、捕まらずに、最後まで）", en: "(Wait for someone else to speak up and nobody ever will. …Then I will. But without getting caught, all the way to the end.)"}
+  - {id: R2P-064, tag: D, speaker: ed, ja: "（議論すべきなのは、国民だ。そのためには、記者に渡すしかない）", en: "(The public should be having this debate. For that, it has to go to journalists.)"}
+  - {id: R2P-070, tag: F, speaker: narr, ja: "2012年12月1日。夜。トンネルを出て、家に帰る。", en: "December 1, 2012. Night. Out of the tunnel and home."}
+
+  # ===== HAWAII hub =====
+  - {id: R2H-000, tag: D, speaker: narr, ja: "第1章　ハワイ　2012年12月〜2013年5月", en: "Chapter 1 — Hawaii, December 2012 to May 2013"}
+  - {id: R2H-001, tag: D, speaker: ed, ja: "（やることは九つ。順番を一つでも間違えれば、ハワイから出られない）", en: "(Nine things to do. Get the order wrong once, and I never leave Hawaii.)"}
+  - {id: R2H-002, tag: D, speaker: narr, ja: "ワイパフの家。リンゼイは隣の部屋で眠っている。机の上の手帳に、やることの一覧がある。", en: "The house in Waipahu. Lindsay is asleep in the next room. On the desk, a notebook with the list of things to do."}
+  - {id: R2H-003, tag: D, speaker: ed, ja: "（家の回線からは、何も送らない。送るのは、車で出た先からだ）", en: "(Nothing goes out over the home line. Messages go from wherever I drive to.)"}
+  # spots
+  - {id: R2S-001, tag: B, speaker: narr, ja: "車を止め、エンジンを切る。ノートPCを膝に載せ、鍵のかかっていない誰かの無線LANを探す。", en: "Park, engine off. Laptop on the knees, searching for someone's Wi-Fi that has no password."}
+  - {id: R2S-002, tag: B, speaker: narr, ja: "開いたネットワークが一つ見つかった。USBから匿名化のOSを起動し、通信は匿名化の経路を通す。", en: "An open network turns up. An anonymising system boots from the USB stick, and everything goes through an anonymising relay."}
+  - {id: R2S-003, tag: D, speaker: ed, ja: "（いつもの三つを確かめる。USBの起動、匿名化の経路、相手の鍵）", en: "(Check the usual three: boot from the USB, the anonymising relay, the other side's key.)"}
+  - {id: R2S-010, tag: D, speaker: narr, ja: "ショッピングモールの駐車場。夜は車がまばらだ。", en: "A shopping mall parking lot. At night the cars are few and far between."}
+  - {id: R2S-011, tag: D, speaker: narr, ja: "住宅街の路上。どの家の窓も暗い。見慣れない車は、目立つかもしれない。", en: "A residential street. Every window is dark. A car nobody knows might stand out."}
+  - {id: R2S-012, tag: D, speaker: narr, ja: "ビーチパークの駐車場。波の音。電波は弱く、途切れがちだ。", en: "A beach park lot. The sound of waves. The signal is weak and keeps dropping."}
+  - {id: R2S-013, tag: D, speaker: narr, ja: "図書館の前。閉館後の駐車場に、自分の車だけ。", en: "Outside a library. After closing, the only car in the lot is mine."}
+  - {id: R2S-020, tag: D, speaker: narr, ja: "新しいメッセージはない。", en: "Nothing new."}
+  - {id: R2S-021, tag: D, speaker: narr, ja: "画面を閉じ、USBを抜き、車を出す。", en: "Close the screen, pull the USB stick, drive off."}
+  - {id: R2S-022, tag: D, speaker: ed, ja: "（ここは、この前も使った）", en: "(Used this spot last time too.)"}
+  - {id: R2S-023, tag: D, speaker: narr, ja: "犬を散歩させる人が、窓をのぞいていった。", en: "Someone walking a dog glances in through the window."}
+  # exchange 1 — Greenwald
+  - {id: R2X-010, tag: F, speaker: narr, ja: "グリーンウォルドへ。差出人の名は〈シンシナトゥス〉。", en: "To Greenwald. Signed: Cincinnatus."}
+  - {id: R2X-011, tag: D, speaker: ed, ja: "（最初の一通に、何を書く？）", en: "(What goes in the very first message?)"}
+  - {id: R2X-012, tag: F, speaker: narr, ja: "書いた。話したいことがある。だがその前に、暗号化のソフトを入れてほしい、と。", en: "Wrote: there's something I want to tell you. But first, please set up encryption software."}
+  - {id: R2X-015, tag: F, speaker: CH-02, ja: "（返信）やってみるよ。……ただ、今は手が離せなくてね。", en: "(Reply) I'll try. …I'm just swamped right now."}
+  - {id: R2X-016, tag: D, speaker: ed, ja: "（悪い人じゃない。でも、設定はしていない）", en: "(He means well. But he hasn't set it up.)"}
+  # exchange 2 — video
+  - {id: R2X-020, tag: B, speaker: narr, ja: "設定の手順を、一から説明する短い動画を作って送る。", en: "A short video, walking through the setup step by step, made and sent."}
+  - {id: R2X-025, tag: D, speaker: narr, ja: "返事はない。何日待っても、ない。", en: "No reply. Day after day, nothing."}
+  - {id: R2X-026, tag: D, speaker: ed, ja: "（待つか、別の記者を探すか。家に戻って、考えよう）", en: "(Keep waiting, or find another journalist? Back home to think it over.)"}
+  # exchange 3 — intermediary
+  - {id: R2X-030, tag: F, speaker: narr, ja: "匿名のアカウントで、暗号に詳しい技術者に頼む。ポイトラスの本物の鍵を、彼女から直接もらって送ってほしい。", en: "From an anonymous account, a request to a technologist who knows encryption: please get Poitras's real key from her directly and send it to me."}
+  - {id: R2X-035, tag: B, speaker: narr, ja: "（返信）預かった。彼女の鍵の『指紋』は、別の経路で知らせる。", en: "(Reply) Done. I'll send her key's fingerprint through a separate channel."}
+  - {id: R2X-036, tag: D, speaker: ed, ja: "（鍵の指紋は、鍵ごとに違う四十文字の英数字だ。鍵がすり替えられていれば、指紋も変わる）", en: "(A key's fingerprint is a 40-character string unique to that key. Swap the key, and the fingerprint changes.)"}
+  # exchange 4 — Poitras
+  - {id: R2X-040, tag: F, speaker: narr, ja: "ポイトラスへ、最初の暗号文。差出人は〈シチズンフォー〉。", en: "First encrypted message to Poitras. Signed: Citizenfour."}
+  - {id: R2X-041, tag: B, speaker: ed, ja: "（……しまった。返事に使う僕の鍵を、添えるのを忘れた）", en: "(…Damn. Forgot to attach my own key for her reply.)"}
+  - {id: R2X-045, tag: D, speaker: CH-03, ja: "（返信）わかった。話を聞かせて。", en: "(Reply) I'm listening."}
+  - {id: R2X-046, tag: D, speaker: narr, ja: "返信には、彼女のものだという鍵が添えられている。", en: "Her reply comes with a key that's supposed to be hers."}
+  - {id: R2X-047, tag: D, speaker: narr, ja: "（返信）鍵が見当たらない。返事のしようがない。", en: "(Reply) I don't see your key. I can't answer you."}
+  # exchange 5 — fingerprint check
+  - {id: R2X-050, tag: D, speaker: narr, ja: "仲介者から、別の経路で届いた指紋。……そして、受信箱にはポイトラスを名乗る鍵が二つある。", en: "The fingerprint the intermediary sent by a separate route. …And in the inbox, two keys that both claim to be Poitras's."}
+  - {id: R2X-051, tag: F, speaker: narr, ja: "仲介者の指紋：……7C1E 4A90 3B2D 88F1 0E5A", en: "Intermediary's fingerprint: …7C1E 4A90 3B2D 88F1 0E5A"}
+  - {id: R2X-052, tag: D, speaker: narr, ja: "鍵A：……7C1E 4A90 3B2D 88F1 0E5A　／　鍵B：……7C1E 4A90 3B2D 88F7 0E5A", en: "Key A: …7C1E 4A90 3B2D 88F1 0E5A  /  Key B: …7C1E 4A90 3B2D 88F7 0E5A"}
+  - {id: R2X-053, tag: D, speaker: ed, ja: "（一文字ずつ。……Aは一致する。Bは、最後から五文字目が違う）", en: "(Character by character. …A matches. B is off in the fifth character from the end.)"}
+  - {id: R2X-054, tag: D, speaker: ed, ja: "（Bを使っていたら、僕の文書は、彼女ではない誰かに届いていた）", en: "(If I'd used B, my documents would have gone to someone who isn't her.)"}
+  - {id: R2X-055, tag: D, speaker: ed, ja: "（返事は来た。名前も合っている。本物だろう。……たぶん）", en: "(She replied. The name matches. It's probably her. …Probably.)"}
+  - {id: R2X-056, tag: D, speaker: ed, ja: "（鍵Bには、まだ何も送っていない。危なかった）", en: "(Nothing's gone to key B yet. That was close.)"}
+  # Clapper climax (Hawaii, 3/12) — reuse P-01/P-02 lines plus Boundless Informant
+  - {id: R2C-001, tag: F, speaker: narr, ja: "2013年3月12日。トンネルの休憩室。テレビが、上院の公聴会を中継している。", en: "March 12, 2013. The break room in the tunnel. The TV is showing a Senate hearing live."}
+  - {id: R2C-010, tag: F, speaker: narr, ja: "自席の画面に、局内の集計ツール。国ごとの収集量を、緑から赤の色で塗り分けた世界地図。", en: "At the desk, an internal tally tool: a world map shaded green to red by how much is collected from each country."}
+  - {id: R2C-011, tag: F, speaker: narr, ja: "この三十日間の数字。世界全体で、およそ九百七十億件。そして米国内からも、何十億件。", en: "The figure for the last thirty days: about 97 billion records worldwide. And billions from inside the United States too."}
+  - {id: R2C-012, tag: D, speaker: ed, ja: "（『いいえ』。今朝、長官はそう答えた。数百万人のアメリカ人のデータを集めているか、と聞かれて）", en: "(\"No.\" That's what the Director said this morning, when asked whether they collect data on millions of Americans.)"}
+  - {id: R2C-013, tag: D, speaker: ed, ja: "（証拠は、僕の画面の上にある）", en: "(The proof is right here on my screen.)"}
+  - {id: R2C-020, tag: D, speaker: narr, ja: "その夜。車のエンジンをかけたまま、しばらく動けない。", en: "That night. Engine running, unable to move for a long time."}
+  - {id: R2C-021, tag: D, speaker: ed, ja: "（もう、引き返す理由がない。集める。渡す。そして、出る）", en: "(There's no reason left to turn back. Gather it. Hand it over. Then get out.)"}
+  - {id: R2C-022, tag: D, speaker: narr, ja: "手帳の一覧に、新しい行が加わった。", en: "New lines appear on the list in the notebook."}
+  # hub tasks
+  - {id: R2T-010, tag: F, speaker: narr, ja: "職場の新しい説明資料。【ゲーム上のルール】長期休職中の職員はアカウントが停止され、復帰時に最近の閲覧記録が見直される。", en: "A new briefing at work. [Game rule] Staff on extended leave have their accounts suspended; on return, recent access is reviewed before it is restored."}
+  - {id: R2T-011, tag: D, speaker: ed, ja: "（休めば、閲覧は止まり、記録は見直される）", en: "(Take leave, and the access stops and the logs get reviewed.)"}
+  - {id: R2T-020, tag: F, speaker: narr, ja: "5月13日のニュース。司法省が、情報源を突き止めるために、AP通信の記者たちの通話記録を二か月分、秘密裏に押さえていた。", en: "News, May 13: the Justice Department secretly seized two months of AP reporters' phone records to find a source."}
+  - {id: R2T-021, tag: D, speaker: ed, ja: "（記事が出れば、追う側はこうやって探す。僕の職場なら、誰がそのファイルを開いたかは、数回クリックすれば分かる）", en: "(Once a story runs, this is how they hunt. In my shop, who opened the file is a few clicks away.)"}
+  - {id: R2T-030, tag: F, speaker: narr, ja: "法務部門に、一通だけ質問を送る。ある権限の法的根拠について。返事は、規則の条文を一つ指していた。", en: "One question sent to the legal office, about the legal basis for one authority. The reply points to one regulation."}
+  - {id: R2T-031, tag: D, speaker: ed, ja: "（記録には残った。僕が、内側で一度は問うたことの）", en: "(At least it's on the record that I asked once, inside.)"}
+  - {id: R2T-032, tag: D, speaker: ed, ja: "（持ち出しを始めたあとで、こんな質問をするのは、目立つだけだったかもしれない）", en: "(Asking this after I'd started carrying things out may only have drawn attention.)"}
+  - {id: R2T-040, tag: B, speaker: narr, ja: "選んだ文書を、少しずつ職場の外へ。方法は、ここには書かない。", en: "Bit by bit, the chosen documents leave the workplace. How, this story doesn't say."}
+  - {id: R2T-041, tag: D, speaker: ed, ja: "（終わった。もう職場に用はない）", en: "(Done. No more business at work.)"}
+  - {id: R2T-042, tag: D, speaker: ed, ja: "（まだ何を渡すか決めていない。決める前に持ち出せば、余計なものまで抱えることになる）", en: "(Haven't decided what to hand over yet. Carry things out before that, and I'll be holding more than I should.)"}
+  - {id: R2T-045, tag: D, speaker: narr, ja: "上司が言う。「休職中の人の端末、来週まとめて棚卸しするから」。", en: "The supervisor mentions: 'We're auditing the machines of people on leave next week.'"}
+  - {id: R2T-046, tag: D, speaker: ed, ja: "（休職を出してから持ち出すのは、やめたほうがいい）", en: "(Carrying things out after I've asked for leave: better not.)"}
+  - {id: R2T-050, tag: D, speaker: narr, ja: "行き先を比べる。記者と会えて、しかもすぐには手が届かない場所。", en: "Comparing destinations. Somewhere the journalists can reach, and where nobody can grab me straight away."}
+  - {id: R2T-051, tag: D, speaker: ed, ja: "（行き先が決まれば、記者に『着いたら知らせる』と言える）", en: "(Once I know where, I can tell the journalists: I'll let you know when I land.)"}
+  - {id: R2T-060, tag: D, speaker: narr, ja: "ポイトラスとグリーンウォルドに、最後の段取りを送る。三つのことを決める。", en: "The final plan goes to Poitras and Greenwald. Three things to settle."}
+  - {id: R2T-061, tag: D, speaker: ed, ja: "（記事が出るのは、僕が国を出て、記者と会ってから。行き先は、着いてから伝える）", en: "(The stories run after I've left the country and met them. I'll say where once I've landed.)"}
+  - {id: R2T-062, tag: D, speaker: narr, ja: "上司が、席の前で足を止めた。「最近、何か変わったことは？」", en: "The supervisor stops by the desk. 'Anything new with you lately?'"}
+  - {id: R2T-063, tag: D, speaker: ed, ja: "（まだ国内にいるうちに記事を出させるのは、やめたほうがいい）", en: "(Letting the stories run while I'm still in the country: better not.)"}
+  - {id: R2T-070, tag: F, speaker: narr, ja: "ポイトラスを通じて、ワシントン・ポストのバートン・ゲルマンが加わる。彼には〈ヴェラックス〉と名乗る。『真実を語る者』という意味だ。", en: "Through Poitras, Barton Gellman of the Washington Post comes on board. To him, signing as Verax: the truth-teller."}
+  - {id: R2T-071, tag: D, speaker: CH-05, ja: "（返信）受け取った。ヴェラックス、話を続けよう。", en: "(Reply) Received. Let's keep talking, Verax."}
+  - {id: R2T-080, tag: D, speaker: narr, ja: "休職の申請書。理由の欄が、まだ空いている。", en: "The leave request form. The reason field is still blank."}
+  - {id: R2T-090, tag: D, speaker: narr, ja: "出発の前の晩。リンゼイの寝息。机に、書きかけのメモ。", en: "The night before leaving. Lindsay breathing softly in her sleep. A half-written note on the desk."}
+  - {id: R2T-091, tag: D, speaker: ed, ja: "（早すぎる。今それを置けば、彼女は僕が出る前に気づく）", en: "(Too early. Leave it now, and she'll notice before I'm gone.)"}
+  - {id: R2T-100, tag: D, speaker: narr, ja: "2013年4月の終わり。ポイトラスがグリーンウォルドを引き入れた。彼からの短い一言。", en: "Late April 2013. Poitras has brought Greenwald in. A short line from him."}
+  - {id: R2T-101, tag: F, speaker: CH-02, ja: "まだここにいるよ。", en: "Still here."}
+  - {id: R2T-102, tag: D, speaker: ed, ja: "（あと四週間から六週間、と伝えた。時計が動き出した）", en: "(Told them four to six weeks. The clock is running.)"}
+  # departure night — climax 1
+  - {id: R2D-001, tag: D, speaker: narr, ja: "2013年5月19日。最後の夜。", en: "May 19, 2013. The last night."}
+  - {id: R2D-002, tag: D, speaker: narr, ja: "リンゼイは眠っている。冷蔵庫の音。窓の外のヤシの影。", en: "Lindsay is asleep. The hum of the fridge. Palm shadows at the window."}
+  - {id: R2D-003, tag: D, speaker: ed, ja: "（この家で過ごした時間を、全部置いていく）", en: "(Everything I had in this house stays behind.)"}
+  - {id: R2D-004, tag: D, speaker: ed, ja: "（連れて行けば、彼女も追われる。話せば、彼女は嘘をつかされる。何も知らないことだけが、彼女を守る）", en: "(Take her, and she's hunted too. Tell her, and she'll be made to lie. Only not knowing protects her.)"}
+  - {id: R2D-010, tag: D, speaker: narr, ja: "朝。荷物は小さな鞄一つ。ドアを閉める音が、思ったより大きい。", en: "Morning. One small bag. The door closes louder than expected."}
+  - {id: R2D-020, tag: D, speaker: narr, ja: "ホノルル国際空港。保安検査の列。前の人が靴を脱ぐ。", en: "Honolulu International Airport. The security line. The person ahead takes off their shoes."}
+  - {id: R2D-021, tag: D, speaker: ed, ja: "（ここで呼び止められたら、全部終わりだ）", en: "(If they stop me here, it's all over.)"}
+  - {id: R2D-022, tag: D, speaker: narr, ja: "係員が旅券を見て、顔を上げ、また旅券を見る。……そして、返した。", en: "The officer looks at the passport, up at me, at the passport again. …And hands it back."}
+  - {id: R2D-030, tag: D, speaker: narr, ja: "離陸。窓の外で、オアフ島が小さくなっていく。", en: "Takeoff. Outside the window, Oahu grows smaller."}
+  - {id: R2D-031, tag: D, speaker: ed, ja: "（もう、戻れない）", en: "(There's no going back now.)"}
+  # canon v0.4.2 clues (Director 2026-12-17)
+  - {id: R2T-110, tag: F, source: EV_CABLEGATE_LESSON, speaker: narr, ja: "ノートPCに保存したニュース。2011年、米外交公電が修正なしで全文ネットに出た。名前の載った情報提供者が危険にさらされ、公開に協力した新聞社まで非難の声を上げた。", en: "News saved on the laptop. In 2011 the US diplomatic cables went online in full, unredacted. Named informants were put at risk, and even the papers that had worked on them condemned it."}
+  - {id: R2T-111, tag: D, speaker: ed, ja: "（読めるものを全部出すことと、知らせることは、違う）", en: "(Putting out everything readable is not the same as informing people.)"}
+  - {id: R2T-103, tag: F, source: EV_FOUR_TO_SIX_WEEKS, speaker: CH-03, ja: "（返信）なら、行き先は一週間前に教えて。航空券を取らないといけないから。", en: "(Reply) Then tell me where, a week ahead. We need to book flights."}
+  # logic audit R2 fixes (D-012, 2026-12-17)
+  - {id: R2T-047, tag: D, speaker: narr, ja: "上司に、休職はもう少し先にしたいと伝える。書類が一枚、差し戻される。一日が過ぎた。", en: "Telling the supervisor the leave should wait a little. One form is sent back. A day goes by."}
+  - {id: R2T-064, tag: D, speaker: ed, ja: "（いつ出すかは、記者が決める。……僕がまだここにいるうちに出るかもしれない）", en: "(The journalists decide when. …It might run while I'm still here.)"}
+  - {id: R2T-112, tag: B, source: EV_LINDSAY_NOTE, speaker: narr, ja: "白いカードとペン。何を書いても、彼女はあとでそれについて聞かれる。", en: "A blank card and a pen. Whatever gets written, she will be asked about it later."}
+  - {id: R2T-113, tag: F, source: EV_EPILEPSY_RECORD, speaker: narr, ja: "去年の診断書。てんかん。隣に人事の規程。休暇には決まった復帰日と確認の電話があるが、治療のための休職にはない。", en: "Last year's diagnosis: epilepsy. Beside it, the HR rules. Vacation has a fixed return date and a check-in call. Medical leave does not."}
+  - {id: R2T-114, tag: D, speaker: ed, ja: "（長官は議会で嘘をついた。でも、もし僕が間違っていたら？ この計画に、本当に法的な根拠があるのなら）", en: "(The director lied to Congress. But what if I'm wrong? What if there really is a legal basis for all this?)"}
+  - {id: R2T-115, tag: D, speaker: ed, ja: "（ドレイクは内側で訴えて、潰された。それでも、外へ出る前に一度だけ、内側に問うておくべきかもしれない。法務部門に、根拠を尋ねる手がある）", en: "(Drake went through the inside and was crushed. Still, before I go outside, maybe I should ask inside once. I could ask the legal office what the authority is.)"}

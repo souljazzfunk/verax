@@ -1,0 +1,19 @@
+id: CH-05
+slug: barton_gellman
+version: 0.1.0
+status: draft
+fiction: false
+name: {ja: バートン・ゲルマン, en: Barton Gellman}
+age_in_2013: 52
+role_in_game: 遠隔 NPC（暗号メールの相手）
+basic: {occupation_2013: The Washington Post 寄稿記者（ピュリッツァー賞受賞歴）}
+background: >
+  2013-05-16 に初めて直接連絡（本人談）。情報源は "Verax" を名乗り、文体分析を恐れて長い引用を拒んだ。
+  Post が PRISM スライド 41 枚の 72 時間以内の全掲載を保証しなかったことが、Greenwald への比重を高めた。
+values: [慎重さ, 法的リスクの評価]
+desires: [記事を正確に、法務と調整して出す]
+fears: [新聞社と自分の法的責任]
+speech: {register: 抑制的、精密、条件を確認する文章。, ja_voice: 「確認させてほしい。条件は三つある」}
+ordinary_day_if_no_event: ニューヨークの書斎で長編ノンフィクションの執筆。
+portrayal_notes: 画面には暗号メールのテキストのみ。顔は出さない。
+sources: [Wikipedia project file]

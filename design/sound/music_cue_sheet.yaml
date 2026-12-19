@@ -1,0 +1,70 @@
+id: SND-CUESHEET
+version: 1.1.0   # R2 (2026-12-17 JST): climaxes, HK hiding, comms spots, counters
+owner: 08 Sound Director
+# When to use each cue. Scenes set {music, ambience}; omit = keep, "none" = silence.
+# Music reacts only to place and heat, never to who is lying or who is guilty.
+cues:
+  - { id: title,         when: "Title screen, load menu",                                ambience: none }
+  - { id: hawaii,        when: "Hawaii home life, Waipahu, before the decision",          ambience: hawaii_night }
+  - { id: facility,      when: "NSA Hawaii / Kunia tunnel, office, document gathering",  ambience: office_hum }
+  - { id: opsec,         when: "Laptop terminal, encryption, contacting journalists, thinking/notebook", ambience: keep }
+  - { id: hk_hotel,      when: "Mira Hotel room 1014, interviews, waiting",              ambience: hotel_room }
+  - { id: hk_hotel,      when: "Hotel lobby, checkout (alias hk_lobby)",                 ambience: hotel_lobby }
+  - { id: hk_city,       when: "Hong Kong streets, moving between safe flats, lawyers",  ambience: hk_street }
+  - { id: chase,         when: "Active pursuit, tail spotted, timed escape",             ambience: keep }
+  - { id: none,          when: "Flight SU213 (engines only)",                            ambience: cabin }
+  - { id: transit,       when: "Sheremetyevo transit zone, asylum applications",         ambience: airport }
+  - { id: ending_escape, when: "Successful ending (Sound.ending('escaped'))",             ambience: none }
+  - { id: captured,      when: "Game over (Sound.ending('captured')), one-shot",         ambience: none }
+stings:
+  discovery: "New fact entered in the notebook that changes the picture"
+  deduction: "A deduction is accepted by the engine (do not use to signal right/wrong)"
+  danger:    "Exposure risk appears (someone at the door, a tail, a passport flag)"
+  checkpoint: "Safe point reached"
+sfx_hooks:   # wired by the engine already
+  ui_move: command hover/arrow, ui_select: confirm, ui_cancel: back
+  text_blip: text reveal, page: new screen, item_get: item, note_add: notebook
+  heat_up: heat increases, checkpoint: autosave
+sfx_for_writers: [knock, door, phone_ring, typing, usb, crypto_ok, shutter, footsteps, plane, alert]
+silence:
+  - "Right before contacting the journalists: music none, keep ambience"
+
+# ═════ R2 additions ═════
+# The game passes scene: <scene id>; per-scene direction lives in assets/music/cues.js SCENE_SOUND.
+climaxes:   # build-up -> moment -> quiet beat; every moment states the main motif in its own key
+  - { n: 1, name: "Hawaii departure",  buildup: "h_depart bgm hawaii_last_night, then h_airport silence -> hold", moment: "h_airport sting relief -> climax_hawaii (D minor -> F major)", after: afterglow, then: "sfx plane" }
+  - { n: 2, name: "Camera / the name", buildup: "c2_07_reveal bgm none -> hold", moment: "sfx shutter, sting decision -> climax_reveal (D minor, ends on D major)", after: "afterglow until c2_08 chase" }
+  - { n: 3, name: "HKG exit counter",  buildup: "c3_07_airport music silence -> hold, ambience counter_hkg, sfx heartbeat", moment: "sting relief -> climax_counter (E minor, stamps, open fifth)", after: afterglow }
+  - { n: 4, name: "Moscow lounge",     buildup: "c4_02_suits bgm none -> hold_cold, ambience svo_lounge", moment: "sting decision (refuse) -> climax_lounge (C minor, bells)", after: afterglow }
+new_cues: [hawaii_last_night, climax_hawaii, climax_reveal, climax_counter, climax_lounge, afterglow, hold, hold_cold]
+new_stings: { decision: "motif head, 3 notes (generic)", relief: "motif tail, soft (generic)" }
+new_sfx: { heartbeat: "5 beats, for the counters" }
+scene_ambience:
+  h_spot_mall: comms_mall
+  h_spot_res: comms_residential
+  h_spot_beach: comms_beach
+  h_spot_lib: comms_library
+  c2_08_escape: mira_service        # the 25-minute escape through the service side
+  c3_01_lawyer: hk_street_rain      # 6/10, rain
+  c3_02_laichikok: "night_car (28 s) -> hk_flat_rain"   # arrival by car at night, rain 6/10-16
+  c3_03_fight: hk_flat_rain
+  c3_04_shamshuipo: "ssp_street (35 s) -> hk_flat"
+  c3_05_paperwork: hk_flat
+  c3_06_thirty: hk_flat
+  c3_07_airport: counter_hkg        # mirror pair: same stamps, murmur and hall;
+  c4_01_transfer: counter_svo       # SVO is lower, colder, 2-tone chime instead of 3
+  c4_02_suits: svo_lounge
+
+# ═════ R3 additions (v1.2.0, 2026-12-17 JST) ═════
+r3:
+  c2_02_alligator: "music mira_mall (R3-20: leaving 1014 changes the BGM; back in 1014, hk_hotel returns)"
+  p03_car: "music night_drive, ambience night_car (3/12 night, Kunia parking lot)"
+  new_spot_ambience: { h_spot_univ: comms_univ, h_spot_hotel: comms_hotel, h_spot_harbor: comms_harbor, h_spot_airport: comms_airport, h_spot_roof: comms_roof, h_spot_town: comms_town }
+  fail_arcs:   # fa_* scenes ask for silence; the arc mood plays instead. All share a falling Eb-D semitone.
+    villain:   { cue: fail_villain,    scenes: [fa_villain_hi, fa_villain_hk, fa_villain_ru] }
+    traced_buried: { cue: fail_traced, scenes: [fa_traced_hi, fa_traced_hk, fa_buried_hi] }
+    arrested_extradited: { cue: fail_arrested, scenes: [fa_arrested_hi, fa_arrested_hk, fa_arrested_ru, fa_extradited_hi, fa_extradited_hk] }
+    endangered: { cue: fail_endangered, scenes: [fa_endangered_hi, fa_endangered_hk] }
+  thirty_nine_days: "c4_03 to c4_06b: transit_days. 33 s loop with no melody line. Weight 0 on 6/24 -> 0.75 on 7/31 adds layer 1 (bass, held G) around 7/8 and layer 2 (cluster, slow kick) around 7/26. Tempo never changes."
+  sting_tension: "new generic sting (used ~20x by R3 scenario): low kick + Eb-D swell, no melody"
+  fades: "fade out: music + ambience fade with the blackout over the same ms; SFX stay (the plane is heard in the dark). Next scene/line fades sound back in over 1.2 s. Ending screen always fades back in."

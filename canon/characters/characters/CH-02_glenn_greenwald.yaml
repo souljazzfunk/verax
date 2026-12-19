@@ -1,0 +1,30 @@
+id: CH-02
+slug: glenn_greenwald
+version: 0.1.0
+status: draft
+fiction: false
+name: {ja: グレン・グリーンウォルド, en: Glenn Greenwald}
+age_in_2013: 46   # born 1967-03-06
+role_in_game: 主要 NPC（ジャーナリスト、のちに相棒）
+basic:
+  occupation_2013: The Guardian 米国版コラムニスト。元訴訟弁護士。
+  home: ブラジル・リオデジャネイロ（パートナー David Miranda と同居）
+background: >
+  弁護士から政治ブロガーを経てコラムニストに。2012 年末、"Cincinnatus" から暗号化の導入を
+  求められたが面倒がって先送り。2013 年、Poitras に呼ばれニューヨークで合流し、香港へ。
+values: [権力監視, 敵対的ジャーナリズム, 法律家的な論証]
+desires: [記事を最速で出す, 政府の言い分より先に事実を世に出す]
+fears: [情報源が逮捕され記事が止まること, Guardian 上層部の慎重論で潰されること]
+surface_goal: 情報源が本物か確かめ、Guardian で連載を開始する
+true_goal: 「最大の衝撃」を与える順序で記事を出し、情報源の意図（自分が名乗り出る）を尊重する
+secrets: [暗号メールを長く導入しなかった（後に本人が公表）]
+self_misperception: 自分は技術に疎いことを大したハンデと思っていない
+speech:
+  register: 早口、論争的、修辞疑問を多用。法廷弁論のように相手の前提を崩す。
+  ja_voice: 「〜だろう？」「問題はそこじゃない」。強い断定、皮肉。
+under_stress: 怒りを外（政府、他紙、編集部）へ向ける。仕事量を増やす。
+trust_curve: {low: 質問攻め, mid: 戦略を共有, high: 個人的な不安（Miranda）を漏らす}
+ordinary_day_if_no_event: リオの自宅で犬たちに囲まれ、ブログ記事とコラムを書き、ツイッターで論争。
+real_quotes: []
+portrayal_notes: 後年の政治的立場の変化は 2013 年の物語に持ち込まない。
+sources: [Wikipedia project file, No Place to Hide (2014), Citizenfour]

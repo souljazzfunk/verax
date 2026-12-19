@@ -1,0 +1,144 @@
+# master_timeline.yaml
+# Owner: 02 Mystery Architect   ID: CANON-TIMELINE   Version: 0.4.2 (2026-12-15 JST)
+# Dates are LOCAL to where the event happened (tz field). JST shown only where a time is known.
+# Per Director D-007/D-009: game clock shows local time first, JST second; data carries IANA tz + UTC.
+# IANA: HST=Pacific/Honolulu (UTC-10), HKT=Asia/Hong_Kong (UTC+8), MSK=Europe/Moscow (UTC+4 in 2013!),
+#       EDT=America/New_York (UTC-4), BST=Europe/London (UTC+1), JST=Asia/Tokyo (UTC+9).
+# Source of record: research/00..04 (Director, RES-000). Grade mapping: 確定/公式=A, 主張/証言=B, 噂/争い=C.
+# grade: A official/multi-source, B single first-hand account, C disputed, F game fiction.
+# chapter: which playable chapter uses the event (see chapter list at bottom).
+
+events:
+  # ---------- Prologue / flashback material ----------
+  - {id: TL001, date: 2007-03, tz: CET,  place: "Geneva", grade: A, chapter: FB,
+     event: "CIA posts Snowden to Geneva under diplomatic cover; later describes a banker-recruitment episode as formative (disputed by Swiss govt)."}
+  - {id: TL002, date: 2009, tz: JST, place: "Yokota Air Base, Tokyo", grade: A, chapter: FB,
+     event: "Dell contractor at NSA facility in Japan; researching Chinese mass surveillance leads him to question US programs."}
+  - {id: TL002b, date: 1942..1944, tz: HST, place: "Kunia, Oahu", grade: A, chapter: P,
+     event: "'The Tunnel' was built under the pineapple fields in WWII as a bomb-proof aircraft assembly plant; later Navy, then NSA Kunia Regional SIGINT Operations Center (research/01)."}
+  - {id: TL003, date: 2012-03, tz: HST, place: "Oahu", grade: A, chapter: C1,
+     event: "Dell moves him to Hawaii; NSA information-sharing office (Kunia, 'the Tunnel'). Builds/manages 'Heartbeat', a document aggregation system (memoir, B)."}
+  - {id: TL004, date: 2012-08, tz: HST, place: "Kunia", grade: A, chapter: C1,
+     event: "HPSCI 2016: mass downloads begin ~8 months before the Clapper hearing. NSA says first unauthorized downloads begin (some sources say April 2012 at Dell)."}
+  - {id: TL004b, date: 2013-03 (30 days to), tz: HST, place: "NSA (Boundless Informant)", grade: A, chapter: P,
+     event: "Boundless Informant counts ~97 billion records worldwide in the 30 days to March 2013, ~3 billion from US networks (Guardian 06-08)."}
+  - {id: TL005, date: 2012-12-01, tz: HST, place: "Oahu", grade: A, chapter: C1,
+     event: "[C1 flashback scene] First anonymous email to Glenn Greenwald as 'Cincinnatus', asking him to set up PGP."}
+  # ---------- Chapter 1: Cincinnatus ----------
+  - {id: TL006, date: 2013-01-06, tz: HST, place: "Oahu", grade: B, chapter: C1,
+     event: "Sends Greenwald a video tutorial on encryption ('GPG for Journalists'). Greenwald still does not set it up."}
+  - {id: TL007, date: 2013-01, tz: HST, place: "Oahu", grade: A, chapter: C1,
+     event: "2013-01-11: contacts Laura Poitras as 'Citizenfour' instead (after her NYT piece on Binney); obtains her public key via an intermediary (Micah Lee, B)."}
+  - {id: TL008, date: 2013-01..05, tz: HST, place: "Oahu streets", grade: B, chapter: C1,
+     event: "Uses an amnesic OS and open Wi-Fi from his car away from home ('war-driving') for all source communications (memoir)."}
+  - {id: TL009, date: 2013-03-12, tz: EDT, place: "US Senate (seen on TV in Kunia, HST = EDT-6)", grade: A, chapter: P,
+     event: "DNI James Clapper answers 'No, sir... not wittingly' to Sen. Wyden on collecting data on millions of Americans. Snowden's 'breaking point'."}
+  - {id: TL010, date: 2013-03-15, tz: HST, place: "Oahu", grade: A, chapter: C1,
+     event: "Quits Dell; starts ~2013-03-30 at Booz Allen Hamilton (analyst role, Kunia) to reach further material."}
+  - {id: TL011, date: 2013-03..05, tz: HST, place: "Kunia", grade: B, chapter: C1,
+     event: "Moves material on micro/mini SD cards carried out in a sock, his cheek, a pocket (memoir, B). Per Director D-005r the Rubik's Cube may appear as a fidget prop he plays with walking past the guards (New Statesman review of memoir, B), never as the container for the cards. Laptop under a blanket at home against cameras."}
+  - {id: TL012, date: 2013-04, tz: HST, place: "Kunia", grade: A, chapter: C1,
+     event: "Sends an email to NSA Office of General Counsel asking about legal authorities (the only one NSA later released)."}
+  - {id: TL012b, date: 2013-04, tz: HST, place: "Encrypted chat", grade: A, chapter: C1,
+     event: "Tells Poitras the timeframe is 'four to six weeks'. Poitras brings Greenwald in (meeting in New York, April)."}
+  - {id: TL013, date: 2013-05-16, tz: EDT, place: "Washington", grade: A, chapter: C1,
+     event: "First direct contact with Barton Gellman (codename 'Verax'). Post later declines his 72-hour PRISM publication demand."}
+  - {id: TL013b, date: 2013-05-13, tz: EDT, place: "Associated Press", grade: A, chapter: C1,
+     event: "AP discloses that the Justice Department secretly obtained two months of its reporters' phone records in a leak investigation."}
+  - {id: TL014, date: 2013-05, tz: HST, place: "Kunia", grade: A, chapter: C1,
+     event: "Requests leave for epilepsy treatment (his epilepsy is real, diagnosed 2012)."}
+  - {id: TL015, date: 2013-05-20, tz: HST, place: "Honolulu -> Hong Kong", grade: A, chapter: C1,
+     event: "Flies to Hong Kong. Leaves Lindsay Mills a note saying he is away on work; she knows nothing (B)."}
+  # ---------- Chapter 2: Room 1014 ----------
+  - {id: TL015b, date: 2013-05-21, tz: HKT, place: "Arrives Hong Kong; checks in at The Mira", grade: B, chapter: C2,
+     event: "CANON CHECK-IN DATE = 2013-05-21 HKT. Derivation: departure is 2013-05-20 HST (A); Hawaii->HK always crosses the date line (HST 00:00 = HKT 18:00 same day) plus 9+ h flying, so landing is 05-21 HKT at the earliest. Sources that say 'arrived 20 May' use the departure date. Exact flight unknown."}
+  - {id: TL015c, date: 2013-05-21, tz: HKT, place: "The Mira", grade: B, chapter: C2,
+     event: "Checks in under his own name (reported; he later said hiding would have been pointless once he went public)."}
+  - {id: TL016, date: 2013-05-21..06-10, tz: HKT, place: "The Mira Hotel, Tsim Sha Tsui", grade: A, chapter: C2,
+     event: "Stays in his room (1014 per Greenwald, B), room service only, pillows against the door, a red hood over his head and laptop when typing passwords."}
+  - {id: TL017, date: 2013-06-01, tz: EDT, place: "New York -> Hong Kong", grade: A, chapter: C2,
+     event: "Greenwald and Poitras fly to Hong Kong (with Ewen MacAskill of the Guardian); read documents on the plane."}
+  - {id: TL018, date: 2013-06-03, time: "10:00 (fallback 10:20)", tz: HKT, jst: "11:00 / 11:20", utc: "02:00Z / 02:20Z", place: "Mira Hotel, sofa by a giant green plastic alligator near a restaurant (3rd floor per Guardian 6/13)", grade: A, chapter: C2,
+     event: "Recognition protocol: if no one by 10:00, leave and return at 10:20. Man holds an unsolved Rubik's Cube. Q 'What time does the restaurant open?' A 'At noon. But don't go there, the food is bad.' Wording and which hand vary by source (B). Restaurant name unknown: use a fictional or generic name."}
+  - {id: TL019, date: 2013-06-03..09, tz: HKT, place: "Room 1014", grade: A, chapter: C2,
+     event: "Poitras films; Greenwald interviews; MacAskill joins 06-04 and verifies identity. Pillows along the door, room-phone cord unplugged, red hood ('Magic Mantle of Power') when typing passwords (A). Phones in the Mira minibar with journalists: grade C (D-006r). Phones in the fridge at the later lawyers' meeting: grade B (D-006r, NYT via SCMP)."}
+  - {id: TL019b, date: 2013-06 (during interviews), tz: HKT, place: "Room 1014", grade: A, chapter: C2,
+     event: "Hotel fire alarm test interrupts filming; Snowden is visibly tense, calls the front desk (seen in Citizenfour)."}
+  - {id: TL020, date: 2013-06-05, tz: BST, place: "The Guardian online", grade: A, chapter: C2,
+     event: "Story 1: FISA court order forcing Verizon to hand over all call records."}
+  - {id: TL021, date: 2013-06-06, tz: EDT, place: "Guardian + Washington Post", grade: A, chapter: C2,
+     event: "Story 2: PRISM."}
+  - {id: TL022, date: 2013-06-07, tz: BST, place: "The Guardian", grade: A, chapter: C2,
+     event: "Story 3: Presidential Policy Directive 20 (offensive cyber target list)."}
+  - {id: TL023, date: 2013-06-08, tz: BST, place: "The Guardian", grade: A, chapter: C2,
+     event: "Story 4: BOUNDLESSINFORMANT."}
+  - {id: TL024, date: 2013-06-06 (approx), tz: HST, place: "Waipahu home", grade: C, chapter: C2,
+     event: "Officials (agency unnamed, per Director D-010) visit the home. News reaches him in Room 1014."}
+  - {id: TL024b, date: 2013-06-07.., tz: HST, place: "Oahu", grade: B, chapter: C2,
+     event: "FBI questions Lindsay and tails her round the clock (her diary, in Permanent Record)."}
+  - {id: TL025, date: 2013-06-10, time: "~03:00", tz: HKT, jst: "~04:00", utc: "~19:00Z (06-09)", place: "Guardian video (06-09 in London)", grade: A, chapter: C2,
+     event: "Identity revealed at his own request: 'My name is Ed Snowden.' Filmed in Room 1014."}
+  - {id: TL025b, date: 2013-06-10, time: "03:00..12:00", tz: HKT, place: "Internet / Mira lobby", grade: A, chapter: C2,
+     event: "Online crowd identifies the Mira from the lamp and furniture in the video; reporters gather in the lobby. Greenwald alerts him; he leaves the room 15-20 minutes ahead of them (Greenwald, B)."}
+  # ---------- Chapter 3: The Ones Who Had Nothing ----------
+  - {id: TL026, date: 2013-06-10, time: "~12:00", tz: HKT, jst: "~13:00", place: "Mira -> safe flats", grade: A, chapter: C3,
+     event: "Checks out of the Mira around noon. Lawyer Robert Tibbo hides him with asylum-seeker families; moves only at night."}
+  - {id: TL026b, date: 2013-06-10..21, tz: HKT, place: "Safe flats (hosts pseudonymised per D-004)", grade: C, chapter: C3,
+     event: "CANON ORDER = version A (Tibbo / National Post / HKFP 2016): HOST_1 family of three, Lai Chi Kok/Tai Kok Tsui, ~1 week -> HOST_2 mother and baby, Sham Shui Po, 4 days -> HOST_3 single man, Kennedy Town, 1 night (06-21). Version B (AP/Toronto Star) differs. Durations grade C. A host sees his face on the SCMP front page (B)."}
+  - {id: TL027, date: 2013-06-10, tz: EDT, place: "Booz Allen", grade: A, chapter: C3,
+     event: "Booz Allen fires him."}
+  - {id: TL028, date: 2013-06-12, tz: HKT, place: "South China Morning Post", grade: A, chapter: C3,
+     event: "SCMP interview: he says he will stay and fight extradition; reveals NSA hacking of HK/China targets."}
+  - {id: TL029, date: 2013-06-14, tz: EDT, place: "E.D. Virginia", grade: A, chapter: C3,
+     event: "Sealed criminal complaint: 18 USC 641, 793(d), 798(a)(3). UK warns airlines not to fly him to Britain."}
+  - {id: TL030, date: 2013-06-15, tz: HKT, place: "Hong Kong DoJ", grade: A, chapter: C3,
+     event: "US asks Hong Kong for provisional arrest. HK asks for clarification; papers give middle name 'James' (it is Joseph) and no passport number; 'do not fully comply with HK law' (A)."}
+  - {id: TL031, date: 2013-06-19, tz: HKT, place: "Phone", grade: A, chapter: C3,
+     event: "AG Holder calls HK Secretary for Justice Rimsky Yuen. Same day WikiLeaks sounds out Iceland about asylum."}
+  - {id: TL032, date: 2013-06-20, tz: HKT, place: "Kowloon", grade: B, chapter: C3,
+     event: "Asks lawyer Albert Ho to find out if HK will stop him leaving; no answer. An intermediary claims the government says he is free to go (reliability unknown)."}
+  - {id: TL033, date: 2013-06-21, tz: HKT, place: "A lawyer's home (Tibbo / National Post, B); he sleeps at HOST_3 in Kennedy Town that night", grade: A, chapter: C3,
+     event: "30th birthday. Pizza (and chicken wings) with his lawyers at one lawyer's home; decides to leave. Charges unsealed in US the same day (EDT). Venue grade B."}
+  - {id: TL034, date: 2013-06-22, tz: EDT, place: "State Dept", grade: B, chapter: C3,
+     event: "US says passport revoked 06-22 (Saturday, US time), before he left HK. HK says no revocation notice had reached it. Kerry: 'within two hours' of charges. Exact timing disputed (C). Game shows it only as conflicting statements."}
+  - {id: TL035, date: 2013-06-22, tz: BST, place: "London", grade: A, chapter: C3,
+     event: "Ecuadorian safe-conduct dated 06-22 for Moscow->Quito, signed by consul Fidel Narváez at Assange's request; Ecuador later calls it unauthorised."}
+  - {id: TL036, date: 2013-06-23, time: "10:55 scheduled", tz: HKT, jst: "11:55", utc: "02:55Z", place: "Hong Kong International Airport", grade: A, chapter: C3,
+     event: "Checks in at Aeroflot with his US passport; boards SU213 with WikiLeaks' Sarah Harrison. Cloudy with showers. HK government statement 16:05 HKT: he left 'through a lawful and normal channel'; US papers incomplete."}
+  - {id: TL037, date: 2013-06-23, time: "17:05-17:15", tz: MSK, jst: "22:05-22:15", utc: "13:05Z-13:15Z", place: "Sheremetyevo Terminal F", grade: A, chapter: C4,
+     event: "Lands in Moscow. Ecuadorian diplomatic car waits. Passport invalid for onward travel."}
+  - {id: TL037b, date: 2013-06-23, tz: MSK, place: "Sheremetyevo, lounge-like room", grade: B, chapter: C4,
+     event: "Stopped at passport control; men in suits offer 'cooperation'; he refuses (Snowden / Harrison claim only)."}
+  # ---------- Chapter 4: Seat 17A ----------
+  - {id: TL038, date: 2013-06-24, time: "14:05 scheduled", tz: MSK, jst: "19:05", place: "Sheremetyevo Terminal D", grade: A, chapter: C4,
+     event: "Seat 17A (window) on Aeroflot SU150 (A330) to Havana; dozens of reporters on board; he is not. 'He ain't here.'"}
+  - {id: TL039, date: 2013-06-25, tz: EEST, place: "Naantali, Finland (press conference with Niinistö)", grade: A, chapter: C4,
+     event: "Putin: he is in the transit zone, a 'free person', will not be extradited; 'The sooner he chooses his final destination, the better.' (LA-011)"}
+  - {id: TL039b, date: 2013-06-28..30, tz: various, place: "Washington / Quito", grade: A, chapter: C4,
+     event: "06-28 Biden phones Correa (~30 min). 06-30 Ecuador declares the safe-conduct invalid."}
+  - {id: TL040, date: 2013-07-01, tz: MSK, place: "Moscow", grade: A, chapter: C4,
+     event: "Putin's condition: stop harming 'our American partners'. Asylum applications to ~21 countries (WikiLeaks count)."}
+  - {id: TL040b, date: 2013-07-02, tz: MSK, place: "Kremlin (Peskov)", grade: A, chapter: C4,
+     event: "Peskov: Snowden has withdrawn his request for Russian asylum after hearing the condition. (LA-016)"}
+  - {id: TL041, date: 2013-07-02, tz: CEST, place: "Vienna", grade: A, chapter: C4,
+     event: "Bolivian President Morales's plane denied airspace by France, Spain, Italy (also Portugal reported); forced to land in Vienna; searched-request over suspicion Snowden is aboard."}
+  - {id: TL042, date: 2013-07-05..06, tz: various, place: "Latin America", grade: A, chapter: C4,
+     event: "Venezuela, Nicaragua and Bolivia say they would grant asylum. (Ecuador never granted asylum; its safe-conduct was voided 06-30, see TL039b. LA-012)"}
+  - {id: TL043, date: 2013-07-12, tz: MSK, place: "Sheremetyevo", grade: A, chapter: C4,
+     event: "Meeting with human-rights groups and lawyers; accepts all asylum offers; will request asylum in Russia until travel is solved."}
+  - {id: TL043b, date: 2013-07-15, tz: MSK, place: "Gogland island, Gulf of Finland (Putin with students)", grade: A, chapter: C4,
+     event: "Putin likens Snowden's arrival to an unwanted Christmas present. (moved from TL039, LA-011)"}
+  - {id: TL044, date: 2013-07-16, tz: MSK, place: "Sheremetyevo", grade: A, chapter: C4,
+     event: "Formal application for temporary asylum via lawyer Anatoly Kucherena."}
+  - {id: TL045, date: 2013-07-23, tz: EDT, place: "US DoJ", grade: A, chapter: C4,
+     event: "Holder letter: no death penalty, no torture, limited passport valid only for direct return to the US."}
+  - {id: TL046, date: 2013-08-01, tz: MSK, time: "14:00-15:30", jst: "19:00-20:30", place: "Sheremetyevo exit", grade: A, chapter: C4,
+     event: "Granted one year temporary asylum; leaves the airport with Sarah Harrison by taxi after 39 days in transit. TRUE ENDING."}
+
+chapters:   # aligned with 03 Scenario Writer outline NAR-OUTLINE-001 v0.1
+  FB: {ja: "回想", en: "Flashbacks", use: "Geneva 2007 / Yokota 2009 clue scenes only"}
+  P:  {ja: "序章 故意にではなく", en: "Prologue: Not Wittingly", span: "2012-11-26 (operations floor) .. 2013-03-12 (Clapper hearing)", place: "Kunia"}
+  C1: {ja: "第1章 キンキナトゥス", en: "Ch.1 Cincinnatus", span: "2013-03-15 .. 05-20 (+ playable flashback of 2012-12 .. 2013-01 contacts)", place: "Oahu"}
+  C2: {ja: "第2章 1014号室", en: "Ch.2 Room 1014", span: "2013-05-20 .. 06-10", place: "Mira Hotel, HK"}
+  C3: {ja: "第3章 何も持たない人々", en: "Ch.3 The Ones Who Had Nothing", span: "2013-06-10 .. 06-23 (ends on SU213)", place: "Kowloon -> HKIA"}
+  C4: {ja: "第4章 17A席", en: "Ch.4 Seat 17A", span: "2013-06-23 .. 08-01", place: "Sheremetyevo"}

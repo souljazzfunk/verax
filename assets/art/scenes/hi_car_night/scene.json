@@ -1,0 +1,43 @@
+{
+  "id": "hi_car_night",
+  "title": {
+    "ja": "車の中・夜",
+    "en": "In the car, night"
+  },
+  "stamp": "OAHU 2013",
+  "tzLabel": "HST",
+  "focus": [
+    0.6,
+    0.6
+  ],
+  "fx": {
+    "motes": 0
+  },
+  "grade": "radial-gradient(ellipse at 62% 75%,rgba(63,200,214,.12),rgba(0,0,10,.5))",
+  "gradeBlend": "soft-light",
+  "states": [
+    "hotel",
+    "hotel library",
+    "library",
+    "shade"
+  ],
+  "layers": [
+    {
+      "file": "back.svg",
+      "depth": 0.12
+    },
+    {
+      "file": "mid.svg",
+      "depth": 0.5
+    },
+    {
+      "file": "front.svg",
+      "depth": 1.05
+    }
+  ],
+  "version": "0.3.0",
+  "viewBox": [
+    1600,
+    900
+  ]
+}

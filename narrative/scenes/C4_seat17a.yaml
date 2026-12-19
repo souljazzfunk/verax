@@ -1,0 +1,183 @@
+id: NAR-SCENE-C4
+version: 0.1
+status: draft — against canon v0.2.x (TL037..TL046, gates G11b, G12), CD-STYLE-001
+chapter: {ja: "第4章 17A席", en: "Chapter 4: Seat 17A"}
+span: "2013-06-23 17:05 MSK .. 2013-08-01 ~15:00 MSK"
+pursuers: [DOJ, ALLIES, RUSSIA]
+design_note: >
+  Twist chapter: the safe move is to NOT move (I_TRANSIT_TRAP). Time passes in WAIT jumps keyed to
+  real dates. Heat decay 0. Every exit the player tries is a canon-listed trap with a fail epilogue.
+  Contested items (Cuba refusal, passport timing) appear only as conflicting TV statements.
+
+title_card:
+  - {id: C4-000, tag: D, speaker: narr_newsreel, ja: "第4章　17A席", en: "Chapter 4 — Seat 17A"}
+
+scenes:
+# ─────────────────────────────────────────────
+- id: C4-01
+  title: {ja: "乗り継ぎカウンター", en: "The Transfer Desk"}
+  clock: {ja: "2013年6月23日（日）17:10ごろ　モスクワ　シェレメチェボ空港　ターミナルF", en: "Sun, June 23, 2013, around 17:10 — Sheremetyevo Airport, Terminal F, Moscow"}
+  location: svo_terminal_f
+  source: [TL037]
+  on_enter:
+    - {id: C4-01-001, tag: F, source: TL037, speaker: narr, ja: "着陸。窓の外に、エクアドル大使館の車が待っているという。", en: "Touchdown. Word is an Ecuadorian embassy car is waiting outside."}
+    - {id: C4-01-002, tag: D, speaker: CH-14, ja: "乗り継ぎは明日の午後。それまで、ここから出ない。", en: "The connection's tomorrow afternoon. Until then, we don't leave this area."}
+  interactions:
+    - trigger: USE passport ON transfer_desk
+      grants_evidence: EV_PASSPORT_REVOKED
+      lines:
+        - {id: C4-01-010, tag: F, source: TL037, speaker: narr, ja: "係員が画面を見て、首を横に振る。", en: "The agent looks at her screen and shakes her head."}
+        - {id: C4-01-011, tag: D, speaker: ed, ja: "（香港では、生きていた。空の上で、消えた。……あるいは、もっと前に。誰に聞いても、答えが違う）", en: "(It worked in Hong Kong. It died somewhere in the air. …Or earlier. Everyone tells it differently.)"}
+        - note: "TL034 C: never settle when the passport was revoked."
+    - trigger: USE laissez_passer ON transfer_desk
+      lines:
+        - {id: C4-01-020, tag: D, speaker: narr, ja: "係員は書類を裏返し、また表に戻し、上司を呼んだ。上司は首を横に振った。この紙では、次の便には乗せられない。", en: "The agent turns the paper over, turns it back, and calls a supervisor. The supervisor shakes his head: this paper won't get me onto the next flight."}
+        - {id: C4-01-021, tag: D, speaker: ed, ja: "（二枚目の紙は、ここでは通らなかった。旅券の代わりにはならない。……少なくとも、ここでは）", en: "(The second document didn't work here. It can't stand in for a passport. …Not here, anyway.)"}
+  goto: C4-02
+
+# ─────────────────────────────────────────────
+- id: C4-02
+  title: {ja: "スーツの男たち", en: "Men in Suits"}
+  clock: {ja: "同日 夜　旅券審査の奥の部屋", en: "That night — a room behind passport control"}
+  location: svo_side_room
+  gate: G11b_LOUNGE
+  source: [TL037b]
+  grade_note: "TL037b is B (Snowden/Harrison account only). Mark the whole scene as their account in the notebook."
+  on_enter:
+    - {id: C4-02-001, tag: F, grade: B, source: TL037b, speaker: narr, ja: "ラウンジのような部屋に通される。スーツの男たちが、丁寧に椅子をすすめた。", en: "Shown into a lounge-like room. Men in suits politely offer a chair."}
+    - {id: C4-02-002, tag: D, source: TL037b, grade: B, note: "as Snowden recalls (LA-031)", speaker: FX-04, ja: "（あなたのような立場の人にとって、助けてくれる友人がいなければ、生活はとても難しいものになりかねません。", en: "Life for a person in your situation can be very difficult without friends who can help."}
+    - grants_evidence: EV_LOUNGE_OFFER
+  choices:
+    - {id: H11b_ACCEPT, ja: "申し出を受ける", en: "Accept the offer", ending: LOSS_COMPROMISED}
+    - {id: H11b_BLUFF, ja: "資料を持っているふりをして交渉する", en: "Bluff that you still hold the files", ending: LOSS_COMPROMISED}
+    - id: H11b_REFUSE
+      ja: "何も持っていない、と告げて断る"
+      en: "Refuse: you carry nothing to give"
+      requires_flag: handover_all
+      lines:
+        - {id: C4-02-010, tag: D, grade: B, source: TL037b, speaker: CH-01, ja: "申し訳ないけど、僕は何も持っていません。渡せるものは、何もない。", en: "I'm sorry. I'm not carrying anything. There's nothing to give."}
+        - {id: C4-02-011, tag: D, source: TL037b, grade: B, note: "as Snowden recalls (LA-031)", speaker: FX-04, ja: "（その決断を、後悔なさらないといいのですが。", en: "I hope you won't regret your decision."}
+        - {id: C4-02-012, tag: D, speaker: ed, ja: "（香港で手を空にしておいて、よかった）", en: "(Glad to have emptied my hands in Hong Kong.)"}
+  fail_if: {flag: carrying_documents, ending: LOSS_COMPROMISED, line: {id: C4-02-020, tag: B, speaker: ed, ja: "（鞄の底の、あれ。今、それを持っていることが、すべてを変えてしまう）", en: "(That thing at the bottom of my bag. Just carrying it changes everything now.)"}}
+  goto: C4-03
+
+# ─────────────────────────────────────────────
+- id: C4-03
+  title: {ja: "17A席", en: "Seat 17A"}
+  clock: {ja: "6月24日（月）14:05　ターミナルD　ハバナ行きSU150便", en: "Mon, June 24, 14:05 — Terminal D, SU150 to Havana"}
+  location: svo_transit_lounge
+  gate: G12a_HAVANA
+  source: [TL038]
+  on_enter:
+    - {id: C4-03-001, tag: F, source: TL038, speaker: narr, ja: "ハバナ行きの便に、記者たちが列を作って乗り込んでいく。何十人も。", en: "Reporters file onto the Havana flight. Dozens of them."}
+  interactions:
+    - trigger: LOOK tv
+      grants_evidence: EV_HAVANA_SEAT
+      lines:
+        - {id: C4-03-010, tag: F, source: TL038, speaker: narr, ja: "テレビに、機内の映像。窓側の17A席。誰も座っていない。カメラが、空席を撮り続けている。", en: "On TV, footage from the cabin: window seat 17A. Empty. Cameras keep filming the empty seat."}
+        - {id: C4-03-011, tag: D, speaker: ed, ja: "（世界でいちばん写真を撮られた、空っぽの椅子）", en: "(The most photographed empty seat in the world.)"}
+        - {id: C4-03-012, tag: D, speaker: tv_news, ja: "キューバ側が着陸を拒んだという報道もありますが、キューバ政府はこれを否定しています。", en: "Some reports say Cuba refused to let him land. Havana denies it."}
+        - note: "Cuba refusal = C. Present only as conflicting statements."
+    - trigger: MOVE gate_SU150
+      option_id: H12a_FORCE
+      ending: LOSS_ARRESTED
+      lines:
+        - {id: C4-03-020, tag: B, speaker: narr, ja: "搭乗口の係員が、書類を見て、無線機に手を伸ばした。", en: "The gate agent looks at my papers and reaches for her radio."}
+  goto: C4-04
+
+# ─────────────────────────────────────────────
+- id: C4-04
+  title: {ja: "どこでもない場所", en: "Nowhere"}
+  clock: {ja: "6月25日〜7月11日　乗り継ぎエリア", en: "June 25 – July 11 — the transit zone"}
+  location: svo_transit_zone
+  wait_mode: {step: "event date", heat_decay: 0}
+  interactions:
+    - trigger: LOOK around
+      grants_evidence: EV_TRANSIT_ZONE
+      lines:
+        - {id: C4-04-001, tag: D, speaker: narr, ja: "免税店。カフェ。案内放送。ロシアには、まだ入国していない。空港からは、出られない。どの便にも、乗れない。", en: "Duty-free. A café. Announcements. Russia not entered yet. Can't leave the airport. Can't board anything."}
+        - {id: C4-04-002, tag: D, speaker: ed, ja: "（法律の上では、どこにもいない）", en: "(Legally, nowhere at all.)"}
+    - trigger: LOOK tv (06-25)
+      lines:
+        - {id: C4-04-010, tag: Q, source: TL039, speaker: tv_putin, ja: "（字幕・拙訳）彼が最終目的地を早く決めるほど、彼にとってもロシアにとっても良い。", en: "The sooner he chooses his final destination, the better it is for him and Russia."}
+        - {id: C4-04-011, tag: Q, source: "SRC-016", speaker: tv_obama, ja: "（字幕・拙訳）二十九歳のハッカー一人のために、戦闘機を緊急発進させるつもりはない。", en: "I'm not going to be scrambling jets to get a 29-year-old hacker.", date: "2013-06-27"}
+        - note: "Quotes per research/03_moscow.md quotes section."
+    - trigger: LOOK tv (06-30)
+      grants_evidence: EV_SAFE_CONDUCT_VOID
+      lines:
+        - {id: C4-04-020, tag: F, source: TL039b, speaker: tv_news, ja: "エクアドル政府は、スノーデン氏の渡航証は無許可で発行されたもので、無効だと発表しました。", en: "Ecuador says Mr. Snowden's travel document was issued without authorisation and is invalid."}
+        - {id: C4-04-021, tag: D, speaker: ed, ja: "（二枚目の紙も、消えた）", en: "(The second paper is gone too.)"}
+    - trigger: LOOK tv (07-01)
+      grants_evidence: EV_PUTIN_CONDITION
+      lines:
+        - {id: C4-04-030, tag: Q, source: TL040, speaker: tv_putin, ja: "（字幕・拙訳）我々のアメリカのパートナーに損害を与えることを目的とした活動を、やめなければならない。", en: "He must stop his work aimed at inflicting damage on our American partners.", translation: "English rendering as quoted in research/03_moscow.md"}
+        - {id: C4-04-031, tag: D, speaker: ed, ja: "（条件付きの扉なら、入らない）", en: "(Not walking through a door with conditions.)"}
+    - trigger: TALK harrison ABOUT asylum
+      grants_evidence: EV_ASYLUM_REPLIES
+      lines:
+        - {id: C4-04-040, tag: F, source: TL040, speaker: CH-14, ja: "申請は二十一か国。ほとんどの答えは同じ。『自国の領土にいなければ、申請できない』。", en: "Twenty-one applications. Most answers are the same: 'You must be on our territory to apply.'"}
+        - {id: C4-04-041, tag: F, speaker: CH-14, ja: "ドイツとインドは却下。ブラジルは返事なし。", en: "Germany and India said no. Brazil didn't answer."}
+        - {id: C4-04-042, tag: D, speaker: ed, ja: "（来れば受け入れる、と言う。でも、行く方法がない）", en: "('Come and we'll consider it.' There's no way to come.)"}
+  goto: C4-05
+
+# ─────────────────────────────────────────────
+- id: C4-05
+  title: {ja: "大統領機", en: "The President's Plane"}
+  clock: {ja: "7月2日〜3日", en: "July 2–3"}
+  location: svo_transit_zone
+  source: [TL041, TL042]
+  interactions:
+    - trigger: LOOK tv
+      grants_evidence: [EV_MORALES_NEWS, EV_ROUTE_MAP]
+      lines:
+        - {id: C4-05-010, tag: F, source: TL041, speaker: tv_news, ja: "モスクワから帰国途中のボリビアのモラレス大統領の専用機が、フランス、スペイン、イタリアに領空通過を拒否され、ウィーンに着陸しました。", en: "Bolivian President Morales's plane, flying home from Moscow, was refused airspace by France, Spain and Italy and has landed in Vienna."}
+        - {id: C4-05-011, tag: F, source: TL041, speaker: tv_news, ja: "機内にスノーデン氏が乗っているとの疑いがあったとされます。", en: "There were reportedly suspicions that Mr. Snowden was aboard."}
+        - {id: C4-05-012, tag: D, speaker: ed, ja: "（乗っていなかった。それでも、一国の大統領が空から降ろされた）", en: "(Wasn't on it. They forced down a head of state anyway.)"}
+        - {id: C4-05-013, tag: D, speaker: narr, ja: "機内誌の路線図。モスクワから中南米へ向かう線は、どれも、どこかの同盟国の空を横切っている。", en: "The in-flight magazine map: every line from Moscow to Latin America crosses some ally's sky."}
+    - trigger: THINK [EV_TRANSIT_ZONE + EV_ASYLUM_REPLIES + (EV_MORALES_NEWS | EV_HAVANA_SEAT | EV_SAFE_CONDUCT_VOID)]
+      produces_inference: I_TRANSIT_TRAP
+      lines:
+        - {id: C4-05-020, tag: D, speaker: ed, ja: "（出口は、全部ふさがれている。いちばん安全な一手は、動かないことだ）", en: "(Every exit is sealed. The safest move is not to move.)"}
+        - {id: C4-05-021, tag: D, speaker: ed, ja: "（香港からずっと、逃げることばかり考えてきた。逃げないことが答えだなんて）", en: "(Since Hong Kong, nothing but thoughts of running. And the answer is to stay.)"}
+
+# ─────────────────────────────────────────────
+- id: C4-06
+  title: {ja: "空港の会見", en: "The Meeting in the Airport"}
+  clock: {ja: "7月12日　シェレメチェボ空港内", en: "July 12 — inside Sheremetyevo"}
+  location: svo_meeting_room
+  gate: G12b_ASYLUM
+  source: [TL042, TL043, TL044, TL045]
+  on_enter:
+    - {id: C4-06-001, tag: F, source: TL043, speaker: narr, ja: "空港の一室に、人権団体の代表や弁護士たちが集められた。", en: "Human-rights groups and lawyers have been gathered in a room in the airport."}
+  choices:
+    - {id: H12b_PRES_PLANE, ja: "友好国の大統領機に乗せてもらう", en: "Ride a friendly president's jet", ending: LOSS_INTERCEPTED, alt_ending: END-LATAM}
+    - {id: H12c_ACCEPT, gate: G12c_HOLDER, date: "2013-07-26", ja: "米国の片道旅券を受け入れる", en: "Accept the one-way US passport", available_from: "2013-07-23", ending: LOSS_ARRESTED, grants_evidence: EV_HOLDER_LETTER}
+    - {id: H12b_RUSSIA_TRADE, ja: "情報と引き換えにロシアの保護を求める", en: "Trade information for Russian protection", ending: LOSS_COMPROMISED}
+    - id: H12b_TEMP_ASYLUM
+      ja: "すべての申し出を受け入れる。移動できるようになるまで、ロシアに一時庇護を申請する"
+      en: "Accept every offer. Apply for temporary asylum in Russia until travel is possible"
+      requires_inference: [I_AIRSPACE, I_NO_LEVERAGE, I_TRANSIT_TRAP]
+      lines:
+        - {id: C4-06-009, tag: Q, source: TL043, speaker: CH-01, ja: "（拙訳）ひと月と少し前、僕には家族がいて、楽園のような家があって、とても快適に暮らしていた。", en: "A little over one month ago, I had family, a home in paradise, and I lived in great comfort."}
+        - {id: C4-06-010, tag: D, speaker: CH-01, ja: "受け取ったすべての庇護の申し出を、受け入れます。", en: "I accept every offer of asylum I've received."}
+        - {id: C4-06-010b, tag: Q, source: TL043, speaker: CH-01, ja: "（拙訳）この不法な脅威のために、僕は中南米へ渡ることができない。", en: "This unlawful threat makes it impossible for me to travel to Latin America."}
+        - {id: C4-06-011, tag: F, source: TL044, speaker: narr, ja: "7月16日、弁護士アナトーリー・クチェレナを通じて、一時庇護を正式に申請した。", en: "On July 16, a formal application for temporary asylum, through lawyer Anatoly Kucherena."}
+        - {id: C4-06-012, tag: F, speaker: narr, ja: "7月24日、クチェレナが本を差し入れた。『罪と罰』と、チェーホフの短編集。", en: "On July 24, Kucherena brings books: Crime and Punishment, and a volume of Chekhov."}
+        - {id: C4-06-013, tag: D, speaker: CH-17, ja: "ロシアを知りたければ、まずはこれを。待つ時間なら、たっぷりありますから。", en: "If you want to understand Russia, start here. You have plenty of time to wait."}
+      goto: C4-07
+
+# ─────────────────────────────────────────────
+- id: C4-07
+  title: {ja: "空港の外", en: "Outside"}
+  clock: {ja: "2013年8月1日（木）午後　シェレメチェボ空港", en: "Thu, August 1, 2013, afternoon — Sheremetyevo"}
+  location: svo_exit
+  source: [TL046]
+  ending_gate: WIN_TRUE
+  win_requires: [PUBLISHED, SOURCE_ON_RECORD, NO_COPIES, OUT_OF_REACH]
+  lines:
+    - {id: C4-07-001, tag: F, source: TL046, speaker: narr, ja: "一年間の一時庇護。書類が、手の中にある。", en: "One year of temporary asylum. The paper is in hand."}
+    - {id: C4-07-002, tag: F, source: TL046, speaker: narr, ja: "三十九日ぶりに、自動ドアが開く。サラ・ハリソンと、タクシーに乗る。", en: "For the first time in thirty-nine days, the automatic doors open. Into a taxi with Sarah Harrison."}
+    - {id: C4-07-003, tag: D, speaker: narr, ja: "外は、夏だった。", en: "Outside, it's summer."}
+    - {id: C4-07-003b, tag: Q, source: "Permanent Record (2019)", speaker: ed, ja: "（拙訳）亡命とは、終わりのない乗り継ぎだ。", en: "Exile is an endless layover."}
+    - {id: C4-07-004, tag: D, speaker: ed, ja: "（行きたかった場所じゃない。でも、記録は残った）", en: "(Not where I meant to go. But the record stands.)"}
+  goto: E-01

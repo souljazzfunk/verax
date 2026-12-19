@@ -1,0 +1,10 @@
+id: FX-03
+slug: the_watchers
+version: 0.1.0
+status: draft
+fiction: true
+name: {ja: 「監視者」（架空）, en: "The Watchers (fictional)"}
+role_in_game: 追手の抽象表現。特定の実在機関の具体的作戦を示さない
+basis: >
+  米司法省の暫定逮捕要請、香港警察の動向、米情報機関の関心という「圧力」を一つの影として表現。
+  実在機関の非公開作戦を事実として描かないため、名前も所属も与えない。UI では「?」アイコン。

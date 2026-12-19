@@ -1,0 +1,40 @@
+{
+  "id": "fa_door",
+  "title": {
+    "ja": "扉の向こう",
+    "en": "Behind the door"
+  },
+  "stamp": "",
+  "tzLabel": "",
+  "focus": [
+    0.5,
+    0.5
+  ],
+  "fx": {
+    "motes": 20,
+    "moteColor": "rgba(255,220,170,",
+    "moteAlpha": 0.3
+  },
+  "grade": "linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.55))",
+  "gradeBlend": "multiply",
+  "states": [],
+  "layers": [
+    {
+      "file": "back.svg",
+      "depth": 0.12
+    },
+    {
+      "file": "mid.svg",
+      "depth": 0.5
+    },
+    {
+      "file": "front.svg",
+      "depth": 1.05
+    }
+  ],
+  "version": "0.6.0",
+  "viewBox": [
+    1600,
+    900
+  ]
+}

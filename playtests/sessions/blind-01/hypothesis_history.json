@@ -1,0 +1,12 @@
+{
+  "session_id": "blind-01",
+  "entries": [
+    {"game_time": "2013-03-12 07:45", "facts": ["Ed works at an NSA site in Kunia, Hawaii", "DNI Clapper told Congress 'No, sir'"], "hypothesis": "Ed will leak proof that Clapper lied", "confidence": 0.7, "suspects_or_threats": ["coworkers", "security office"], "next": "Look at Ed's own screens", "why": "TV contradiction is the hook"},
+    {"game_time": "2013-03-12 21:00", "facts": ["Ed built an aggregation system that logs every read", "He contacts journalists from home"], "hypothesis": "Every computer choice is scored; mistakes add hidden trace", "confidence": 0.6, "next": "Pick the most anonymous option each step", "why": "Ed's lines hint each choice is permanent"},
+    {"game_time": "2013-03-15", "facts": ["Greenwald won't set up encryption", "Poitras has been stopped at airports many times"], "hypothesis": "Switch to Poitras; she already uses crypto", "confidence": 0.8, "next": "Think/deduce", "why": "Article + notebook fact"},
+    {"game_time": "2013-03-22", "facts": ["Week passed, Think gone"], "hypothesis": "I broke the game or missed a window forever", "confidence": 0.9, "next": "Force game over to reload", "why": "No other verb reaches Poitras"},
+    {"game_time": "2013-04-17", "facts": ["Verified Poitras key by fingerprint via a third party", "She replied 'I'm listening'"], "hypothesis": "Next: arrange meeting; must vary locations to avoid pattern", "confidence": 0.7, "next": "Move around Oahu", "why": "Ed says 'never reuse a place'"},
+    {"game_time": "2013-07-01", "facts": ["Still in Hawaii in July", "Neighbour noticed the car at the mall"], "hypothesis": "Either the dates are wrong or I am failing a hidden timer", "confidence": 0.5, "next": "Go to work and build evidence for the internal route first", "why": "Option 'enough, go to work' appeared"},
+    {"game_time": "2013-07-01", "facts": ["Internal channel = Drake/Binney got raided", "Collection start dates per company on slides"], "hypothesis": "Correct play is NOT to complain internally, but Use only offers that", "confidence": 0.6, "next": "Stopped", "why": "Use led straight to a fail ending"}
+  ]
+}

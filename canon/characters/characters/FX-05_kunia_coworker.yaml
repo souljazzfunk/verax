@@ -1,0 +1,23 @@
+id: FX-05
+slug: kunia_coworker
+version: 0.1.0
+status: draft
+fiction: true
+name: {ja: ケイ・ナカムラ（架空の同僚）, en: Kay Nakamura (fictional coworker)}
+role_in_game: プロローグ NPC（ハワイ・クニアの同僚、複合キャラクター）
+basis: >
+  クニアの施設で働く若い分析官・管理者たちの複合。スノーデンが語った「18〜22 歳の分析官が私的な写真を回し見する」
+  職場文化（本人談）と、彼が同僚・上司に懸念を伝えたと主張する件（NSA は記録なしと反論）を、プレイヤーが体験する窓口。
+basic: {age: 26, occupation: 契約企業の分析官（架空）, home: ミリラニ}
+values: [仕事の安定, 同僚との仲, 「上がやっていることは合法のはず」という信頼]
+desires: [昇進, 週末のサーフィン]
+fears: [クリアランスを失うこと]
+misbeliefs: [監視はすべて裁判所の監督下で適法に行われていると信じている]
+speech: {register: 気さく、軍隊・IT 用語交じり, ja_voice: 「考えすぎだって。上が合法だって言ってるんだから」}
+behavior:
+  if_player_raises_concern: 冗談で流す → 二度目は真顔で「その話は外でするな」
+  if_player_asks_for_credentials: 断る（争点となる事実をこのキャラクターで描かない）
+constraints:
+  - NSA メモの「同僚の秘密鍵をだまし取った」主張（スノーデンは否定）は、このキャラクターで事実として描かない。描くならニュース上の「主張」として。
+  - 実在の特定職員を連想させる名前・経歴にしない。
+ordinary_day_if_no_event: トンネル施設でシフトを終え、ハレイワで夕日を見る。

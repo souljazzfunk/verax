@@ -1,0 +1,10 @@
+id: CH-19
+slug: ben_wizner
+version: 0.1.0
+status: draft
+fiction: false
+name: {ja: ベン・ウィズナー, en: Ben Wizner}
+role_in_game: エピローグ NPC（ACLU 弁護士）
+background: ACLU の弁護士で法律顧問。「香港でロシア外交官と会った」説を 2014 年に否定。
+speech: {register: 理知的、短い, ja_voice: 「その話は、どの報道機関も裏が取れていない」}
+sources: [Wikipedia project file]

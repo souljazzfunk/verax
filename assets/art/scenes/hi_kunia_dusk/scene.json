@@ -1,0 +1,35 @@
+{
+  "id": "hi_kunia_dusk",
+  "title": {
+    "ja": "クニア・夕暮れ",
+    "en": "Kunia, dusk"
+  },
+  "stamp": "HI 2013-05-17",
+  "focus": [0.52, 0.62],
+  "tzLabel": "HST",
+  "fx": {
+    "motes": 60,
+    "moteColor": "rgba(255,215,150,"
+  },
+  "grade": "linear-gradient(180deg,rgba(80,40,120,.25),rgba(255,150,80,.15))",
+  "layers": [
+    {
+      "file": "back.svg",
+      "depth": 0.15
+    },
+    {
+      "file": "mid.svg",
+      "depth": 0.45
+    },
+    {
+      "file": "front.svg",
+      "depth": 1
+    }
+  ],
+  "version": "0.2.0",
+  "viewBox": [
+    1600,
+    900
+  ],
+  "bleed": "4% each edge (layers drawn edge to edge, renderer scales 1.06+)"
+}

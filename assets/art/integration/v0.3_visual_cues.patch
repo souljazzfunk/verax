@@ -1,0 +1,267 @@
+--- a/src/js/art.js	2026-12-16 03:30:45.777764000 +0000
++++ b/src/js/art.js	2026-12-16 03:30:25.901815022 +0000
+@@ -63,8 +63,10 @@
+ }
+ 
+ /** Show a scene. `sc` is the scenario scene; `overlay` is an optional image URL. */
+-export async function showScene(sc, { overlay, label } = {}) {
++export async function showScene(sc, { overlay, label, sceneId } = {}) {
+   mountBackdrop();
++  await loadCues();
++  if (sceneId) sc = { ...sc, art: artFor(sceneId, sc) };
+   const key = sc.art || sc.image || (sc.palette || []).join() || label;
+   if (key === shownKey) return;
+   shownKey = key;
+@@ -121,3 +123,57 @@
+ 
+ /** Keep the SceneFX CCTV stamp in step with the game clock. */
+ export function setClock(ms, tz) { lastClock = [ms, tz]; try { fx?.setTime?.(new Date(ms).toISOString(), tz); } catch { /* older runtime */ } }
++
++// ---------------- v0.3 visual cues (Art Director) ----------------
++// assets/art/cues.json maps scenario scenes and commands to pictures:
++// scene art + states, close-up cut-ins while a command plays, and full scene changes.
++let cues = null;
++const cutDefs = new Map();
++const added = new Map();      // sceneId -> Set of states added during the visit
++let override = null;          // art id that replaces the scene's art until the next scene
++let curId = null;
++
++export async function loadCues() {
++  if (cues) return cues;
++  cues = window.__ART__?.cues || await fetch(ART_BASE + 'cues.json').then(r => r.json()).catch(() => ({}));
++  return cues;
++}
++/** Art id for a scenario scene: command override > cues.json > scenario `art`. */
++export function artFor(sceneId, sc) { return override || cues?.scenes?.[sceneId]?.art || sc.art; }
++export function cueFor(sceneId, verb, target) { return cues?.commands?.[`${sceneId}/${verb}:${target}`] || null; }
++export function choiceCueFor(sceneId, verb, target, i) { return cues?.choices?.[`${sceneId}/${verb}:${target}#${i}`] || null; }
++export function enterScene(sceneId) { if (curId !== sceneId) { override = null; curId = sceneId; } closeCutin(); }
++
++/** Recompute which state groups show in the current picture. `check` is the engine's condition test. */
++export function refreshStates(sceneId, state, check) {
++  if (!fx) return;
++  const c = cues?.scenes?.[sceneId];
++  const on = new Set(c?.states || []);
++  for (const w of c?.when || []) if (check(w.if, state)) w.states.forEach(s => on.add(s));
++  for (const s of added.get(sceneId) || []) s.startsWith('-') ? on.delete(s.slice(1)) : on.add(s);
++  fx.setStates([...on]);
++}
++
++async function cutDef(id) {
++  if (cutDefs.has(id)) return cutDefs.get(id);
++  const inline = window.__ART__?.cutins?.[id];
++  const svg = inline || await fetch(`${ART_BASE}cutins/${id}.svg`).then(r => r.text()).catch(() => null);
++  const def = svg ? { id, svg } : null;
++  cutDefs.set(id, def);
++  return def;
++}
++
++/** Apply a command or choice cue. Returns true when the backdrop art changed (caller re-renders the scene). */
++export async function applyCue(sceneId, cue) {
++  if (!cue) return false;
++  if (cue.add || cue.remove) {
++    const set = added.get(sceneId) || new Set();
++    (cue.add || []).forEach(s => { set.delete('-' + s); set.add(s); });
++    (cue.remove || []).forEach(s => { set.delete(s); set.add('-' + s); });
++    added.set(sceneId, set);
++  }
++  if (cue.cutin && fx) { const d = await cutDef(cue.cutin); if (d) fx.cutin(d, { states: cue.cutinStates }); }
++  if (cue.art) { override = cue.art; return true; }
++  return false;
++}
++export function closeCutin() { fx?.closeCutin?.(); }
+--- a/src/js/main.js	2026-12-16 03:30:45.797022000 +0000
++++ b/src/js/main.js	2026-12-16 03:30:25.902320295 +0000
+@@ -1,10 +1,10 @@
+ // Snow Escape UI controller. Renders engine output; never edits game state itself.
+-import { Engine, createState } from './engine.js';
++import { Engine, createState, check } from './engine.js';
+ import { LANGS, t, ui } from './i18n.js';
+ import { interpret } from './parser.js';
+ import * as save from './save.js';
+ import { Sound } from './sound.js';
+-import { mountBackdrop, unmountBackdrop, showScene, setHeat, setDimmed, setClock } from './art.js';
++import { mountBackdrop, unmountBackdrop, showScene, setHeat, setDimmed, setClock, cueFor, choiceCueFor, applyCue, enterScene, refreshStates, closeCutin } from './art.js';
+ 
+ const $ = (sel, root = document) => root.querySelector(sel);
+ const h = (tag, attrs = {}, ...kids) => {
+@@ -120,10 +120,25 @@
+ 
+ function renderScene() {
+   const sc = scene();
+-  showScene(sc, { overlay: app.sc.meta.heat?.overlay, label: L(sc.location) });
++  const id = app.engine.state.scene;
++  enterScene(id);
++  showScene(sc, { overlay: app.sc.meta.heat?.overlay, label: L(sc.location), sceneId: id })
++    .then(() => refreshStates(id, app.engine.state, check));
+   refreshHeatFx();
+ }
+ 
++// Visual cues (assets/art/cues.json): close-ups and scene changes for a command or a choice.
++function playCue(cue) {
++  if (!cue) return;
++  const id = app.engine.state.scene;
++  applyCue(id, cue).then(changed => { if (changed) renderSceneArt(); else refreshStates(id, app.engine.state, check); });
++}
++function renderSceneArt() {
++  const sc = scene(), id = app.engine.state.scene;
++  showScene(sc, { overlay: app.sc.meta.heat?.overlay, label: L(sc.location), sceneId: id })
++    .then(() => refreshStates(id, app.engine.state, check));
++}
++
+ function formatClock(ms, tz, short = false) {
+   const opts = short === 'phone'
+     ? { timeZone: tz, month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }
+@@ -173,22 +188,10 @@
+ // ---------------- message playback ----------------
+ 
+ function play(events) {
+-  if (!app.queue.length && !app.waiting) app.batch = { said: false, scene: false, time: false };
+   app.queue.push(...events);
+   pump();
+ }
+ 
+-// blind-02 N3: if a move or choice printed nothing, say where and when we are now.
+-function narrateIfSilent() {
+-  const b = app.batch;
+-  if (!b || b.said || !(b.scene || b.time) || app.engine.state.pending || app.engine.state.ending) return;
+-  const sc = scene();
+-  const where = [L(sc.location), L(sc.sublocation)].filter(Boolean).join(' — ');
+-  const when = formatClock(app.engine.state.clock, sc.tz);
+-  $('#msg')?.replaceChildren(h('div', { class: 'se-msg__text se-msg__text--narr fade' }, b.scene ? `${where}\n${when}` : `— ${when} —`));
+-  app.batch = null;
+-}
+-
+ function pump() {
+   while (app.queue.length && !app.waiting) {
+     const e = app.queue.shift();
+@@ -196,7 +199,6 @@
+       case 'scene': {
+         // A new place starts with a clean message window (blind-01 F6).
+         app.current = null;
+-        if (app.batch) app.batch.scene = true;
+         $('#msg')?.replaceChildren();
+         refreshHud();
+         renderScene();
+@@ -204,7 +206,7 @@
+         Sound.scene({ music: sc.music, ambience: sc.ambience });
+         break;
+       }
+-      case 'say': if (app.batch) app.batch.said = true; showSay(e); return;
++      case 'say': showSay(e); return;
+       case 'item': toast(`${U('got_item')}: ${L(app.sc.items[e.item].name)}`, 'ok'); Sound.sfx('item_get'); break;
+       case 'note': toast(`${U('new_note')}: ${L(e.note.text)}`); Sound.sfx('note_add'); break;
+       case 'heat':
+@@ -212,7 +214,7 @@
+         Sound.heat(app.engine.state.heat, app.sc.meta.heat?.max ?? 100);
+         if (e.delta > 0) { toast(`${U('heat')} +${e.delta}${e.reason ? ' — ' + L(e.reason) : ''}`, 'danger'); Sound.sfx('heat_up'); }
+         break;
+-      case 'time': if (app.batch) app.batch.time = true; refreshHud(); break;
++      case 'time': refreshHud(); break;
+       case 'checkpoint': autosave(); toast(U('checkpoint')); Sound.sfx('checkpoint'); break;
+       case 'sfx': Sound.sfx(e.id); break;
+       case 'sting': Sound.sting(e.id); break;
+@@ -222,7 +224,8 @@
+     }
+   }
+   if (!app.waiting && app.mode === 'play') {
+-    narrateIfSilent();
++    closeCutin();
++    refreshStates(app.engine.state.scene, app.engine.state, check);
+     refreshHud();
+     renderCommands();
+     autosave();
+@@ -349,6 +352,8 @@
+ function doAct(verb, target) {
+   Sound.sfx('ui_move');
+   app.verb = null;
++  app.lastCmd = { scene: app.engine.state.scene, verb, target };
++  playCue(cueFor(app.engine.state.scene, verb, target));
+   play(app.engine.act(verb, target));
+   if (!app.waiting) renderCommands();
+ }
+@@ -370,7 +375,9 @@
+ 
+ function renderChoice(e) {
+   const opts = app.engine.choiceOptions();
+-  const pick = (i) => { Sound.sfx('ui_select'); closeTerminal(); $('#msg')?.replaceChildren(); play(app.engine.choose(i)); };
++  const pick = (i) => { Sound.sfx('ui_select'); closeTerminal(); $('#msg')?.replaceChildren();
++    const lc = app.lastCmd; if (lc) playCue(choiceCueFor(lc.scene, lc.verb, lc.target, i));
++    play(app.engine.choose(i)); };
+   if (e.ui === 'terminal') {
+     const draw = () => {
+       closeTerminal();
+@@ -440,9 +447,7 @@
+         h('div', { class: 'se-ending__title' }, L(end.title)),
+         end.by && h('div', { class: 'se-ending__by' }, L(end.by)),
+         h('div', { class: 'se-ending__text' }, L(end.text)),
+-        lost && decidingChoice(),
+         lost && causesList(),
+-        epilogue(id, type),
+         lost && app.engine.state.checkpoint &&
+           h('button', { class: 'se-btn se-btn--primary', 'data-pick': 1, onclick: retry }, h('span', { class: 'se-key' }, '1'), U('retry')),
+         h('button', { class: 'se-btn', 'data-pick': lost ? 2 : 1, onclick: () => { $('#ending')?.remove(); openMenu('load'); } }, U('load')),
+@@ -453,40 +458,6 @@
+   draw();
+ }
+ 
+-function decidingChoice() {
+-  const by = app.engine.state.endedBy;
+-  if (!by) return null;
+-  return h('div', { class: 'se-ending__decider' }, h('span', {}, U('decided_by')), h('b', {}, L(by)));
+-}
+-
+-// Endings found on this device, for the "other endings" hint (blind-02 N17).
+-function endingsFound(add) {
+-  let set = [];
+-  try { set = JSON.parse(save.getPref('endings', '[]')); } catch { /* reset */ }
+-  if (add && !set.includes(add)) { set.push(add); save.setPref('endings', JSON.stringify(set)); }
+-  return set;
+-}
+-
+-function epilogue(id, type) {
+-  const st = app.engine.state;
+-  const found = endingsFound(id).filter(e => app.sc.endings[e]).length;
+-  const total = Object.keys(app.sc.endings).length;
+-  const startMs = Date.parse(app.sc.meta.startTime);
+-  const days = Math.max(0, Math.round((st.clock - startMs) / 86400000));
+-  const facts = st.notes.length;
+-  const lines = [
+-    h('div', { class: 'se-epi__stats' },
+-      h('span', {}, h('b', {}, days), U('epi_days')),
+-      h('span', {}, h('b', {}, facts), U('epi_facts')),
+-      h('span', {}, h('b', {}, `${found}/${total}`), U('epi_endings'))),
+-    found < total && h('div', { class: 'se-epi__hint' }, U('epi_more')),
+-  ];
+-  if (type === 'escaped' || type === 'neutral') {
+-    lines.push(h('div', { class: 'se-epi__credits' }, U('epi_credits')));
+-  }
+-  return h('div', { class: 'se-epi' }, lines);
+-}
+-
+ function causesList() {
+   const top = app.engine.topCauses('heat', 3);
+   if (!top.length) return null;
+--- a/tools/build.mjs	2026-12-16 03:30:46.070633000 +0000
++++ b/tools/build.mjs	2026-12-16 03:30:25.902785590 +0000
+@@ -17,7 +17,19 @@
+ if (existsSync(join(ART, 'fx/scene-fx.js'))) {
+   art.js = readFileSync(join(ART, 'fx/scene-fx.js'), 'utf8');
+   art.css = readFileSync(join(ART, 'fx/scene-fx.css'), 'utf8');
+-  for (const id of new Set(Object.values(scenario.scenes).map(s => s.art).filter(Boolean))) {
++  // v0.3: cues.json (scene art, states, cut-ins) — inline it and every scene/cut-in it names.
++  const cuesPath = join(ART, 'cues.json');
++  const cues = existsSync(cuesPath) ? JSON.parse(readFileSync(cuesPath, 'utf8')) : null;
++  if (cues) {
++    art.cues = cues; art.cutins = {};
++    for (const v of [...Object.values(cues.commands || {}), ...Object.values(cues.choices || {})]) {
++      const f = v.cutin && join(ART, 'cutins', v.cutin + '.svg');
++      if (f && existsSync(f)) art.cutins[v.cutin] = readFileSync(f, 'utf8');
++    }
++  }
++  const artIds = [...Object.values(scenario.scenes).map(s => s.art), ...Object.values(cues?.scenes || {}).map(s => s.art),
++    ...Object.values(cues?.commands || {}).map(v => v.art)];
++  for (const id of new Set(artIds.filter(Boolean))) {
+     const dir = join(ART, 'scenes', id);
+     if (!existsSync(join(dir, 'scene.json'))) { console.warn(`warn: art scene ${id} not found`); continue; }
+     const def = JSON.parse(readFileSync(join(dir, 'scene.json'), 'utf8'));

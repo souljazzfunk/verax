@@ -1,0 +1,115 @@
+# inferences.yaml
+# Owner: 02 Mystery Architect   ID: CANON-INFERENCES   Version: 0.4.2 (2026-12-15 JST)
+# An inference is what the player must CONCLUDE (in the notebook, by combining evidence)
+# before a safe option at a gate counts as reasoned rather than lucky.
+# all_of: every listed evidence needed. any_of: at least one of them (alternative paths, non-linear play).
+# Engine use (proposal to 05/09): choosing the historical option WITHOUT the inference is allowed but
+# scores as "lucky" (no deduction credit, hint offered). The validator proves every inference is
+# reachable before its gate.
+
+inferences:
+  - id: I_INTERNAL_FUTILE
+    text: {ja: "内部の窓口では握りつぶされ、自分が狙われる", en: "Internal channels bury it and target the messenger"}
+    all_of: [EV_DRAKE_FILE]
+    any_of: [EV_CLAPPER_TESTIMONY, EV_DRAKE_FILE]
+  - id: I_CRYPTO_REQUIRED
+    text: {ja: "暗号化していない相手に渡せば、NSAにも渡したのと同じ", en: "Anything not encrypted is something the NSA can read"}
+    all_of: [EV_PRISM_SLIDES]
+    any_of: [EV_CINCINNATUS_THREAD, EV_XKS_TRAINING]
+  - id: I_POITRAS_SAFE
+    text: {ja: "監視されてきたポイトラスは、すでに身を守る術を持っている", en: "Poitras, long watched, already protects herself"}
+    all_of: [EV_POITRAS_BINNEY_ARTICLE]
+    any_of: [EV_CINCINNATUS_THREAD, EV_GPG_VIDEO, EV_POST_72H_REFUSAL]
+  - id: I_NETWORK_IS_EVIDENCE
+    text: {ja: "回線そのものが証拠になる。自分と結びつく回線は使えない", en: "The connection itself is evidence; never use one tied to you"}
+    all_of: [EV_XKS_TRAINING, EV_HEARTBEAT_LOGS, EV_FIVE_EYES_DOC]  # 2026-12-16 playtest: partner page (data shared across agencies) now required
+  - id: I_IGNORANCE_PROTECTS
+    text: {ja: "知らないことだけが、彼女を守る", en: "Only not knowing protects her"}
+    all_of: [EV_LINDSAY_NOTE, EV_DRAKE_FILE]
+  - id: I_HK_BUYS_TIME
+    text: {ja: "香港は安全ではないが、時間を稼げる", en: "Hong Kong is not safe, but it buys time"}
+    all_of: [EV_HK_EXTRADITION_LAW, EV_FIVE_EYES_DOC]
+  - id: I_PHONES_ARE_MICS
+    text: {ja: "携帯は持ち主が知らないうちにマイクになる", en: "A phone can be a microphone its owner doesn't control"}
+    all_of: [EV_MINIBAR, EV_PHONE_MIC]
+    any_of: [EV_XKS_TRAINING]
+  - id: I_REVEAL_ON_OWN_TERMS
+    text: {ja: "議論が制度に向いた今、自分から名乗れば同僚を守れる", en: "Once the debate is about the programs, naming yourself protects your colleagues"}
+    all_of: [EV_HEADLINES, EV_COLLEAGUE_SUSPICION]
+  - id: I_HOTEL_BURNED
+    text: {ja: "顔が出た以上、このホテルは罠だ", en: "With your face public, this hotel is a trap"}
+    any_of: [EV_VIDEO_BACKGROUND, EV_PRESS_SWARM]
+  - id: I_HOSTS_AT_RISK
+    text: {ja: "自分の不注意は、かくまう家族の人生を奪う", en: "Your carelessness costs your hosts everything"}
+    all_of: [EV_HELPERS_STATUS]
+  - id: I_EXIT_WINDOW
+    text: {ja: "書類が受理される前の、数日の窓しかない", en: "There is a window of days before the papers are accepted"}
+    all_of: [EV_TIBBO_ADVICE]
+    any_of: [EV_PROVISIONAL_ARREST, EV_INTERMEDIARY_MESSAGE, EV_HK_EXTRADITION_LAW]   # LA-022: provisional arrest is news only 06-22 HKT   # EV_JAMES_ERROR removed: public only 06-23..25 (LA-006)
+  - id: I_NO_LEVERAGE
+    text: {ja: "何も持っていなければ、誰の取引材料にもならない", en: "Carry nothing, and no one can use you"}
+    all_of: [EV_SPY_NARRATIVE, EV_CARRY_RISK]   # LA-010
+  - id: I_SECOND_DOCUMENT
+    text: {ja: "旅券は空の上で消えうる。二枚目の書類が要る", en: "A passport can vanish mid-air; you need a second document"}
+    all_of: [EV_LAISSEZ_PASSER, EV_PASSPORT_WARNING]
+  - id: I_AIRSPACE
+    text: {ja: "米国の同盟国の空を一度でも通れば終わり", en: "One pass through allied airspace ends it"}
+    all_of: [EV_FIVE_EYES_DOC]
+    any_of: [EV_HARRISON_ROUTE, EV_ROUTE_MAP, EV_UK_AIRLINE_ALERT]
+  - id: I_TRANSIT_TRAP
+    text: {ja: "出口はすべて塞がれた。動かないことだけが安全", en: "Every exit is a trap; staying put is the only safe move"}
+    all_of: [EV_TRANSIT_ZONE, EV_ASYLUM_REPLIES]
+    any_of: [EV_MORALES_NEWS, EV_HAVANA_SEAT, EV_SAFE_CONDUCT_VOID]
+  - id: I_TRUE_COVER
+    text: {ja: "嘘は調べられる。本当の理由なら崩れない", en: "A lie can be checked; a true reason holds"}
+    all_of: [EV_EPILEPSY_RECORD, EV_HEARTBEAT_LOGS]
+  - id: I_RECOGNITION
+    text: {ja: "互いを知らない者同士は、決めた合図でしか確かめられない", en: "Strangers can only verify each other by a pre-agreed sign"}
+    all_of: [EV_ALLIGATOR_PROTOCOL, EV_RUBIKS_CUBE]
+  - id: I_ROOM_IS_WATCHED
+    text: {ja: "この部屋のどこにカメラがあってもおかしくない", en: "Any corner of this room could hold a camera"}
+    all_of: [EV_RED_HOOD, EV_XKS_TRAINING]
+  - id: I_VERIFY_BEFORE_REACTING
+    text: {ja: "確かめるなら、自分を晒さない経路で。恐怖では動かない", en: "Confirm only through a channel that cannot expose you; never act on fear"}   # LA-037
+    all_of: [EV_FIRE_ALARM]
+  - id: I_PUBLISH_ON_TIME
+    text: {ja: "政府に先に知らせる新聞では、記事が出る前に止められる", en: "A paper that warns the government first can be stopped before it prints"}
+    all_of: [EV_POST_72H_REFUSAL]
+    any_of: [EV_POST_PRACTICE]
+  - id: I_PAPERLESS
+    text: {ja: "無効な書類で動けば、その場で捕まる口実を与える", en: "Moving on void papers hands them the arrest"}
+    all_of: [EV_PASSPORT_REVOKED]
+    any_of: [EV_PASSPORT_WARNING, EV_TRANSIT_ZONE]
+  - id: I_NO_FAIR_TRIAL
+    text: {ja: "公益を訴える場のない裁判に、約束だけを信じて戻ることはできない", en: "A trial with no public-interest defence is not a trial you can win, whatever is promised"}
+    all_of: [EV_HOLDER_LETTER, EV_DRAKE_FILE]
+    any_of: [EV_CLAPPER_TESTIMONY]
+  # ---- R2 (v0.4.0) ----
+  - id: I_CARRY_BEFORE_LEAVE
+    text: {ja: "休職を出せば閲覧は止まり、記録は見直される。持ち出しはその前に終える", en: "Leave freezes your access and triggers a review: finish before you ask"}
+    all_of: [EV_HEARTBEAT_LOGS]
+    any_of: [EV_LEAVE_ACCESS_REVIEW]   # LA-038: the briefing is a game rule (F), shown in the notebook as such
+  - id: I_PUBLISH_AFTER_EXIT
+    text: {ja: "記事が出れば、数日で閲覧記録から絞り込まれる。出るのは国を出てから", en: "Once a story runs, the logs point to you within days: it runs after you are gone"}
+    all_of: [EV_LEAK_HUNT_SPEED]
+    any_of: [EV_DRAKE_FILE, EV_HEARTBEAT_LOGS]
+  - id: I_VERIFY_THEN_SEND
+    text: {ja: "返事が来ても本人とは限らない。鍵を別経路で照合してから送る", en: "A reply is not proof; verify the key by a second channel first"}
+    all_of: [EV_KEY_FINGERPRINT]
+    any_of: [EV_XKS_TRAINING]
+  - id: I_WHERE_FIRST
+    text: {ja: "「着いたら知らせる」と言うには、先に行き先を決めておく", en: "You can only say 'I'll tell you when I land' once you know where"}
+    all_of: [EV_FOUR_TO_SIX_WEEKS]
+    any_of: [EV_HK_EXTRADITION_LAW]
+  - id: I_HUNT_BEGINS
+    text: {ja: "記事が出た今、局内で閲覧記録からの犯人探しが始まる", en: "Now the story is out, the hunt through the access logs begins"}
+    all_of: [EV_HEADLINES]
+    any_of: [EV_LEAK_HUNT_SPEED, EV_HEARTBEAT_LOGS]
+  - id: I_PLAN_HOLDS   # notebook-only: offered only when PS_PUBLICATION_PLAN.plan_when == after_meet
+    text: {ja: "記事は段取りどおりに出ている。まだ名前は出ていない", en: "The stories are running to plan; your name is not out yet"}
+    all_of: [EV_HEADLINES]
+    requires_player_state: {PS_PUBLICATION_PLAN.plan_when: after_meet}
+  - id: I_LET_JOURNALISTS_JUDGE
+    text: {ja: "何を報じるかを自分で決めれば、守るべき人まで晒す。判断は記者に", en: "Decide alone what goes public and you expose the innocent: let journalists judge"}
+    all_of: [EV_CABLEGATE_LESSON]
+    any_of: [EV_POITRAS_BINNEY_ARTICLE]   # LA-040: EV_POST_PRACTICE removed

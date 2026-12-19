@@ -1,0 +1,953 @@
+{
+  "meta": {
+    "id": "placeholder-hk",
+    "version": "0.1.0",
+    "placeholder": true,
+    "title": {
+      "ja": "スノー・エスケープ",
+      "en": "Snow Escape"
+    },
+    "kicker": {
+      "ja": "ウェブ・アドベンチャー",
+      "en": "A Web Adventure"
+    },
+    "subtitle": {
+      "ja": "仮シナリオ：香港のホテル",
+      "en": "Placeholder: a hotel in Hong Kong"
+    },
+    "start": "hotel_room",
+    "startTime": "2013-06-09T02:00:00Z",
+    "startItems": [
+      "laptop"
+    ],
+    "heat": {
+      "initial": 10,
+      "max": 100,
+      "captureEnding": "caught_heat"
+    },
+    "defaultResponse": {
+      "ja": "特に何もない。",
+      "en": "Nothing useful here."
+    }
+  },
+  "flags": {
+    "secure": false,
+    "door_sealed": false,
+    "contact_made": false
+  },
+  "characters": {
+    "you": {
+      "name": {
+        "ja": "あなた",
+        "en": "You"
+      }
+    },
+    "lawyer": {
+      "name": {
+        "ja": "弁護士",
+        "en": "Lawyer"
+      }
+    },
+    "clerk": {
+      "name": {
+        "ja": "フロント係",
+        "en": "Desk clerk"
+      }
+    }
+  },
+  "items": {
+    "laptop": {
+      "name": {
+        "ja": "ノートPC",
+        "en": "Laptop"
+      },
+      "desc": {
+        "ja": "ネットに繋いだ瞬間から、足跡が残る。",
+        "en": "The moment it touches a network, it leaves footprints."
+      },
+      "aliases": {
+        "ja": [
+          "パソコン",
+          "PC",
+          "ラップトップ"
+        ],
+        "en": [
+          "computer",
+          "pc",
+          "notebook"
+        ]
+      }
+    },
+    "usb_os": {
+      "name": {
+        "ja": "起動用USBメモリ",
+        "en": "Boot USB stick"
+      },
+      "desc": {
+        "ja": "痕跡を残さないOSが入っている。",
+        "en": "Holds an operating system that leaves no trace."
+      },
+      "aliases": {
+        "ja": [
+          "USB",
+          "メモリ"
+        ],
+        "en": [
+          "usb",
+          "stick"
+        ]
+      }
+    },
+    "address": {
+      "name": {
+        "ja": "合流先のメモ",
+        "en": "Meeting-point note"
+      },
+      "desc": {
+        "ja": "弁護士が指定した場所。",
+        "en": "The place the lawyer named."
+      },
+      "aliases": {
+        "ja": [
+          "メモ",
+          "住所"
+        ],
+        "en": [
+          "note",
+          "address"
+        ]
+      }
+    }
+  },
+  "scenes": {
+    "hotel_room": {
+      "location": {
+        "ja": "ホテルの客室",
+        "en": "Hotel room"
+      },
+      "sublocation": {
+        "ja": "香港・九龍",
+        "en": "Kowloon, Hong Kong"
+      },
+      "tz": "Asia/Hong_Kong",
+      "palette": [
+        "#2b3c52",
+        "#080c12"
+      ],
+      "music": "hk_hotel",
+      "ambience": "hotel_room",
+      "checkpoint": true,
+      "onEnter": [
+        {
+          "say": {
+            "ja": "カーテンは閉め切ったまま。ルームサービスの皿が、三日分積み上がっている。",
+            "en": "The curtains stay shut. Three days of room-service plates are stacked by the door."
+          }
+        },
+        {
+          "say": {
+            "ja": "今日、すべてが公になる。その前にここを出なければならない。",
+            "en": "Today it all goes public. You have to be gone before it does."
+          }
+        }
+      ],
+      "onReturn": [
+        {
+          "say": {
+            "ja": "部屋に戻った。空気がよどんでいる。",
+            "en": "Back in the room. The air is stale."
+          }
+        }
+      ],
+      "commands": [
+        {
+          "verb": "look",
+          "targets": [
+            {
+              "id": "door",
+              "label": {
+                "ja": "ドア",
+                "en": "Door"
+              },
+              "aliases": {
+                "ja": [
+                  "扉",
+                  "入口"
+                ],
+                "en": [
+                  "entrance"
+                ]
+              },
+              "actions": [
+                {
+                  "if": "door_sealed",
+                  "then": [
+                    {
+                      "say": {
+                        "ja": "隙間は枕で塞いである。廊下の音は届かない。こちらの音も漏れない。",
+                        "en": "Pillows block the gap. No sound gets in, and none gets out."
+                      }
+                    }
+                  ],
+                  "else": [
+                    {
+                      "say": {
+                        "ja": "ドアの下に指一本分の隙間がある。声は廊下まで漏れるだろう。",
+                        "en": "There's a finger-wide gap under the door. Voices would carry into the hall."
+                      }
+                    }
+                  ]
+                },
+                {
+                  "time": 2
+                }
+              ]
+            },
+            {
+              "id": "window",
+              "label": {
+                "ja": "窓",
+                "en": "Window"
+              },
+              "aliases": {
+                "en": [
+                  "curtain"
+                ],
+                "ja": [
+                  "カーテン"
+                ]
+              },
+              "actions": [
+                {
+                  "say": {
+                    "ja": "カーテンの端からのぞく。向かいのビルの窓が、こちらを見返している気がした。",
+                    "en": "You peek past the curtain. The windows across the street seem to look back."
+                  }
+                },
+                {
+                  "heat": 5
+                },
+                {
+                  "time": 2
+                },
+                {
+                  "note": {
+                    "id": "n_window",
+                    "kind": "guess",
+                    "text": {
+                      "ja": "向かいのビルから見られているかもしれない",
+                      "en": "Someone across the street may be watching"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "laptop",
+              "label": {
+                "ja": "ノートPC",
+                "en": "Laptop"
+              },
+              "aliases": {
+                "ja": [
+                  "パソコン",
+                  "PC"
+                ],
+                "en": [
+                  "computer",
+                  "pc"
+                ]
+              },
+              "actions": [
+                {
+                  "say": {
+                    "ja": "ネットワークに繋ぐ方法を間違えれば、居場所は一瞬で割れる。",
+                    "en": "Connect the wrong way and they'll know where you are in seconds."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "bag",
+              "label": {
+                "ja": "バッグ",
+                "en": "Bag"
+              },
+              "aliases": {
+                "en": [
+                  "backpack"
+                ],
+                "ja": [
+                  "鞄",
+                  "かばん"
+                ]
+              },
+              "once": true,
+              "actions": [
+                {
+                  "say": {
+                    "ja": "内ポケットにUSBメモリがある。",
+                    "en": "There's a USB stick in the inner pocket."
+                  }
+                },
+                {
+                  "give": "usb_os"
+                },
+                {
+                  "time": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "verb": "take",
+          "targets": [
+            {
+              "id": "pillows",
+              "label": {
+                "ja": "枕",
+                "en": "Pillows"
+              },
+              "aliases": {
+                "en": [
+                  "pillow"
+                ]
+              },
+              "if": "!door_sealed",
+              "actions": [
+                {
+                  "say": {
+                    "ja": "枕をドアの下に押し込んだ。これで話し声は外に漏れない。",
+                    "en": "You wedge the pillows against the bottom of the door. Your voice won't carry now."
+                  }
+                },
+                {
+                  "set": {
+                    "door_sealed": true
+                  }
+                },
+                {
+                  "heat": -5
+                },
+                {
+                  "time": 2
+                },
+                {
+                  "note": {
+                    "id": "n_door",
+                    "kind": "fact",
+                    "text": {
+                      "ja": "ドアの隙間は枕で塞いだ",
+                      "en": "Door gap blocked with pillows"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "verb": "use",
+          "targets": [
+            {
+              "id": "laptop",
+              "label": {
+                "ja": "ノートPC",
+                "en": "Laptop"
+              },
+              "aliases": {
+                "ja": [
+                  "パソコン",
+                  "PC"
+                ],
+                "en": [
+                  "computer",
+                  "pc"
+                ]
+              },
+              "actions": [
+                {
+                  "sfx": "typing"
+                },
+                {
+                  "prompt": {
+                    "ja": "接続方法を選ぶ。\nホテルのWi-Fiは客室番号と紐づいている。",
+                    "en": "Choose how to connect.\nThe hotel Wi-Fi is tied to your room number."
+                  },
+                  "ui": "terminal",
+                  "choice": [
+                    {
+                      "label": {
+                        "ja": "ホテルのWi-Fiにそのまま繋ぐ",
+                        "en": "Join the hotel Wi-Fi as is"
+                      },
+                      "detail": {
+                        "ja": "速い。だが、記録が残る。",
+                        "en": "Fast. But it's logged."
+                      },
+                      "actions": [
+                        {
+                          "say": {
+                            "ja": "繋がった。同時に、どこかのログに部屋番号が刻まれた。",
+                            "en": "Connected. Somewhere, a log now holds your room number."
+                          }
+                        },
+                        {
+                          "heat": 35
+                        },
+                        {
+                          "time": 5
+                        },
+                        {
+                          "set": {
+                            "secure": false,
+                            "online": true
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "label": {
+                        "ja": "USBから痕跡を残さないOSを起動する",
+                        "en": "Boot the no-trace OS from USB"
+                      },
+                      "if": {
+                        "has": "usb_os"
+                      },
+                      "detail": {
+                        "ja": "時間はかかるが、足跡は残らない。",
+                        "en": "Slower, but leaves no footprints."
+                      },
+                      "actions": [
+                        {
+                          "sfx": "usb"
+                        },
+                        {
+                          "say": {
+                            "ja": "再起動。見慣れない灰色の画面。通信は何重にも包まれて世界を回ってから届く。",
+                            "en": "Reboot. A plain grey screen. Your traffic now circles the world inside layers before it lands."
+                          }
+                        },
+                        {
+                          "time": 12
+                        },
+                        {
+                          "set": {
+                            "secure": true,
+                            "online": true
+                          }
+                        },
+                        {
+                          "sfx": "crypto_ok"
+                        },
+                        {
+                          "note": {
+                            "id": "n_secure",
+                            "kind": "fact",
+                            "text": {
+                              "ja": "安全な通信手段を確保した",
+                              "en": "Secure connection established"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "label": {
+                        "ja": "やめておく",
+                        "en": "Not now"
+                      },
+                      "actions": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "verb": "call",
+          "targets": [
+            {
+              "id": "lawyer",
+              "label": {
+                "ja": "弁護士",
+                "en": "Lawyer"
+              },
+              "aliases": {
+                "en": [
+                  "attorney"
+                ]
+              },
+              "if": "online",
+              "actions": [
+                {
+                  "if": {
+                    "not": "door_sealed"
+                  },
+                  "then": [
+                    {
+                      "say": {
+                        "ja": "話し始めた途端、廊下で足音が止まった。",
+                        "en": "The moment you start talking, footsteps in the hall stop."
+                      }
+                    },
+                    {
+                      "heat": 15
+                    }
+                  ]
+                },
+                {
+                  "if": "secure",
+                  "then": [
+                    {
+                      "say": {
+                        "speaker": "lawyer",
+                        "ja": "…場所を送る。一時間以内に来て。正面玄関は使わないで。",
+                        "en": "...I'm sending a place. Be there within the hour. Don't use the front entrance."
+                      },
+                      "speaker": "lawyer"
+                    },
+                    {
+                      "give": "address"
+                    },
+                    {
+                      "set": {
+                        "contact_made": true
+                      }
+                    },
+                    {
+                      "time": 6
+                    },
+                    {
+                      "note": {
+                        "id": "n_frontdoor",
+                        "kind": "fact",
+                        "text": {
+                          "ja": "正面玄関は使うなと言われた",
+                          "en": "Told not to use the front entrance"
+                        }
+                      }
+                    }
+                  ],
+                  "else": [
+                    {
+                      "say": {
+                        "speaker": "lawyer",
+                        "ja": "この回線では話せない。切るよ。",
+                        "en": "I can't talk on this line. Hanging up."
+                      },
+                      "speaker": "lawyer"
+                    },
+                    {
+                      "heat": 15
+                    },
+                    {
+                      "time": 2
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "verb": "think",
+          "targets": [
+            {
+              "id": "plan",
+              "label": {
+                "ja": "状況を整理",
+                "en": "Take stock"
+              },
+              "actions": [
+                {
+                  "if": "contact_made",
+                  "then": [
+                    {
+                      "say": {
+                        "ja": "合流先はわかった。あとはロビーを抜けるだけだ。",
+                        "en": "You know where to go. Now you only have to get through the lobby."
+                      }
+                    }
+                  ],
+                  "else": [
+                    {
+                      "say": {
+                        "ja": "まず安全に外と連絡を取る。そのためには、痕跡を残さない接続が要る。",
+                        "en": "First, reach the outside safely. That means a connection that leaves no trace."
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "verb": "move",
+          "targets": [
+            {
+              "id": "lobby",
+              "label": {
+                "ja": "ロビーへ",
+                "en": "To the lobby"
+              },
+              "aliases": {
+                "ja": [
+                  "ロビー",
+                  "下"
+                ],
+                "en": [
+                  "lobby",
+                  "downstairs"
+                ]
+              },
+              "actions": [
+                {
+                  "if": "contact_made",
+                  "then": [
+                    {
+                      "time": 4
+                    },
+                    {
+                      "goto": "hotel_lobby"
+                    }
+                  ],
+                  "else": [
+                    {
+                      "say": {
+                        "ja": "行き先も決めずに部屋を出るのは危険だ。",
+                        "en": "Leaving with nowhere to go would be reckless."
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "art": "hk_mira_1014",
+      "weather": "none"
+    },
+    "hotel_lobby": {
+      "location": {
+        "ja": "ホテルのロビー",
+        "en": "Hotel lobby"
+      },
+      "sublocation": {
+        "ja": "香港・九龍",
+        "en": "Kowloon, Hong Kong"
+      },
+      "tz": "Asia/Hong_Kong",
+      "palette": [
+        "#4a3a22",
+        "#0e0a05"
+      ],
+      "music": "hk_lobby",
+      "ambience": "lobby",
+      "checkpoint": true,
+      "onEnter": [
+        {
+          "say": {
+            "ja": "大理石の床。正面玄関の外に、カメラを持った人影がいくつか見える。",
+            "en": "Marble floors. Past the front doors, a few figures with cameras."
+          }
+        }
+      ],
+      "commands": [
+        {
+          "verb": "look",
+          "targets": [
+            {
+              "id": "entrance",
+              "label": {
+                "ja": "正面玄関",
+                "en": "Front entrance"
+              },
+              "aliases": {
+                "en": [
+                  "front",
+                  "doors"
+                ],
+                "ja": [
+                  "玄関",
+                  "正面"
+                ]
+              },
+              "actions": [
+                {
+                  "say": {
+                    "ja": "記者か、それとも別の誰かか。どちらにせよ、顔を見られたくない。",
+                    "en": "Reporters, or someone else. Either way, you don't want to be seen."
+                  }
+                },
+                {
+                  "time": 1
+                }
+              ]
+            },
+            {
+              "id": "desk",
+              "label": {
+                "ja": "フロント",
+                "en": "Front desk"
+              },
+              "aliases": {
+                "en": [
+                  "desk",
+                  "reception"
+                ],
+                "ja": [
+                  "受付"
+                ]
+              },
+              "actions": [
+                {
+                  "say": {
+                    "speaker": "clerk",
+                    "ja": "お客様、裏の通用口からタクシー乗り場に出られますよ。",
+                    "en": "Sir, the side exit goes straight to the taxi stand."
+                  },
+                  "speaker": "clerk"
+                },
+                {
+                  "set": {
+                    "knows_side_exit": true
+                  }
+                },
+                {
+                  "note": {
+                    "id": "n_side",
+                    "kind": "fact",
+                    "text": {
+                      "ja": "通用口からタクシー乗り場に出られる",
+                      "en": "Side exit leads to the taxi stand"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "verb": "show",
+          "fromItems": true,
+          "targets": [
+            {
+              "id": "address",
+              "label": {
+                "ja": "合流先のメモ",
+                "en": "Meeting-point note"
+              },
+              "actions": [
+                {
+                  "say": {
+                    "ja": "メモは誰にも見せない方がいい。",
+                    "en": "Better not show that note to anyone."
+                  }
+                }
+              ]
+            }
+          ],
+          "fallback": [
+            {
+              "say": {
+                "ja": "見せる相手がいない。",
+                "en": "There's no one to show it to."
+              }
+            }
+          ]
+        },
+        {
+          "verb": "move",
+          "targets": [
+            {
+              "id": "front",
+              "label": {
+                "ja": "正面玄関から出る",
+                "en": "Leave by the front"
+              },
+              "aliases": {
+                "en": [
+                  "front",
+                  "main"
+                ],
+                "ja": [
+                  "正面",
+                  "玄関"
+                ]
+              },
+              "actions": [
+                {
+                  "ending": "caught_front"
+                }
+              ]
+            },
+            {
+              "id": "side",
+              "label": {
+                "ja": "通用口から出る",
+                "en": "Leave by the side exit"
+              },
+              "aliases": {
+                "en": [
+                  "side",
+                  "back",
+                  "taxi"
+                ],
+                "ja": [
+                  "通用口",
+                  "裏口",
+                  "タクシー"
+                ]
+              },
+              "if": "knows_side_exit",
+              "actions": [
+                {
+                  "time": 3
+                },
+                {
+                  "ending": "escaped_ch1"
+                }
+              ]
+            },
+            {
+              "id": "room",
+              "label": {
+                "ja": "客室に戻る",
+                "en": "Back to the room"
+              },
+              "aliases": {
+                "en": [
+                  "room",
+                  "upstairs"
+                ],
+                "ja": [
+                  "部屋",
+                  "客室"
+                ]
+              },
+              "actions": [
+                {
+                  "time": 4
+                },
+                {
+                  "goto": "hotel_room"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "triggers": [
+    {
+      "id": "knock",
+      "scenes": [
+        "hotel_room"
+      ],
+      "if": {
+        "heat": {
+          "gte": 50
+        }
+      },
+      "actions": [
+        {
+          "sfx": "knock"
+        },
+        {
+          "say": {
+            "ja": "ノックの音。「ハウスキーピングです」",
+            "en": "A knock. \"Housekeeping.\""
+          }
+        },
+        {
+          "prompt": {
+            "ja": "どうする？",
+            "en": "What do you do?"
+          },
+          "choice": [
+            {
+              "label": {
+                "ja": "ドアを開ける",
+                "en": "Open the door"
+              },
+              "actions": [
+                {
+                  "ending": "caught_door"
+                }
+              ]
+            },
+            {
+              "label": {
+                "ja": "息を殺して待つ",
+                "en": "Hold your breath and wait"
+              },
+              "actions": [
+                {
+                  "say": {
+                    "ja": "足音が遠ざかった。今のは本当に清掃係だったのか。",
+                    "en": "The footsteps fade. Was that really housekeeping?"
+                  }
+                },
+                {
+                  "time": 3
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "endings": {
+    "caught_heat": {
+      "type": "captured",
+      "title": {
+        "ja": "居場所が割れた",
+        "en": "They found you"
+      },
+      "text": {
+        "ja": "残した足跡をつなぎ合わせれば、部屋番号までは一本道だった。",
+        "en": "Join up the footprints you left, and the trail led straight to your room number."
+      }
+    },
+    "caught_door": {
+      "type": "captured",
+      "title": {
+        "ja": "開けてはいけないドア",
+        "en": "The wrong door"
+      },
+      "text": {
+        "ja": "立っていたのは清掃係ではなかった。",
+        "en": "It wasn't housekeeping."
+      }
+    },
+    "caught_front": {
+      "type": "captured",
+      "title": {
+        "ja": "フラッシュの中へ",
+        "en": "Into the flashbulbs"
+      },
+      "text": {
+        "ja": "一枚の写真で、隠れ家はすべて意味を失った。",
+        "en": "One photograph, and every hiding place stopped working."
+      }
+    },
+    "escaped_ch1": {
+      "type": "escaped",
+      "title": {
+        "ja": "第1章 完",
+        "en": "End of Chapter 1"
+      },
+      "text": {
+        "ja": "タクシーは雑踏に紛れた。ここから先は、本編で。",
+        "en": "The taxi melts into traffic. The rest is in the full game."
+      }
+    }
+  }
+}

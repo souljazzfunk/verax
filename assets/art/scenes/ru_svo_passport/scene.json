@@ -1,0 +1,46 @@
+{
+  "id": "ru_svo_passport",
+  "title": {
+    "ja": "シェレメチェボ・入国審査",
+    "en": "SVO — passport control"
+  },
+  "stamp": "SVO 2013-06-23 17:10",
+  "tzLabel": "MSK",
+  "focus": [
+    0.38,
+    0.4
+  ],
+  "fx": {
+    "motes": 40,
+    "moteColor": "rgba(220,230,240,",
+    "moteAlpha": 0.3
+  },
+  "grade": "linear-gradient(180deg,rgba(180,190,200,.12),rgba(10,12,16,.5))",
+  "gradeBlend": "multiply",
+  "states": [
+    "checking",
+    "cleared",
+    "denied",
+    "official",
+    "passport"
+  ],
+  "layers": [
+    {
+      "file": "back.svg",
+      "depth": 0.12
+    },
+    {
+      "file": "mid.svg",
+      "depth": 0.5
+    },
+    {
+      "file": "front.svg",
+      "depth": 1.05
+    }
+  ],
+  "version": "0.6.0",
+  "viewBox": [
+    1600,
+    900
+  ]
+}

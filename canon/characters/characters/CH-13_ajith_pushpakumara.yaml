@@ -1,0 +1,20 @@
+id: CH-13
+slug: ajith_pushpakumara
+version: 0.1.0
+status: draft
+fiction: false
+name: {ja: アジット・プシュパクマラ, en: Ajith Pushpakumara}
+research_only: true
+display_policy:
+  in_game: composite   # DEC-CD-001: shown only through a renamed composite (see FX-06..FX-08)
+  real_name_in_game: false
+  credit: epilogue "実在の人々 / The real people" names the adults with public facts only; children are never named (DEC-CD-002)
+  reason: 当時も今も脆弱な立場の私人。物語に実名は不要。
+role_in_game: NPC（匿い手、最後の一夜）
+basic: {nationality: Sri Lanka, status_2013: 庇護申請者（他の男性たちと共同生活）}
+background: >
+  脱走兵として拷問を受けたと主張して逃れてきた。スノーデンは出国前の一夜を彼の部屋で過ごす
+  （HKFP は堅尼地城と記載）。
+speech: {register: 寡黙, ja_voice: 「…寝る場所はある」}
+portrayal_notes: 拷問の描写はしない。本人の主張として一文で伝える。
+sources: [Gulf News/NYT 2016, HKFP 2016]

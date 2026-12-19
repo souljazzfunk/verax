@@ -1,0 +1,13 @@
+id: CH-15
+slug: julian_assange
+version: 0.1.0
+status: draft
+fiction: false
+name: {ja: ジュリアン・アサンジ, en: Julian Assange}
+role_in_game: 遠隔 NPC（電話・暗号チャットの声）
+background: >
+  2012 年からロンドンのエクアドル大使館に滞在。WikiLeaks が香港での宿泊と航空券を負担したと 6/24 に発言。
+  Narváez 領事に緊急渡航文書への署名を依頼。のちに「ロシアが物理的に最も安全」と助言したと述べた。
+speech: {register: 長い独白、戦略論, ja_voice: 「最も安全なルートは、最も目立つルートかもしれない」}
+portrayal_notes: 後年の訴追や評価は 2013 年の物語に持ち込まない。登場は音声と文字のみ。
+sources: [Wikipedia project file]

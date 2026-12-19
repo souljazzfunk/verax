@@ -1,0 +1,478 @@
+[
+  {
+    "kind": "music",
+    "id": "title",
+    "variant": "calm",
+    "file": "assets/music/previews/music_title.mp3",
+    "seconds": 40
+  },
+  {
+    "kind": "music",
+    "id": "title",
+    "variant": "full_heat",
+    "file": "assets/music/previews/music_title_heat.mp3",
+    "seconds": 24
+  },
+  {
+    "kind": "music",
+    "id": "hawaii",
+    "variant": "calm",
+    "file": "assets/music/previews/music_hawaii.mp3",
+    "seconds": 22.857142857142858
+  },
+  {
+    "kind": "music",
+    "id": "hawaii",
+    "variant": "full_heat",
+    "file": "assets/music/previews/music_hawaii_heat.mp3",
+    "seconds": 22.857142857142858
+  },
+  {
+    "kind": "music",
+    "id": "facility",
+    "variant": "calm",
+    "file": "assets/music/previews/music_facility.mp3",
+    "seconds": 26.666666666666668
+  },
+  {
+    "kind": "music",
+    "id": "facility",
+    "variant": "full_heat",
+    "file": "assets/music/previews/music_facility_heat.mp3",
+    "seconds": 24
+  },
+  {
+    "kind": "music",
+    "id": "opsec",
+    "variant": "calm",
+    "file": "assets/music/previews/music_opsec.mp3",
+    "seconds": 20
+  },
+  {
+    "kind": "music",
+    "id": "opsec",
+    "variant": "full_heat",
+    "file": "assets/music/previews/music_opsec_heat.mp3",
+    "seconds": 20
+  },
+  {
+    "kind": "music",
+    "id": "hk_hotel",
+    "variant": "calm",
+    "file": "assets/music/previews/music_hk_hotel.mp3",
+    "seconds": 25.263157894736842
+  },
+  {
+    "kind": "music",
+    "id": "hk_hotel",
+    "variant": "full_heat",
+    "file": "assets/music/previews/music_hk_hotel_heat.mp3",
+    "seconds": 24
+  },
+  {
+    "kind": "music",
+    "id": "hk_city",
+    "variant": "calm",
+    "file": "assets/music/previews/music_hk_city.mp3",
+    "seconds": 20
+  },
+  {
+    "kind": "music",
+    "id": "hk_city",
+    "variant": "full_heat",
+    "file": "assets/music/previews/music_hk_city_heat.mp3",
+    "seconds": 20
+  },
+  {
+    "kind": "music",
+    "id": "chase",
+    "variant": "calm",
+    "file": "assets/music/previews/music_chase.mp3",
+    "seconds": 20
+  },
+  {
+    "kind": "music",
+    "id": "chase",
+    "variant": "full_heat",
+    "file": "assets/music/previews/music_chase_heat.mp3",
+    "seconds": 20
+  },
+  {
+    "kind": "music",
+    "id": "transit",
+    "variant": "calm",
+    "file": "assets/music/previews/music_transit.mp3",
+    "seconds": 33.10344827586207
+  },
+  {
+    "kind": "music",
+    "id": "transit",
+    "variant": "full_heat",
+    "file": "assets/music/previews/music_transit_heat.mp3",
+    "seconds": 24
+  },
+  {
+    "kind": "music",
+    "id": "ending_escape",
+    "variant": "calm",
+    "file": "assets/music/previews/music_ending_escape.mp3",
+    "seconds": 43.63636363636363
+  },
+  {
+    "kind": "music",
+    "id": "captured",
+    "variant": "calm",
+    "file": "assets/music/previews/music_captured.mp3",
+    "seconds": 8
+  },
+  {
+    "kind": "music",
+    "id": "hawaii_last_night",
+    "variant": "calm",
+    "file": "assets/music/previews/music_hawaii_last_night.mp3",
+    "seconds": 25.263157894736842
+  },
+  {
+    "kind": "music",
+    "id": "hawaii_last_night",
+    "variant": "full_heat",
+    "file": "assets/music/previews/music_hawaii_last_night_heat.mp3",
+    "seconds": 24
+  },
+  {
+    "kind": "music",
+    "id": "climax_hawaii",
+    "variant": "calm",
+    "file": "assets/music/previews/music_climax_hawaii.mp3",
+    "seconds": 12
+  },
+  {
+    "kind": "music",
+    "id": "climax_reveal",
+    "variant": "calm",
+    "file": "assets/music/previews/music_climax_reveal.mp3",
+    "seconds": 13.428571428571429
+  },
+  {
+    "kind": "music",
+    "id": "climax_counter",
+    "variant": "calm",
+    "file": "assets/music/previews/music_climax_counter.mp3",
+    "seconds": 12
+  },
+  {
+    "kind": "music",
+    "id": "climax_lounge",
+    "variant": "calm",
+    "file": "assets/music/previews/music_climax_lounge.mp3",
+    "seconds": 14
+  },
+  {
+    "kind": "music",
+    "id": "afterglow",
+    "variant": "calm",
+    "file": "assets/music/previews/music_afterglow.mp3",
+    "seconds": 32
+  },
+  {
+    "kind": "music",
+    "id": "hold",
+    "variant": "calm",
+    "file": "assets/music/previews/music_hold.mp3",
+    "seconds": 32
+  },
+  {
+    "kind": "music",
+    "id": "hold",
+    "variant": "full_heat",
+    "file": "assets/music/previews/music_hold_heat.mp3",
+    "seconds": 24
+  },
+  {
+    "kind": "music",
+    "id": "mira_mall",
+    "variant": "calm",
+    "file": "assets/music/previews/music_mira_mall.mp3",
+    "seconds": 20.869565217391305
+  },
+  {
+    "kind": "music",
+    "id": "mira_mall",
+    "variant": "full_heat",
+    "file": "assets/music/previews/music_mira_mall_heat.mp3",
+    "seconds": 20.869565217391305
+  },
+  {
+    "kind": "music",
+    "id": "night_drive",
+    "variant": "calm",
+    "file": "assets/music/previews/music_night_drive.mp3",
+    "seconds": 29.09090909090909
+  },
+  {
+    "kind": "music",
+    "id": "night_drive",
+    "variant": "full_heat",
+    "file": "assets/music/previews/music_night_drive_heat.mp3",
+    "seconds": 24
+  },
+  {
+    "kind": "music",
+    "id": "transit_days",
+    "variant": "calm",
+    "file": "assets/music/previews/music_transit_days.mp3",
+    "seconds": 48
+  },
+  {
+    "kind": "music",
+    "id": "transit_days",
+    "variant": "full_heat",
+    "file": "assets/music/previews/music_transit_days_heat.mp3",
+    "seconds": 24
+  },
+  {
+    "kind": "music",
+    "id": "fail_villain",
+    "variant": "calm",
+    "file": "assets/music/previews/music_fail_villain.mp3",
+    "seconds": 27.428571428571427
+  },
+  {
+    "kind": "music",
+    "id": "fail_villain",
+    "variant": "full_heat",
+    "file": "assets/music/previews/music_fail_villain_heat.mp3",
+    "seconds": 24
+  },
+  {
+    "kind": "music",
+    "id": "fail_traced",
+    "variant": "calm",
+    "file": "assets/music/previews/music_fail_traced.mp3",
+    "seconds": 22.857142857142858
+  },
+  {
+    "kind": "music",
+    "id": "fail_traced",
+    "variant": "full_heat",
+    "file": "assets/music/previews/music_fail_traced_heat.mp3",
+    "seconds": 22.857142857142858
+  },
+  {
+    "kind": "music",
+    "id": "fail_arrested",
+    "variant": "calm",
+    "file": "assets/music/previews/music_fail_arrested.mp3",
+    "seconds": 20
+  },
+  {
+    "kind": "music",
+    "id": "fail_arrested",
+    "variant": "full_heat",
+    "file": "assets/music/previews/music_fail_arrested_heat.mp3",
+    "seconds": 20
+  },
+  {
+    "kind": "music",
+    "id": "fail_endangered",
+    "variant": "calm",
+    "file": "assets/music/previews/music_fail_endangered.mp3",
+    "seconds": 34.285714285714285
+  },
+  {
+    "kind": "music",
+    "id": "hold_cold",
+    "variant": "calm",
+    "file": "assets/music/previews/music_hold_cold.mp3",
+    "seconds": 34.285714285714285
+  },
+  {
+    "kind": "ambience",
+    "id": "hawaii_night",
+    "variant": "calm",
+    "file": "assets/music/previews/ambience_hawaii_night.mp3",
+    "seconds": 30
+  },
+  {
+    "kind": "ambience",
+    "id": "office_hum",
+    "variant": "calm",
+    "file": "assets/music/previews/ambience_office_hum.mp3",
+    "seconds": 30
+  },
+  {
+    "kind": "ambience",
+    "id": "hotel_room",
+    "variant": "calm",
+    "file": "assets/music/previews/ambience_hotel_room.mp3",
+    "seconds": 30
+  },
+  {
+    "kind": "ambience",
+    "id": "hk_street",
+    "variant": "calm",
+    "file": "assets/music/previews/ambience_hk_street.mp3",
+    "seconds": 30
+  },
+  {
+    "kind": "ambience",
+    "id": "airport",
+    "variant": "calm",
+    "file": "assets/music/previews/ambience_airport.mp3",
+    "seconds": 30
+  },
+  {
+    "kind": "ambience",
+    "id": "hotel_lobby",
+    "variant": "calm",
+    "file": "assets/music/previews/ambience_hotel_lobby.mp3",
+    "seconds": 30
+  },
+  {
+    "kind": "ambience",
+    "id": "cabin",
+    "variant": "calm",
+    "file": "assets/music/previews/ambience_cabin.mp3",
+    "seconds": 30
+  },
+  {
+    "kind": "ambience",
+    "id": "rain",
+    "variant": "calm",
+    "file": "assets/music/previews/ambience_rain.mp3",
+    "seconds": 30
+  },
+  {
+    "kind": "ambience",
+    "id": "hk_flat",
+    "variant": "calm",
+    "file": "assets/music/previews/ambience_hk_flat.mp3",
+    "seconds": 30
+  },
+  {
+    "kind": "ambience",
+    "id": "hk_flat_rain",
+    "variant": "calm",
+    "file": "assets/music/previews/ambience_hk_flat_rain.mp3",
+    "seconds": 30
+  },
+  {
+    "kind": "ambience",
+    "id": "night_car",
+    "variant": "calm",
+    "file": "assets/music/previews/ambience_night_car.mp3",
+    "seconds": 30
+  },
+  {
+    "kind": "ambience",
+    "id": "hk_street_rain",
+    "variant": "calm",
+    "file": "assets/music/previews/ambience_hk_street_rain.mp3",
+    "seconds": 30
+  },
+  {
+    "kind": "ambience",
+    "id": "ssp_street",
+    "variant": "calm",
+    "file": "assets/music/previews/ambience_ssp_street.mp3",
+    "seconds": 30
+  },
+  {
+    "kind": "ambience",
+    "id": "mira_service",
+    "variant": "calm",
+    "file": "assets/music/previews/ambience_mira_service.mp3",
+    "seconds": 30
+  },
+  {
+    "kind": "ambience",
+    "id": "comms_mall",
+    "variant": "calm",
+    "file": "assets/music/previews/ambience_comms_mall.mp3",
+    "seconds": 30
+  },
+  {
+    "kind": "ambience",
+    "id": "comms_residential",
+    "variant": "calm",
+    "file": "assets/music/previews/ambience_comms_residential.mp3",
+    "seconds": 30
+  },
+  {
+    "kind": "ambience",
+    "id": "comms_beach",
+    "variant": "calm",
+    "file": "assets/music/previews/ambience_comms_beach.mp3",
+    "seconds": 30
+  },
+  {
+    "kind": "ambience",
+    "id": "comms_library",
+    "variant": "calm",
+    "file": "assets/music/previews/ambience_comms_library.mp3",
+    "seconds": 30
+  },
+  {
+    "kind": "ambience",
+    "id": "counter_hkg",
+    "variant": "calm",
+    "file": "assets/music/previews/ambience_counter_hkg.mp3",
+    "seconds": 30
+  },
+  {
+    "kind": "ambience",
+    "id": "counter_svo",
+    "variant": "calm",
+    "file": "assets/music/previews/ambience_counter_svo.mp3",
+    "seconds": 30
+  },
+  {
+    "kind": "ambience",
+    "id": "comms_univ",
+    "variant": "calm",
+    "file": "assets/music/previews/ambience_comms_univ.mp3",
+    "seconds": 30
+  },
+  {
+    "kind": "ambience",
+    "id": "comms_hotel",
+    "variant": "calm",
+    "file": "assets/music/previews/ambience_comms_hotel.mp3",
+    "seconds": 30
+  },
+  {
+    "kind": "ambience",
+    "id": "comms_harbor",
+    "variant": "calm",
+    "file": "assets/music/previews/ambience_comms_harbor.mp3",
+    "seconds": 30
+  },
+  {
+    "kind": "ambience",
+    "id": "comms_airport",
+    "variant": "calm",
+    "file": "assets/music/previews/ambience_comms_airport.mp3",
+    "seconds": 30
+  },
+  {
+    "kind": "ambience",
+    "id": "comms_roof",
+    "variant": "calm",
+    "file": "assets/music/previews/ambience_comms_roof.mp3",
+    "seconds": 30
+  },
+  {
+    "kind": "ambience",
+    "id": "comms_town",
+    "variant": "calm",
+    "file": "assets/music/previews/ambience_comms_town.mp3",
+    "seconds": 30
+  },
+  {
+    "kind": "ambience",
+    "id": "svo_lounge",
+    "variant": "calm",
+    "file": "assets/music/previews/ambience_svo_lounge.mp3",
+    "seconds": 30
+  }
+]

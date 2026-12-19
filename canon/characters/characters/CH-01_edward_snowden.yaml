@@ -1,0 +1,46 @@
+id: CH-01
+slug: edward_snowden
+version: 0.1.0
+status: draft
+fiction: false
+name: {ja: エドワード・スノーデン, en: Edward Snowden}
+aliases: [Cincinnatus (to Greenwald, late 2012), Citizenfour (to Poitras, 2013), Verax (to Gellman, May 2013)]
+age_in_2013: 29   # born 1983-06-21; turns 30 on the day the charges are unsealed
+role_in_game: 主人公候補（プレイヤーキャラクター）
+basic:
+  nationality: US
+  occupation_2013: Booz Allen Hamilton 契約職員（NSA ハワイ・クニア地域作戦センター、インフラアナリスト）
+  former: 陸軍特殊部隊候補（2004 負傷除隊）→ メリーランド大 CASL 警備員 → CIA（ジュネーブ、外交官カバー）→ Dell（横田基地 NSA 施設、のち CIA 担当、ハワイ）
+  family: 父 Lon（沿岸警備隊准尉）、母 Elizabeth（連邦地裁書記官）、姉 Jessica（連邦司法センター弁護士）
+background: >
+  連邦政府に仕える家系に生まれ、本人もそうなると思っていた。単核球症で高校を離れ GED。
+  日本語を学び、日本のポップカルチャーと武道に関心。横田基地勤務時代に、中国の監視を
+  ブリーフィングする仕事から、米国自身の監視を調べ始めた（本人談）。2012 年頃にてんかんの診断。
+values: [憲法と市民の自由, 技術者としての誠実さ, 「公の場で裁かれるべき」という信念]
+desires: [国民に「自分たちの名でなされていること」を知らせる, 報道が自分の人物像ではなく中身に向かうこと]
+fears: [報道前に拘束され文書が止まること, ジャーナリストと恋人を巻き込むこと, 自分が「物語の主役」になること]
+complex: 「低レベルのシステム管理者」と矮小化されることへの反発（2014 NBC インタビュー）
+surface_goal: 香港でジャーナリストに文書を渡し、記事が出るまで身を隠す
+true_goal: 文書を報道機関に託し切ったうえで、自分は政治亡命できる国へ移る（最終目的地はラテンアメリカ）
+secrets:
+  - 恋人 Lindsay には「出張」としか伝えていない（documented）
+  - Mira（Room 1014）に本名で滞在（Greenwald/Intercept 2017 の主張）。チェックインは 2013-05-21 HKT（canon TL015b。5/20 HST 出発、日付変更線を越えて着）。「空白の 11 日間」説は噂・反証あり
+  - ロシア入国前に手持ちの資料を破棄したと本人が主張（2014 NBC）
+misbeliefs:
+  - 香港政府が身柄拘束に動くまでにもう少し時間があると見ていた（推定・プレイ上の誤認として使用可）
+self_misperception: 自分は報道の脇役でいられると思っているが、6/9 以降は世界一の注目人物になる
+speech:
+  register: 穏やか、正確、技術用語を噛み砕いて話す。断定より条件付き表現。
+  length: 中〜長。核心を突かれると短くなる。
+  tics: 比喩を使って監視の仕組みを説明する。自分の話題を逸らし「大事なのは中身」と戻す。
+under_stress: 手順に頼る（電話を遠ざける、扉の下に枕を置く、パスワード入力時に頭とノート PC を赤い布で覆う）。口数が減り、皮肉っぽい冗談が出る。
+trust_curve: {low: 手順と合言葉だけで応じる, mid: 経歴を語る, high: 恐れと Lindsay のことを語る}
+ordinary_day_if_no_event: ハワイ・ワイパフの家から車でクニアのトンネル施設へ。夜は Lindsay と過ごし、ネットで技術記事を読む。
+real_quotes:
+  - text: "I do not want to live in a world where everything I do and say is recorded."
+    source: The Guardian video interview, filmed by Poitras, published 2013-06-09
+  - text: "The greatest fear that I have regarding the outcome for America of these disclosures is that nothing will change."
+    source: same interview (verify exact wording before use)
+key_props: [ルービックキューブ（香港の初対面の目印のみ。D-005）, 複数のノート PC, 記憶媒体, 頭とノート PC を覆う赤い布（パスワード入力時）]
+portrayal_notes: 英雄化も悪魔化もしない。動機は本人の公開発言から。米政府側の評価（HPSCI 2016 報告書）も世界観に存在させる。
+sources: [Wikipedia "Edward Snowden" (project file), Permanent Record (2019), Citizenfour (2014), Greenwald "No Place to Hide" (2014)]

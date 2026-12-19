@@ -1,0 +1,115 @@
+id: CD-KNOW-001
+version: 0.2.0
+owner: 04 Character Designer
+note: >
+  Six knowledge layers per character, per time slice. NPC agents receive only the layers allowed by
+  behavioral_rules.yaml. Fact IDs (KF-*) are local to this file until Mystery Architect issues canon IDs
+  in canon/truth; then these map 1:1. Times are local time of the scene (HST / HKT / MSK).
+time_slices:
+  T0: {at: "2013-05-20", where: Hawaii -> Hong Kong, event: 出発（休職の口実はてんかん治療）}
+  T1: {at: "2013-06-03 HKT", where: Mira Hotel, event: 記者との初対面}
+  T2: {at: "2013-06-05 HKT", where: Mira Hotel, event: 最初の記事（Guardian, Verizon）}
+  T3: {at: "2013-06-09 HKT", where: Mira Hotel, event: 身元の公表（本人の希望）}
+  T4: {at: "2013-06-10 HKT", where: Mira -> safehouses, event: ホテルを出る}
+  T5: {at: "2013-06-21 HKT", where: safehouse (HOST_3 Kennedy Town, 1 night), event: 起訴状が公開（6/14 提出）}
+  T6: {at: "2013-06-23 HKT", where: Chek Lap Kok -> SVO, event: SU213 で出国}
+  T7: {at: "2013-06-23 MSK", where: Sheremetyevo, event: 旅券失効で足止め}
+  T8: {at: "2013-08-01 MSK", where: Sheremetyevo, event: 一時庇護で空港を出る}
+
+facts:
+  KF-001: {canon: "TL011,TL016-TL019", text: 文書の束はスノーデンが持ち込み、記者に渡す, layer: F}
+  KF-002: {canon: "TL014", text: スノーデンは休職理由をてんかん治療と伝えた, layer: F}
+  KF-003: {canon: "TL015", text: Lindsay には「出張」とだけ伝えた, layer: F}
+  KF-004: {canon: "TL018", text: 初対面の合図はルービックキューブと「レストランは何時に開く？」, layer: F}
+  KF-005: {canon: "TL025", text: 6/9 に本人の希望で身元を公表する, layer: F}
+  KF-006: {canon: "TL025b", text: 公表後、ホテルの部屋に電話が殺到する, layer: F}
+  KF-007: {canon: "TL026,TL026b", text: 匿い先は Tibbo の依頼人である庇護申請者の家, layer: F}
+  KF-008: {canon: "TL029,TL033", text: 米国が刑事告発を準備・提出している（6/14 封印、6/21 公開）, layer: F}
+  KF-009: {canon: "TL032", text: 香港政府の意向は不明。仲介者から「出国しても逮捕されない」との伝言, layer: F}
+  KF-010: {canon: "TL035", text: エクアドルの緊急渡航文書がある, layer: F}
+  KF-011: {canon: "TL034", text: 旅券は 6/22 に失効, layer: F}
+  KF-012: {canon: "TL035,EV_HARRISON_ROUTE", text: 最終目的地は中南米（エクアドル）, layer: F}
+  KF-013: {canon: "case_truth WIN_TRUE.NO_COPIES,H10_HANDOVER", text: 出国時、手元に文書は残していない（本人談）, layer: F}
+  KF-014: {canon: "TL024", text: 捜査関係者がハワイの家を訪れた, layer: F}
+  KF-015: {canon: "case_truth historical_unknowns[0]", text: スノーデンが香港でロシア外交官と会ったという説, layer: rumor, note: Putin は会ったと発言、Wizner は否定。ニュース上の主張としてのみ}
+
+characters:
+  CH-01:
+    T1:
+      knows: [KF-001, KF-002, KF-003, KF-004]
+      believes: [記事が出るまで数日は身元が割れない]
+      misbelieves: []
+      hides: [KF-003 を記者に話していない（D）]
+      tells_if_asked: [経歴, 動機, 文書の概要]
+      tells_on_condition:
+        - {fact: 恐れていること, condition: trust >= 70}
+    T5:
+      knows: [KF-005, KF-006, KF-007, KF-008, KF-009, KF-010]
+      believes: [香港にいられる時間は残り少ない]
+      misbelieves: [旅券は少なくとも経由地までは使える（T6 で崩れる）]
+  CH-02:
+    T1:
+      knows: [KF-004]
+      believes: [情報源はもっと年上の高官だろう]
+      misbelieves: [情報源の年齢]   # documented surprise: "very young"
+      tells_if_asked: [Guardian の掲載方針]
+    T2:
+      knows: [KF-001]
+      tells_on_condition:
+        - {fact: Guardian 上層部の慎重論, condition: trust >= 60}
+  CH-03:
+    T1:
+      knows: [KF-004]
+      believes: [自分は監視されている（過去の国境での足止めに基づく）]
+      tells_if_asked: [暗号化と撮影の手順]
+      tells_on_condition:
+        - {fact: 自分の被監視体験, condition: trust >= 60}
+  CH-04:
+    T1:
+      knows: []
+      believes: [情報源が本物かは未確認]
+      tells_if_asked: [編集部が求めている確認事項]
+      tells_on_condition:
+        - {fact: 「本物だ」と編集部に報告したこと, condition: flag VERIFIED_BY_EWEN}
+  CH-06:
+    T0:
+      knows: [KF-003]
+      believes: [彼は出張中]
+      misbelieves: [出張]
+    T3:
+      knows: [KF-005, KF-014]
+      hides: [捜査関係者に何を聞かれたか（ゲームでは語らせない）]
+      rule: 主人公からの連絡は彼女を危険にさらす。会話はブランチ（B）としてのみ存在。
+  CH-07:
+    T4:
+      knows: [KF-005, KF-007]
+      tells_if_asked: [潜伏の方針, 法的な選択肢]
+      hides: [匿い手の名前と住所を他人に]
+  CH-09:
+    T5:
+      knows: [KF-008, KF-009]
+      believes: [香港政府は保釈に強く反対しないかもしれない（未確定）]
+      tells_if_asked: [政府との面会の結果]
+  FX-06:
+    T4:
+      knows: [客は弁護士の大事な依頼人]
+      believes: [客は自分と同じ庇護申請者かもしれない]
+      misbelieves: [客の素性]
+      learns: {fact: KF-005, trigger: 新聞の一面を見る, layer: F, grade: B, note: hosts own accounts}
+  CH-14:
+    T6:
+      knows: [KF-008, KF-010, KF-012]
+      believes: [モスクワは経由地にすぎない]
+    T7:
+      knows: [KF-011]
+  CH-17:
+    T8:
+      knows: [KF-011]
+      tells_if_asked: [一時庇護の手続き]
+  FX-02:
+    T3:
+      knows: [KF-005]
+      believes: [彼はまだミラホテルにいる]
+      tells_if_asked: []
+  FX-03:
+    rule: 知識はゲームエンジンの Heat 状態で表す。会話ノードを持たない。

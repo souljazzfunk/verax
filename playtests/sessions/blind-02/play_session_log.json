@@ -1,0 +1,29 @@
+{
+  "id": "blind-02",
+  "version": "1.0",
+  "tester": "12 Blind Playtester",
+  "build_url": "https://claude.ai/artifact/J4n7tHiGqyQm4aUoZmEX2X",
+  "played_at_jst": "2026-12-16",
+  "viewports": ["phone 489x663 (Ch1-Ch3)", "desktop 931x865 (Ch3-Ch4)"],
+  "languages": ["JA (full run)", "EN (title, HUD, recap check after ending)"],
+  "spoiler_disclosure": "Before round 1, 4 project-memory notes were injected into my context automatically. One said the TRUE END is leaving Sheremetyevo on 8/1 carrying no documents. This may have biased 'give everything to journalists' and 'refuse the suits'. I did not open any project file, source, or other thread.",
+  "result": {"ending": "脱出成功 / 記録は残る (2013-08-01)", "game_overs": 2, "final_heat": 37},
+  "events": [
+    {"ch": "1 Hawaii", "action": "Did not tell Lindsay; bought ticket; flew to HK 5/20", "feeling": "Clear; Think hint replaced round-1 soft lock", "notes": "Flashback dates coherent"},
+    {"ch": "2 Mira", "action": "Door, window, unplug phone; Think>Wait one day x~12 until 6/2", "feeling": "Bored, wanted to quit around wait 8", "notes": "Laptop said 新着なし each time; mobile HUD shows no date; only save screen showed date"},
+    {"ch": "2 Mira", "action": "6/3 crocodile meeting: deduction, wait 10:00, return 10:20, countersign", "feeling": "Delight (Rubik's cube signal)", "notes": "Countersign text never shown explicitly; lobby used hotel-room art"},
+    {"ch": "2 Mira", "action": "Phones to another room, red cloth over laptop, MacAskill interview, Yokota recall", "feeling": "Engaged", "notes": "MacAskill 'その前は？' has no reply choice; answer only via Think"},
+    {"ch": "2 Mira", "action": "Fire alarm, call front desk, camera self-identification deduction, film with Poitras", "feeling": "Tension + delight", "notes": "Strongest sequence of the game"},
+    {"ch": "2 Mira", "action": "Wait for publication (under Move), hotel identified, disguise, checkout 6/10", "feeling": "OK", "notes": "Verb mismatch: 公開を待つ under 移動"},
+    {"ch": "3 HK hiding", "action": "Tibbo, Lai Chi Kok, Sham Shui Po, Kennedy Town; avoided own-phone call and going outside", "feeling": "Moving (Dilni newspaper, child with cube)", "notes": "Three locations use placeholder text art; キンキナトゥス vs シンシナトゥス"},
+    {"ch": "3 HK hiding", "action": "Gave all material to journalists, wiped media; Moscow-Havana-Quito route; SU213 6/23", "feeling": "Satisfying decision", "notes": "Ed mentions 二枚目の紙 before Harrison explains it"},
+    {"ch": "4 Sheremetyevo", "action": "Passport invalid; Ecuador document refused; refused suits; did not board Havana flight", "feeling": "Strong (empty seat 17A)", "notes": ""},
+    {"ch": "4 Sheremetyevo", "action": "GAME OVER via SU150 gate (only option after TV1 then TV2)", "feeling": "Frustrated", "notes": "Stay option appeared only in other order; heat causes listed unrelated"},
+    {"ch": "4 Sheremetyevo", "action": "GAME OVER 取引材料 (accidental)", "feeling": "Annoyed", "notes": "Next button morphs into verb menu under the cursor; fast input picked the Talk trap option"},
+    {"ch": "4 Sheremetyevo", "action": "TV x4: 6/25 -> 6/30 -> 7/1 then TV repeated with no date change", "feeling": "Stuck ~3 min", "notes": "New Talk option 'ハリソン（亡命申請）' appeared silently; no cue"},
+    {"ch": "4 Sheremetyevo", "action": "Harrison: 21 applications; Move '7月2日' -> HUD 7/3; TV Morales plane; deduction 'stay put'", "feeling": "Morales news = great 'aha'", "notes": "Option label 7/2 vs HUD 7/3; dialogue box empty on arrival"},
+    {"ch": "4 Sheremetyevo", "action": "Move '7/12 meeting'; Decide: accept all offers / temporary asylum (not president's plane)", "feeling": "Felt earned (Morales + route map)", "notes": "Meeting room uses transit-hall art"},
+    {"ch": "4 Sheremetyevo", "action": "7/16 application, 7/24 books (HUD 7/26), TV Holder letter, Think: refuse and wait", "feeling": "Calm", "notes": "Text 7/24 vs HUD 7/26"},
+    {"ch": "Ending", "action": "8/1 leave airport, ending card 脱出成功 / 記録は残る", "feeling": "Quietly satisfying, a bit abrupt", "notes": "No recap of player's own choices, no credits, no route/ending count"}
+  ]
+}

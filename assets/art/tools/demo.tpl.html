@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Snow Escape visual style v0.2</title>
+<meta name="claude:search" content="Live style demo for a story-driven adventure game. Four layered night and dusk scenes with parallax, rain, neon glow and a CCTV-style danger mode you can switch through four levels. Bilingual Japanese and English labels, command buttons under the scene.">
+<style>
+/*CSS*/
+:root{--bg:#07090F;--fg:#E8E4D8;--mut:#8A97A8;--red:#E0393E;--cy:#3FC8D6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 Inter,"Noto Sans JP","Hiragino Sans",system-ui,sans-serif}
+main{max-width:1200px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:20px;margin:0 0 4px;font-weight:700;letter-spacing:.02em}p.sub{margin:0 0 16px;color:var(--mut)}
+.frame{border-radius:10px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;align-items:center}
+button{font:inherit;color:var(--fg);background:#151B2A;border:1px solid #26304A;border-radius:999px;padding:8px 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--fg);color:#0B0E14;border-color:var(--fg)}
+.heat button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.lbl{color:var(--mut);font-size:13px;margin-right:4px}
+.cmd{margin-top:12px;display:grid;grid-template-columns:1fr auto;gap:12px;background:#0D111B;border:1px solid #1F2740;border-radius:10px;padding:14px 16px}
+.cmd .txt{min-height:3.2em}.cmd .opts{display:grid;grid-template-columns:repeat(2,auto);gap:6px}
+.cmd .opts button{border-radius:6px;padding:6px 12px;font-size:14px}
+ul{color:var(--mut);padding-left:1.2em}li b{color:var(--fg);font-weight:600}
+@media(max-width:640px){.cmd{grid-template-columns:1fr}}
+</style></head><body><main>
+<h1 data-ja="Snow Escape ビジュアルスタイル v0.2「ネオノワール・ジオラマ」" data-en="Snow Escape visual style v0.2: Neo-Noir Diorama"></h1>
+<p class="sub" data-ja="80年代の一枚絵の構図はそのまま、2026年のリアルタイム表現で動かす。ポインタ／スマホの傾きで奥行きが動きます。" data-en="The 1980s single fixed scene, kept alive with real-time 2026 effects. Move the pointer or tilt your phone for depth."></p>
+<div class="frame"><div id="scene"></div></div>
+<div class="bar" id="tabs"></div>
+<div class="bar heat" id="heat"><span class="lbl" data-ja="追跡の危険度 Heat" data-en="Chase risk (Heat)"></span></div>
+<div class="bar"><button id="paint" data-ja="▶ 場面転換をもう一度" data-en="▶ Replay scene reveal"></button><button id="lang">EN / JA</button></div>
+<div class="cmd"><div class="txt" id="txt"></div><div class="opts">
+<button data-ja="見る" data-en="Look"></button><button data-ja="調べる" data-en="Examine"></button><button data-ja="話す" data-en="Talk"></button><button data-ja="移動" data-en="Move"></button></div></div>
+<ul>
+<li><b data-ja="多層パララックス" data-en="Layered parallax"></b> — <span data-ja="背景・中景・前景の3層。ゆっくり呼吸するカメラ。" data-en="Back, middle and front layers with a slowly breathing camera."></span></li>
+<li><b data-ja="光と天気" data-en="Light and weather"></b> — <span data-ja="グロー、雨粒と水しぶき、雷光、ネオンの明滅、路面の反射、舞うほこり。" data-en="Glow, rain and splashes, lightning, neon flicker, wet reflections, floating dust."></span></li>
+<li><b data-ja="Heat 2〜3" data-en="Heat 2–3"></b> — <span data-ja="画面が監視カメラ映像になる。3ではRGBずれとノイズ、追跡枠。" data-en="The screen turns into CCTV footage. At 3: RGB split, glitch, tracking box."></span></li>
+<li><b data-ja="80年代の名残" data-en="1980s echo"></b> — <span data-ja="場面に入るたび、上から一行ずつ描かれていく。" data-en="Each scene paints itself in from top to bottom on entry."></span></li>
+</ul>
+</main>
+<script>/*JS*/</script>
+<script>/*SCENES*/</script>
+<script>
+const TXT={hi_kunia_dusk:{ja:'赤土のパイナップル畑の先、芝の丘に小さな入口棟がある。地下には窓のない廊下が続いている。',en:'Past the red-soil pineapple fields, a small entrance building sits on a grassy mound. Below it run windowless corridors.'},
+hk_mira_1014:{ja:'1014号室。ドアの下には枕が並び、机の上で画面だけが光っている。窓の外で雷が鳴った。',en:'Room 1014. Pillows line the bottom of the door. Only the screens glow on the desk. Thunder outside the window.'},
+hk_nathan_rain:{ja:'彌敦道は雨。ネオンが濡れた路面ににじむ。傘の男は、さっきもいた気がする。',en:'Rain on Nathan Road. Neon bleeds across the wet street. The man with the umbrella was there before, too.'},
+ru_svo_terminal_f:{ja:'乗継区域。低い天井に丸い照明が並ぶ。パスポートはもう使えない。',en:'The transit zone. Round lights on a low ceiling. The passport no longer works.'}};
+let lang='ja',cur=0;const fx=new SceneFX(document.getElementById('scene'));
+function i18n(){document.querySelectorAll('[data-ja]').forEach(e=>e.textContent=e.dataset[lang]);document.documentElement.lang=lang;
+ [...tabs.children].forEach((b,i)=>b.textContent=SCENES[i].title[lang]);txt.textContent=TXT[SCENES[cur].id][lang];}
+function go(i){cur=i;fx.load(SCENES[i]);[...tabs.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));i18n();}
+SCENES.forEach((s,i)=>{const b=document.createElement('button');b.onclick=()=>go(i);tabs.appendChild(b)});
+[0,1,2,3].forEach(h=>{const b=document.createElement('button');b.textContent=h;b.onclick=()=>{fx.setHeat(h);[...heat.querySelectorAll('button')].forEach(x=>x.setAttribute('aria-pressed',x===b))};heat.appendChild(b);if(!h)b.setAttribute('aria-pressed',true)});
+paint.onclick=()=>fx.paintIn();document.getElementById('lang').onclick=()=>{lang=lang==='ja'?'en':'ja';i18n()};
+const q=new URLSearchParams(location.search);go(+(q.get('s')||0));if(q.get('h'))fx.setHeat(+q.get('h'));if(q.get('lang')){lang=q.get('lang');i18n()}
+</script></body></html>

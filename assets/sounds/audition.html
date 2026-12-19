@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Snow Escape — Sound Audition</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --bg:#0e1116; --panel:#161b22; --fg:#e6edf3; --dim:#8b949e; --acc:#7fd1ff; --warn:#ff7b72; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font-family:"Helvetica Neue",Arial,"Hiragino Sans","Noto Sans JP",sans-serif; }
+  header { padding:16px 20px; border-bottom:1px solid #30363d; display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+  h1 { font-size:18px; margin:0; letter-spacing:.04em; }
+  main { padding:16px 20px; display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); }
+  section { background:var(--panel); border:1px solid #30363d; border-radius:8px; padding:12px 14px; }
+  h2 { font-size:13px; color:var(--dim); text-transform:uppercase; letter-spacing:.1em; margin:0 0 10px; }
+  button { font:inherit; font-size:13px; background:#21262d; color:var(--fg); border:1px solid #30363d; border-radius:6px; padding:8px 10px; margin:3px; cursor:pointer; min-height:36px; }
+  button:hover,button:focus-visible { border-color:var(--acc); outline:none; }
+  button.on { background:#0d3a52; border-color:var(--acc); }
+  label { display:flex; align-items:center; gap:8px; font-size:13px; margin:6px 0; }
+  input[type=range] { flex:1; }
+  #state { font-family:ui-monospace,Menlo,monospace; font-size:12px; color:var(--dim); white-space:pre-wrap; }
+  .heat { color:var(--warn); font-weight:bold; }
+</style>
+</head>
+<body>
+<header>
+  <h1>SNOW ESCAPE — Sound Audition / サウンド試聴</h1>
+  <button id="lang">EN</button>
+  <button id="stop">■ <span data-ja="全停止" data-en="Stop all">全停止</span></button>
+</header>
+<main>
+  <section><h2 data-ja="BGM" data-en="Music">BGM</h2><div id="music"></div></section>
+  <section><h2 data-ja="環境音" data-en="Ambience">環境音</h2><div id="amb"></div></section>
+  <section>
+    <h2 data-ja="追跡度（アダプティブ）" data-en="Heat (adaptive)">追跡度（アダプティブ）</h2>
+    <label><span data-ja="追跡度" data-en="Heat">追跡度</span> <input id="heat" type="range" min="0" max="100" value="0"> <span id="heatv" class="heat">0</span></label>
+    <p style="font-size:12px;color:var(--dim)" data-ja="34%で第2層、67%で第3層、85%で心音が加わります。" data-en="Layer 2 joins at 34%, layer 3 at 67%, heartbeat at 85%.">34%で第2層、67%で第3層、85%で心音が加わります。</p>
+    <h2 data-ja="音量" data-en="Volume">音量</h2>
+    <div id="vols"></div>
+    <label><input id="mute" type="checkbox"> <span data-ja="ミュート" data-en="Mute">ミュート</span></label>
+  </section>
+  <section><h2 data-ja="効果音" data-en="Sound effects">効果音</h2><div id="sfx"></div></section>
+  <section><h2 data-ja="ジングル・エンディング" data-en="Stings and endings">ジングル・エンディング</h2><div id="sting"></div><div id="end"></div></section>
+  <section><h2 data-ja="状態" data-en="State">状態</h2><div id="state"></div></section>
+</main>
+<script type="module">
+import { Sound, CATALOG } from './sound-engine.js';
+import { CUES, AMBIENCES } from '../music/cues.js';
+let lang = 'ja';
+const $ = (id) => document.getElementById(id);
+const btn = (parent, label, fn, cls) => { const b = document.createElement('button'); b.textContent = label; b.onclick = () => { Sound.unlock(); fn(b); refresh(); }; if (cls) b.className = cls; parent.appendChild(b); return b; };
+function render() {
+  for (const id of ['music','amb','sfx','sting','end','vols']) $(id).innerHTML = '';
+  for (const id of CATALOG.music) btn($('music'), CUES[id].name[lang], () => Sound.scene({ music: id })).dataset.music = id;
+  for (const id of CATALOG.ambience) btn($('amb'), AMBIENCES[id][lang], () => Sound.scene({ ambience: id })).dataset.amb = id;
+  for (const id of CATALOG.sfx) btn($('sfx'), id, () => Sound.sfx(id));
+  for (const id of CATALOG.stings) btn($('sting'), 'sting: ' + id, () => Sound.sting(id));
+  for (const id of ['escaped','captured','neutral']) btn($('end'), 'ending: ' + id, () => Sound.ending(id));
+  for (const k of ['master','music','sfx','amb']) {
+    const l = document.createElement('label'); l.innerHTML = `<span style="width:56px">${k}</span>`;
+    const r = document.createElement('input'); r.type = 'range'; r.min = 0; r.max = 100; r.value = Math.round(Sound.state().prefs[k] * 100);
+    r.oninput = () => Sound.setVolume(k, r.value / 100); l.appendChild(r); $('vols').appendChild(l);
+  }
+  document.querySelectorAll('[data-ja]').forEach((e) => e.textContent = e.dataset[lang]);
+  $('lang').textContent = lang === 'ja' ? 'EN' : 'JA';
+  document.documentElement.lang = lang;
+  refresh();
+}
+function refresh() {
+  const s = Sound.state();
+  document.querySelectorAll('[data-music]').forEach((b) => b.classList.toggle('on', b.dataset.music === s.music));
+  document.querySelectorAll('[data-amb]').forEach((b) => b.classList.toggle('on', b.dataset.amb === s.ambience));
+  $('state').textContent = JSON.stringify(s, null, 1);
+}
+$('lang').onclick = () => { lang = lang === 'ja' ? 'en' : 'ja'; render(); };
+$('stop').onclick = () => { Sound.scene({ music: 'none', ambience: 'none' }); refresh(); };
+$('heat').oninput = (e) => { Sound.unlock(); Sound.heat(+e.target.value, 100); $('heatv').textContent = e.target.value; refresh(); };
+$('mute').checked = Sound.state().prefs.muted;
+$('mute').onchange = (e) => { Sound.mute(e.target.checked); refresh(); };
+render();
+setInterval(refresh, 1000);
+window.Sound = Sound;
+</script>
+</body>
+</html>

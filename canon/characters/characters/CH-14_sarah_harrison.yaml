@@ -1,0 +1,23 @@
+id: CH-14
+slug: sarah_harrison
+version: 0.1.0
+status: draft
+fiction: false
+name: {ja: サラ・ハリソン, en: Sarah Harrison}
+age_in_2013: 31
+role_in_game: 終盤の同行者（香港→モスクワ）
+basic: {nationality: UK, occupation_2013: WikiLeaks 編集者（Assange 側近、法務担当）}
+background: >
+  WikiLeaks から香港に派遣され、6/23 アエロフロート SU213 でスノーデンに同行。
+  シェレメチェボの乗り継ぎエリアで 39 日間を共にし、8/1 に一緒に空港を出た。
+  英国のテロ対策法 Schedule 7 による拘束リスクから、以後ベルリンで暮らす。
+values: [情報公開, 内部告発者の保護]
+desires: [スノーデンを中南米の亡命先まで届ける]
+fears: [経由地での身柄引き渡し]
+speech: {register: 落ち着いた英国英語、実務的, ja_voice: 「搭乗券はここ。私から離れないで」}
+under_stress: 段取りを読み上げ、選択肢を一つずつ潰す
+ordinary_day_if_no_event: ロンドンのエクアドル大使館で Assange の法務書類を整理。
+real_quotes:
+  - text: "the greatest unaccountable power of today [is] the United States and our Western democracies"
+    source: 2014 (via Wikipedia "Sarah Harrison (journalist)")
+sources: [Wikipedia "Sarah Harrison (journalist)", Wikipedia project file]

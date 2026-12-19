@@ -1,0 +1,20 @@
+id: CH-11
+slug: supun_kellapatha
+version: 0.1.0
+status: draft
+fiction: false
+name: {ja: スプン・ティリナ・ケラパタ, en: Supun Thilina Kellapatha}
+research_only: true
+display_policy:
+  in_game: composite   # DEC-CD-001: shown only through a renamed composite (see FX-06..FX-08)
+  real_name_in_game: false
+  credit: epilogue "実在の人々 / The real people" names the adults with public facts only; children are never named (DEC-CD-002)
+  reason: 当時も今も脆弱な立場の私人。物語に実名は不要。
+role_in_game: NPC（匿い手、ライチーコック）
+basic: {nationality: Sri Lanka, status_2013: 庇護申請者, household: 妻 Nadeeka と幼い娘}
+background: >
+  約 250 平方フィートの部屋で数日匿う（NYT は約 3 日、HKFP は配置順として最初）。
+  スノーデンは去り際に枕の下に 200 ドルを残し、家族は娘の必需品に使った。2021 年カナダへ。
+speech: {register: 丁寧、控えめ, ja_voice: 「ここは狭いけど、安全です」}
+ordinary_day_if_no_event: 仕事を禁じられ、支援食料を受け取り、娘と公園へ。
+sources: [Gulf News/NYT 2016, HKFP 2016, Wikipedia project file]

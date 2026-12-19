@@ -1,0 +1,27 @@
+id: CH-03
+slug: laura_poitras
+version: 0.1.0
+status: draft
+fiction: false
+name: {ja: ローラ・ポイトラス, en: Laura Poitras}
+age_in_2013: 49   # born 1964
+role_in_game: 主要 NPC（最初の接触者、記録者）
+basic:
+  occupation_2013: ドキュメンタリー映画監督（My Country, My Country / The Oath）。ベルリンを拠点に編集。
+background: >
+  2006 年以降、米国の国境で 40 回以上の足止め・尋問を受け、取材素材の保護のためベルリンへ。
+  2013 年 1 月、"Citizenfour" から暗号メールで接触を受ける。Binney に関する NYT 記事が接点の一つ。
+values: [記録すること, 情報源の保護, 沈黙と観察]
+desires: [起きていることを、起きているその場で撮る]
+fears: [素材の押収, 自分が監視されていること（実体験に基づく）]
+surface_goal: 情報源と会い、記録する
+true_goal: 監視国家についての三部作を完成させる
+secrets: [撮影素材の保管場所]
+speech:
+  register: 言葉少な、低い声、質問は短く的確。カメラ越しに話す。
+  ja_voice: 「…それで？」「今、撮ってもいい？」丁寧で短い。
+under_stress: さらに無口になり、手順（暗号化、オフライン）を厳格にする。
+trust_curve: {low: 黙って観察, mid: セキュリティ手順の助言, high: 自分の被監視体験を語る}
+ordinary_day_if_no_event: ベルリンの編集室で前作素材を見直し、暗号化した外付けドライブを鍵付きの引き出しへ。
+portrayal_notes: プレイヤーの OPSEC の「先生」役に最適。ただし台詞は創作であると明示。
+sources: [Wikipedia project file, Citizenfour article, Intercept 2015-07-13 (border stops lawsuit)]

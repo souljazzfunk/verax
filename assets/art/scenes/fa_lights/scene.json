@@ -1,0 +1,38 @@
+{
+  "id": "fa_lights",
+  "title": {
+    "ja": "閉じていく",
+    "en": "Closing in"
+  },
+  "stamp": "",
+  "tzLabel": "",
+  "focus": [
+    0.5,
+    0.45
+  ],
+  "fx": {
+    "motes": 0
+  },
+  "grade": "linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.5))",
+  "gradeBlend": "multiply",
+  "states": [],
+  "layers": [
+    {
+      "file": "back.svg",
+      "depth": 0.12
+    },
+    {
+      "file": "mid.svg",
+      "depth": 0.5
+    },
+    {
+      "file": "front.svg",
+      "depth": 1.05
+    }
+  ],
+  "version": "0.6.0",
+  "viewBox": [
+    1600,
+    900
+  ]
+}

@@ -1,0 +1,16 @@
+id: CH-12
+slug: nadeeka_nonis
+version: 0.1.0
+status: draft
+fiction: false
+name: {ja: ナディーカ・ディルクシ・ノニス, en: Nadeeka Dilrukshi Nonis}
+research_only: true
+display_policy:
+  in_game: composite   # DEC-CD-001: shown only through a renamed composite (see FX-06..FX-08)
+  real_name_in_game: false
+  credit: epilogue "実在の人々 / The real people" names the adults with public facts only; children are never named (DEC-CD-002)
+  reason: 当時も今も脆弱な立場の私人。物語に実名は不要。
+role_in_game: NPC（匿い手）
+background: Supun の妻。家族で匿う。2021 年カナダへ。
+speech: {register: 静か、気配り, ja_voice: 「お茶、どうぞ」}
+sources: [Gulf News/NYT 2016, Wikipedia project file]

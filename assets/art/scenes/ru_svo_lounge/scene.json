@@ -1,0 +1,43 @@
+{
+  "id": "ru_svo_lounge",
+  "title": {
+    "ja": "乗り継ぎエリアの小部屋",
+    "en": "A small room in the transit zone"
+  },
+  "stamp": "SVO 2013-06-23 19:00",
+  "tzLabel": "MSK",
+  "focus": [
+    0.4,
+    0.55
+  ],
+  "fx": {
+    "motes": 60,
+    "moteColor": "rgba(255,215,160,",
+    "moteAlpha": 0.45
+  },
+  "grade": "linear-gradient(180deg,rgba(255,190,120,.08),rgba(20,8,2,.55))",
+  "gradeBlend": "multiply",
+  "states": [
+    "offer",
+    "refused"
+  ],
+  "layers": [
+    {
+      "file": "back.svg",
+      "depth": 0.12
+    },
+    {
+      "file": "mid.svg",
+      "depth": 0.5
+    },
+    {
+      "file": "front.svg",
+      "depth": 1.05
+    }
+  ],
+  "version": "0.6.0",
+  "viewBox": [
+    1600,
+    900
+  ]
+}

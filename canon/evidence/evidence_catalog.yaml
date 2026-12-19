@@ -1,0 +1,596 @@
+# evidence_catalog.yaml
+# Owner: 02 Mystery Architect   ID: CANON-EVIDENCE   Version: 0.4.3 (2026-12-15 JST)
+# Evidence = anything the player can SEE that lets them infer a hidden rule (core_truths T01..T11)
+# and therefore reject a wrong route. "fact" is what is true; "player_sees" is what the UI shows.
+# Evidence never states the conclusion; deduction_graph.json links evidence -> inference.
+# kind: doc (NSA document), news, talk (conversation), obj (object), obs (observation), msg (message)
+
+evidence:
+  # ---------------- Prologue / Chapter 1 : Oahu ----------------
+  - id: EV_CLAPPER_TESTIMONY
+    title: {ja: "「故意にではなく」", en: "\"Not wittingly\""}
+    kind: news
+    chapter: P
+    available_from: 2013-03-12
+    where: "Kunia break-room TV"
+    player_sees: "Wyden: 'Does the NSA collect any type of data at all on millions or hundreds of millions of Americans?' Clapper: 'No, sir.' ... 'Not wittingly.'"
+    fact: TL009
+    grade: A
+    supports: [T03]
+  - id: EV_HEARTBEAT_LOGS
+    title: {ja: "ハートビートの閲覧記録", en: "Heartbeat access log"}
+    kind: obs
+    chapter: C1
+    available_from: 2012-08-01
+    where: "Snowden's own admin console"
+    player_sees: "Every document read through the system is logged under your account. You built the logging yourself."
+    fact: "memoir: he managed Heartbeat; reads were logged but normal for its manager (B)"
+    grade: B
+    supports: [T01]
+  - id: EV_PRISM_SLIDES
+    title: {ja: "PRISMスライド", en: "PRISM slide deck"}
+    kind: doc
+    chapter: C1
+    available_from: 2012-08-01
+    where: "Heartbeat readboard"
+    player_sees: "41-slide deck. Nine providers with the dates collection began: Microsoft 2007, Yahoo 2008, Google, Facebook, PalTalk 2009, YouTube 2010, Skype, AOL 2011, Apple 2012."
+    fact: TL021
+    grade: A
+    supports: [T01]
+  - id: EV_XKS_TRAINING
+    title: {ja: "XKEYSCORE研修資料", en: "XKEYSCORE training"}
+    kind: doc
+    chapter: C1
+    available_from: 2012-08-01
+    where: "Heartbeat readboard"
+    player_sees: "Analyst can search emails, chats and browsing history by email address, IP or keyword, with no prior approval."
+    fact: "XKEYSCORE slides published by the Guardian 2013-07-31 (A); in-game the player reads them before publication."
+    grade: A
+    supports: [T01]
+  - id: EV_DRAKE_FILE
+    title: {ja: "ドレイクとビニー", en: "Drake and Binney"}
+    kind: news
+    chapter: C1
+    available_from: 2011-06-10
+    where: "Home laptop (public news archive)"
+    player_sees: "Thomas Drake: went through internal channels, then the press; FBI raid; Espionage Act charges, no public-interest defence allowed (felony charges dropped 2011). William Binney: FBI raid at gunpoint 2007, family at home."
+    fact: "public record (A)"
+    grade: A
+    supports: [T03]
+  - id: EV_CINCINNATUS_THREAD
+    title: {ja: "キンキナトゥスの未返信メール", en: "Unanswered Cincinnatus thread"}
+    kind: msg
+    chapter: C1
+    available_from: 2012-12-04   # LA-047
+    where: "Anonymous mail account (only reachable from Tails on open Wi-Fi)"
+    player_sees: "Your messages since Dec 1 asking Greenwald to install PGP. His replies: 'will do', then nothing."
+    fact: TL005
+    grade: A
+    supports: [T02]
+  - id: EV_GPG_VIDEO
+    title: {ja: "暗号化チュートリアル動画", en: "Encryption tutorial video"}
+    kind: obj
+    chapter: C1
+    available_from: 2013-01-06
+    where: "Your own files"
+    player_sees: "A 12-minute video you made, 'GPG for Journalists'. Sent Jan 6. No response."
+    fact: TL006
+    grade: B
+    supports: [T02]
+  - id: EV_POITRAS_BINNEY_ARTICLE
+    title: {ja: "ポイトラスの記事", en: "Poitras's article"}
+    kind: news
+    chapter: C1
+    available_from: 2012-08-22
+    where: "Home laptop"
+    player_sees: "NYT op-doc on Binney by Laura Poitras; separate report that she is stopped and searched at US borders dozens of times."
+    fact: "TL007; Salon piece on Poitras being detained (A)"
+    grade: A
+    supports: [T02]
+    inference_hint: "She is already watched, therefore already careful: she uses encryption."
+  - id: EV_FIVE_EYES_DOC
+    title: {ja: "ファイブ・アイズ協定", en: "Five Eyes sharing"}
+    kind: doc
+    chapter: C1
+    available_from: 2012-08-01
+    where: "Heartbeat readboard"
+    player_sees: "GCHQ, CSE, ASD, GCSB share raw SIGINT with NSA. Joint programs listed."
+    fact: "public since 2013 disclosures (A)"
+    grade: A
+    supports: [T04]
+  - id: EV_HK_EXTRADITION_LAW
+    title: {ja: "香港の引渡し手続", en: "Hong Kong extradition procedure"}
+    kind: doc
+    chapter: C1
+    available_from: 2013-04-01
+    where: "Home laptop research (open Wi-Fi only)"
+    player_sees: "Hong Kong: a US surrender agreement exists, but HK courts run their own hearings, with a political-offence exception; appeals can take months or years. Iceland, for comparison: a NATO member with an extradition treaty with the US (1902) and one national government that decides."
+    fact: "Fugitive Offenders Ordinance (A)"
+    grade: A
+    supports: [T05]
+  - id: EV_EPILEPSY_RECORD
+    title: {ja: "てんかんの診断書", en: "Epilepsy diagnosis"}
+    kind: obj
+    chapter: C1
+    available_from: 2012-06-01
+    where: "Home drawer"
+    player_sees: "Real diagnosis from 2012. The HR leave sheet beside it: vacation leave has a fixed return date and a check-in; medical leave is open-ended and needs only the doctor's note."
+    fact: "TL014 (diagnosis A); leave-sheet wording is connective (F)"
+    grade: A
+    supports: []
+  - id: EV_LINDSAY_NOTE
+    title: {ja: "リンジーへの書き置き", en: "Note to Lindsay"}
+    kind: obj
+    chapter: C1
+    available_from: 2013-05-20
+    where: "Kitchen counter"
+    player_sees: "A blank card and a pen. Whatever you write, she will be asked about."
+    fact: TL015
+    grade: B
+    supports: [T10]
+  - id: EV_RUBIKS_CUBE
+    title: {ja: "ルービックキューブ", en: "Rubik's Cube"}
+    kind: obj
+    chapter: C2
+    available_from: 2013-05-20
+    where: "Your bag, Room 1014 (D-005r: also a harmless fidget prop in Hawaii flashbacks; never a hiding place)"
+    player_sees: "An unsolved cube. Unremarkable in any hand, unmistakable in the one you agreed on."
+    fact: TL018
+    grade: A
+    supports: []
+    foreshadow: FS01
+
+  # ---------------- Chapter 2 : Room 1014 ----------------
+  - id: EV_ALLIGATOR_PROTOCOL
+    title: {ja: "ワニの前で", en: "By the alligator"}
+    kind: msg
+    chapter: C2
+    available_from: 2013-05-24   # LA-047
+    where: "Encrypted chat with Poitras, set ~05-24 when the HK invitation is agreed"
+    player_sees: "Meeting place (corridor by a big plastic alligator), a time and a fallback time, the cube in your hand, a question and a fixed answer."
+    fact: TL018
+    grade: B
+    supports: []
+  - id: EV_MINIBAR
+    title: {ja: "記者たちの携帯", en: "The journalists' phones"}
+    kind: obs
+    chapter: C2
+    available_from: 2013-06-03
+    where: "Room 1014"
+    player_sees: "Journalists arrive with phones in their pockets. The room phone sits by the bed."
+    fact: "TL019 (room-phone cord unplugged: A). Phones-in-minibar at the Mira: C per D-006, so the UI must not show it as fact."
+    grade: A
+    supports: [T01]
+  - id: EV_RED_HOOD
+    title: {ja: "赤いフード", en: "The red hood"}
+    kind: obj
+    chapter: C2
+    available_from: 2013-05-21
+    where: "Room 1014"
+    player_sees: "A smoke detector and a ceiling corner face the desk. You have a red hood."
+    fact: "Citizenfour footage (A)"
+    grade: A
+    supports: [T01]
+  - id: EV_FIRE_ALARM
+    title: {ja: "火災報知器テスト", en: "Fire alarm test"}
+    kind: obs
+    chapter: C2
+    available_from: 2013-06-07
+    where: "Room 1014, mid-interview"
+    player_sees: "The alarm rings, stops, rings again. No smoke, no smell, no doors slamming in the corridor."
+    payoff_detail: "the desk's answer (it is a test) is shown only after H5c_CHECK; the clue itself is the pattern (LA-005)"
+    fact: "Citizenfour footage (A)"
+    grade: A
+    supports: []
+    red_herring: true   # true test; teaches the player that not every noise is the enemy (anti-paranoia beat)
+  - id: EV_COLLEAGUE_SUSPICION
+    title: {ja: "同僚への捜査", en: "Coworkers under suspicion"}
+    kind: news
+    chapter: C2
+    available_from: 2013-06-06
+    where: "Encrypted message / TV"
+    player_sees: "Your own worry after the PRISM story: the leak hunt will start with everyone who could read these files, beginning with your Kunia team."
+    fact: "Snowden's stated reason for self-identification (A); interviews of coworkers before 06-09 are NOT sourced"
+    grade: B
+    supports: [T06]
+  - id: EV_VIDEO_BACKGROUND
+    title: {ja: "映像の背景", en: "Background of the video"}
+    kind: obs
+    chapter: C2
+    available_from: 2013-06-06
+    where: "Poitras's camera preview"
+    player_sees: "In the preview: a distinctive bedside lamp, the furniture, a slice of window over Kowloon Park."
+    fact: "TL025b: online crowd identified the Mira from the lamp within hours (A)"
+    grade: A
+    supports: [T06]
+  - id: EV_PRESS_SWARM
+    title: {ja: "ロビーの記者", en: "Reporters in the lobby"}
+    kind: obs
+    chapter: C2
+    available_from: 2013-06-10
+    where: "Hotel lobby (after reveal)"
+    player_sees: "Cameras at the entrance by the morning of June 10."
+    fact: TL026
+    grade: A
+    supports: [T06]
+
+  # ---------------- Chapter 3 : Kowloon ----------------
+  - id: EV_TIBBO_ADVICE
+    title: {ja: "弁護士の助言", en: "The lawyer's advice"}
+    kind: talk
+    chapter: C3
+    available_from: 2013-06-10
+    where: "Lawyer meeting"
+    player_sees: "If you stay and fight, you may be detained for months or years without bail while it is decided."
+    fact: "Albert Ho / Tibbo statements (A)"
+    grade: A
+    supports: [T05]
+  - id: EV_PROVISIONAL_ARREST
+    title: {ja: "仮拘束の要請", en: "Provisional arrest request"}
+    kind: news
+    chapter: C3
+    available_from: 2013-06-22   # HKT local (US 06-21 EDT news reached HK morning 06-22, LA-022)
+    where: "TV / lawyers"
+    player_sees: "With the charges unsealed (06-21): the US has asked Hong Kong to detain you. Nothing yet on how Hong Kong will answer."
+    fact: [TL029, TL030, TL033]
+    note: "HK's request for 'clarification' became public only on 06-23 (LA-007); show it in C4 via EV_JAMES_ERROR"
+    grade: A
+    supports: [T05]
+  - id: EV_UK_AIRLINE_ALERT
+    title: {ja: "英国の航空会社通達", en: "UK airline alert"}
+    kind: news
+    chapter: C3
+    available_from: 2013-06-14
+    where: "TV"
+    player_sees: "UK Home Office tells airlines not to carry you to Britain."
+    fact: TL029
+    grade: A
+    supports: [T04]
+  - id: EV_INTERMEDIARY_MESSAGE
+    title: {ja: "仲介者の伝言", en: "The intermediary's message"}
+    kind: talk
+    chapter: C3
+    available_from: 2013-06-20
+    where: "Via a helper of your lawyers"
+    player_sees: "'The government says you are free to leave.' Source unclear."
+    fact: TL032
+    grade: B
+    supports: [T05]
+    ambiguous: true   # player must decide whether to trust it; history says it was effectively true
+  - id: EV_LAISSEZ_PASSER
+    title: {ja: "エクアドルの渡航証", en: "Ecuadorian laissez-passer"}
+    kind: obj
+    chapter: C3
+    available_from: 2013-06-22
+    where: "Brought by Sarah Harrison"
+    player_sees: "An emergency travel document signed by Ecuador's consul in London. Not a passport. Harrison: 'Your passport still works here. This is for after, if it stops working.'"
+    fact: TL035
+    grade: A
+    supports: [T07]
+  - id: EV_SPY_NARRATIVE
+    title: {ja: "「中国のスパイ」報道", en: "'Chinese spy' coverage"}
+    kind: news
+    chapter: C3
+    available_from: 2013-06-10
+    where: "TV"
+    player_sees: "US commentators: if he is in Hong Kong, he must be working for Beijing."
+    fact: "widely reported June 2013 (A)"
+    grade: A
+    supports: [T09]
+  - id: EV_HELPERS_STATUS
+    title: {ja: "かくまう家族の身分", en: "Your hosts' status"}
+    kind: talk
+    chapter: C3
+    available_from: 2013-06-10
+    where: "Safe flat"
+    player_sees: "Your hosts are asylum seekers with no right to work; any police visit could end their claims."
+    fact: "Rodel and others (A, public)"
+    grade: A
+    supports: [T10]
+
+  # ---------------- Chapter 4 : Sheremetyevo ----------------
+  - id: EV_PASSPORT_REVOKED
+    title: {ja: "失効したパスポート", en: "Revoked passport"}
+    kind: obs
+    chapter: C4
+    available_from: 2013-06-23
+    where: "Transfer desk, Terminal F"
+    player_sees: "The agent shakes her head at the screen."
+    fact: TL034
+    grade: A
+    supports: [T07]
+  - id: EV_HAVANA_SEAT
+    title: {ja: "17A席", en: "Seat 17A"}
+    kind: news
+    chapter: C4
+    available_from: 2013-06-24
+    where: "TV in transit lounge"
+    player_sees: "Footage of reporters on SU150 to Havana photographing an empty seat."
+    fact: TL038
+    grade: A
+    supports: [T08]
+  - id: EV_ROUTE_MAP
+    title: {ja: "航路図", en: "Route map"}
+    kind: obj
+    chapter: C4
+    available_from: 2013-06-23
+    where: "Departure board + in-flight magazine map"
+    player_sees: "Moscow->Havana is the only direct link toward Latin America; every other path crosses EU or US-allied airspace."
+    fact: "Wikipedia: no direct flights Moscow->Venezuela/Bolivia/Nicaragua (A)"
+    grade: A
+    supports: [T08]
+  - id: EV_MORALES_NEWS
+    title: {ja: "大統領機の強制着陸", en: "President's plane forced down"}
+    kind: news
+    chapter: C4
+    available_from: 2013-07-03
+    where: "TV, 2013-07-02/03"
+    player_sees: "Bolivian presidential jet denied airspace by France, Spain, Italy; lands in Vienna; asked to be searched for you."
+    fact: TL041
+    grade: A
+    supports: [T08]
+  - id: EV_PUTIN_CONDITION
+    title: {ja: "プーチンの条件", en: "Putin's condition"}
+    kind: news
+    chapter: C4
+    available_from: 2013-07-01
+    where: "TV, 2013-07-01"
+    player_sees: "'He must stop his work aimed at harming our American partners.'"
+    fact: TL040
+    grade: A
+    supports: [T09]
+  - id: EV_ASYLUM_REPLIES
+    title: {ja: "21か国の回答", en: "Replies from 21 countries"}
+    kind: msg
+    chapter: C4
+    available_from: 2013-07-02
+    where: "Delivered by Sarah Harrison"
+    player_sees: "Most: 'must be on our territory to apply'. Germany, India: rejected. Brazil: no reply. Venezuela, Nicaragua, Bolivia: yes (unreachable)."
+    fact: "Wikipedia asylum section (A)"
+    grade: A
+    supports: [T11]
+  - id: EV_TRANSIT_ZONE
+    title: {ja: "どこでもない場所", en: "Nowhere"}
+    kind: obs
+    chapter: C4
+    available_from: 2013-06-23
+    where: "Terminal F"
+    player_sees: "You have not entered Russia. You cannot leave the airport. You cannot board anything."
+    fact: TL037
+    grade: A
+    supports: [T11]
+  - id: EV_HOLDER_LETTER
+    title: {ja: "司法長官の書簡", en: "The Attorney General's letter"}
+    kind: doc
+    chapter: C4
+    available_from: 2013-07-26
+    where: "News, 2013-07-23"
+    player_sees: "No death penalty, no torture; a passport valid only for a direct flight to the US."
+    fact: TL045
+    grade: A
+    supports: [T03]   # Espionage Act leaves no public-interest defence
+  - id: EV_NSA_POLICE_VISIT
+    title: {ja: "自宅への訪問", en: "Visit to the house"}
+    kind: msg
+    chapter: C2
+    available_from: 2013-06-07
+    where: "News relayed via journalists"
+    player_sees: "Officials have been to your Waipahu house. The FBI is questioning Lindsay and following her."
+    fact: [TL024, TL024b]
+    grade: B
+    supports: [T10]
+
+  - id: EV_POST_72H_REFUSAL
+    title: {ja: "72時間の要求", en: "The 72-hour demand"}
+    kind: msg
+    chapter: C2
+    available_from: 2013-05-24
+    where: "Encrypted chat with Gellman (as Verax), Room 1014"
+    player_sees: "The Post will not promise to publish all slides within 72 hours, nor post your verification key."
+    fact: TL013
+    grade: A
+    supports: [T02]
+
+  # ---- added v0.1.1 to close reachability gaps found by tools/validate_canon.py ----
+  - id: EV_HEADLINES
+    title: {ja: "最初の4本の記事", en: "The first four stories"}
+    kind: news
+    chapter: C2
+    available_from: 2013-06-06
+    where: "Laptop / hotel TV, 06-05..06-08"
+    player_sees: "Verizon order, PRISM, PPD-20, BOUNDLESSINFORMANT. The debate is about the programs, not about a person."
+    fact: [TL020, TL021, TL022, TL023]
+    grade: A
+    supports: []
+  - id: EV_PASSPORT_WARNING
+    title: {ja: "旅券はいつ消えるか", en: "How long is the passport good?"}
+    kind: talk
+    chapter: C3
+    available_from: 2013-06-21
+    where: "Lawyers, after charges are public"
+    player_sees: "'Once the charges are public, State can cancel your passport at any hour. You will not be told.'"
+    fact: "connective dialogue; the revocation itself is TL034 (A)"
+    grade: F
+    supports: [T07]
+  - id: EV_HARRISON_ROUTE
+    title: {ja: "遠回りの経路", en: "The circuitous route"}
+    kind: talk
+    chapter: C3
+    available_from: 2013-06-22
+    where: "Sarah Harrison"
+    player_sees: "Moscow, then Havana, then Caracas or Quito. Never touching a US ally's soil or sky."
+    fact: "WikiLeaks: 'a circuitous but safe route to asylum in Ecuador' (A); exact onward leg after Havana not public (C)"
+    grade: A
+    supports: [T08]
+
+  - id: EV_JAMES_ERROR
+    title: {ja: "ミドルネームは「ジェームズ」", en: "Middle name: 'James'"}
+    kind: news
+    chapter: C4
+    available_from: 2013-06-25
+    where: "Transit-lounge TV, HK government statements 06-23..25 (payoff: why you were let go)"
+    player_sees: "The US request names 'Edward James Snowden' and gives no passport number. Your name is Edward Joseph."
+    fact: TL030
+    grade: A
+    supports: [T05]
+  - id: EV_LOUNGE_OFFER
+    title: {ja: "ラウンジの男たち", en: "Men in the lounge"}
+    kind: talk
+    chapter: C4
+    available_from: 2013-06-23
+    where: "Room off passport control, Sheremetyevo"
+    player_sees: "Polite men in suits: 'Life here could be easier for you, if you could share something.'"
+    fact: TL037b
+    grade: B
+    supports: [T09]
+  - id: EV_SAFE_CONDUCT_VOID
+    title: {ja: "無効になった通行証", en: "The safe-conduct voided"}
+    kind: news
+    chapter: C4
+    available_from: 2013-06-30
+    where: "TV / Harrison, 06-30"
+    player_sees: "Ecuador: the document was issued without authorisation and is not valid. Two days after a call from the US Vice President."
+    fact: TL039b
+    grade: A
+    supports: [T08, T11]
+
+  - id: EV_ICELAND_JET
+    title: {ja: "アイスランドの飛行機", en: "The Icelandic jet"}
+    kind: news
+    chapter: C3
+    available_from: 2013-06-20
+    where: "TV / Harrison, 06-19..20"
+    player_sees: "A businessman says a private jet is ready for you. Iceland's government answers: asylum can only be requested on Icelandic soil."
+    narration_only: "Treaty and NATO points are the player's own recollection (from EV_HK_EXTRADITION_LAW), not Iceland's statement (LA-025)."
+    fact: "WikiLeaks sounded out Iceland 06-19 (A); jet announcement 06-20 (B, claim); on-soil requirement (A)"
+    grade: B
+    supports: [T04, T11]
+  - id: EV_CARRY_RISK
+    title: {ja: "持っているものは奪われる", en: "What you carry can be taken"}
+    kind: talk
+    chapter: C3
+    available_from: 2013-06-12
+    where: "Night talk with the lawyers in a safe flat"
+    player_sees: "'Every border you cross, they can image your laptop. Whoever holds you holds whatever you carry, and the world will say you sold it.'"
+    fact: "Snowden's stated reason for keeping no copies (B); dialogue wording F"
+    grade: B
+    supports: [T09]
+  - id: EV_POST_PRACTICE
+    title: {ja: "大新聞の作法", en: "How a big paper publishes"}
+    kind: news
+    chapter: C1
+    available_from: 2012-12-01
+    where: "Press-ethics articles on your laptop"
+    player_sees: "Major US papers routinely give the government advance notice and hold stories on national-security request (e.g., NYT held the warrantless-wiretap story for a year before 2005)."
+    fact: "NYT/Risen-Lichtblau wiretap story delay (A)"
+    grade: A
+    supports: [T02]
+
+  # ---- R2 (v0.4.0): Hawaii ordering clues ----
+  - id: EV_LEAVE_ACCESS_REVIEW
+    title: {ja: "休職中のアクセス", en: "Access while on leave"}
+    kind: doc
+    chapter: C1
+    available_from: 2013-03-30
+    where: "Booz Allen onboarding security briefing"
+    player_sees: "'Accounts of staff on extended leave are suspended. On return, recent access is reviewed before it is restored.'"
+    notebook_label: {ja: "ゲーム上のルール", en: "Game rule"}   # LA-038
+    fact: "Briefing wording is game fiction (F) modelled on ordinary clearance practice. Real anchor: NSA's Q Group noticed his absence in late May and began tracking (knowledge_matrix NSA stage 1, B)."
+    grade: F
+    supports: [T12]
+  - id: EV_LEAK_HUNT_SPEED
+    title: {ja: "漏洩者狩りの速さ", en: "How fast a leak hunt moves"}
+    kind: news
+    chapter: C1
+    available_from: 2013-05-13
+    where: "News on your laptop, 2013-05-13"
+    player_sees: "AP reveals the Justice Department secretly seized two months of its reporters' phone records to find a source. In your own shop, every read is logged; after a story, the list of who opened the file is a few clicks away."
+    fact: "AP phone-records seizure disclosed 2013-05-13 (A). 'A few clicks away' rests on Heartbeat logging (B) and NSA's stage-2 suspicion right after the 06-05 story (knowledge_matrix, B)."
+    grade: A
+    supports: [T12, T01]
+  - id: EV_KEY_FINGERPRINT
+    title: {ja: "鍵の指紋", en: "The key fingerprint"}
+    kind: msg
+    chapter: C1
+    available_from: 2013-01-11
+    where: "Message from the crypto-savvy intermediary who passed on Poitras's key"
+    player_sees: "A 40-character fingerprint for Poitras's real key, sent through a channel separate from her email. The key attached to the email you receive must match it exactly."
+    fact: "Poitras's key reached him through an intermediary (Micah Lee) (B). The one-character-off decoy in the puzzle is game fiction (F/D)."
+    grade: B
+    supports: [T12, T02]
+  - id: EV_CABLEGATE_LESSON
+    title: {ja: "公電の全面公開", en: "The unredacted cables"}
+    kind: news
+    chapter: C1
+    available_from: 2012-08-01
+    where: "News archive on your laptop"
+    player_sees: "2011: the full, unredacted US diplomatic cables leak online; named informants are exposed and the publishers' own partners condemn it."
+    fact: "Cablegate unredacted release, Sept 2011 (A). Snowden said he gave material to journalists and asked them to judge what to publish (A)."
+    grade: A
+    supports: [T02]
+
+  # ---- R2 follow-up (v0.4.2): prologue pillars, phone-mic clue, destination-timing clue ----
+  - id: EV_BULK_PHONE_RECORDS
+    title: {ja: "215条の電話記録", en: "Section 215 phone records"}
+    kind: doc
+    chapter: P
+    available_from: 2012-11-26   # LA-047
+    where: "Kunia operations floor, Nov 2012 prologue"
+    player_sees: "Under a secret court order, renewed every 90 days, phone companies hand over every call record daily: who called whom, when, for how long."
+    fact: "Section 215 bulk telephony metadata program, FISC orders renewed every ~90 days (A). Shown generically; the 2013-04-25 Verizon order itself is published 06-05 (TL020)."
+    grade: A
+    supports: [T01]
+  - id: EV_LOVEINT
+    title: {ja: "LOVEINT", en: "LOVEINT"}
+    kind: doc
+    chapter: P
+    available_from: 2012-11-26   # LA-047
+    where: "Office talk on the Kunia floor (insider knowledge, Nov 2012)"
+    player_sees: "Analysts have used the search screen on lovers and exes. Inside, they have a name for it."
+    fact: "Cases confirmed in the NSA Inspector General's letter to Sen. Grassley, Sept 2013 (A). From the Nov 2012 prologue this is insider knowledge (office talk), not public until Sept 2013; shown only as what Ed knows."
+    grade: A
+    supports: [T01]
+  - id: EV_BOUNDLESS_INFORMANT
+    title: {ja: "バウンドレス・インフォーマント", en: "Boundless Informant"}
+    kind: doc
+    chapter: P
+    available_from: 2013-03-12
+    where: "Heartbeat readboard, the morning of the hearing"
+    player_sees: "The agency's own heat map: about 97 billion records collected worldwide in the 30 days to March 2013, about 3 billion of them from inside the US."
+    fact: "Guardian 2013-06-08 (A): 97bn pieces of intelligence in 30 days to March 2013, ~3bn from US networks."
+    grade: A
+    supports: [T01]
+  - id: EV_PHONE_MIC
+    title: {ja: "盗聴器になる携帯", en: "The roving bug"}
+    kind: news
+    chapter: C1
+    available_from: 2012-08-01
+    where: "News archive on your laptop"
+    player_sees: "2006: a federal judge approves the FBI's 'roving bug', remotely switching on a suspect's mobile phone microphone to record conversations nearby."
+    fact: "US v. Tomero (S.D.N.Y. 2006), FBI remote activation of a phone microphone (A). Snowden's own claims about phone mics in HK are B."
+    grade: A
+    supports: [T01]
+  - id: EV_FOUR_TO_SIX_WEEKS
+    title: {ja: "「4〜6週間」", en: "'Four to six weeks'"}
+    kind: msg
+    chapter: C1
+    available_from: 2013-04-15
+    where: "Encrypted chat with Poitras, April"
+    player_sees: "You told her: 'four to six weeks'. She answers: 'Then tell me where, a week ahead. We need to book flights.'"
+    fact: "'4-6 weeks' timeframe given to Poitras in April 2013 (A, Poitras/Greenwald). Her flight-booking reply is dramatization (F). The HK invitation itself comes only ~05-24 (C2)."
+    grade: A
+    supports: [T12]
+
+player_state:   # R2: things the PLAYER decides; not evidence, never shown as fact
+  - id: PS_PUBLICATION_PLAN
+    page: {ja: "手帳「段取り」", en: "Notebook: The Plan"}
+    flags: {plan_lead: [poitras_greenwald, one_paper, everyone], plan_when: [after_meet, before_exit, journalists_decide], plan_identity: [own_choice_later, with_first_story, never]}
+    historical: {plan_lead: poitras_greenwald, plan_when: after_meet, plan_identity: own_choice_later}
+    set_at: {plan_when: G1d_PLAN, plan_lead: G1b_POST, plan_identity: "intention in C2, final at G6_REVEAL"}
+
+decoys:   # plausible-but-wrong beliefs the world encourages; each is rejected by listed evidence
+  - {id: DC01, belief: "Washington Post will publish fast if I give it everything", rejected_by: [EV_POST_72H_REFUSAL]}
+  - {id: DC02, belief: "Iceland is the obvious safe haven", rejected_by: [EV_HK_EXTRADITION_LAW, EV_ICELAND_JET, EV_ASYLUM_REPLIES]}
+  - {id: DC03, belief: "Hong Kong courts will protect me indefinitely", rejected_by: [EV_TIBBO_ADVICE, EV_PROVISIONAL_ARREST]}
+  - {id: DC04, belief: "Russia is the destination", rejected_by: []}   # NOT rejected: the twist. Russia was never the plan, but it is the only safe exit.
+

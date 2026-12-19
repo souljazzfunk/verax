@@ -1,0 +1,9 @@
+id: FX-01
+slug: mira_front_desk
+version: 0.1.0
+status: draft
+fiction: true
+name: {ja: ミラホテルのフロント係（架空）, en: Mira front-desk clerk (fictional)}
+role_in_game: 架空 NPC。宿泊延長、電話の取次ぎ、記者の問い合わせの「熱」を伝える
+basis: 6/9 以降、部屋に電話が殺到し Poitras の部屋へ移った事実（Citizenfour 記事）を、受付の視点で表現する
+speech: {register: 丁寧なホテル英語, ja_voice: 「お客様宛てのお電話が、また…」}

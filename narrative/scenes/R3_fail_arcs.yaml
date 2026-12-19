@@ -1,0 +1,159 @@
+id: NAR-SCENE-R3-FAIL
+version: 0.1
+status: "draft (R3 fail arcs, D-016). 3 beats per loss type: crack (per entry decision), closing in (shared), the end (shared). Endings unchanged. All lines are D (what-if)."
+lines:
+  # ===== BEAT 2+3: shared by every entry of the arc (place-neutral, time-neutral) =====
+  # ---------- TRACED ----------
+  - {id: FA-TRACED-201, tag: D, speaker: narr, ja: "ログの読み込みが、いつもより長い。誰かが、同じ画面を何度も開いている。", en: "The log takes longer to load than usual. Someone keeps opening the same screen."}
+  - {id: FA-TRACED-202, tag: D, speaker: narr, ja: "知らない番号から、着信が二回。留守電には、何も入っていない。", en: "Two calls from a number I don't know. The voicemail is empty."}
+  - {id: FA-TRACED-203, tag: D, speaker: ed, ja: "（偶然だ。偶然のはずだ）", en: "(A coincidence. It has to be.)"}
+  - {id: FA-TRACED-Q, tag: D, speaker: narr, ja: "足跡を、どうする？", en: "What to do about the trail?"}
+  - {id: FA-TRACED-O1, tag: D, speaker: narr, ja: "端末の記録を全部消す", en: "Wipe every record off the machine"}
+  - {id: FA-TRACED-O2, tag: D, speaker: narr, ja: "何もなかった顔で過ごす", en: "Carry on as if nothing happened"}
+  - {id: FA-TRACED-O3, tag: D, speaker: narr, ja: "記者に急ぎで知らせる", en: "Warn the journalists in a hurry"}
+  - {id: FA-TRACED-R1, tag: D, speaker: narr, ja: "消した、という記録だけが残った。空白は、何よりもよく目立つ。", en: "Only the record of the wipe remained. A blank stands out more than anything."}
+  - {id: FA-TRACED-R2, tag: D, speaker: narr, ja: "平気な顔をするほど、不自然になる。誰かが、その様子をメモに取った。", en: "The calmer the face, the less natural it looks. Someone writes down how it looks."}
+  - {id: FA-TRACED-R3, tag: D, speaker: narr, ja: "急ぎの連絡は、足跡をいちばん太くした。返事は、まだ来ない。", en: "The rushed message made the trail thickest of all. No reply yet."}
+  - {id: FA-TRACED-301, tag: D, speaker: narr, ja: "ドアの向こうで、足音が止まる。表札を確かめる、小さな音。", en: "Footsteps stop outside the door. The small sound of someone checking the name by the door."}
+  - {id: FA-TRACED-302, tag: D, speaker: narr, ja: "手をかけるより先に、向こうからドアが開いた。", en: "Before a hand reaches the handle, the door opens from the other side."}
+  # ---------- ARRESTED ----------
+  - {id: FA-ARRESTED-201, tag: D, speaker: narr, ja: "窓の外の車が、さっきから動かない。運転席の人影も、動かない。", en: "The car outside the window hasn't moved in a while. Neither has the shape behind the wheel."}
+  - {id: FA-ARRESTED-202, tag: D, speaker: narr, ja: "同じ上着を、今日だけで三度見た。", en: "The same jacket, three times in one day."}
+  - {id: FA-ARRESTED-203, tag: D, speaker: ed, ja: "（見られている。いつからだ）", en: "(Being watched. Since when?)"}
+  - {id: FA-ARRESTED-Q, tag: D, speaker: narr, ja: "動くか、動かないか。", en: "Move, or stay put?"}
+  - {id: FA-ARRESTED-O1, tag: D, speaker: narr, ja: "荷物を持って、すぐ離れる", en: "Grab the bag and leave at once"}
+  - {id: FA-ARRESTED-O2, tag: D, speaker: narr, ja: "弁護士に電話をかける", en: "Phone the lawyer"}
+  - {id: FA-ARRESTED-O3, tag: D, speaker: narr, ja: "固まったまま、気づかれないよう祈る", en: "Freeze and pray nobody has noticed"}
+  - {id: FA-ARRESTED-R1, tag: D, speaker: narr, ja: "急ぎ足は、追う側にいちばん分かりやすい合図だった。", en: "Hurrying is the clearest signal there is to someone following."}
+  - {id: FA-ARRESTED-R2, tag: D, speaker: narr, ja: "電話はつながらない。かけた番号だけが、記録に残った。", en: "The call doesn't connect. Only the number dialled is on record now."}
+  - {id: FA-ARRESTED-R3, tag: D, speaker: narr, ja: "祈っているあいだに、出口は一つずつ閉じられていった。", en: "While praying, the exits closed one by one."}
+  - {id: FA-ARRESTED-301, tag: D, speaker: narr, ja: "「少しお話を」。丁寧な声だった。声を荒げる人は、一人もいない。", en: "'A word, please.' A polite voice. Nobody raises theirs."}
+  - {id: FA-ARRESTED-302, tag: D, speaker: narr, ja: "ここまでの道は、全部、追ってきた人の地図の上にあった。", en: "Every step so far lay on a map that someone else was already holding."}
+  # ---------- EXTRADITED ----------
+  - {id: FA-EXTRADITED-201, tag: D, speaker: narr, ja: "手続きは、静かに始まっていた。書類の日付は、すべて数日前になっている。", en: "The process had already started, quietly. Every paper carries a date from days ago."}
+  - {id: FA-EXTRADITED-202, tag: D, speaker: narr, ja: "弁護士の声は落ち着いている。落ち着きすぎている。", en: "The lawyer's voice is calm. Too calm."}
+  - {id: FA-EXTRADITED-Q, tag: D, speaker: narr, ja: "この手続きに、どう向き合う？", en: "How to face this process?"}
+  - {id: FA-EXTRADITED-O1, tag: D, speaker: narr, ja: "弁護士に全部任せる", en: "Leave it all to the lawyer"}
+  - {id: FA-EXTRADITED-O2, tag: D, speaker: narr, ja: "自分で声明を出す", en: "Put out a public statement"}
+  - {id: FA-EXTRADITED-O3, tag: D, speaker: narr, ja: "別の国に願い出る", en: "Appeal to another country"}
+  - {id: FA-EXTRADITED-R1, tag: D, speaker: narr, ja: "弁護士は、条約の条文を静かに読み上げた。道は、書面の上で狭くなっていった。", en: "The lawyer read out the treaty text, quietly. On paper, the road kept narrowing."}
+  - {id: FA-EXTRADITED-R2, tag: D, speaker: narr, ja: "声明は、引き渡しを急ぐ理由として引用された。", en: "The statement was quoted as a reason to hurry the handover."}
+  - {id: FA-EXTRADITED-R3, tag: D, speaker: narr, ja: "返事は丁寧で、長く、何も約束していなかった。", en: "The reply was courteous, long, and promised nothing."}
+  - {id: FA-EXTRADITED-301, tag: D, speaker: narr, ja: "「要件は満たされている」。誰かが、書類を読み上げた。", en: "'The requirements are met.' Someone reads it out from the papers."}
+  - {id: FA-EXTRADITED-302, tag: D, speaker: narr, ja: "窓のない部屋。動いているのは、時計の針だけだった。", en: "A room without windows. The only thing moving is the clock hand."}
+  # ---------- BURIED ----------
+  - {id: FA-BURIED-201, tag: D, speaker: narr, ja: "返事のない日が、三日続いた。四日目に届いたのは、規則の番号だけだった。", en: "Three days with no reply. On the fourth, all that arrived was a regulation number."}
+  - {id: FA-BURIED-202, tag: D, speaker: narr, ja: "席の周りが、少しだけ静かになった。誰も、目を合わせない。", en: "The space around the desk has gone a little quieter. Nobody meets my eye."}
+  - {id: FA-BURIED-Q, tag: D, speaker: narr, ja: "声を、どこに届ける？", en: "Where to send the voice?"}
+  - {id: FA-BURIED-O1, tag: D, speaker: narr, ja: "もう一通、丁寧に書く", en: "Write one more careful letter"}
+  - {id: FA-BURIED-O2, tag: D, speaker: narr, ja: "同僚に打ち明ける", en: "Confide in a colleague"}
+  - {id: FA-BURIED-O3, tag: D, speaker: narr, ja: "記者に頼る", en: "Lean on the journalists"}
+  - {id: FA-BURIED-R1, tag: D, speaker: narr, ja: "返事は来ない。代わりに、担当替えの通知が届いた。", en: "No reply came. A reassignment notice came instead."}
+  - {id: FA-BURIED-R2, tag: D, speaker: narr, ja: "同僚は笑って、話題を変えた。翌日から、席が一つ遠くなった。", en: "The colleague laughed and changed the subject. By the next day, the seat was one desk farther away."}
+  - {id: FA-BURIED-R3, tag: D, speaker: narr, ja: "「材料が足りない」と返ってきた。やさしい言い方だった。", en: "'Not enough to go on,' came the answer. Kindly put."}
+  - {id: FA-BURIED-301, tag: D, speaker: narr, ja: "机の上の資料は、いつのまにか片づけられていた。", en: "The papers on the desk had been cleared away. Nobody saw it happen."}
+  - {id: FA-BURIED-302, tag: D, speaker: narr, ja: "誰も怒らない。誰も驚かない。計画は、今日も動いている。", en: "Nobody is angry. Nobody is surprised. The programs run on today as well."}
+  # ---------- ENDANGERED ----------
+  - {id: FA-ENDANGERED-201, tag: D, speaker: narr, ja: "近しい人のところに、見慣れない訪問者があった、と聞いた。", en: "Word comes that someone close had an unfamiliar visitor."}
+  - {id: FA-ENDANGERED-202, tag: D, speaker: ed, ja: "（巻き込むつもりは、なかった）", en: "(I never meant to drag anyone in.)"}
+  - {id: FA-ENDANGERED-Q, tag: D, speaker: narr, ja: "あの人たちを、どう守る？", en: "How to protect them?"}
+  - {id: FA-ENDANGERED-O1, tag: D, speaker: narr, ja: "言うべき台詞を、こちらから教え込む", en: "Coach them on exactly what to say"}
+  - {id: FA-ENDANGERED-O2, tag: D, speaker: narr, ja: "本当のことを伝える", en: "Tell them the truth"}
+  - {id: FA-ENDANGERED-O3, tag: D, speaker: narr, ja: "連絡を絶つ", en: "Cut off all contact"}
+  - {id: FA-ENDANGERED-R1, tag: D, speaker: narr, ja: "教え込んだ台詞は、練習した声に聞こえた。かえって疑いを呼んだ。", en: "The coached lines sounded rehearsed. They drew more suspicion, not less."}
+  - {id: FA-ENDANGERED-R2, tag: D, speaker: narr, ja: "知ってしまった重さが、その人の顔に出た。", en: "The weight of knowing showed on that face."}
+  - {id: FA-ENDANGERED-R3, tag: D, speaker: narr, ja: "連絡が絶えたこと自体が、「何かを隠している」という印になった。", en: "The sudden silence itself became the sign that something was being hidden."}
+  - {id: FA-ENDANGERED-301, tag: D, speaker: narr, ja: "「何をご存じですか」。同じ質問が、今度は、あの人に向けられている。", en: "The same question, now put to them: what do they know?"}
+  - {id: FA-ENDANGERED-302, tag: D, speaker: narr, ja: "答えを持たないまま、問いだけが、長く残る。", en: "They have no answer to give, and the question stays a long time."}
+  # ---------- VILLAIN ----------
+  - {id: FA-VILLAIN-201, tag: D, speaker: narr, ja: "見出しの言葉が変わった。「告発」だったものが、「暴露」になっている。", en: "The headline word has changed. 'Disclosure' has become 'leak'."}
+  - {id: FA-VILLAIN-202, tag: D, speaker: narr, ja: "コメント欄に、知らない名前が並ぶ。話題は、中身ではなく、人柄だった。", en: "Unknown names fill the comments. They talk about the man, not the contents."}
+  - {id: FA-VILLAIN-203, tag: D, speaker: ed, ja: "（伝えたかったのは、そこじゃない）", en: "(That's not what I wanted to say.)"}
+  - {id: FA-VILLAIN-Q, tag: D, speaker: narr, ja: "言葉を、どう取り戻す？", en: "How to win the words back?"}
+  - {id: FA-VILLAIN-O1, tag: D, speaker: narr, ja: "声明を出して反論する", en: "Answer back with a statement"}
+  - {id: FA-VILLAIN-O2, tag: D, speaker: narr, ja: "残りも急いで公開する", en: "Rush out the rest of it"}
+  - {id: FA-VILLAIN-O3, tag: D, speaker: narr, ja: "身を隠し、取材をすべて断る", en: "Go to ground and refuse every interview"}
+  - {id: FA-VILLAIN-R1, tag: D, speaker: narr, ja: "反論は切り取られ、新しい見出しの材料になった。", en: "The rebuttal was clipped and became material for a new headline."}
+  - {id: FA-VILLAIN-R2, tag: D, speaker: narr, ja: "急いだ公開は、新しい傷を増やしただけだった。", en: "The rushed release only added new wounds."}
+  - {id: FA-VILLAIN-R3, tag: D, speaker: narr, ja: "隠れた分だけ、空いた場所は他人の言葉で埋められた。", en: "Every day in hiding, the gap filled with other people's words."}
+  - {id: FA-VILLAIN-301, tag: D, speaker: narr, ja: "資料は、別の誰かの手の中にあった。使い道は、もう選べない。", en: "The files sit in someone else's hands. How they get used is no longer mine to choose."}
+  - {id: FA-VILLAIN-302, tag: D, speaker: narr, ja: "「裏切り者の物語」。そう題された記事が、いちばんよく読まれていた。", en: "'The Traitor's Story.' The piece with that title was the most read of all."}
+
+  # ===== BEAT 1: cracks, one per entry decision =====
+  # TRACED
+  - {id: FC-LOSS_TRACED-1a, tag: D, speaker: narr, ja: "ログインの直後、端末のファンが、一度だけ強く回った。", en: "Right after login, the fan on the machine spun up hard, once."}
+  - {id: FC-LOSS_TRACED-1b, tag: D, speaker: ed, ja: "（気のせいだ）", en: "(Imagining things.)"}
+  - {id: FC-LOSS_TRACED-2a, tag: D, speaker: narr, ja: "送信済みの表示が出た。続けて、自動の配信通知が一通だけ届く。", en: "The 'sent' mark appears. Then one automatic delivery notice drops in."}
+  - {id: FC-LOSS_TRACED-2b, tag: D, speaker: ed, ja: "（宛先は合っている。なのに、なぜ）", en: "(The address is right. So why?)"}
+  - {id: FC-LOSS_HAWAII_INTERCEPT-1, tag: D, speaker: narr, ja: "返事は早かった。早すぎるほどで、文面が、どこか他人行儀だった。", en: "The reply came fast. Too fast, and the wording was oddly stiff."}
+  - {id: FC-LOSS_HAWAII_INTERCEPT-2, tag: D, speaker: narr, ja: "「受け取りました」と短い返事が来た。差出人の綴りが、一文字だけ違う。", en: "A short 'received' comes back. The sender's name is spelled one letter off."}
+  - {id: FC-LOSS_HAWAII_SUSPECT-1a, tag: D, speaker: narr, ja: "翌朝、休憩室の全員が、一面を読んでいる。", en: "Next morning, everyone in the break room is reading the front page."}
+  - {id: FC-LOSS_HAWAII_SUSPECT-1b, tag: D, speaker: narr, ja: "誰かが小声で言った。「中の人間だ」", en: "Someone says it low: 'It's an insider.'"}
+  - {id: FC-LOSS_TRACED_PHONE-1, tag: D, speaker: narr, ja: "通話が切れる前、回線の向こうで、小さな雑音が一度した。", en: "Just before the call ended, a small click sounded on the line."}
+  # BAD_DUMP / VILLAIN
+  - {id: FC-BAD_DUMP-1a, tag: D, speaker: narr, ja: "公開ボタンを押した。数分で、閲覧数の数字が跳ね上がる。", en: "The publish button is pressed. Within minutes the view counter leaps."}
+  - {id: FC-BAD_DUMP-1b, tag: D, speaker: narr, ja: "最初のコメントは、計画ではなく、載っている名前についてだった。", en: "The first comment is not about the programs but about the names listed."}
+  - {id: FC-LOSS_COMPROMISED-1, tag: D, speaker: narr, ja: "部屋の隅の鞄に、誰かの視線が、一度だけ向いた。", en: "Someone's eyes flick to the bag in the corner, once."}
+  - {id: FC-LOSS_COMPROMISED-2, tag: D, speaker: narr, ja: "握手の手は、思ったより温かかった。紙には、まだ何も書かれていない。", en: "The handshake was warmer than expected. The paper is still blank."}
+  - {id: FC-LOSS_COMPROMISED-3, tag: D, speaker: narr, ja: "相手は、うなずいた。そのうなずきが、少しだけ長かった。", en: "The man nods. The nod lasts a little too long."}
+  - {id: FC-LOSS_COMPROMISED-4, tag: D, speaker: narr, ja: "電話の向こうで、返事まで、短い間があった。「検討する」", en: "On the phone, a short pause before the answer. 'We will consider it.'"}
+  - {id: FC-LOSS_COMPROMISED-5, tag: D, speaker: narr, ja: "条件は、紙一枚に収まっていた。ペンは、もう机の上にある。", en: "The terms fit on a single sheet. The pen is already on the desk."}
+  - {id: FC-LOSS_COMPROMISED_CHINA-1, tag: D, speaker: narr, ja: "返事は、思ったより早かった。丁寧で、温かく、条件の話が一行も出てこない。", en: "The reply came sooner than expected. Courteous, warm, and not one line about terms."}
+  # BURIED
+  - {id: FC-LOSS_BURIED-1, tag: D, speaker: narr, ja: "翌朝、返信が来た。定型文で、署名がなかった。", en: "A reply came next morning. Boilerplate, with no signature."}
+  # AUDIT
+  - {id: FC-LOSS_HAWAII_AUDIT-1a, tag: D, speaker: narr, ja: "出入口の機械が、いつもより長く、荷物を見ていた。", en: "The scanner at the door looked at the bag longer than usual."}
+  - {id: FC-LOSS_HAWAII_AUDIT-1b, tag: D, speaker: narr, ja: "警備員は何も言わず、名前を手帳に書きとめた。", en: "The guard said nothing. He wrote the name in a notebook."}
+  # ARRESTED / EXTRADITED destinations
+  - {id: FC-LOSS_ARRESTED_UK-1, tag: D, speaker: narr, ja: "着陸のあと、入国審査の係員が、旅券を二度、裏返して見た。", en: "After landing, the border officer turned the passport over twice."}
+  - {id: FC-LOSS_EXTRADITED_ICELAND-1, tag: D, speaker: narr, ja: "宿の受付が、旅券を写真に撮った。「規則なので」と笑って言った。", en: "The guesthouse clerk photographed the passport. 'Rules,' she said with a smile."}
+  - {id: FC-LOSS_ARRESTED_US-1, tag: D, speaker: narr, ja: "待ち合わせの店で、隣の席の男が、同じ頁を三十分めくらずにいる。", en: "At the meeting place, the man at the next table hasn't turned his page in half an hour."}
+  - {id: FC-LOSS_ENDANGERED-1a, tag: D, speaker: narr, ja: "話し終えたあと、あの人は、しばらく何も言わなかった。", en: "After I finished, the person said nothing for a long while."}
+  - {id: FC-LOSS_ENDANGERED-1b, tag: D, speaker: narr, ja: "カップの中身は、一口も減っていない。", en: "The cup hadn't dropped by a single sip."}
+  - {id: FC-LOSS_ARRESTED_MIRA-1, tag: D, speaker: narr, ja: "部屋の外が、少しずつ騒がしくなる。フロントの電話が、何度も鳴っている。", en: "The noise outside grows little by little. The front desk phone rings again and again."}
+  - {id: FC-LOSS_ENDANGERED_HOSTS-1a, tag: D, speaker: narr, ja: "階段の途中で、隣の部屋の戸が、少しだけ開いた。", en: "Halfway up the stairs, the neighbour's door opens a crack."}
+  - {id: FC-LOSS_ENDANGERED_HOSTS-1b, tag: D, speaker: narr, ja: "すぐに閉まった。", en: "It shuts at once."}
+  - {id: FC-LOSS_ENDANGERED_HOSTS-2a, tag: D, speaker: narr, ja: "戻る途中、向かいの店の人が、こちらの顔を長く見ていた。", en: "On the way back, the shopkeeper opposite stared at my face for a long moment."}
+  - {id: FC-LOSS_ENDANGERED_HOSTS-2b, tag: D, speaker: narr, ja: "ふだんは、挨拶もしない人だ。", en: "Normally that shopkeeper doesn't even nod."}
+  - {id: FC-LOSS_EXTRADITED-1, tag: D, speaker: narr, ja: "弁護士の電話は短かった。「手続きが、始まりました」とだけ言った。", en: "The lawyer's call was short. 'Proceedings have begun,' was all."}
+  - {id: FC-LOSS_EXTRADITED-2, tag: D, speaker: narr, ja: "列を離れる背中で、カウンターの電話が鳴った。係員が受話器を取る。", en: "Behind my back as I leave the line, the counter phone rings. The clerk picks up."}
+  - {id: FC-LOSS_EXTRADITED-3, tag: D, speaker: narr, ja: "書類をしまう。係員の指が、キーボードの上で止まった。", en: "The papers go back in the bag. The clerk's fingers stop on the keyboard."}
+  - {id: FC-LOSS_EXTRADITED_LATE-1, tag: D, speaker: narr, ja: "朝のニュースは、昨日と同じ話題だった。ただ、言い回しが一語だけ変わっている。", en: "The morning news ran the same story as yesterday. Just one word in the wording had changed."}
+  - {id: FC-LOSS_ARRESTED_ROUTE-1, tag: D, speaker: narr, ja: "乗り継ぎの電光掲示で、便名の横に、「遅延」の文字が点いた。", en: "On the transfer board, 'delayed' lights up beside the flight number."}
+  - {id: FC-LOSS_ARRESTED_ROUTE-2, tag: D, speaker: narr, ja: "搭乗券の裏に、小さなスタンプが押された。意味は、分からない。", en: "A small stamp lands on the back of the boarding pass. Its meaning is unclear."}
+  - {id: FC-LOSS_ARRESTED_GATE-1, tag: D, speaker: narr, ja: "搭乗口の列が、一人ずつ進む。前の客が、振り返って、こちらを見た。", en: "The gate line moves forward one by one. The passenger ahead turns and looks back."}
+  - {id: FC-LOSS_INTERCEPTED-1, tag: D, speaker: narr, ja: "窓の外に、見慣れない雲の帯が伸びている。機長の声に、少し間があった。", en: "Outside the window, an odd band of cloud stretches out. The captain's voice pauses a beat."}
+  - {id: FC-LOSS_ARRESTED_HOLDER-1, tag: D, speaker: narr, ja: "署名した書簡の控えを、鞄にしまう。インクが乾く前に、携帯の通知が立て続けに鳴った。", en: "The copy of the signed letter goes into the bag. Before the ink dries, notifications start chiming."}
+
+entries:
+  - {crack: FC-LOSS_TRACED-1, ending: LOSS_TRACED, arc: TRACED, scene: "h_spot_mall / h_spot_res / h_spot_beach / h_spot_lib", target: "opsec device slot (retry after warning)", option: "職場の端末 / 普段使いのノートPC (二度目)", builder_line: 255}
+  - {crack: FC-LOSS_TRACED-2, ending: LOSS_TRACED, arc: TRACED, scene: "h_spot_mall / h_spot_res / h_spot_beach / h_spot_lib", target: send, option: "送る", builder_line: 338}
+  - {crack: FC-LOSS_HAWAII_INTERCEPT-1, ending: LOSS_HAWAII_INTERCEPT, arc: TRACED, scene: "h_spot_mall / h_spot_res / h_spot_beach / h_spot_lib", target: send, option: "鍵A (照合なし)", builder_line: 348}
+  - {crack: FC-LOSS_HAWAII_INTERCEPT-2, ending: LOSS_HAWAII_INTERCEPT, arc: TRACED, scene: "h_spot_mall / h_spot_res / h_spot_beach / h_spot_lib", target: send, option: "鍵B (照合なし)", builder_line: 349}
+  - {crack: FC-LOSS_HAWAII_SUSPECT-1, ending: LOSS_HAWAII_SUSPECT, arc: TRACED, scene: "h_spot_mall / h_spot_res / h_spot_beach / h_spot_lib", target: send, option: "出国の前。世論を先に味方につける (二度目)", builder_line: 361}
+  - {crack: FC-BAD_DUMP-1, ending: BAD_DUMP, arc: VILLAIN, scene: h_home, target: mb4, option: "自分で全部ネットに出す", builder_line: 395}
+  - {crack: FC-LOSS_BURIED-1, ending: LOSS_BURIED, arc: BURIED, scene: h_home, target: mb_ogc, option: "内部で訴え続ける。上司にも、監察にも書く", builder_line: 407}
+  - {crack: FC-LOSS_HAWAII_AUDIT-1, ending: LOSS_HAWAII_AUDIT, arc: TRACED, scene: h_home, target: mb5, option: "(持ち出しを二度目に試みる。休職申請後)", builder_line: 410}
+  - {crack: FC-LOSS_ARRESTED_UK-1, ending: LOSS_ARRESTED_UK, arc: ARRESTED, scene: h_home, target: mb8, option: "ロンドン（ガーディアン本社）", builder_line: 414}
+  - {crack: FC-LOSS_EXTRADITED_ICELAND-1, ending: LOSS_EXTRADITED_ICELAND, arc: EXTRADITED, scene: h_home, target: mb8, option: "アイスランド", builder_line: 415}
+  - {crack: FC-LOSS_ARRESTED_US-1, ending: LOSS_ARRESTED_US, arc: ARRESTED, scene: h_home, target: mb8, option: "米国内で記者と会う", builder_line: 416}
+  - {crack: FC-LOSS_ENDANGERED-1, ending: LOSS_ENDANGERED, arc: ENDANGERED, scene: h_home, target: mb9, option: "話す (本当のことを話す → それでも話す？)", builder_line: 427}
+  - {crack: FC-LOSS_ARRESTED_MIRA-1, ending: LOSS_ARRESTED_MIRA, arc: ARRESTED, scene: c2_08_escape, target: "any time-spending action (tick), esc reaches 25", option: "(もう少し様子を見る など、時間を使いすぎる)", builder_line: 656}
+  - {crack: FC-LOSS_ENDANGERED_HOSTS-1, ending: LOSS_ENDANGERED_HOSTS, arc: ENDANGERED, scene: c3_02_laichikok, target: outside, option: "外の空気を吸いに出る (二度目)", builder_line: 705}
+  - {crack: FC-LOSS_TRACED_PHONE-1, ending: LOSS_TRACED_PHONE, arc: TRACED, scene: c3_02_laichikok, target: ownphone, option: "自分の携帯でリンゼイに電話", builder_line: 706}
+  - {crack: FC-LOSS_EXTRADITED-1, ending: LOSS_EXTRADITED, arc: EXTRADITED, scene: c3_03_fight, target: decide, option: "香港の裁判で戦う", builder_line: 712}
+  - {crack: FC-LOSS_COMPROMISED_CHINA-1, ending: LOSS_COMPROMISED_CHINA, arc: VILLAIN, scene: c3_03_fight, target: decide, option: "中国本土に保護を求める", builder_line: 713}
+  - {crack: FC-LOSS_ENDANGERED_HOSTS-2, ending: LOSS_ENDANGERED_HOSTS, arc: ENDANGERED, scene: c3_04_shamshuipo, target: outside, option: "外の空気を吸いに出る (二度目)", builder_line: 730}
+  - {crack: FC-LOSS_ARRESTED_ROUTE-1, ending: LOSS_ARRESTED_ROUTE, arc: ARRESTED, scene: c3_06_thirty, target: map, option: "欧州経由でアイスランドへ", builder_line: 747}
+  - {crack: FC-LOSS_ARRESTED_ROUTE-2, ending: LOSS_ARRESTED_ROUTE, arc: ARRESTED, scene: c3_06_thirty, target: map, option: "中東・欧州の乗り継ぎで中南米へ", builder_line: 748}
+  - {crack: FC-LOSS_EXTRADITED-2, ending: LOSS_EXTRADITED, arc: EXTRADITED, scene: c3_07_airport, target: passport, option: "列を離れる (待ちの三場面のどれか)", builder_line: 798}
+  - {crack: FC-LOSS_EXTRADITED-3, ending: LOSS_EXTRADITED, arc: EXTRADITED, scene: c3_07_airport, target: passport, option: "列を離れる (カウンターで何を出す？)", builder_line: 806}
+  - {crack: FC-LOSS_EXTRADITED_LATE-1, ending: LOSS_EXTRADITED_LATE, arc: EXTRADITED, scene: c3_07_airport, target: wait, option: "もう一日、様子を見る", builder_line: 807}
+  - {crack: FC-LOSS_COMPROMISED-1, ending: LOSS_COMPROMISED, arc: VILLAIN, scene: c4_02_suits, target: "(on entry, if carrying_documents)", option: "(選択なし。資料を持ったまま部屋に入る)", builder_line: 827}
+  - {crack: FC-LOSS_COMPROMISED-2, ending: LOSS_COMPROMISED, arc: VILLAIN, scene: c4_02_suits, target: answer, option: "申し出を受ける", builder_line: 830}
+  - {crack: FC-LOSS_COMPROMISED-3, ending: LOSS_COMPROMISED, arc: VILLAIN, scene: c4_02_suits, target: answer, option: "資料を持っているふりをして交渉する", builder_line: 831}
+  - {crack: FC-LOSS_ARRESTED_GATE-1, ending: LOSS_ARRESTED_GATE, arc: ARRESTED, scene: c4_03_seat, target: gate, option: "SU150の搭乗口へ向かう", builder_line: 841}
+  - {crack: FC-LOSS_COMPROMISED-4, ending: LOSS_COMPROMISED, arc: VILLAIN, scene: c4_04_nowhere, target: trade, option: "ロシア側に情報と引き換えの保護を求める", builder_line: 857}
+  - {crack: FC-LOSS_INTERCEPTED-1, ending: LOSS_INTERCEPTED, arc: ARRESTED, scene: c4_06_meeting, target: decide, option: "友好国の大統領機に乗せてもらう (条件を満たさないとき)", builder_line: 870}
+  - {crack: FC-LOSS_COMPROMISED-5, ending: LOSS_COMPROMISED, arc: VILLAIN, scene: c4_06_meeting, target: decide, option: "情報と引き換えに、ロシアの保護を求める", builder_line: 871}
+  - {crack: FC-LOSS_ARRESTED_HOLDER-1, ending: LOSS_ARRESTED_HOLDER, arc: ARRESTED, scene: c4_06b_holder, target: decide, option: "受け入れて帰国する", builder_line: 884}

@@ -1,0 +1,49 @@
+{
+  "id": "hk_tonglau_flat",
+  "title": {
+    "ja": "唐楼の一室",
+    "en": "A small tenement flat"
+  },
+  "stamp": "HK 2013-06",
+  "tzLabel": "HKT",
+  "focus": [
+    0.5,
+    0.5
+  ],
+  "fx": {
+    "motes": 35,
+    "moteColor": "rgba(240,255,220,",
+    "moteAlpha": 0.4
+  },
+  "grade": "linear-gradient(180deg,rgba(190,220,170,.18),rgba(20,30,20,.4))",
+  "gradeBlend": "multiply",
+  "states": [
+    "child",
+    "cube",
+    "day",
+    "family",
+    "harrison",
+    "map",
+    "papers",
+    "tv_on"
+  ],
+  "layers": [
+    {
+      "file": "back.svg",
+      "depth": 0.12
+    },
+    {
+      "file": "mid.svg",
+      "depth": 0.5
+    },
+    {
+      "file": "front.svg",
+      "depth": 1.05
+    }
+  ],
+  "version": "0.3.0",
+  "viewBox": [
+    1600,
+    900
+  ]
+}

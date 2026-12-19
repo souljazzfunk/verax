@@ -1,0 +1,11 @@
+id: CH-18
+slug: lana_lam
+version: 0.1.0
+status: draft
+fiction: false
+name: {ja: ラナ・ラム, en: Lana Lam}
+role_in_game: NPC（香港の地元紙記者、SCMP インタビュー）
+background: 6/12 前後、South China Morning Post の取材でスノーデンが NSA の香港・中国への侵入を語った。
+speech: {register: 速い、要点主義, ja_voice: 「香港の読者に何を伝えたい？」}
+portrayal_notes: 取材内容の詳細は記事本文で要検証。
+sources: [Wikipedia project file (SCMP interview)]

@@ -1,0 +1,2951 @@
+{
+ "id": "CANON-DEDUCTION-GRAPH",
+ "version": "0.3.0",
+ "generated_by": "tools/validate_canon.py --write",
+ "nodes": [
+  {
+   "id": "EV_CLAPPER_TESTIMONY",
+   "type": "evidence",
+   "chapter": "P",
+   "available_from": "2013-03-12",
+   "label": {
+    "ja": "「故意にではなく」",
+    "en": "\"Not wittingly\""
+   }
+  },
+  {
+   "id": "EV_HEARTBEAT_LOGS",
+   "type": "evidence",
+   "chapter": "C1",
+   "available_from": "2012-08-01",
+   "label": {
+    "ja": "ハートビートの閲覧記録",
+    "en": "Heartbeat access log"
+   }
+  },
+  {
+   "id": "EV_PRISM_SLIDES",
+   "type": "evidence",
+   "chapter": "C1",
+   "available_from": "2012-08-01",
+   "label": {
+    "ja": "PRISMスライド",
+    "en": "PRISM slide deck"
+   }
+  },
+  {
+   "id": "EV_XKS_TRAINING",
+   "type": "evidence",
+   "chapter": "C1",
+   "available_from": "2012-08-01",
+   "label": {
+    "ja": "XKEYSCORE研修資料",
+    "en": "XKEYSCORE training"
+   }
+  },
+  {
+   "id": "EV_DRAKE_FILE",
+   "type": "evidence",
+   "chapter": "C1",
+   "available_from": "2011-06-10",
+   "label": {
+    "ja": "ドレイクとビニー",
+    "en": "Drake and Binney"
+   }
+  },
+  {
+   "id": "EV_CINCINNATUS_THREAD",
+   "type": "evidence",
+   "chapter": "C1",
+   "available_from": "2012-12-04",
+   "label": {
+    "ja": "キンキナトゥスの未返信メール",
+    "en": "Unanswered Cincinnatus thread"
+   }
+  },
+  {
+   "id": "EV_GPG_VIDEO",
+   "type": "evidence",
+   "chapter": "C1",
+   "available_from": "2013-01-06",
+   "label": {
+    "ja": "暗号化チュートリアル動画",
+    "en": "Encryption tutorial video"
+   }
+  },
+  {
+   "id": "EV_POITRAS_BINNEY_ARTICLE",
+   "type": "evidence",
+   "chapter": "C1",
+   "available_from": "2012-08-22",
+   "label": {
+    "ja": "ポイトラスの記事",
+    "en": "Poitras's article"
+   }
+  },
+  {
+   "id": "EV_FIVE_EYES_DOC",
+   "type": "evidence",
+   "chapter": "C1",
+   "available_from": "2012-08-01",
+   "label": {
+    "ja": "ファイブ・アイズ協定",
+    "en": "Five Eyes sharing"
+   }
+  },
+  {
+   "id": "EV_HK_EXTRADITION_LAW",
+   "type": "evidence",
+   "chapter": "C1",
+   "available_from": "2013-04-01",
+   "label": {
+    "ja": "香港の引渡し手続",
+    "en": "Hong Kong extradition procedure"
+   }
+  },
+  {
+   "id": "EV_EPILEPSY_RECORD",
+   "type": "evidence",
+   "chapter": "C1",
+   "available_from": "2012-06-01",
+   "label": {
+    "ja": "てんかんの診断書",
+    "en": "Epilepsy diagnosis"
+   }
+  },
+  {
+   "id": "EV_LINDSAY_NOTE",
+   "type": "evidence",
+   "chapter": "C1",
+   "available_from": "2013-05-20",
+   "label": {
+    "ja": "リンジーへの書き置き",
+    "en": "Note to Lindsay"
+   }
+  },
+  {
+   "id": "EV_RUBIKS_CUBE",
+   "type": "evidence",
+   "chapter": "C2",
+   "available_from": "2013-05-20",
+   "label": {
+    "ja": "ルービックキューブ",
+    "en": "Rubik's Cube"
+   }
+  },
+  {
+   "id": "EV_ALLIGATOR_PROTOCOL",
+   "type": "evidence",
+   "chapter": "C2",
+   "available_from": "2013-05-24",
+   "label": {
+    "ja": "ワニの前で",
+    "en": "By the alligator"
+   }
+  },
+  {
+   "id": "EV_MINIBAR",
+   "type": "evidence",
+   "chapter": "C2",
+   "available_from": "2013-06-03",
+   "label": {
+    "ja": "記者たちの携帯",
+    "en": "The journalists' phones"
+   }
+  },
+  {
+   "id": "EV_RED_HOOD",
+   "type": "evidence",
+   "chapter": "C2",
+   "available_from": "2013-05-21",
+   "label": {
+    "ja": "赤いフード",
+    "en": "The red hood"
+   }
+  },
+  {
+   "id": "EV_FIRE_ALARM",
+   "type": "evidence",
+   "chapter": "C2",
+   "available_from": "2013-06-07",
+   "label": {
+    "ja": "火災報知器テスト",
+    "en": "Fire alarm test"
+   }
+  },
+  {
+   "id": "EV_COLLEAGUE_SUSPICION",
+   "type": "evidence",
+   "chapter": "C2",
+   "available_from": "2013-06-06",
+   "label": {
+    "ja": "同僚への捜査",
+    "en": "Coworkers under suspicion"
+   }
+  },
+  {
+   "id": "EV_VIDEO_BACKGROUND",
+   "type": "evidence",
+   "chapter": "C2",
+   "available_from": "2013-06-06",
+   "label": {
+    "ja": "映像の背景",
+    "en": "Background of the video"
+   }
+  },
+  {
+   "id": "EV_PRESS_SWARM",
+   "type": "evidence",
+   "chapter": "C2",
+   "available_from": "2013-06-10",
+   "label": {
+    "ja": "ロビーの記者",
+    "en": "Reporters in the lobby"
+   }
+  },
+  {
+   "id": "EV_TIBBO_ADVICE",
+   "type": "evidence",
+   "chapter": "C3",
+   "available_from": "2013-06-10",
+   "label": {
+    "ja": "弁護士の助言",
+    "en": "The lawyer's advice"
+   }
+  },
+  {
+   "id": "EV_PROVISIONAL_ARREST",
+   "type": "evidence",
+   "chapter": "C3",
+   "available_from": "2013-06-22",
+   "label": {
+    "ja": "仮拘束の要請",
+    "en": "Provisional arrest request"
+   }
+  },
+  {
+   "id": "EV_UK_AIRLINE_ALERT",
+   "type": "evidence",
+   "chapter": "C3",
+   "available_from": "2013-06-14",
+   "label": {
+    "ja": "英国の航空会社通達",
+    "en": "UK airline alert"
+   }
+  },
+  {
+   "id": "EV_INTERMEDIARY_MESSAGE",
+   "type": "evidence",
+   "chapter": "C3",
+   "available_from": "2013-06-20",
+   "label": {
+    "ja": "仲介者の伝言",
+    "en": "The intermediary's message"
+   }
+  },
+  {
+   "id": "EV_LAISSEZ_PASSER",
+   "type": "evidence",
+   "chapter": "C3",
+   "available_from": "2013-06-22",
+   "label": {
+    "ja": "エクアドルの渡航証",
+    "en": "Ecuadorian laissez-passer"
+   }
+  },
+  {
+   "id": "EV_SPY_NARRATIVE",
+   "type": "evidence",
+   "chapter": "C3",
+   "available_from": "2013-06-10",
+   "label": {
+    "ja": "「中国のスパイ」報道",
+    "en": "'Chinese spy' coverage"
+   }
+  },
+  {
+   "id": "EV_HELPERS_STATUS",
+   "type": "evidence",
+   "chapter": "C3",
+   "available_from": "2013-06-10",
+   "label": {
+    "ja": "かくまう家族の身分",
+    "en": "Your hosts' status"
+   }
+  },
+  {
+   "id": "EV_PASSPORT_REVOKED",
+   "type": "evidence",
+   "chapter": "C4",
+   "available_from": "2013-06-23",
+   "label": {
+    "ja": "失効したパスポート",
+    "en": "Revoked passport"
+   }
+  },
+  {
+   "id": "EV_HAVANA_SEAT",
+   "type": "evidence",
+   "chapter": "C4",
+   "available_from": "2013-06-24",
+   "label": {
+    "ja": "17A席",
+    "en": "Seat 17A"
+   }
+  },
+  {
+   "id": "EV_ROUTE_MAP",
+   "type": "evidence",
+   "chapter": "C4",
+   "available_from": "2013-06-23",
+   "label": {
+    "ja": "航路図",
+    "en": "Route map"
+   }
+  },
+  {
+   "id": "EV_MORALES_NEWS",
+   "type": "evidence",
+   "chapter": "C4",
+   "available_from": "2013-07-03",
+   "label": {
+    "ja": "大統領機の強制着陸",
+    "en": "President's plane forced down"
+   }
+  },
+  {
+   "id": "EV_PUTIN_CONDITION",
+   "type": "evidence",
+   "chapter": "C4",
+   "available_from": "2013-07-01",
+   "label": {
+    "ja": "プーチンの条件",
+    "en": "Putin's condition"
+   }
+  },
+  {
+   "id": "EV_ASYLUM_REPLIES",
+   "type": "evidence",
+   "chapter": "C4",
+   "available_from": "2013-07-02",
+   "label": {
+    "ja": "21か国の回答",
+    "en": "Replies from 21 countries"
+   }
+  },
+  {
+   "id": "EV_TRANSIT_ZONE",
+   "type": "evidence",
+   "chapter": "C4",
+   "available_from": "2013-06-23",
+   "label": {
+    "ja": "どこでもない場所",
+    "en": "Nowhere"
+   }
+  },
+  {
+   "id": "EV_HOLDER_LETTER",
+   "type": "evidence",
+   "chapter": "C4",
+   "available_from": "2013-07-26",
+   "label": {
+    "ja": "司法長官の書簡",
+    "en": "The Attorney General's letter"
+   }
+  },
+  {
+   "id": "EV_NSA_POLICE_VISIT",
+   "type": "evidence",
+   "chapter": "C2",
+   "available_from": "2013-06-07",
+   "label": {
+    "ja": "自宅への訪問",
+    "en": "Visit to the house"
+   }
+  },
+  {
+   "id": "EV_POST_72H_REFUSAL",
+   "type": "evidence",
+   "chapter": "C2",
+   "available_from": "2013-05-24",
+   "label": {
+    "ja": "72時間の要求",
+    "en": "The 72-hour demand"
+   }
+  },
+  {
+   "id": "EV_HEADLINES",
+   "type": "evidence",
+   "chapter": "C2",
+   "available_from": "2013-06-06",
+   "label": {
+    "ja": "最初の4本の記事",
+    "en": "The first four stories"
+   }
+  },
+  {
+   "id": "EV_PASSPORT_WARNING",
+   "type": "evidence",
+   "chapter": "C3",
+   "available_from": "2013-06-21",
+   "label": {
+    "ja": "旅券はいつ消えるか",
+    "en": "How long is the passport good?"
+   }
+  },
+  {
+   "id": "EV_HARRISON_ROUTE",
+   "type": "evidence",
+   "chapter": "C3",
+   "available_from": "2013-06-22",
+   "label": {
+    "ja": "遠回りの経路",
+    "en": "The circuitous route"
+   }
+  },
+  {
+   "id": "EV_JAMES_ERROR",
+   "type": "evidence",
+   "chapter": "C4",
+   "available_from": "2013-06-25",
+   "label": {
+    "ja": "ミドルネームは「ジェームズ」",
+    "en": "Middle name: 'James'"
+   }
+  },
+  {
+   "id": "EV_LOUNGE_OFFER",
+   "type": "evidence",
+   "chapter": "C4",
+   "available_from": "2013-06-23",
+   "label": {
+    "ja": "ラウンジの男たち",
+    "en": "Men in the lounge"
+   }
+  },
+  {
+   "id": "EV_SAFE_CONDUCT_VOID",
+   "type": "evidence",
+   "chapter": "C4",
+   "available_from": "2013-06-30",
+   "label": {
+    "ja": "無効になった通行証",
+    "en": "The safe-conduct voided"
+   }
+  },
+  {
+   "id": "EV_ICELAND_JET",
+   "type": "evidence",
+   "chapter": "C3",
+   "available_from": "2013-06-20",
+   "label": {
+    "ja": "アイスランドの飛行機",
+    "en": "The Icelandic jet"
+   }
+  },
+  {
+   "id": "EV_CARRY_RISK",
+   "type": "evidence",
+   "chapter": "C3",
+   "available_from": "2013-06-12",
+   "label": {
+    "ja": "持っているものは奪われる",
+    "en": "What you carry can be taken"
+   }
+  },
+  {
+   "id": "EV_POST_PRACTICE",
+   "type": "evidence",
+   "chapter": "C1",
+   "available_from": "2012-12-01",
+   "label": {
+    "ja": "大新聞の作法",
+    "en": "How a big paper publishes"
+   }
+  },
+  {
+   "id": "EV_LEAVE_ACCESS_REVIEW",
+   "type": "evidence",
+   "chapter": "C1",
+   "available_from": "2013-03-30",
+   "label": {
+    "ja": "休職中のアクセス",
+    "en": "Access while on leave"
+   }
+  },
+  {
+   "id": "EV_LEAK_HUNT_SPEED",
+   "type": "evidence",
+   "chapter": "C1",
+   "available_from": "2013-05-13",
+   "label": {
+    "ja": "漏洩者狩りの速さ",
+    "en": "How fast a leak hunt moves"
+   }
+  },
+  {
+   "id": "EV_KEY_FINGERPRINT",
+   "type": "evidence",
+   "chapter": "C1",
+   "available_from": "2013-01-11",
+   "label": {
+    "ja": "鍵の指紋",
+    "en": "The key fingerprint"
+   }
+  },
+  {
+   "id": "EV_CABLEGATE_LESSON",
+   "type": "evidence",
+   "chapter": "C1",
+   "available_from": "2012-08-01",
+   "label": {
+    "ja": "公電の全面公開",
+    "en": "The unredacted cables"
+   }
+  },
+  {
+   "id": "EV_BULK_PHONE_RECORDS",
+   "type": "evidence",
+   "chapter": "P",
+   "available_from": "2012-11-26",
+   "label": {
+    "ja": "215条の電話記録",
+    "en": "Section 215 phone records"
+   }
+  },
+  {
+   "id": "EV_LOVEINT",
+   "type": "evidence",
+   "chapter": "P",
+   "available_from": "2012-11-26",
+   "label": {
+    "ja": "LOVEINT",
+    "en": "LOVEINT"
+   }
+  },
+  {
+   "id": "EV_BOUNDLESS_INFORMANT",
+   "type": "evidence",
+   "chapter": "P",
+   "available_from": "2013-03-12",
+   "label": {
+    "ja": "バウンドレス・インフォーマント",
+    "en": "Boundless Informant"
+   }
+  },
+  {
+   "id": "EV_PHONE_MIC",
+   "type": "evidence",
+   "chapter": "C1",
+   "available_from": "2012-08-01",
+   "label": {
+    "ja": "盗聴器になる携帯",
+    "en": "The roving bug"
+   }
+  },
+  {
+   "id": "EV_FOUR_TO_SIX_WEEKS",
+   "type": "evidence",
+   "chapter": "C1",
+   "available_from": "2013-04-15",
+   "label": {
+    "ja": "「4〜6週間」",
+    "en": "'Four to six weeks'"
+   }
+  },
+  {
+   "id": "I_INTERNAL_FUTILE",
+   "type": "inference",
+   "label": {
+    "ja": "内部の窓口では握りつぶされ、自分が狙われる",
+    "en": "Internal channels bury it and target the messenger"
+   }
+  },
+  {
+   "id": "I_CRYPTO_REQUIRED",
+   "type": "inference",
+   "label": {
+    "ja": "暗号化していない相手に渡せば、NSAにも渡したのと同じ",
+    "en": "Anything not encrypted is something the NSA can read"
+   }
+  },
+  {
+   "id": "I_POITRAS_SAFE",
+   "type": "inference",
+   "label": {
+    "ja": "監視されてきたポイトラスは、すでに身を守る術を持っている",
+    "en": "Poitras, long watched, already protects herself"
+   }
+  },
+  {
+   "id": "I_NETWORK_IS_EVIDENCE",
+   "type": "inference",
+   "label": {
+    "ja": "回線そのものが証拠になる。自分と結びつく回線は使えない",
+    "en": "The connection itself is evidence; never use one tied to you"
+   }
+  },
+  {
+   "id": "I_IGNORANCE_PROTECTS",
+   "type": "inference",
+   "label": {
+    "ja": "知らないことだけが、彼女を守る",
+    "en": "Only not knowing protects her"
+   }
+  },
+  {
+   "id": "I_HK_BUYS_TIME",
+   "type": "inference",
+   "label": {
+    "ja": "香港は安全ではないが、時間を稼げる",
+    "en": "Hong Kong is not safe, but it buys time"
+   }
+  },
+  {
+   "id": "I_PHONES_ARE_MICS",
+   "type": "inference",
+   "label": {
+    "ja": "携帯は持ち主が知らないうちにマイクになる",
+    "en": "A phone can be a microphone its owner doesn't control"
+   }
+  },
+  {
+   "id": "I_REVEAL_ON_OWN_TERMS",
+   "type": "inference",
+   "label": {
+    "ja": "議論が制度に向いた今、自分から名乗れば同僚を守れる",
+    "en": "Once the debate is about the programs, naming yourself protects your colleagues"
+   }
+  },
+  {
+   "id": "I_HOTEL_BURNED",
+   "type": "inference",
+   "label": {
+    "ja": "顔が出た以上、このホテルは罠だ",
+    "en": "With your face public, this hotel is a trap"
+   }
+  },
+  {
+   "id": "I_HOSTS_AT_RISK",
+   "type": "inference",
+   "label": {
+    "ja": "自分の不注意は、かくまう家族の人生を奪う",
+    "en": "Your carelessness costs your hosts everything"
+   }
+  },
+  {
+   "id": "I_EXIT_WINDOW",
+   "type": "inference",
+   "label": {
+    "ja": "書類が受理される前の、数日の窓しかない",
+    "en": "There is a window of days before the papers are accepted"
+   }
+  },
+  {
+   "id": "I_NO_LEVERAGE",
+   "type": "inference",
+   "label": {
+    "ja": "何も持っていなければ、誰の取引材料にもならない",
+    "en": "Carry nothing, and no one can use you"
+   }
+  },
+  {
+   "id": "I_SECOND_DOCUMENT",
+   "type": "inference",
+   "label": {
+    "ja": "旅券は空の上で消えうる。二枚目の書類が要る",
+    "en": "A passport can vanish mid-air; you need a second document"
+   }
+  },
+  {
+   "id": "I_AIRSPACE",
+   "type": "inference",
+   "label": {
+    "ja": "米国の同盟国の空を一度でも通れば終わり",
+    "en": "One pass through allied airspace ends it"
+   }
+  },
+  {
+   "id": "I_TRANSIT_TRAP",
+   "type": "inference",
+   "label": {
+    "ja": "出口はすべて塞がれた。動かないことだけが安全",
+    "en": "Every exit is a trap; staying put is the only safe move"
+   }
+  },
+  {
+   "id": "I_TRUE_COVER",
+   "type": "inference",
+   "label": {
+    "ja": "嘘は調べられる。本当の理由なら崩れない",
+    "en": "A lie can be checked; a true reason holds"
+   }
+  },
+  {
+   "id": "I_RECOGNITION",
+   "type": "inference",
+   "label": {
+    "ja": "互いを知らない者同士は、決めた合図でしか確かめられない",
+    "en": "Strangers can only verify each other by a pre-agreed sign"
+   }
+  },
+  {
+   "id": "I_ROOM_IS_WATCHED",
+   "type": "inference",
+   "label": {
+    "ja": "この部屋のどこにカメラがあってもおかしくない",
+    "en": "Any corner of this room could hold a camera"
+   }
+  },
+  {
+   "id": "I_VERIFY_BEFORE_REACTING",
+   "type": "inference",
+   "label": {
+    "ja": "確かめるなら、自分を晒さない経路で。恐怖では動かない",
+    "en": "Confirm only through a channel that cannot expose you; never act on fear"
+   }
+  },
+  {
+   "id": "I_PUBLISH_ON_TIME",
+   "type": "inference",
+   "label": {
+    "ja": "政府に先に知らせる新聞では、記事が出る前に止められる",
+    "en": "A paper that warns the government first can be stopped before it prints"
+   }
+  },
+  {
+   "id": "I_PAPERLESS",
+   "type": "inference",
+   "label": {
+    "ja": "無効な書類で動けば、その場で捕まる口実を与える",
+    "en": "Moving on void papers hands them the arrest"
+   }
+  },
+  {
+   "id": "I_NO_FAIR_TRIAL",
+   "type": "inference",
+   "label": {
+    "ja": "公益を訴える場のない裁判に、約束だけを信じて戻ることはできない",
+    "en": "A trial with no public-interest defence is not a trial you can win, whatever is promised"
+   }
+  },
+  {
+   "id": "I_CARRY_BEFORE_LEAVE",
+   "type": "inference",
+   "label": {
+    "ja": "休職を出せば閲覧は止まり、記録は見直される。持ち出しはその前に終える",
+    "en": "Leave freezes your access and triggers a review: finish before you ask"
+   }
+  },
+  {
+   "id": "I_PUBLISH_AFTER_EXIT",
+   "type": "inference",
+   "label": {
+    "ja": "記事が出れば、数日で閲覧記録から絞り込まれる。出るのは国を出てから",
+    "en": "Once a story runs, the logs point to you within days: it runs after you are gone"
+   }
+  },
+  {
+   "id": "I_VERIFY_THEN_SEND",
+   "type": "inference",
+   "label": {
+    "ja": "返事が来ても本人とは限らない。鍵を別経路で照合してから送る",
+    "en": "A reply is not proof; verify the key by a second channel first"
+   }
+  },
+  {
+   "id": "I_WHERE_FIRST",
+   "type": "inference",
+   "label": {
+    "ja": "「着いたら知らせる」と言うには、先に行き先を決めておく",
+    "en": "You can only say 'I'll tell you when I land' once you know where"
+   }
+  },
+  {
+   "id": "I_HUNT_BEGINS",
+   "type": "inference",
+   "label": {
+    "ja": "記事が出た今、局内で閲覧記録からの犯人探しが始まる",
+    "en": "Now the story is out, the hunt through the access logs begins"
+   }
+  },
+  {
+   "id": "I_PLAN_HOLDS",
+   "type": "inference",
+   "label": {
+    "ja": "記事は段取りどおりに出ている。まだ名前は出ていない",
+    "en": "The stories are running to plan; your name is not out yet"
+   }
+  },
+  {
+   "id": "I_LET_JOURNALISTS_JUDGE",
+   "type": "inference",
+   "label": {
+    "ja": "何を報じるかを自分で決めれば、守るべき人まで晒す。判断は記者に",
+    "en": "Decide alone what goes public and you expose the innocent: let journalists judge"
+   }
+  },
+  {
+   "id": "G1_CHANNEL",
+   "type": "gate",
+   "chapter": "C1",
+   "date": "2013-01-11",
+   "label": {
+    "ja": "誰に、どうやって渡すか",
+    "en": "Who gets the documents, and how?"
+   }
+  },
+  {
+   "id": "H1_INTERNAL",
+   "type": "option",
+   "historical": false,
+   "outcome": "LOSS_BURIED",
+   "label": {
+    "ja": "監察総監に内部告発する",
+    "en": "Report to the Inspector General"
+   }
+  },
+  {
+   "id": "H1_GREENWALD_PLAIN",
+   "type": "option",
+   "historical": false,
+   "outcome": "LOSS_TRACED",
+   "label": {
+    "ja": "グリーンウォルドに平文で送る",
+    "en": "Email Greenwald in plain text"
+   }
+  },
+  {
+   "id": "H1_SEND_UNVERIFIED",
+   "type": "option",
+   "historical": false,
+   "outcome": "LOSS_HAWAII_INTERCEPT",
+   "label": {
+    "ja": "ポイトラスから返事が来たら、すぐに文書を送る",
+    "en": "Send documents as soon as 'Poitras' replies"
+   }
+  },
+  {
+   "id": "H1_POITRAS",
+   "type": "option",
+   "historical": true,
+   "outcome": "PASS",
+   "label": {
+    "ja": "ポイトラスに暗号で接触し、鍵を別経路で照合してから進める",
+    "en": "Reach Poitras with encryption; verify her key by a second channel before sending anything"
+   }
+  },
+  {
+   "id": "G1c_SELECTION",
+   "type": "gate",
+   "chapter": "C1",
+   "date": "2013-04-15",
+   "label": {
+    "ja": "記者に何を渡すか",
+    "en": "What do you hand the journalists?"
+   }
+  },
+  {
+   "id": "H1c_ALL",
+   "type": "option",
+   "historical": false,
+   "outcome": "SOFT_FAIL_DUMP",
+   "label": {
+    "ja": "読めたものは全部渡す",
+    "en": "Everything you could read"
+   }
+  },
+  {
+   "id": "H1c_PUBLISH_MYSELF",
+   "type": "option",
+   "historical": false,
+   "outcome": "SOFT_FAIL_DUMP",
+   "label": {
+    "ja": "自分でネットに公開する",
+    "en": "Post it online yourself"
+   }
+  },
+  {
+   "id": "H1c_CURATE",
+   "type": "option",
+   "historical": true,
+   "outcome": "PASS",
+   "label": {
+    "ja": "公益に関わるものに絞り、何を報じるかは記者に委ねる",
+    "en": "Only what bears on the public interest; journalists decide what to publish"
+   }
+  },
+  {
+   "id": "G3c_CARRY",
+   "type": "gate",
+   "chapter": "C1",
+   "date": "2013-05-01",
+   "label": {
+    "ja": "持ち出しはいつ終えるか",
+    "en": "When do you finish getting it out?"
+   }
+  },
+  {
+   "id": "H3c_AFTER_LEAVE",
+   "type": "option",
+   "historical": false,
+   "outcome": "LOSS_HAWAII_AUDIT",
+   "label": {
+    "ja": "休職を申請してから、残りを持ち出す",
+    "en": "Request leave first, finish carrying afterwards"
+   }
+  },
+  {
+   "id": "H3c_BEFORE_LEAVE",
+   "type": "option",
+   "historical": true,
+   "outcome": "PASS",
+   "label": {
+    "ja": "持ち出しを終えてから休職を申請する",
+    "en": "Finish before you request leave"
+   }
+  },
+  {
+   "id": "G1d_PLAN",
+   "type": "gate",
+   "chapter": "C1",
+   "date": "2013-05-15",
+   "label": {
+    "ja": "公開の段取り：最初の記事はいつ出してもらうか",
+    "en": "The plan: when may the first story run?"
+   }
+  },
+  {
+   "id": "H1d_BEFORE_EXIT",
+   "type": "option",
+   "historical": false,
+   "outcome": "LOSS_HAWAII_SUSPECT",
+   "label": {
+    "ja": "出国前に。世論を味方にしてから動く",
+    "en": "Before you leave, to have the public on your side"
+   }
+  },
+  {
+   "id": "H1d_JOURNALISTS_DECIDE",
+   "type": "option",
+   "historical": false,
+   "outcome": "HEAT_UP",
+   "label": {
+    "ja": "記者に任せる",
+    "en": "Leave it to the journalists"
+   }
+  },
+  {
+   "id": "H1d_AFTER_MEET",
+   "type": "option",
+   "historical": true,
+   "outcome": "PASS",
+   "label": {
+    "ja": "自分が国を出て、記者と会ってから",
+    "en": "After you are out of the country and have met them"
+   }
+  },
+  {
+   "id": "G1b_POST",
+   "type": "gate",
+   "chapter": "C2",
+   "date": "2013-05-24",
+   "label": {
+    "ja": "ワシントン・ポストにすべてを託すか",
+    "en": "Do you still give everything to the Washington Post?"
+   }
+  },
+  {
+   "id": "H1b_POST_ALL",
+   "type": "option",
+   "historical": false,
+   "outcome": "SOFT_FAIL_DELAY",
+   "label": {
+    "ja": "ポストに全部渡し、掲載を待つ",
+    "en": "Give the Post everything and wait"
+   }
+  },
+  {
+   "id": "H1b_SPLIT",
+   "type": "option",
+   "historical": true,
+   "outcome": "PASS",
+   "label": {
+    "ja": "主軸はポイトラスとグリーンウォルド。ゲルマンにはPRISMだけ",
+    "en": "Lead with Poitras and Greenwald; Gellman gets PRISM only"
+   }
+  },
+  {
+   "id": "G2_NETWORK",
+   "type": "gate",
+   "chapter": "C1",
+   "date": "2012-12-01",
+   "label": {
+    "ja": "どこから通信するか",
+    "en": "Where do you connect from?"
+   }
+  },
+  {
+   "id": "H2_WORK",
+   "type": "option",
+   "historical": false,
+   "outcome": "LOSS_TRACED",
+   "label": {
+    "ja": "職場の端末",
+    "en": "Work terminal"
+   }
+  },
+  {
+   "id": "H2_HOME",
+   "type": "option",
+   "historical": false,
+   "outcome": "LOSS_TRACED",
+   "label": {
+    "ja": "自宅のネット",
+    "en": "Home internet"
+   }
+  },
+  {
+   "id": "H2_SAMESPOT",
+   "type": "option",
+   "historical": false,
+   "outcome": "HEAT_UP",
+   "label": {
+    "ja": "毎回同じ公衆Wi-Fi",
+    "en": "Same public Wi-Fi every time"
+   }
+  },
+  {
+   "id": "H2_WARDRIVE",
+   "type": "option",
+   "historical": true,
+   "outcome": "PASS",
+   "label": {
+    "ja": "車で場所を変えながら匿名OSで",
+    "en": "Amnesic OS, from the car, a different open network each time"
+   }
+  },
+  {
+   "id": "G3_LINDSAY",
+   "type": "gate",
+   "chapter": "C1",
+   "date": "2013-05-20",
+   "label": {
+    "ja": "リンジーに何を伝えるか",
+    "en": "What do you tell Lindsay?"
+   }
+  },
+  {
+   "id": "H3_TELL_ALL",
+   "type": "option",
+   "historical": false,
+   "outcome": "LOSS_ENDANGERED",
+   "label": {
+    "ja": "すべて話す",
+    "en": "Tell her everything"
+   }
+  },
+  {
+   "id": "H3_TAKE_HER",
+   "type": "option",
+   "historical": false,
+   "outcome": "LOSS_ENDANGERED",
+   "label": {
+    "ja": "一緒に連れて行く",
+    "en": "Take her with you"
+   }
+  },
+  {
+   "id": "H3_NOTE",
+   "type": "option",
+   "historical": true,
+   "outcome": "PASS",
+   "label": {
+    "ja": "仕事で出張と書き置きを残す",
+    "en": "Leave a note: away for work"
+   }
+  },
+  {
+   "id": "G3b_LEAVE",
+   "type": "gate",
+   "chapter": "C1",
+   "date": "2013-05-17",
+   "label": {
+    "ja": "職場をどう離れるか",
+    "en": "How do you leave work?"
+   }
+  },
+  {
+   "id": "H3b_QUIT",
+   "type": "option",
+   "historical": false,
+   "outcome": "HEAT_UP",
+   "label": {
+    "ja": "突然辞める",
+    "en": "Quit on the spot"
+   }
+  },
+  {
+   "id": "H3b_VACATION",
+   "type": "option",
+   "historical": false,
+   "outcome": "HEAT_UP",
+   "label": {
+    "ja": "休暇と偽って旅行に出る",
+    "en": "Claim a vacation"
+   }
+  },
+  {
+   "id": "H3b_MEDICAL",
+   "type": "option",
+   "historical": true,
+   "outcome": "PASS",
+   "label": {
+    "ja": "持病の治療を理由に休職する",
+    "en": "Take medical leave for your (real) epilepsy"
+   }
+  },
+  {
+   "id": "G4_DESTINATION",
+   "type": "gate",
+   "chapter": "C1",
+   "date": "2013-05-10",
+   "label": {
+    "ja": "どこへ飛ぶか",
+    "en": "Where do you fly to meet the journalists?"
+   }
+  },
+  {
+   "id": "H4_UK",
+   "type": "option",
+   "historical": false,
+   "outcome": "LOSS_ARRESTED",
+   "label": {
+    "ja": "ロンドン（ガーディアン本社）",
+    "en": "London (Guardian HQ)"
+   }
+  },
+  {
+   "id": "H4_ICELAND",
+   "type": "option",
+   "historical": false,
+   "outcome": "LOSS_EXTRADITED",
+   "label": {
+    "ja": "アイスランド",
+    "en": "Iceland"
+   }
+  },
+  {
+   "id": "H4_STAY_US",
+   "type": "option",
+   "historical": false,
+   "outcome": "LOSS_ARRESTED",
+   "label": {
+    "ja": "米国内で記者と会う",
+    "en": "Meet journalists inside the US"
+   }
+  },
+  {
+   "id": "H4_HK",
+   "type": "option",
+   "historical": true,
+   "outcome": "PASS",
+   "label": {
+    "ja": "香港",
+    "en": "Hong Kong"
+   }
+  },
+  {
+   "id": "G5_ROOM",
+   "type": "gate",
+   "chapter": "C2",
+   "date": "2013-06-03",
+   "label": {
+    "ja": "部屋に入った記者の携帯をどうするか",
+    "en": "The journalists' phones?"
+   }
+  },
+  {
+   "id": "H5_IGNORE",
+   "type": "option",
+   "historical": false,
+   "outcome": "HEAT_UP",
+   "label": {
+    "ja": "そのまま",
+    "en": "Leave them"
+   }
+  },
+  {
+   "id": "H5_AWAY",
+   "type": "option",
+   "historical": true,
+   "outcome": "PASS",
+   "label": {
+    "ja": "携帯を遠ざけ、客室電話の線を抜く",
+    "en": "Get the phones away from the conversation; unplug the room phone"
+   }
+  },
+  {
+   "id": "G4b_RENDEZVOUS",
+   "type": "gate",
+   "chapter": "C2",
+   "date": "2013-06-03",
+   "label": {
+    "ja": "記者とどう落ち合うか",
+    "en": "How do you meet the journalists?"
+   }
+  },
+  {
+   "id": "H4b_ROOMPHONE",
+   "type": "option",
+   "historical": false,
+   "outcome": "HEAT_UP",
+   "label": {
+    "ja": "記者の部屋に電話する",
+    "en": "Call their hotel room"
+   }
+  },
+  {
+   "id": "H4b_LOBBY",
+   "type": "option",
+   "historical": false,
+   "outcome": "HEAT_UP",
+   "label": {
+    "ja": "ロビーで名前を呼ぶ",
+    "en": "Find them in the lobby by name"
+   }
+  },
+  {
+   "id": "H4b_PROTOCOL",
+   "type": "option",
+   "historical": true,
+   "outcome": "PASS",
+   "label": {
+    "ja": "ワニの前、キューブ、決めた問答。時間が合わなければ予備の時間に",
+    "en": "Alligator, cube, the agreed lines; fallback time if missed"
+   }
+  },
+  {
+   "id": "G5b_PASSWORD",
+   "type": "gate",
+   "chapter": "C2",
+   "date": "2013-06-03",
+   "label": {
+    "ja": "パスワードをどう入力するか",
+    "en": "How do you type your passwords?"
+   }
+  },
+  {
+   "id": "H5b_OPEN",
+   "type": "option",
+   "historical": false,
+   "outcome": "HEAT_UP",
+   "label": {
+    "ja": "普通に打つ",
+    "en": "Just type"
+   }
+  },
+  {
+   "id": "H5b_HOOD",
+   "type": "option",
+   "historical": true,
+   "outcome": "PASS",
+   "label": {
+    "ja": "頭と画面を覆って打つ",
+    "en": "Under the hood, over head and screen"
+   }
+  },
+  {
+   "id": "G5c_ALARM",
+   "type": "gate",
+   "chapter": "C2",
+   "date": "2013-06-07",
+   "label": {
+    "ja": "取材中に火災報知器が鳴った",
+    "en": "The fire alarm goes off mid-interview"
+   }
+  },
+  {
+   "id": "H5c_FLEE",
+   "type": "option",
+   "historical": false,
+   "outcome": "HEAT_UP",
+   "label": {
+    "ja": "非常口から逃げる",
+    "en": "Run for the fire stairs"
+   }
+  },
+  {
+   "id": "H5c_CHECK",
+   "type": "option",
+   "historical": true,
+   "outcome": "PASS",
+   "label": {
+    "ja": "フロントに電話して確認する",
+    "en": "Call the front desk and check"
+   }
+  },
+  {
+   "id": "G6_REVEAL",
+   "type": "gate",
+   "chapter": "C2",
+   "date": "2013-06-09",
+   "label": {
+    "ja": "名乗り出るか",
+    "en": "Do you reveal your identity?"
+   }
+  },
+  {
+   "id": "H6_HIDE",
+   "type": "option",
+   "historical": false,
+   "outcome": "LOSS_TRACED",
+   "label": {
+    "ja": "匿名を貫く",
+    "en": "Stay anonymous"
+   }
+  },
+  {
+   "id": "H6_REVEAL_EARLY",
+   "type": "option",
+   "historical": false,
+   "outcome": "SOFT_FAIL_STORY_ABOUT_YOU",
+   "label": {
+    "ja": "最初の記事と同時に名乗る",
+    "en": "Reveal with the first story"
+   }
+  },
+  {
+   "id": "H6_REVEAL_0609",
+   "type": "option",
+   "historical": true,
+   "outcome": "PASS",
+   "label": {
+    "ja": "主要記事の後、自分の意思で名乗る",
+    "en": "Reveal by your own choice after the key stories"
+   }
+  },
+  {
+   "id": "G7_LEAVE_MIRA",
+   "type": "gate",
+   "chapter": "C2",
+   "date": "2013-06-10",
+   "label": {
+    "ja": "名乗り出た後、ミラ・ホテルに留まるか",
+    "en": "After the video, stay at the Mira?"
+   }
+  },
+  {
+   "id": "H7_STAY",
+   "type": "option",
+   "historical": false,
+   "outcome": "LOSS_ARRESTED",
+   "label": {
+    "ja": "留まる",
+    "en": "Stay"
+   }
+  },
+  {
+   "id": "H7_LOBBY",
+   "type": "option",
+   "historical": false,
+   "outcome": "HEAT_UP",
+   "label": {
+    "ja": "正面ロビーから出る",
+    "en": "Walk out through the lobby"
+   }
+  },
+  {
+   "id": "H7_DISCREET",
+   "type": "option",
+   "historical": true,
+   "outcome": "PASS",
+   "label": {
+    "ja": "変装して人の多い時間に出る（弁護士の手配へ）",
+    "en": "Leave discreetly to the lawyers' safe flat"
+   }
+  },
+  {
+   "id": "G8_HK_STRATEGY",
+   "type": "gate",
+   "chapter": "C3",
+   "date": "2013-06-21",
+   "label": {
+    "ja": "香港で戦うか、出るか",
+    "en": "Fight in Hong Kong, or leave?"
+   }
+  },
+  {
+   "id": "H8_FIGHT",
+   "type": "option",
+   "historical": false,
+   "outcome": "LOSS_EXTRADITED",
+   "label": {
+    "ja": "香港の裁判で引渡しと戦う",
+    "en": "Fight extradition in HK court"
+   }
+  },
+  {
+   "id": "H8_CHINA",
+   "type": "option",
+   "historical": false,
+   "outcome": "LOSS_COMPROMISED",
+   "label": {
+    "ja": "中国本土の保護を求める",
+    "en": "Ask Beijing for protection"
+   }
+  },
+  {
+   "id": "H8_LEAVE",
+   "type": "option",
+   "historical": true,
+   "outcome": "PASS",
+   "label": {
+    "ja": "書類が整う前に出国する",
+    "en": "Leave before the paperwork is accepted"
+   }
+  },
+  {
+   "id": "G9_HOSTS",
+   "type": "gate",
+   "chapter": "C3",
+   "date": "2013-06-10",
+   "label": {
+    "ja": "潜伏先でどう過ごすか",
+    "en": "How do you live in the safe flat?"
+   }
+  },
+  {
+   "id": "H9_GO_OUT",
+   "type": "option",
+   "historical": false,
+   "outcome": "LOSS_ENDANGERED",
+   "label": {
+    "ja": "外出して気分転換",
+    "en": "Go out for air"
+   }
+  },
+  {
+   "id": "H9_PHONE",
+   "type": "option",
+   "historical": false,
+   "outcome": "LOSS_TRACED",
+   "label": {
+    "ja": "自分の携帯で連絡",
+    "en": "Use your own phone"
+   }
+  },
+  {
+   "id": "H9_STAY_IN",
+   "type": "option",
+   "historical": true,
+   "outcome": "PASS",
+   "label": {
+    "ja": "外に出ない。弁護士経由でのみ連絡",
+    "en": "Stay in; contact only via lawyers"
+   }
+  },
+  {
+   "id": "G10_DOCUMENTS",
+   "type": "gate",
+   "chapter": "C3",
+   "date": "2013-06-22",
+   "label": {
+    "ja": "資料をどうするか",
+    "en": "What do you do with the documents?"
+   }
+  },
+  {
+   "id": "H10_KEEP",
+   "type": "option",
+   "historical": false,
+   "outcome": "LOSS_COMPROMISED",
+   "label": {
+    "ja": "保険として持っていく",
+    "en": "Keep a copy as insurance"
+   }
+  },
+  {
+   "id": "H10_HANDOVER",
+   "type": "option",
+   "historical": true,
+   "outcome": "PASS",
+   "label": {
+    "ja": "記者に全部渡し、自分は持たない",
+    "en": "Everything to the journalists; carry nothing"
+   }
+  },
+  {
+   "id": "G11_EXIT_ROUTE",
+   "type": "gate",
+   "chapter": "C3",
+   "date": "2013-06-22",
+   "label": {
+    "ja": "どの経路で出るか",
+    "en": "Which route out?"
+   }
+  },
+  {
+   "id": "H11_EUROPE",
+   "type": "option",
+   "historical": false,
+   "outcome": "LOSS_ARRESTED",
+   "label": {
+    "ja": "欧州経由、またはアイスランドの飛行機でアイスランドへ",
+    "en": "To Iceland, via Europe or on the offered jet"
+   }
+  },
+  {
+   "id": "H11_DIRECT_LATAM",
+   "type": "option",
+   "historical": false,
+   "outcome": "LOSS_ARRESTED",
+   "label": {
+    "ja": "中東・欧州経由で中南米へ",
+    "en": "Gulf/Europe hubs to Latin America"
+   }
+  },
+  {
+   "id": "H11_MOSCOW_HAVANA",
+   "type": "option",
+   "historical": true,
+   "outcome": "PASS",
+   "label": {
+    "ja": "モスクワ→ハバナ→キト（遠回りだが安全）",
+    "en": "Moscow -> Havana -> Quito (long but avoids US allies)"
+   }
+  },
+  {
+   "id": "G11a_COUNTER",
+   "type": "gate",
+   "chapter": "C3",
+   "date": "2013-06-23",
+   "label": {
+    "ja": "出国カウンター：何を出し、どう待つか",
+    "en": "Departure counter: what do you show, and how do you wait?"
+   }
+  },
+  {
+   "id": "H11a_SAFE_CONDUCT",
+   "type": "option",
+   "historical": false,
+   "outcome": "HEAT_UP",
+   "label": {
+    "ja": "エクアドルの渡航証も出す",
+    "en": "Show the Ecuadorian document too"
+   }
+  },
+  {
+   "id": "H11a_ASK",
+   "type": "option",
+   "historical": false,
+   "outcome": "HEAT_UP",
+   "label": {
+    "ja": "「何か問題が？」と聞く",
+    "en": "Ask 'Is there a problem?'"
+   }
+  },
+  {
+   "id": "H11a_LEAVE_LINE",
+   "type": "option",
+   "historical": false,
+   "outcome": "LOSS_EXTRADITED",
+   "label": {
+    "ja": "列を離れる",
+    "en": "Step out of the line"
+   }
+  },
+  {
+   "id": "H11a_PASSPORT_WAIT",
+   "type": "option",
+   "historical": true,
+   "outcome": "PASS",
+   "label": {
+    "ja": "米国の旅券だけを出し、黙って待つ",
+    "en": "Show only the US passport and wait in silence"
+   }
+  },
+  {
+   "id": "G11b_LOUNGE",
+   "type": "gate",
+   "chapter": "C4",
+   "date": "2013-06-23",
+   "label": {
+    "ja": "ラウンジの申し出を受けるか",
+    "en": "Accept the offer in the lounge?"
+   }
+  },
+  {
+   "id": "H11b_ACCEPT",
+   "type": "option",
+   "historical": false,
+   "outcome": "LOSS_COMPROMISED",
+   "label": {
+    "ja": "受け入れる",
+    "en": "Accept"
+   }
+  },
+  {
+   "id": "H11b_BLUFF",
+   "type": "option",
+   "historical": false,
+   "outcome": "LOSS_COMPROMISED",
+   "label": {
+    "ja": "資料を持っているふりで交渉する",
+    "en": "Bluff that you still hold the files"
+   }
+  },
+  {
+   "id": "H11b_REFUSE",
+   "type": "option",
+   "historical": true,
+   "outcome": "PASS",
+   "label": {
+    "ja": "何も持っていないと告げて断る",
+    "en": "Refuse: you carry nothing to give"
+   }
+  },
+  {
+   "id": "G12a_HAVANA",
+   "type": "gate",
+   "chapter": "C4",
+   "date": "2013-06-24",
+   "label": {
+    "ja": "6/24 ハバナ行きSU150。17A席はあなたの名前で予約されている",
+    "en": "06-24: SU150 to Havana. Seat 17A is booked in your name"
+   }
+  },
+  {
+   "id": "H12a_FORCE",
+   "type": "option",
+   "historical": false,
+   "outcome": "LOSS_ARRESTED",
+   "label": {
+    "ja": "何としても搭乗する",
+    "en": "Get on board somehow"
+   }
+  },
+  {
+   "id": "H12a_STAY",
+   "type": "option",
+   "historical": true,
+   "outcome": "PASS",
+   "label": {
+    "ja": "乗らない。書類が無効なまま動かない",
+    "en": "Do not board; with void papers, do not move"
+   }
+  },
+  {
+   "id": "G12b_ASYLUM",
+   "type": "gate",
+   "chapter": "C4",
+   "date": "2013-07-16",
+   "label": {
+    "ja": "7月、どうやってここを出るか",
+    "en": "July: how do you get out of here?"
+   }
+  },
+  {
+   "id": "H12b_PRES_PLANE",
+   "type": "option",
+   "historical": false,
+   "outcome": "LOSS_INTERCEPTED",
+   "label": {
+    "ja": "友好国の大統領機に乗る",
+    "en": "Ride a friendly president's jet"
+   }
+  },
+  {
+   "id": "H12b_RUSSIA_TRADE",
+   "type": "option",
+   "historical": false,
+   "outcome": "LOSS_COMPROMISED",
+   "label": {
+    "ja": "情報と引き換えにロシアに保護を求める",
+    "en": "Trade information for Russian protection"
+   }
+  },
+  {
+   "id": "H12b_TEMP_ASYLUM",
+   "type": "option",
+   "historical": true,
+   "outcome": "PASS",
+   "label": {
+    "ja": "全ての申し出を受けつつ、移動できるまでロシアに一時庇護を申請（7/12表明、7/16申請）",
+    "en": "Accept every offer; apply for temporary asylum in Russia until travel is possible (07-12 / 07-16)"
+   }
+  },
+  {
+   "id": "G12c_HOLDER",
+   "type": "gate",
+   "chapter": "C4",
+   "date": "2013-07-26",
+   "label": {
+    "ja": "7/26 司法長官の書簡：死刑も拷問もない。米国直行の片道旅券を出す",
+    "en": "07-26: the Attorney General's letter. No death penalty, no torture; a one-way passport home"
+   }
+  },
+  {
+   "id": "H12c_ACCEPT",
+   "type": "option",
+   "historical": false,
+   "outcome": "LOSS_ARRESTED",
+   "label": {
+    "ja": "受け入れて帰国する",
+    "en": "Accept and fly home"
+   }
+  },
+  {
+   "id": "H12c_WAIT",
+   "type": "option",
+   "historical": true,
+   "outcome": "PASS",
+   "label": {
+    "ja": "断り、庇護の決定を待つ",
+    "en": "Decline; wait for the asylum decision"
+   }
+  }
+ ],
+ "edges": [
+  {
+   "from": "EV_DRAKE_FILE",
+   "to": "I_INTERNAL_FUTILE",
+   "rel": "required"
+  },
+  {
+   "from": "EV_CLAPPER_TESTIMONY",
+   "to": "I_INTERNAL_FUTILE",
+   "rel": "alternative"
+  },
+  {
+   "from": "EV_DRAKE_FILE",
+   "to": "I_INTERNAL_FUTILE",
+   "rel": "alternative"
+  },
+  {
+   "from": "EV_PRISM_SLIDES",
+   "to": "I_CRYPTO_REQUIRED",
+   "rel": "required"
+  },
+  {
+   "from": "EV_CINCINNATUS_THREAD",
+   "to": "I_CRYPTO_REQUIRED",
+   "rel": "alternative"
+  },
+  {
+   "from": "EV_XKS_TRAINING",
+   "to": "I_CRYPTO_REQUIRED",
+   "rel": "alternative"
+  },
+  {
+   "from": "EV_POITRAS_BINNEY_ARTICLE",
+   "to": "I_POITRAS_SAFE",
+   "rel": "required"
+  },
+  {
+   "from": "EV_CINCINNATUS_THREAD",
+   "to": "I_POITRAS_SAFE",
+   "rel": "alternative"
+  },
+  {
+   "from": "EV_GPG_VIDEO",
+   "to": "I_POITRAS_SAFE",
+   "rel": "alternative"
+  },
+  {
+   "from": "EV_POST_72H_REFUSAL",
+   "to": "I_POITRAS_SAFE",
+   "rel": "alternative"
+  },
+  {
+   "from": "EV_XKS_TRAINING",
+   "to": "I_NETWORK_IS_EVIDENCE",
+   "rel": "required"
+  },
+  {
+   "from": "EV_HEARTBEAT_LOGS",
+   "to": "I_NETWORK_IS_EVIDENCE",
+   "rel": "required"
+  },
+  {
+   "from": "EV_FIVE_EYES_DOC",
+   "to": "I_NETWORK_IS_EVIDENCE",
+   "rel": "required"
+  },
+  {
+   "from": "EV_LINDSAY_NOTE",
+   "to": "I_IGNORANCE_PROTECTS",
+   "rel": "required"
+  },
+  {
+   "from": "EV_DRAKE_FILE",
+   "to": "I_IGNORANCE_PROTECTS",
+   "rel": "required"
+  },
+  {
+   "from": "EV_HK_EXTRADITION_LAW",
+   "to": "I_HK_BUYS_TIME",
+   "rel": "required"
+  },
+  {
+   "from": "EV_FIVE_EYES_DOC",
+   "to": "I_HK_BUYS_TIME",
+   "rel": "required"
+  },
+  {
+   "from": "EV_MINIBAR",
+   "to": "I_PHONES_ARE_MICS",
+   "rel": "required"
+  },
+  {
+   "from": "EV_PHONE_MIC",
+   "to": "I_PHONES_ARE_MICS",
+   "rel": "required"
+  },
+  {
+   "from": "EV_XKS_TRAINING",
+   "to": "I_PHONES_ARE_MICS",
+   "rel": "alternative"
+  },
+  {
+   "from": "EV_HEADLINES",
+   "to": "I_REVEAL_ON_OWN_TERMS",
+   "rel": "required"
+  },
+  {
+   "from": "EV_COLLEAGUE_SUSPICION",
+   "to": "I_REVEAL_ON_OWN_TERMS",
+   "rel": "required"
+  },
+  {
+   "from": "EV_VIDEO_BACKGROUND",
+   "to": "I_HOTEL_BURNED",
+   "rel": "alternative"
+  },
+  {
+   "from": "EV_PRESS_SWARM",
+   "to": "I_HOTEL_BURNED",
+   "rel": "alternative"
+  },
+  {
+   "from": "EV_HELPERS_STATUS",
+   "to": "I_HOSTS_AT_RISK",
+   "rel": "required"
+  },
+  {
+   "from": "EV_TIBBO_ADVICE",
+   "to": "I_EXIT_WINDOW",
+   "rel": "required"
+  },
+  {
+   "from": "EV_PROVISIONAL_ARREST",
+   "to": "I_EXIT_WINDOW",
+   "rel": "alternative"
+  },
+  {
+   "from": "EV_INTERMEDIARY_MESSAGE",
+   "to": "I_EXIT_WINDOW",
+   "rel": "alternative"
+  },
+  {
+   "from": "EV_HK_EXTRADITION_LAW",
+   "to": "I_EXIT_WINDOW",
+   "rel": "alternative"
+  },
+  {
+   "from": "EV_SPY_NARRATIVE",
+   "to": "I_NO_LEVERAGE",
+   "rel": "required"
+  },
+  {
+   "from": "EV_CARRY_RISK",
+   "to": "I_NO_LEVERAGE",
+   "rel": "required"
+  },
+  {
+   "from": "EV_LAISSEZ_PASSER",
+   "to": "I_SECOND_DOCUMENT",
+   "rel": "required"
+  },
+  {
+   "from": "EV_PASSPORT_WARNING",
+   "to": "I_SECOND_DOCUMENT",
+   "rel": "required"
+  },
+  {
+   "from": "EV_FIVE_EYES_DOC",
+   "to": "I_AIRSPACE",
+   "rel": "required"
+  },
+  {
+   "from": "EV_HARRISON_ROUTE",
+   "to": "I_AIRSPACE",
+   "rel": "alternative"
+  },
+  {
+   "from": "EV_ROUTE_MAP",
+   "to": "I_AIRSPACE",
+   "rel": "alternative"
+  },
+  {
+   "from": "EV_UK_AIRLINE_ALERT",
+   "to": "I_AIRSPACE",
+   "rel": "alternative"
+  },
+  {
+   "from": "EV_TRANSIT_ZONE",
+   "to": "I_TRANSIT_TRAP",
+   "rel": "required"
+  },
+  {
+   "from": "EV_ASYLUM_REPLIES",
+   "to": "I_TRANSIT_TRAP",
+   "rel": "required"
+  },
+  {
+   "from": "EV_MORALES_NEWS",
+   "to": "I_TRANSIT_TRAP",
+   "rel": "alternative"
+  },
+  {
+   "from": "EV_HAVANA_SEAT",
+   "to": "I_TRANSIT_TRAP",
+   "rel": "alternative"
+  },
+  {
+   "from": "EV_SAFE_CONDUCT_VOID",
+   "to": "I_TRANSIT_TRAP",
+   "rel": "alternative"
+  },
+  {
+   "from": "EV_EPILEPSY_RECORD",
+   "to": "I_TRUE_COVER",
+   "rel": "required"
+  },
+  {
+   "from": "EV_HEARTBEAT_LOGS",
+   "to": "I_TRUE_COVER",
+   "rel": "required"
+  },
+  {
+   "from": "EV_ALLIGATOR_PROTOCOL",
+   "to": "I_RECOGNITION",
+   "rel": "required"
+  },
+  {
+   "from": "EV_RUBIKS_CUBE",
+   "to": "I_RECOGNITION",
+   "rel": "required"
+  },
+  {
+   "from": "EV_RED_HOOD",
+   "to": "I_ROOM_IS_WATCHED",
+   "rel": "required"
+  },
+  {
+   "from": "EV_XKS_TRAINING",
+   "to": "I_ROOM_IS_WATCHED",
+   "rel": "required"
+  },
+  {
+   "from": "EV_FIRE_ALARM",
+   "to": "I_VERIFY_BEFORE_REACTING",
+   "rel": "required"
+  },
+  {
+   "from": "EV_POST_72H_REFUSAL",
+   "to": "I_PUBLISH_ON_TIME",
+   "rel": "required"
+  },
+  {
+   "from": "EV_POST_PRACTICE",
+   "to": "I_PUBLISH_ON_TIME",
+   "rel": "alternative"
+  },
+  {
+   "from": "EV_PASSPORT_REVOKED",
+   "to": "I_PAPERLESS",
+   "rel": "required"
+  },
+  {
+   "from": "EV_PASSPORT_WARNING",
+   "to": "I_PAPERLESS",
+   "rel": "alternative"
+  },
+  {
+   "from": "EV_TRANSIT_ZONE",
+   "to": "I_PAPERLESS",
+   "rel": "alternative"
+  },
+  {
+   "from": "EV_HOLDER_LETTER",
+   "to": "I_NO_FAIR_TRIAL",
+   "rel": "required"
+  },
+  {
+   "from": "EV_DRAKE_FILE",
+   "to": "I_NO_FAIR_TRIAL",
+   "rel": "required"
+  },
+  {
+   "from": "EV_CLAPPER_TESTIMONY",
+   "to": "I_NO_FAIR_TRIAL",
+   "rel": "alternative"
+  },
+  {
+   "from": "EV_HEARTBEAT_LOGS",
+   "to": "I_CARRY_BEFORE_LEAVE",
+   "rel": "required"
+  },
+  {
+   "from": "EV_LEAVE_ACCESS_REVIEW",
+   "to": "I_CARRY_BEFORE_LEAVE",
+   "rel": "alternative"
+  },
+  {
+   "from": "EV_LEAK_HUNT_SPEED",
+   "to": "I_PUBLISH_AFTER_EXIT",
+   "rel": "required"
+  },
+  {
+   "from": "EV_DRAKE_FILE",
+   "to": "I_PUBLISH_AFTER_EXIT",
+   "rel": "alternative"
+  },
+  {
+   "from": "EV_HEARTBEAT_LOGS",
+   "to": "I_PUBLISH_AFTER_EXIT",
+   "rel": "alternative"
+  },
+  {
+   "from": "EV_KEY_FINGERPRINT",
+   "to": "I_VERIFY_THEN_SEND",
+   "rel": "required"
+  },
+  {
+   "from": "EV_XKS_TRAINING",
+   "to": "I_VERIFY_THEN_SEND",
+   "rel": "alternative"
+  },
+  {
+   "from": "EV_FOUR_TO_SIX_WEEKS",
+   "to": "I_WHERE_FIRST",
+   "rel": "required"
+  },
+  {
+   "from": "EV_HK_EXTRADITION_LAW",
+   "to": "I_WHERE_FIRST",
+   "rel": "alternative"
+  },
+  {
+   "from": "EV_HEADLINES",
+   "to": "I_HUNT_BEGINS",
+   "rel": "required"
+  },
+  {
+   "from": "EV_LEAK_HUNT_SPEED",
+   "to": "I_HUNT_BEGINS",
+   "rel": "alternative"
+  },
+  {
+   "from": "EV_HEARTBEAT_LOGS",
+   "to": "I_HUNT_BEGINS",
+   "rel": "alternative"
+  },
+  {
+   "from": "EV_HEADLINES",
+   "to": "I_PLAN_HOLDS",
+   "rel": "required"
+  },
+  {
+   "from": "EV_CABLEGATE_LESSON",
+   "to": "I_LET_JOURNALISTS_JUDGE",
+   "rel": "required"
+  },
+  {
+   "from": "EV_POITRAS_BINNEY_ARTICLE",
+   "to": "I_LET_JOURNALISTS_JUDGE",
+   "rel": "alternative"
+  },
+  {
+   "from": "G1_CHANNEL",
+   "to": "H1_INTERNAL",
+   "rel": "option"
+  },
+  {
+   "from": "EV_DRAKE_FILE",
+   "to": "H1_INTERNAL",
+   "rel": "rejects"
+  },
+  {
+   "from": "EV_CLAPPER_TESTIMONY",
+   "to": "H1_INTERNAL",
+   "rel": "rejects"
+  },
+  {
+   "from": "G1_CHANNEL",
+   "to": "H1_GREENWALD_PLAIN",
+   "rel": "option"
+  },
+  {
+   "from": "EV_PRISM_SLIDES",
+   "to": "H1_GREENWALD_PLAIN",
+   "rel": "rejects"
+  },
+  {
+   "from": "EV_XKS_TRAINING",
+   "to": "H1_GREENWALD_PLAIN",
+   "rel": "rejects"
+  },
+  {
+   "from": "EV_CINCINNATUS_THREAD",
+   "to": "H1_GREENWALD_PLAIN",
+   "rel": "rejects"
+  },
+  {
+   "from": "G1_CHANNEL",
+   "to": "H1_SEND_UNVERIFIED",
+   "rel": "option"
+  },
+  {
+   "from": "EV_KEY_FINGERPRINT",
+   "to": "H1_SEND_UNVERIFIED",
+   "rel": "rejects"
+  },
+  {
+   "from": "EV_XKS_TRAINING",
+   "to": "H1_SEND_UNVERIFIED",
+   "rel": "rejects"
+  },
+  {
+   "from": "G1_CHANNEL",
+   "to": "H1_POITRAS",
+   "rel": "option"
+  },
+  {
+   "from": "I_CRYPTO_REQUIRED",
+   "to": "H1_POITRAS",
+   "rel": "enables"
+  },
+  {
+   "from": "I_POITRAS_SAFE",
+   "to": "H1_POITRAS",
+   "rel": "enables"
+  },
+  {
+   "from": "I_INTERNAL_FUTILE",
+   "to": "H1_POITRAS",
+   "rel": "enables"
+  },
+  {
+   "from": "I_VERIFY_THEN_SEND",
+   "to": "H1_POITRAS",
+   "rel": "enables"
+  },
+  {
+   "from": "G1c_SELECTION",
+   "to": "H1c_ALL",
+   "rel": "option"
+  },
+  {
+   "from": "EV_CABLEGATE_LESSON",
+   "to": "H1c_ALL",
+   "rel": "rejects"
+  },
+  {
+   "from": "G1c_SELECTION",
+   "to": "H1c_PUBLISH_MYSELF",
+   "rel": "option"
+  },
+  {
+   "from": "EV_CABLEGATE_LESSON",
+   "to": "H1c_PUBLISH_MYSELF",
+   "rel": "rejects"
+  },
+  {
+   "from": "EV_POST_PRACTICE",
+   "to": "H1c_PUBLISH_MYSELF",
+   "rel": "rejects"
+  },
+  {
+   "from": "G1c_SELECTION",
+   "to": "H1c_CURATE",
+   "rel": "option"
+  },
+  {
+   "from": "I_LET_JOURNALISTS_JUDGE",
+   "to": "H1c_CURATE",
+   "rel": "enables"
+  },
+  {
+   "from": "G3c_CARRY",
+   "to": "H3c_AFTER_LEAVE",
+   "rel": "option"
+  },
+  {
+   "from": "EV_LEAVE_ACCESS_REVIEW",
+   "to": "H3c_AFTER_LEAVE",
+   "rel": "rejects"
+  },
+  {
+   "from": "EV_HEARTBEAT_LOGS",
+   "to": "H3c_AFTER_LEAVE",
+   "rel": "rejects"
+  },
+  {
+   "from": "G3c_CARRY",
+   "to": "H3c_BEFORE_LEAVE",
+   "rel": "option"
+  },
+  {
+   "from": "I_CARRY_BEFORE_LEAVE",
+   "to": "H3c_BEFORE_LEAVE",
+   "rel": "enables"
+  },
+  {
+   "from": "G1d_PLAN",
+   "to": "H1d_BEFORE_EXIT",
+   "rel": "option"
+  },
+  {
+   "from": "EV_LEAK_HUNT_SPEED",
+   "to": "H1d_BEFORE_EXIT",
+   "rel": "rejects"
+  },
+  {
+   "from": "EV_DRAKE_FILE",
+   "to": "H1d_BEFORE_EXIT",
+   "rel": "rejects"
+  },
+  {
+   "from": "G1d_PLAN",
+   "to": "H1d_JOURNALISTS_DECIDE",
+   "rel": "option"
+  },
+  {
+   "from": "EV_LEAK_HUNT_SPEED",
+   "to": "H1d_JOURNALISTS_DECIDE",
+   "rel": "rejects"
+  },
+  {
+   "from": "G1d_PLAN",
+   "to": "H1d_AFTER_MEET",
+   "rel": "option"
+  },
+  {
+   "from": "I_PUBLISH_AFTER_EXIT",
+   "to": "H1d_AFTER_MEET",
+   "rel": "enables"
+  },
+  {
+   "from": "I_WHERE_FIRST",
+   "to": "H1d_AFTER_MEET",
+   "rel": "enables"
+  },
+  {
+   "from": "G1b_POST",
+   "to": "H1b_POST_ALL",
+   "rel": "option"
+  },
+  {
+   "from": "EV_POST_72H_REFUSAL",
+   "to": "H1b_POST_ALL",
+   "rel": "rejects"
+  },
+  {
+   "from": "EV_POST_PRACTICE",
+   "to": "H1b_POST_ALL",
+   "rel": "rejects"
+  },
+  {
+   "from": "G1b_POST",
+   "to": "H1b_SPLIT",
+   "rel": "option"
+  },
+  {
+   "from": "I_PUBLISH_ON_TIME",
+   "to": "H1b_SPLIT",
+   "rel": "enables"
+  },
+  {
+   "from": "G2_NETWORK",
+   "to": "H2_WORK",
+   "rel": "option"
+  },
+  {
+   "from": "EV_HEARTBEAT_LOGS",
+   "to": "H2_WORK",
+   "rel": "rejects"
+  },
+  {
+   "from": "EV_XKS_TRAINING",
+   "to": "H2_WORK",
+   "rel": "rejects"
+  },
+  {
+   "from": "G2_NETWORK",
+   "to": "H2_HOME",
+   "rel": "option"
+  },
+  {
+   "from": "EV_XKS_TRAINING",
+   "to": "H2_HOME",
+   "rel": "rejects"
+  },
+  {
+   "from": "EV_PRISM_SLIDES",
+   "to": "H2_HOME",
+   "rel": "rejects"
+  },
+  {
+   "from": "G2_NETWORK",
+   "to": "H2_SAMESPOT",
+   "rel": "option"
+  },
+  {
+   "from": "EV_XKS_TRAINING",
+   "to": "H2_SAMESPOT",
+   "rel": "rejects"
+  },
+  {
+   "from": "G2_NETWORK",
+   "to": "H2_WARDRIVE",
+   "rel": "option"
+  },
+  {
+   "from": "I_NETWORK_IS_EVIDENCE",
+   "to": "H2_WARDRIVE",
+   "rel": "enables"
+  },
+  {
+   "from": "G3_LINDSAY",
+   "to": "H3_TELL_ALL",
+   "rel": "option"
+  },
+  {
+   "from": "EV_LINDSAY_NOTE",
+   "to": "H3_TELL_ALL",
+   "rel": "rejects"
+  },
+  {
+   "from": "EV_NSA_POLICE_VISIT",
+   "to": "H3_TELL_ALL",
+   "rel": "rejects"
+  },
+  {
+   "from": "G3_LINDSAY",
+   "to": "H3_TAKE_HER",
+   "rel": "option"
+  },
+  {
+   "from": "EV_LINDSAY_NOTE",
+   "to": "H3_TAKE_HER",
+   "rel": "rejects"
+  },
+  {
+   "from": "EV_DRAKE_FILE",
+   "to": "H3_TAKE_HER",
+   "rel": "rejects"
+  },
+  {
+   "from": "G3_LINDSAY",
+   "to": "H3_NOTE",
+   "rel": "option"
+  },
+  {
+   "from": "I_IGNORANCE_PROTECTS",
+   "to": "H3_NOTE",
+   "rel": "enables"
+  },
+  {
+   "from": "G3b_LEAVE",
+   "to": "H3b_QUIT",
+   "rel": "option"
+  },
+  {
+   "from": "EV_HEARTBEAT_LOGS",
+   "to": "H3b_QUIT",
+   "rel": "rejects"
+  },
+  {
+   "from": "G3b_LEAVE",
+   "to": "H3b_VACATION",
+   "rel": "option"
+  },
+  {
+   "from": "EV_EPILEPSY_RECORD",
+   "to": "H3b_VACATION",
+   "rel": "rejects"
+  },
+  {
+   "from": "G3b_LEAVE",
+   "to": "H3b_MEDICAL",
+   "rel": "option"
+  },
+  {
+   "from": "I_TRUE_COVER",
+   "to": "H3b_MEDICAL",
+   "rel": "enables"
+  },
+  {
+   "from": "G4_DESTINATION",
+   "to": "H4_UK",
+   "rel": "option"
+  },
+  {
+   "from": "EV_FIVE_EYES_DOC",
+   "to": "H4_UK",
+   "rel": "rejects"
+  },
+  {
+   "from": "G4_DESTINATION",
+   "to": "H4_ICELAND",
+   "rel": "option"
+  },
+  {
+   "from": "EV_HK_EXTRADITION_LAW",
+   "to": "H4_ICELAND",
+   "rel": "rejects"
+  },
+  {
+   "from": "G4_DESTINATION",
+   "to": "H4_STAY_US",
+   "rel": "option"
+  },
+  {
+   "from": "EV_DRAKE_FILE",
+   "to": "H4_STAY_US",
+   "rel": "rejects"
+  },
+  {
+   "from": "G4_DESTINATION",
+   "to": "H4_HK",
+   "rel": "option"
+  },
+  {
+   "from": "I_HK_BUYS_TIME",
+   "to": "H4_HK",
+   "rel": "enables"
+  },
+  {
+   "from": "G5_ROOM",
+   "to": "H5_IGNORE",
+   "rel": "option"
+  },
+  {
+   "from": "EV_MINIBAR",
+   "to": "H5_IGNORE",
+   "rel": "rejects"
+  },
+  {
+   "from": "EV_XKS_TRAINING",
+   "to": "H5_IGNORE",
+   "rel": "rejects"
+  },
+  {
+   "from": "G5_ROOM",
+   "to": "H5_AWAY",
+   "rel": "option"
+  },
+  {
+   "from": "I_PHONES_ARE_MICS",
+   "to": "H5_AWAY",
+   "rel": "enables"
+  },
+  {
+   "from": "G4b_RENDEZVOUS",
+   "to": "H4b_ROOMPHONE",
+   "rel": "option"
+  },
+  {
+   "from": "EV_XKS_TRAINING",
+   "to": "H4b_ROOMPHONE",
+   "rel": "rejects"
+  },
+  {
+   "from": "EV_ALLIGATOR_PROTOCOL",
+   "to": "H4b_ROOMPHONE",
+   "rel": "rejects"
+  },
+  {
+   "from": "G4b_RENDEZVOUS",
+   "to": "H4b_LOBBY",
+   "rel": "option"
+  },
+  {
+   "from": "EV_ALLIGATOR_PROTOCOL",
+   "to": "H4b_LOBBY",
+   "rel": "rejects"
+  },
+  {
+   "from": "G4b_RENDEZVOUS",
+   "to": "H4b_PROTOCOL",
+   "rel": "option"
+  },
+  {
+   "from": "G5b_PASSWORD",
+   "to": "H5b_OPEN",
+   "rel": "option"
+  },
+  {
+   "from": "EV_RED_HOOD",
+   "to": "H5b_OPEN",
+   "rel": "rejects"
+  },
+  {
+   "from": "G5b_PASSWORD",
+   "to": "H5b_HOOD",
+   "rel": "option"
+  },
+  {
+   "from": "I_ROOM_IS_WATCHED",
+   "to": "H5b_HOOD",
+   "rel": "enables"
+  },
+  {
+   "from": "G5c_ALARM",
+   "to": "H5c_FLEE",
+   "rel": "option"
+  },
+  {
+   "from": "EV_FIRE_ALARM",
+   "to": "H5c_FLEE",
+   "rel": "rejects"
+  },
+  {
+   "from": "G5c_ALARM",
+   "to": "H5c_CHECK",
+   "rel": "option"
+  },
+  {
+   "from": "I_VERIFY_BEFORE_REACTING",
+   "to": "H5c_CHECK",
+   "rel": "enables"
+  },
+  {
+   "from": "G6_REVEAL",
+   "to": "H6_HIDE",
+   "rel": "option"
+  },
+  {
+   "from": "EV_COLLEAGUE_SUSPICION",
+   "to": "H6_HIDE",
+   "rel": "rejects"
+  },
+  {
+   "from": "G6_REVEAL",
+   "to": "H6_REVEAL_EARLY",
+   "rel": "option"
+  },
+  {
+   "from": "EV_COLLEAGUE_SUSPICION",
+   "to": "H6_REVEAL_EARLY",
+   "rel": "rejects"
+  },
+  {
+   "from": "G6_REVEAL",
+   "to": "H6_REVEAL_0609",
+   "rel": "option"
+  },
+  {
+   "from": "I_REVEAL_ON_OWN_TERMS",
+   "to": "H6_REVEAL_0609",
+   "rel": "enables"
+  },
+  {
+   "from": "I_HUNT_BEGINS",
+   "to": "H6_REVEAL_0609",
+   "rel": "enables"
+  },
+  {
+   "from": "G7_LEAVE_MIRA",
+   "to": "H7_STAY",
+   "rel": "option"
+  },
+  {
+   "from": "EV_VIDEO_BACKGROUND",
+   "to": "H7_STAY",
+   "rel": "rejects"
+  },
+  {
+   "from": "EV_PRESS_SWARM",
+   "to": "H7_STAY",
+   "rel": "rejects"
+  },
+  {
+   "from": "G7_LEAVE_MIRA",
+   "to": "H7_LOBBY",
+   "rel": "option"
+  },
+  {
+   "from": "EV_PRESS_SWARM",
+   "to": "H7_LOBBY",
+   "rel": "rejects"
+  },
+  {
+   "from": "G7_LEAVE_MIRA",
+   "to": "H7_DISCREET",
+   "rel": "option"
+  },
+  {
+   "from": "I_HOTEL_BURNED",
+   "to": "H7_DISCREET",
+   "rel": "enables"
+  },
+  {
+   "from": "G8_HK_STRATEGY",
+   "to": "H8_FIGHT",
+   "rel": "option"
+  },
+  {
+   "from": "EV_TIBBO_ADVICE",
+   "to": "H8_FIGHT",
+   "rel": "rejects"
+  },
+  {
+   "from": "EV_PROVISIONAL_ARREST",
+   "to": "H8_FIGHT",
+   "rel": "rejects"
+  },
+  {
+   "from": "G8_HK_STRATEGY",
+   "to": "H8_CHINA",
+   "rel": "option"
+  },
+  {
+   "from": "EV_SPY_NARRATIVE",
+   "to": "H8_CHINA",
+   "rel": "rejects"
+  },
+  {
+   "from": "G8_HK_STRATEGY",
+   "to": "H8_LEAVE",
+   "rel": "option"
+  },
+  {
+   "from": "I_HK_BUYS_TIME",
+   "to": "H8_LEAVE",
+   "rel": "enables"
+  },
+  {
+   "from": "I_EXIT_WINDOW",
+   "to": "H8_LEAVE",
+   "rel": "enables"
+  },
+  {
+   "from": "G9_HOSTS",
+   "to": "H9_GO_OUT",
+   "rel": "option"
+  },
+  {
+   "from": "EV_HELPERS_STATUS",
+   "to": "H9_GO_OUT",
+   "rel": "rejects"
+  },
+  {
+   "from": "EV_PRESS_SWARM",
+   "to": "H9_GO_OUT",
+   "rel": "rejects"
+  },
+  {
+   "from": "G9_HOSTS",
+   "to": "H9_PHONE",
+   "rel": "option"
+  },
+  {
+   "from": "EV_XKS_TRAINING",
+   "to": "H9_PHONE",
+   "rel": "rejects"
+  },
+  {
+   "from": "G9_HOSTS",
+   "to": "H9_STAY_IN",
+   "rel": "option"
+  },
+  {
+   "from": "I_HOSTS_AT_RISK",
+   "to": "H9_STAY_IN",
+   "rel": "enables"
+  },
+  {
+   "from": "G10_DOCUMENTS",
+   "to": "H10_KEEP",
+   "rel": "option"
+  },
+  {
+   "from": "EV_SPY_NARRATIVE",
+   "to": "H10_KEEP",
+   "rel": "rejects"
+  },
+  {
+   "from": "EV_PUTIN_CONDITION",
+   "to": "H10_KEEP",
+   "rel": "rejects"
+  },
+  {
+   "from": "G10_DOCUMENTS",
+   "to": "H10_HANDOVER",
+   "rel": "option"
+  },
+  {
+   "from": "I_NO_LEVERAGE",
+   "to": "H10_HANDOVER",
+   "rel": "enables"
+  },
+  {
+   "from": "G11_EXIT_ROUTE",
+   "to": "H11_EUROPE",
+   "rel": "option"
+  },
+  {
+   "from": "EV_ICELAND_JET",
+   "to": "H11_EUROPE",
+   "rel": "rejects"
+  },
+  {
+   "from": "EV_UK_AIRLINE_ALERT",
+   "to": "H11_EUROPE",
+   "rel": "rejects"
+  },
+  {
+   "from": "EV_FIVE_EYES_DOC",
+   "to": "H11_EUROPE",
+   "rel": "rejects"
+  },
+  {
+   "from": "G11_EXIT_ROUTE",
+   "to": "H11_DIRECT_LATAM",
+   "rel": "option"
+  },
+  {
+   "from": "EV_HARRISON_ROUTE",
+   "to": "H11_DIRECT_LATAM",
+   "rel": "rejects"
+  },
+  {
+   "from": "EV_FIVE_EYES_DOC",
+   "to": "H11_DIRECT_LATAM",
+   "rel": "rejects"
+  },
+  {
+   "from": "EV_UK_AIRLINE_ALERT",
+   "to": "H11_DIRECT_LATAM",
+   "rel": "rejects"
+  },
+  {
+   "from": "EV_ROUTE_MAP",
+   "to": "H11_DIRECT_LATAM",
+   "rel": "rejects"
+  },
+  {
+   "from": "G11_EXIT_ROUTE",
+   "to": "H11_MOSCOW_HAVANA",
+   "rel": "option"
+  },
+  {
+   "from": "I_SECOND_DOCUMENT",
+   "to": "H11_MOSCOW_HAVANA",
+   "rel": "enables"
+  },
+  {
+   "from": "I_AIRSPACE",
+   "to": "H11_MOSCOW_HAVANA",
+   "rel": "enables"
+  },
+  {
+   "from": "G11a_COUNTER",
+   "to": "H11a_SAFE_CONDUCT",
+   "rel": "option"
+  },
+  {
+   "from": "EV_LAISSEZ_PASSER",
+   "to": "H11a_SAFE_CONDUCT",
+   "rel": "rejects"
+  },
+  {
+   "from": "G11a_COUNTER",
+   "to": "H11a_ASK",
+   "rel": "option"
+  },
+  {
+   "from": "EV_PROVISIONAL_ARREST",
+   "to": "H11a_ASK",
+   "rel": "rejects"
+  },
+  {
+   "from": "G11a_COUNTER",
+   "to": "H11a_LEAVE_LINE",
+   "rel": "option"
+  },
+  {
+   "from": "EV_PROVISIONAL_ARREST",
+   "to": "H11a_LEAVE_LINE",
+   "rel": "rejects"
+  },
+  {
+   "from": "EV_TIBBO_ADVICE",
+   "to": "H11a_LEAVE_LINE",
+   "rel": "rejects"
+  },
+  {
+   "from": "G11a_COUNTER",
+   "to": "H11a_PASSPORT_WAIT",
+   "rel": "option"
+  },
+  {
+   "from": "I_SECOND_DOCUMENT",
+   "to": "H11a_PASSPORT_WAIT",
+   "rel": "enables"
+  },
+  {
+   "from": "I_VERIFY_BEFORE_REACTING",
+   "to": "H11a_PASSPORT_WAIT",
+   "rel": "enables"
+  },
+  {
+   "from": "G11b_LOUNGE",
+   "to": "H11b_ACCEPT",
+   "rel": "option"
+  },
+  {
+   "from": "EV_SPY_NARRATIVE",
+   "to": "H11b_ACCEPT",
+   "rel": "rejects"
+  },
+  {
+   "from": "EV_LOUNGE_OFFER",
+   "to": "H11b_ACCEPT",
+   "rel": "rejects"
+  },
+  {
+   "from": "G11b_LOUNGE",
+   "to": "H11b_BLUFF",
+   "rel": "option"
+  },
+  {
+   "from": "EV_SPY_NARRATIVE",
+   "to": "H11b_BLUFF",
+   "rel": "rejects"
+  },
+  {
+   "from": "G11b_LOUNGE",
+   "to": "H11b_REFUSE",
+   "rel": "option"
+  },
+  {
+   "from": "I_NO_LEVERAGE",
+   "to": "H11b_REFUSE",
+   "rel": "enables"
+  },
+  {
+   "from": "G12a_HAVANA",
+   "to": "H12a_FORCE",
+   "rel": "option"
+  },
+  {
+   "from": "EV_PASSPORT_REVOKED",
+   "to": "H12a_FORCE",
+   "rel": "rejects"
+  },
+  {
+   "from": "EV_TRANSIT_ZONE",
+   "to": "H12a_FORCE",
+   "rel": "rejects"
+  },
+  {
+   "from": "G12a_HAVANA",
+   "to": "H12a_STAY",
+   "rel": "option"
+  },
+  {
+   "from": "I_PAPERLESS",
+   "to": "H12a_STAY",
+   "rel": "enables"
+  },
+  {
+   "from": "G12b_ASYLUM",
+   "to": "H12b_PRES_PLANE",
+   "rel": "option"
+  },
+  {
+   "from": "EV_MORALES_NEWS",
+   "to": "H12b_PRES_PLANE",
+   "rel": "rejects"
+  },
+  {
+   "from": "EV_ROUTE_MAP",
+   "to": "H12b_PRES_PLANE",
+   "rel": "rejects"
+  },
+  {
+   "from": "EV_FIVE_EYES_DOC",
+   "to": "H12b_PRES_PLANE",
+   "rel": "rejects"
+  },
+  {
+   "from": "G12b_ASYLUM",
+   "to": "H12b_RUSSIA_TRADE",
+   "rel": "option"
+  },
+  {
+   "from": "EV_PUTIN_CONDITION",
+   "to": "H12b_RUSSIA_TRADE",
+   "rel": "rejects"
+  },
+  {
+   "from": "EV_SPY_NARRATIVE",
+   "to": "H12b_RUSSIA_TRADE",
+   "rel": "rejects"
+  },
+  {
+   "from": "EV_CARRY_RISK",
+   "to": "H12b_RUSSIA_TRADE",
+   "rel": "rejects"
+  },
+  {
+   "from": "G12b_ASYLUM",
+   "to": "H12b_TEMP_ASYLUM",
+   "rel": "option"
+  },
+  {
+   "from": "I_AIRSPACE",
+   "to": "H12b_TEMP_ASYLUM",
+   "rel": "enables"
+  },
+  {
+   "from": "I_NO_LEVERAGE",
+   "to": "H12b_TEMP_ASYLUM",
+   "rel": "enables"
+  },
+  {
+   "from": "I_TRANSIT_TRAP",
+   "to": "H12b_TEMP_ASYLUM",
+   "rel": "enables"
+  },
+  {
+   "from": "G12c_HOLDER",
+   "to": "H12c_ACCEPT",
+   "rel": "option"
+  },
+  {
+   "from": "EV_DRAKE_FILE",
+   "to": "H12c_ACCEPT",
+   "rel": "rejects"
+  },
+  {
+   "from": "EV_CLAPPER_TESTIMONY",
+   "to": "H12c_ACCEPT",
+   "rel": "rejects"
+  },
+  {
+   "from": "G12c_HOLDER",
+   "to": "H12c_WAIT",
+   "rel": "option"
+  },
+  {
+   "from": "I_NO_FAIR_TRIAL",
+   "to": "H12c_WAIT",
+   "rel": "enables"
+  }
+ ]
+}

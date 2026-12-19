@@ -1,0 +1,86 @@
+diff -ruN a/src/css/style.css b/src/css/style.css
+--- a/src/css/style.css	2026-12-16 04:51:14.263307520 +0000
++++ b/src/css/style.css	2026-12-16 04:51:14.266452970 +0000
+@@ -255,3 +255,13 @@
+ .se-epi__stats b { color: var(--se-fg); font-size: 1.3rem; margin-right: 2px; font-variant-numeric: tabular-nums; }
+ .se-epi__hint { font-size: .8rem; color: var(--se-warn); }
+ .se-epi__credits { white-space: pre-wrap; font-size: .75rem; color: var(--se-fg-dim); border-top: 1px solid rgba(255,255,255,.1); padding-top: 10px; }
++
++/* v0.4 speaker portrait (art) */
++.se-portrait { position: fixed; z-index: 3; left: max(14px, 2.5vw); bottom: calc(var(--se-msg-top, 30vh) + 10px);
++  height: min(34vh, 300px); aspect-ratio: 4 / 5; border-radius: 14px; overflow: hidden; pointer-events: none;
++  box-shadow: 0 18px 40px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.12); opacity: 0; transform: translateY(12px) scale(.97);
++  transition: opacity .25s ease, transform .25s ease; }
++.se-portrait.is-on { opacity: 1; transform: none; }
++.se-portrait svg { width: 100%; height: 100%; display: block; }
++@media (max-width: 700px) { .se-portrait { height: 20vh; left: 10px; } }
++@media (prefers-reduced-motion: reduce) { .se-portrait { transition: none; transform: none; } }
+diff -ruN a/src/js/art.js b/src/js/art.js
+--- a/src/js/art.js	2026-12-16 04:51:14.263402615 +0000
++++ b/src/js/art.js	2026-12-16 04:51:14.266528869 +0000
+@@ -177,3 +177,21 @@
+   return false;
+ }
+ export function closeCutin() { fx?.closeCutin?.(); }
++
++// v0.4: speaker portrait card. Real cast only (cues.portraits); everyone else shows none.
++let portraitId = null;
++export async function setPortrait(speaker) {
++  const id = cues?.portraits?.[speaker] ? speaker : null;
++  if (id === portraitId) return;
++  portraitId = id;
++  const bg = document.getElementById('backdrop'); if (!bg) return;
++  let card = bg.querySelector('.se-portrait');
++  if (!id) { card?.classList.remove('is-on'); return; }
++  const svg = window.__ART__?.portraits?.[id]
++    || await fetch(`${ART_BASE}portraits/${cues.portraits[id]}.svg`).then(r => r.ok ? r.text() : null).catch(() => null);
++  if (!svg || portraitId !== id) return;
++  if (!card) { card = document.createElement('div'); card.className = 'se-portrait'; card.setAttribute('aria-hidden', 'true'); bg.append(card); }
++  const msg = document.getElementById('msg');
++  if (msg) document.documentElement.style.setProperty('--se-msg-top', `${Math.round(window.innerHeight - msg.getBoundingClientRect().top)}px`);
++  card.classList.remove('is-on'); card.innerHTML = svg; void card.offsetWidth; card.classList.add('is-on');
++}
+diff -ruN a/src/js/main.js b/src/js/main.js
+--- a/src/js/main.js	2026-12-16 04:51:14.263460305 +0000
++++ b/src/js/main.js	2026-12-16 04:51:14.266566394 +0000
+@@ -4,7 +4,7 @@
+ import { interpret } from './parser.js';
+ import * as save from './save.js';
+ import { Sound } from './sound.js';
+-import { mountBackdrop, unmountBackdrop, showScene, setHeat, setDimmed, setClock, cueFor, choiceCueFor, applyCue, enterScene, refreshStates, closeCutin } from './art.js';
++import { mountBackdrop, unmountBackdrop, showScene, setHeat, setDimmed, setClock, cueFor, choiceCueFor, applyCue, enterScene, refreshStates, closeCutin, setPortrait } from './art.js';
+ 
+ const $ = (sel, root = document) => root.querySelector(sel);
+ const h = (tag, attrs = {}, ...kids) => {
+@@ -245,6 +245,7 @@
+   if (!app.waiting && app.mode === 'play') {
+     narrateIfSilent();
+     closeCutin();
++    setPortrait(null);
+     refreshStates(app.engine.state.scene, app.engine.state, check);
+     refreshHud();
+     renderCommands();
+@@ -257,6 +258,7 @@
+   app.waiting = true;
+   const msg = $('#msg'); if (!msg) return;
+   const speaker = e.speaker ? L(app.sc.characters?.[e.speaker]?.name) || e.speaker : null;
++  setPortrait(e.speaker);
+   const full = L(e.text);
+   const textEl = h('div', { class: `se-msg__text ${instant ? '' : 'fade'}` });
+   msg.replaceChildren(speaker ? h('div', { class: 'se-msg__speaker' }, speaker) : '', textEl);
+diff -ruN a/tools/build.mjs b/tools/build.mjs
+--- a/tools/build.mjs	2026-12-16 04:51:14.265005398 +0000
++++ b/tools/build.mjs	2026-12-16 04:51:14.267972488 +0000
+@@ -27,6 +27,12 @@
+       if (f && existsSync(f)) art.cutins[v.cutin] = readFileSync(f, 'utf8');
+     }
+   }
++  // v0.4: speaker portraits (cues.portraits: speaker id -> portraits/<file>.svg)
++  art.portraits = {};
++  for (const [spk, file] of Object.entries(cues?.portraits || {})) {
++    const f = join(ART, 'portraits', file + '.svg');
++    if (existsSync(f)) art.portraits[spk] = readFileSync(f, 'utf8');
++  }
+   const artIds = [...Object.values(scenario.scenes).map(s => s.art), ...Object.values(cues?.scenes || {}).map(s => s.art),
+     ...Object.values(cues?.commands || {}).map(v => v.art)];
+   for (const id of new Set(artIds.filter(Boolean))) {

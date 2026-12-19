@@ -1,0 +1,958 @@
+{
+ "version": "0.7.0",
+ "owner": "07 Art Director",
+ "assets": [
+  {
+   "id": "hi_car_night",
+   "type": "scene",
+   "title": {
+    "ja": "車の中・夜",
+    "en": "In the car, night"
+   },
+   "path": "scenes/hi_car_night/",
+   "states": [
+    "hotel",
+    "library",
+    "shade"
+   ],
+   "version": "0.3.0"
+  },
+  {
+   "id": "hi_hnl_airport",
+   "type": "scene",
+   "title": {
+    "ja": "ホノルル国際空港",
+    "en": "Honolulu International Airport"
+   },
+   "path": "scenes/hi_hnl_airport/",
+   "states": [],
+   "version": "0.3.0"
+  },
+  {
+   "id": "hi_home_night",
+   "type": "scene",
+   "title": {
+    "ja": "ワイパフの家・夜",
+    "en": "Home in Waipahu, night"
+   },
+   "path": "scenes/hi_home_night/",
+   "states": [
+    "cards",
+    "day",
+    "lindsay",
+    "note",
+    "suitcase"
+   ],
+   "version": "0.3.0"
+  },
+  {
+   "id": "hi_island_map",
+   "type": "scene",
+   "title": {
+    "ja": "オアフ島の地図",
+    "en": "Map of Oahu"
+   },
+   "path": "scenes/hi_island_map/",
+   "states": [
+    "used_home",
+    "used_hotel",
+    "used_library",
+    "used_mall"
+   ],
+   "version": "0.3.0"
+  },
+  {
+   "id": "hi_kunia_dusk",
+   "type": "scene",
+   "title": {
+    "ja": "クニア・夕暮れ",
+    "en": "Kunia, dusk"
+   },
+   "path": "scenes/hi_kunia_dusk/",
+   "states": [],
+   "version": "0.2.0"
+  },
+  {
+   "id": "hi_tunnel_breakroom",
+   "type": "scene",
+   "title": {
+    "ja": "トンネル・休憩室",
+    "en": "The Tunnel, break room"
+   },
+   "path": "scenes/hi_tunnel_breakroom/",
+   "states": [
+    "badge",
+    "kay",
+    "tv_hearing",
+    "tv_on"
+   ],
+   "version": "0.3.0"
+  },
+  {
+   "id": "hi_tunnel_ops",
+   "type": "scene",
+   "title": {
+    "ja": "トンネル・作業フロア",
+    "en": "The Tunnel, operations floor"
+   },
+   "path": "scenes/hi_tunnel_ops/",
+   "states": [
+    "cube",
+    "readboard"
+   ],
+   "version": "0.3.0"
+  },
+  {
+   "id": "hk_hkg_airport",
+   "type": "scene",
+   "title": {
+    "ja": "香港国際空港",
+    "en": "Hong Kong International Airport"
+   },
+   "path": "scenes/hk_hkg_airport/",
+   "states": [
+    "lawyer_far"
+   ],
+   "version": "0.3.0"
+  },
+  {
+   "id": "hk_mira_1014",
+   "type": "scene",
+   "title": {
+    "ja": "ミラホテル 1014号室",
+    "en": "Mira Hotel, room 1014"
+   },
+   "path": "scenes/hk_mira_1014/",
+   "states": [
+    "alarm",
+    "camera",
+    "day",
+    "journalists",
+    "packed",
+    "pillows",
+    "tv_on"
+   ],
+   "version": "0.3.0"
+  },
+  {
+   "id": "hk_mira_alligator",
+   "type": "scene",
+   "title": {
+    "ja": "ミラホテル3階・ワニの前",
+    "en": "The Mira, 3rd floor: the alligator"
+   },
+   "path": "scenes/hk_mira_alligator/",
+   "states": [
+    "cleaner",
+    "cube",
+    "journalists"
+   ],
+   "version": "0.3.0"
+  },
+  {
+   "id": "hk_nathan_rain",
+   "type": "scene",
+   "title": {
+    "ja": "彌敦道・雨",
+    "en": "Nathan Road, rain"
+   },
+   "path": "scenes/hk_nathan_rain/",
+   "states": [],
+   "version": "0.2.0"
+  },
+  {
+   "id": "hk_tonglau_flat",
+   "type": "scene",
+   "title": {
+    "ja": "唐楼の一室",
+    "en": "A small tenement flat"
+   },
+   "path": "scenes/hk_tonglau_flat/",
+   "states": [
+    "child",
+    "cube",
+    "day",
+    "family",
+    "harrison",
+    "map",
+    "papers",
+    "tv_on"
+   ],
+   "version": "0.3.0"
+  },
+  {
+   "id": "ru_svo_backroom",
+   "type": "scene",
+   "title": {
+    "ja": "旅券審査の奥の部屋",
+    "en": "Room behind passport control"
+   },
+   "path": "scenes/ru_svo_backroom/",
+   "states": [],
+   "version": "0.3.0"
+  },
+  {
+   "id": "ru_svo_exit",
+   "type": "scene",
+   "title": {
+    "ja": "空港の外へ",
+    "en": "Out of the airport"
+   },
+   "path": "scenes/ru_svo_exit/",
+   "states": [],
+   "version": "0.3.0"
+  },
+  {
+   "id": "ru_svo_terminal_f",
+   "type": "scene",
+   "title": {
+    "ja": "シェレメチェヴォ乗継区域",
+    "en": "Sheremetyevo transit zone"
+   },
+   "path": "scenes/ru_svo_terminal_f/",
+   "states": [
+    "harrison",
+    "night",
+    "official",
+    "press",
+    "tv_on"
+   ],
+   "version": "0.3.0"
+  },
+  {
+   "id": "ci_airspace",
+   "type": "cutin",
+   "title": "Closed airspace",
+   "path": "cutins/ci_airspace.svg",
+   "version": "0.3.0"
+  },
+  {
+   "id": "ci_alarm",
+   "type": "cutin",
+   "title": "Fire alarm",
+   "path": "cutins/ci_alarm.svg",
+   "version": "0.3.0"
+  },
+  {
+   "id": "ci_badge",
+   "type": "cutin",
+   "title": "Contractor badge",
+   "path": "cutins/ci_badge.svg",
+   "version": "0.3.0"
+  },
+  {
+   "id": "ci_bookshelf",
+   "type": "cutin",
+   "title": "Bookshelf",
+   "path": "cutins/ci_bookshelf.svg",
+   "version": "0.3.0"
+  },
+  {
+   "id": "ci_camera_preview",
+   "type": "cutin",
+   "title": "Camera preview",
+   "path": "cutins/ci_camera_preview.svg",
+   "version": "0.3.0"
+  },
+  {
+   "id": "ci_cards",
+   "type": "cutin",
+   "title": "Sorting document cards",
+   "path": "cutins/ci_cards.svg",
+   "version": "0.3.0"
+  },
+  {
+   "id": "ci_cash_pillow",
+   "type": "cutin",
+   "title": "Cash under the pillow",
+   "path": "cutins/ci_cash_pillow.svg",
+   "version": "0.3.0"
+  },
+  {
+   "id": "ci_cube",
+   "type": "cutin",
+   "title": "Scrambled puzzle cube",
+   "path": "cutins/ci_cube.svg",
+   "version": "0.3.0"
+  },
+  {
+   "id": "ci_dashboard",
+   "type": "cutin",
+   "title": "Aggregation dashboard",
+   "path": "cutins/ci_dashboard.svg",
+   "version": "0.3.0"
+  },
+  {
+   "id": "ci_departures",
+   "type": "cutin",
+   "title": "Departures board",
+   "path": "cutins/ci_departures.svg",
+   "version": "0.3.0"
+  },
+  {
+   "id": "ci_door_gap",
+   "type": "cutin",
+   "title": "The gap under the door",
+   "path": "cutins/ci_door_gap.svg",
+   "version": "0.3.0"
+  },
+  {
+   "id": "ci_empty_seat",
+   "type": "cutin",
+   "title": "Seat 17A on TV",
+   "path": "cutins/ci_empty_seat.svg",
+   "version": "0.3.0"
+  },
+  {
+   "id": "ci_flight_search",
+   "type": "cutin",
+   "title": "Flight search",
+   "path": "cutins/ci_flight_search.svg",
+   "version": "0.3.0"
+  },
+  {
+   "id": "ci_ids",
+   "type": "cutin",
+   "title": "Old IDs and a diplomatic passport copy",
+   "path": "cutins/ci_ids.svg",
+   "version": "0.3.0"
+  },
+  {
+   "id": "ci_key_compare",
+   "type": "cutin",
+   "title": "Comparing key fingerprints",
+   "path": "cutins/ci_key_compare.svg",
+   "version": "0.3.0"
+  },
+  {
+   "id": "ci_mail_encrypted",
+   "type": "cutin",
+   "title": "Encrypted message",
+   "path": "cutins/ci_mail_encrypted.svg",
+   "version": "0.3.0"
+  },
+  {
+   "id": "ci_mail_plaintext",
+   "type": "cutin",
+   "title": "Plaintext mail",
+   "path": "cutins/ci_mail_plaintext.svg",
+   "version": "0.3.0"
+  },
+  {
+   "id": "ci_mirror",
+   "type": "cutin",
+   "title": "In the mirror",
+   "path": "cutins/ci_mirror.svg",
+   "version": "0.3.0"
+  },
+  {
+   "id": "ci_newspaper",
+   "type": "cutin",
+   "title": "Front page",
+   "path": "cutins/ci_newspaper.svg",
+   "version": "0.3.0"
+  },
+  {
+   "id": "ci_note",
+   "type": "cutin",
+   "title": "Note on the counter",
+   "path": "cutins/ci_note.svg",
+   "version": "0.3.0"
+  },
+  {
+   "id": "ci_own_phone",
+   "type": "cutin",
+   "title": "Your own phone",
+   "path": "cutins/ci_own_phone.svg",
+   "version": "0.3.0"
+  },
+  {
+   "id": "ci_partners",
+   "type": "cutin",
+   "title": "Five partner agencies",
+   "path": "cutins/ci_partners.svg",
+   "version": "0.3.0"
+  },
+  {
+   "id": "ci_passport_screen",
+   "type": "cutin",
+   "title": "Passport at the counter",
+   "path": "cutins/ci_passport_screen.svg",
+   "version": "0.3.0"
+  },
+  {
+   "id": "ci_phone_unplug",
+   "type": "cutin",
+   "title": "Hotel phone and its cord",
+   "path": "cutins/ci_phone_unplug.svg",
+   "version": "0.3.0"
+  },
+  {
+   "id": "ci_phones_away",
+   "type": "cutin",
+   "title": "Phones in the minibar",
+   "path": "cutins/ci_phones_away.svg",
+   "version": "0.3.0"
+  },
+  {
+   "id": "ci_red_hood",
+   "type": "cutin",
+   "title": "Under the red cloth",
+   "path": "cutins/ci_red_hood.svg",
+   "version": "0.3.0"
+  },
+  {
+   "id": "ci_route_map",
+   "type": "cutin",
+   "title": "Route sketch",
+   "path": "cutins/ci_route_map.svg",
+   "version": "0.3.0"
+  },
+  {
+   "id": "ci_safe_conduct",
+   "type": "cutin",
+   "title": "A single sheet of paper",
+   "path": "cutins/ci_safe_conduct.svg",
+   "version": "0.3.0"
+  },
+  {
+   "id": "ci_slides",
+   "type": "cutin",
+   "title": "Slide deck",
+   "path": "cutins/ci_slides.svg",
+   "version": "0.3.0"
+  },
+  {
+   "id": "ci_smoke_detector",
+   "type": "cutin",
+   "title": "Smoke detector above the desk",
+   "path": "cutins/ci_smoke_detector.svg",
+   "version": "0.3.0"
+  },
+  {
+   "id": "ci_tv_hearing",
+   "type": "cutin",
+   "title": "Hearing on TV",
+   "path": "cutins/ci_tv_hearing.svg",
+   "version": "0.3.0"
+  },
+  {
+   "id": "ci_tv_news",
+   "type": "cutin",
+   "title": "News broadcast",
+   "path": "cutins/ci_tv_news.svg",
+   "version": "0.3.0"
+  },
+  {
+   "id": "ci_tv_news_us",
+   "type": "cutin",
+   "title": "US news broadcast",
+   "path": "cutins/ci_tv_news_us.svg",
+   "version": "0.3.0"
+  },
+  {
+   "id": "ci_vans",
+   "type": "cutin",
+   "title": "Broadcast vans outside",
+   "path": "cutins/ci_vans.svg",
+   "version": "0.3.0"
+  },
+  {
+   "id": "ci_wifi_car",
+   "type": "cutin",
+   "title": "Borrowed Wi-Fi in the car",
+   "path": "cutins/ci_wifi_car.svg",
+   "version": "0.3.0"
+  },
+  {
+   "id": "ci_window_slit",
+   "type": "cutin",
+   "title": "Through a slit in the curtains",
+   "path": "cutins/ci_window_slit.svg",
+   "version": "0.3.0"
+  },
+  {
+   "id": "cues",
+   "type": "data",
+   "path": "cues.json",
+   "version": "0.3.0"
+  },
+  {
+   "id": "fx_runtime",
+   "type": "code",
+   "path": "fx/",
+   "version": "0.3.0"
+  },
+  {
+   "id": "integration",
+   "type": "patch",
+   "path": "integration/",
+   "version": "0.3.0"
+  },
+  {
+   "id": "hk_airport_counter",
+   "type": "scene",
+   "path": "scenes/hk_airport_counter/",
+   "version": "0.6.0",
+   "generator": "tools/r2.py",
+   "source": "original vector"
+  },
+  {
+   "id": "ru_svo_passport",
+   "type": "scene",
+   "path": "scenes/ru_svo_passport/",
+   "version": "0.6.0",
+   "generator": "tools/r2.py",
+   "source": "original vector"
+  },
+  {
+   "id": "ru_svo_lounge",
+   "type": "scene",
+   "path": "scenes/ru_svo_lounge/",
+   "version": "0.6.0",
+   "generator": "tools/r2.py",
+   "source": "original vector"
+  },
+  {
+   "id": "hk_flat_lck",
+   "type": "scene",
+   "path": "scenes/hk_flat_lck/",
+   "version": "0.6.0",
+   "generator": "tools/r2.py",
+   "source": "original vector"
+  },
+  {
+   "id": "hk_flat_ssp",
+   "type": "scene",
+   "path": "scenes/hk_flat_ssp/",
+   "version": "0.6.0",
+   "generator": "tools/r2.py",
+   "source": "original vector"
+  },
+  {
+   "id": "hk_flat_ken",
+   "type": "scene",
+   "path": "scenes/hk_flat_ken/",
+   "version": "0.6.0",
+   "generator": "tools/r2.py",
+   "source": "original vector"
+  },
+  {
+   "id": "hk_mira_service",
+   "type": "scene",
+   "path": "scenes/hk_mira_service/",
+   "version": "0.6.0",
+   "generator": "tools/r2.py",
+   "source": "original vector"
+  },
+  {
+   "id": "hi_spot_mall",
+   "type": "scene",
+   "path": "scenes/hi_spot_mall/",
+   "version": "0.6.0",
+   "generator": "tools/r2.py",
+   "source": "original vector"
+  },
+  {
+   "id": "hi_spot_res",
+   "type": "scene",
+   "path": "scenes/hi_spot_res/",
+   "version": "0.6.0",
+   "generator": "tools/r2.py",
+   "source": "original vector"
+  },
+  {
+   "id": "hi_spot_beach",
+   "type": "scene",
+   "path": "scenes/hi_spot_beach/",
+   "version": "0.6.0",
+   "generator": "tools/r2.py",
+   "source": "original vector"
+  },
+  {
+   "id": "hi_spot_lib",
+   "type": "scene",
+   "path": "scenes/hi_spot_lib/",
+   "version": "0.6.0",
+   "generator": "tools/r2.py",
+   "source": "original vector"
+  },
+  {
+   "id": "ci_pillar_calls",
+   "type": "cutin",
+   "path": "cutins/ci_pillar_calls.svg",
+   "version": "0.6.0",
+   "generator": "tools/r2.py",
+   "source": "original vector"
+  },
+  {
+   "id": "ci_pillar_prism",
+   "type": "cutin",
+   "path": "cutins/ci_pillar_prism.svg",
+   "version": "0.6.0",
+   "generator": "tools/r2.py",
+   "source": "original vector"
+  },
+  {
+   "id": "ci_pillar_xks",
+   "type": "cutin",
+   "path": "cutins/ci_pillar_xks.svg",
+   "version": "0.6.0",
+   "generator": "tools/r2.py",
+   "source": "original vector"
+  },
+  {
+   "id": "ci_heatmap",
+   "type": "cutin",
+   "path": "cutins/ci_heatmap.svg",
+   "version": "0.6.0",
+   "generator": "tools/heat.py",
+   "source": "original vector + Natural Earth (public domain)"
+  },
+  {
+   "id": "ci_hk_night_car",
+   "type": "cutin",
+   "path": "cutins/ci_hk_night_car.svg",
+   "version": "0.6.0",
+   "generator": "tools/r2.py",
+   "source": "original vector"
+  },
+  {
+   "id": "ci_hk_window",
+   "type": "cutin",
+   "path": "cutins/ci_hk_window.svg",
+   "version": "0.6.0",
+   "generator": "tools/r2.py",
+   "source": "original vector"
+  },
+  {
+   "id": "ci_hk_street",
+   "type": "cutin",
+   "path": "cutins/ci_hk_street.svg",
+   "version": "0.6.0",
+   "generator": "tools/r2.py",
+   "source": "original vector"
+  },
+  {
+   "id": "ci_hk_food",
+   "type": "cutin",
+   "path": "cutins/ci_hk_food.svg",
+   "version": "0.6.0",
+   "generator": "tools/r2.py",
+   "source": "original vector"
+  },
+  {
+   "id": "ci_lobby_press",
+   "type": "cutin",
+   "path": "cutins/ci_lobby_press.svg",
+   "version": "0.6.0",
+   "generator": "tools/r2.py",
+   "source": "original vector"
+  },
+  {
+   "id": "ci_waiting_car",
+   "type": "cutin",
+   "path": "cutins/ci_waiting_car.svg",
+   "version": "0.6.0",
+   "generator": "tools/r2.py",
+   "source": "original vector"
+  },
+  {
+   "id": "hi_spot_univ",
+   "type": "scene",
+   "path": "scenes/hi_spot_univ/",
+   "version": "0.7.0",
+   "generator": "tools/r2.py",
+   "source": "original vector"
+  },
+  {
+   "id": "hi_spot_hotel",
+   "type": "scene",
+   "path": "scenes/hi_spot_hotel/",
+   "version": "0.7.0",
+   "generator": "tools/r2.py",
+   "source": "original vector"
+  },
+  {
+   "id": "hi_spot_harbor",
+   "type": "scene",
+   "path": "scenes/hi_spot_harbor/",
+   "version": "0.7.0",
+   "generator": "tools/r2.py",
+   "source": "original vector"
+  },
+  {
+   "id": "hi_spot_airport",
+   "type": "scene",
+   "path": "scenes/hi_spot_airport/",
+   "version": "0.7.0",
+   "generator": "tools/r2.py",
+   "source": "original vector"
+  },
+  {
+   "id": "hi_spot_roof",
+   "type": "scene",
+   "path": "scenes/hi_spot_roof/",
+   "version": "0.7.0",
+   "generator": "tools/r2.py",
+   "source": "original vector"
+  },
+  {
+   "id": "hi_spot_town",
+   "type": "scene",
+   "path": "scenes/hi_spot_town/",
+   "version": "0.7.0",
+   "generator": "tools/r2.py",
+   "source": "original vector"
+  },
+  {
+   "id": "hi_kunia_car",
+   "type": "scene",
+   "path": "scenes/hi_kunia_car/",
+   "version": "0.7.0",
+   "generator": "tools/r2.py",
+   "source": "original vector"
+  },
+  {
+   "id": "fa_lights",
+   "type": "scene",
+   "path": "scenes/fa_lights/",
+   "version": "0.7.0",
+   "generator": "tools/r2.py",
+   "source": "original vector"
+  },
+  {
+   "id": "fa_screens",
+   "type": "scene",
+   "path": "scenes/fa_screens/",
+   "version": "0.7.0",
+   "generator": "tools/r2.py",
+   "source": "original vector"
+  },
+  {
+   "id": "fa_door",
+   "type": "scene",
+   "path": "scenes/fa_door/",
+   "version": "0.7.0",
+   "generator": "tools/r2.py",
+   "source": "original vector"
+  },
+  {
+   "id": "fa_offer",
+   "type": "scene",
+   "path": "scenes/fa_offer/",
+   "version": "0.7.0",
+   "generator": "tools/r2.py",
+   "source": "original vector"
+  }
+ ],
+ "changes_0_3_1": {
+  "date": "2026-12-16 JST",
+  "from": "playtest feedback 13:36 JST",
+  "new_scene": "hi_oahu_day (c1_06_post no longer reuses hi_home_night)",
+  "new_cutins": [
+   "ci_paper_poitras",
+   "ci_paper_ethics",
+   "ci_paper_frontpage",
+   "ci_paper_interview",
+   "ci_newsstand"
+  ],
+  "redrawn_maps": [
+   "ci_partners",
+   "ci_route_map",
+   "ci_airspace (Natural Earth public-domain coastlines, Natural Earth I projection)"
+  ],
+  "retired": [
+   "ci_newspaper (file kept, no longer cued)"
+  ],
+  "tools": [
+   "tools/maps.py",
+   "tools/newsp.py",
+   "tools/scene_oahu.py"
+  ]
+ },
+ "changes_0_4_0": {
+  "date": "2026-12-16 JST",
+  "from": "Laiken 13:44 JST: portraits of the real people are allowed",
+  "portraits": {
+   "greenwald": "portraits/greenwald.svg",
+   "poitras": "portraits/poitras.svg",
+   "macaskill": "portraits/macaskill.svg",
+   "gellman": "portraits/gellman.svg",
+   "harrison": "portraits/harrison.svg",
+   "kucherena": "portraits/kucherena.svg",
+   "tibbo": "portraits/tibbo.svg",
+   "ho": "portraits/ho.svg",
+   "lindsay": "portraits/lindsay.svg"
+  },
+  "not_portrayed": [
+   "ed (hero face never drawn)",
+   "composite / pseudonymous characters (kay, maricel, ravin, dilini, saman, wong, supervisor, neighbor, front_desk, suits)"
+  ],
+  "style": "stylized flat vector bust, halftone shading, cyan rim light, city bokeh background; trait-based, not photo-realistic; no text",
+  "maps_simplified": "Douglas-Peucker 0.9 px, integer relative coords, off-view rings dropped: airspace 335->55 KB, partners 136->52 KB, route 138->54 KB",
+  "engine_patch": "integration/v0.4_portraits.patch",
+  "tools": [
+   "tools/portraits.py",
+   "tools/maps.py",
+   "tools/cues.py"
+  ]
+ },
+ "changes_0_4_1": {
+  "date": "2026-12-16 JST",
+  "from": "Laiken playtest 17:41 JST",
+  "fixes": [
+   "hk_mira_1014 tv_on: TV raised onto a wall mount so a seated journalist no longer looks like he comes out of it",
+   "lib.tv_news and ci_tv_hearing: every TV picture is clipped to its screen",
+   "hi_car_night redrawn as a clear driver-seat view: windshield, A-pillars, rear-view mirror, steering wheel, gauges, vents, laptop on the console, road and car ahead",
+   "ci_wifi_car redrawn: laptop on the steering wheel showing a network list",
+   "cues: new scene c1_05_decide -> hi_home_night [cards] (it showed only a text label)"
+  ],
+  "engine_change": "none (assets only, rebuild)"
+ },
+ "changes_0_4_2": {
+  "date": "2026-12-16 JST",
+  "from": "Sonnet blind playtest run 1",
+  "silhouette_cards": [
+   "kay",
+   "supervisor",
+   "neighbor",
+   "front_desk",
+   "suits",
+   "wong",
+   "maricel",
+   "ravin",
+   "dilini",
+   "saman"
+  ],
+  "silhouette_rule": "fictional or pseudonymous speakers get a faceless silhouette card (no features), so the speaker is clear without a likeness",
+  "de_emphasized": [
+   "hi_home_night: cardboard box removed, window blinds dimmed",
+   "hi_tunnel_breakroom: sticky-note board desaturated to the wall tone"
+  ],
+  "engine_change": "none (cues.json portraits now lists 19 speakers; rebuild only)"
+ },
+ "portrait_credits": {
+  "greenwald": {
+   "source": "https://commons.wikimedia.org/wiki/File:Glenn_Greenwald_2014-01-20_001.jpg",
+   "author": "David dos Dantos",
+   "license": "CC BY 3.0",
+   "modification": "cropped, colour-graded, reduced to an 80x100 pixel grid and a 32-colour palette (pix.py)"
+  },
+  "poitras": {
+   "source": "https://commons.wikimedia.org/wiki/File:LauraPoitrasQAPicCent270123_(1_of_9)_(52795124622)_(cropped).jpg",
+   "author": "Raph_PH",
+   "license": "CC BY 2.0",
+   "modification": "cropped, colour-graded, reduced to an 80x100 pixel grid and a 32-colour palette (pix.py)"
+  },
+  "gellman": {
+   "source": "https://commons.wikimedia.org/wiki/File:Bart_Gellman_on_Access_Now.jpg",
+   "author": "Access Now",
+   "license": "CC BY 3.0",
+   "modification": "cropped, colour-graded, reduced to an 80x100 pixel grid and a 32-colour palette (pix.py)"
+  },
+  "harrison": {
+   "source": "https://commons.wikimedia.org/wiki/File:Sarah_Harrison_(journalist).jpg",
+   "author": "Tobias Klenze",
+   "license": "CC BY 3.0 on the file page; the author asks for the credit line \"Image: Wikipedia / Tobias Klenze / CC-BY-SA 4.0\" with the license as a link, so we treat it as CC BY-SA 4.0",
+   "credit_line": "Image: Wikipedia / Tobias Klenze / CC-BY-SA 4.0 (link: https://creativecommons.org/licenses/by-sa/4.0/)",
+   "derivative_license": "CC BY-SA 4.0 (share-alike)",
+   "modification": "cropped, colour-graded, reduced to an 80x100 pixel grid and a 32-colour palette (pix.py)"
+  },
+  "kucherena": {
+   "source": "https://commons.wikimedia.org/wiki/File:%D0%90.%D0%93._%D0%9A%D1%83%D1%87%D0%B5%D1%80%D0%B5%D0%BD%D0%B0.jpg",
+   "author": "Argument.Kag",
+   "license": "CC BY-SA 4.0",
+   "derivative_license": "CC BY-SA 4.0 (share-alike)",
+   "modification": "cropped, colour-graded, reduced to an 80x100 pixel grid and a 32-colour palette (pix.py)"
+  },
+  "ho": {
+   "source": "https://commons.wikimedia.org/wiki/File:Ho_Chun-yan_2015_Chopped.jpg",
+   "author": "Exploringlife",
+   "license": "CC BY-SA 4.0",
+   "derivative_license": "CC BY-SA 4.0 (share-alike)",
+   "modification": "cropped below a banner (no text kept), colour-graded, reduced to an 80x100 pixel grid and a 32-colour palette (pix.py)"
+  }
+ },
+ "changes_0_5_0": {
+  "date": "2026-12-16 JST",
+  "from": "Laiken full play 22:39 JST",
+  "fixes": [
+   "hearing TV in the break room: picture clipped to the screen, committee spacing fixed",
+   "hk_mira_1014: curtains closed with a narrow gap (sliver of night view)",
+   "Rubik cube: isometric scrambled 3x3 in six standard colours (ci_cube and three scene states)",
+   "maps rebuilt: ci_partners, ci_route_map, ci_airspace (Natural Earth 50m, great-circle routes, raised land, coast glow); hi_island_map from Natural Earth 10m Oahu with approximate ridges and freeways",
+   "portraits: pixel art from licensed Wikimedia Commons photos (see portrait_credits); Lindsay Mills has no rights-safe photo, so her card is a back-lit profile silhouette at sunset (no face)"
+  ],
+  "tools": [
+   "tools/pix.py",
+   "tools/maps2.py",
+   "tools/island.py",
+   "tools/lib.py (isocube)"
+  ]
+ },
+ "changes_0_6_0": {
+  "date": "2026-12-17 JST",
+  "from": "R2 plan (Laiken feedback 2026-12-16 23:49 JST via Director)",
+  "scenes_new": [
+   "hk_airport_counter",
+   "ru_svo_passport",
+   "ru_svo_lounge",
+   "hk_flat_lck",
+   "hk_flat_ssp",
+   "hk_flat_ken",
+   "hk_mira_service",
+   "hi_spot_mall",
+   "hi_spot_res",
+   "hi_spot_beach",
+   "hi_spot_lib"
+  ],
+  "cutins_new": [
+   "ci_pillar_calls",
+   "ci_pillar_prism",
+   "ci_pillar_xks",
+   "ci_heatmap",
+   "ci_hk_night_car",
+   "ci_hk_window",
+   "ci_hk_street",
+   "ci_hk_food",
+   "ci_lobby_press",
+   "ci_waiting_car"
+  ],
+  "notes": [
+   "HKG exit counter and SVO passport control share one composition (glass booth above, desk below, passport on the desk). HKG: amber check light, then green when boarding. SVO: red screen + red light (denied).",
+   "Three distinct HK hiding rooms (Lai Chi Kok / Sham Shui Po / Kennedy Town), each with its own window view; rain on the window for 6/10-16 scenes.",
+   "Mira escape: press in the lobby, service corridor with car at the back door, waiting car.",
+   "Hawaii comms spots: four different night places seen through the windshield; laptop shows sending state.",
+   "Moscow trade offer moved to its own lounge scene (ru_svo_lounge, folder on the table; refused state).",
+   "Prologue slides are self-made reconstructions in the game panel style: no NSA seal, no logos, no readable text.",
+   "cues.json rewritten for the 35 current scenario scenes: 0 missing, 0 stale, 0 fallbacks (tools/cuecheck.py)."
+  ]
+ },
+ "changes_0_7_0": {
+  "date": "2026-12-17 JST",
+  "from": "R3 (Laiken 21:23 JST via Director)",
+  "scenes_new": [
+   "hi_spot_univ",
+   "hi_spot_hotel",
+   "hi_spot_harbor",
+   "hi_spot_airport",
+   "hi_spot_roof",
+   "hi_spot_town",
+   "hi_kunia_car",
+   "fa_lights",
+   "fa_screens",
+   "fa_door",
+   "fa_offer"
+  ],
+  "fixes": [
+   "ci_cube reverted to the v0.3 look (flat scrambled face on a simple hand). Laiken: the v0.5 hand looked wrong."
+  ],
+  "notes": [
+   "Fail arcs share 4 mood backgrounds by type: villain=fa_offer, traced/buried=fa_screens, arrested/extradited=fa_lights, endangered=fa_door.",
+   "p03_car uses hi_kunia_car (windshield view of the Kunia lot, no laptop).",
+   "cuecheck: 55 scenes, 0 missing/stale/fallback.",
+   "tools/cutins.py now writes only the ids named on its command line (running it bare used to overwrite the newer maps and close-ups)."
+  ]
+ }
+}

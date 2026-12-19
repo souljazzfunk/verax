@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Snow Escape — UX prototype v0.1</title>
+<link rel="stylesheet" href="../../../assets/art/fx/scene-fx.css">
+<script src="../../../assets/art/fx/scene-fx.js"></script>
+<script src="scene_hk_mira_1014.js"></script>
+<style>
+:root{
+  --se-font:"Inter","Noto Sans JP","Hiragino Sans","Yu Gothic UI",system-ui,sans-serif;
+  --se-fs:18px; --se-lh:1.7;
+  --se-bg:#0B0E14; --se-surface:#141B2B; --se-surface-2:#1F2A44; --se-line:#3A4A63;
+  --se-fg:#F7F7F2; --se-fg-dim:#A9B4C2; --se-accent:#3FC8D6; --se-accent-ink:#0B0E14;
+  --se-fact:#5FA36A; --se-theory:#D8C38A; --se-danger:#E0393E; --se-warn:#F2A541;
+  --se-terminal-bg:#03070a; --se-terminal-fg:#8ef0b4; --se-focus:#ffd54a;
+  --se-heat-0:#3A4A63; --se-heat-1:#3FC8D6; --se-heat-2:#B9C8A6; --se-heat-3:#D8C38A; --se-heat-4:#F2A541; --se-heat-5:#E0393E;
+  --se-radius:6px; --se-radius-lg:12px; --se-tap:44px; --se-dur:220ms; --se-ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--se-bg);color:var(--se-fg);font-family:var(--se-font);font-size:var(--se-fs);line-height:var(--se-lh)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--se-focus);outline-offset:2px}
+.se-app{--heat:0;--px:0;--py:0;max-width:1440px;margin:0 auto;height:100dvh;display:grid;grid-template-columns:1fr min(32vw,340px);grid-template-rows:1fr;gap:16px;padding:72px 20px 20px;position:relative}
+.se-stage{grid-column:1;grid-row:1;display:flex;flex-direction:column;justify-content:flex-end;min-height:0}
+.se-msg{z-index:5}
+/* full-bleed cinematic scene: the classic 3-part layout survives as floating glass panels */
+.se-scene{position:fixed;inset:0;aspect-ratio:auto;/* override .sfx 16:9 so SceneFX fills the frame and uses focus */overflow:hidden;z-index:0;
+  background:radial-gradient(120% 80% at 70% 30%,#24435c 0%,#0f1d2a 55%,#070b10 100%)}
+.se-scene{transition:filter 400ms var(--se-ease)}
+.se-app.is-dimmed .se-scene{filter:blur(10px) brightness(.45) saturate(.8)}
+.se-fx{position:fixed;inset:0;pointer-events:none;z-index:1}
+.se-fx--grade{background:linear-gradient(to top,rgba(11,14,20,.8),transparent 40%),linear-gradient(to left,rgba(11,14,20,.55),transparent 35%)}
+.se-glass{background:linear-gradient(160deg,rgba(31,42,68,.62),rgba(20,27,43,.5));backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(247,247,242,.10);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06)}
+.se-app.is-critical .se-fx--grade{animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.4}}
+@media (prefers-reduced-motion:reduce){.se-app.is-critical .se-fx--grade{animation:none}}
+.se-hud{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:min(1400px,calc(100% - 24px));display:flex;align-items:center;gap:14px;padding:6px 8px 6px 16px;font-size:.8rem;letter-spacing:.04em;z-index:10}
+.se-hud__place{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.se-hud__clock{font-variant-numeric:tabular-nums;color:var(--se-fg-dim);white-space:nowrap}
+.se-hud__clock b{color:var(--se-fg);font-size:1rem}
+.se-hud__spacer{flex:1}
+.se-heat{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.se-heat__bar{display:flex;gap:3px}
+.se-heat__seg{width:16px;height:6px;border-radius:3px;background:rgba(255,255,255,.12);transition:background 400ms,box-shadow 400ms}
+.se-heat__seg.on{box-shadow:0 0 10px currentColor}
+.se-heat__txt{font-weight:700}
+.se-hud__btn{min-width:var(--se-tap);min-height:var(--se-tap);padding:0 12px;border-radius:12px;background:rgba(255,255,255,.07);position:relative;font-size:.8rem}
+.se-hud__btn:hover{background:rgba(255,255,255,.14)}
+.badge::after{content:"";position:absolute;top:8px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--se-fact)}
+.se-msg{flex:none;min-height:8.5em;max-height:40vh;padding:18px 24px;position:relative;overflow:auto;cursor:pointer;font-size:1.05rem;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.se-msg__text.fade{animation:lin 380ms var(--se-ease)}
+@keyframes lin{from{opacity:0;transform:translateY(6px);filter:blur(4px)}}
+.se-msg__who{display:inline-block;font-size:.8rem;font-weight:700;padding:1px 10px;border-radius:999px;background:var(--se-surface-2);color:var(--se-accent);margin-bottom:6px}
+.se-msg__text{white-space:pre-wrap}
+.se-msg__more{position:absolute;right:18px;bottom:10px;color:var(--se-accent);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+.se-commands{grid-column:2;grid-row:1;align-self:end;max-height:100%;padding:14px;display:flex;flex-direction:column;gap:6px;overflow:auto;z-index:5;view-transition-name:cmds}
+.se-commands__title{font-size:.75rem;color:var(--se-fg-dim);letter-spacing:.1em;padding:4px 6px}
+.se-cmd{display:flex;align-items:center;gap:10px;min-height:var(--se-tap);padding:6px 12px;border-radius:12px;text-align:left;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);transition:background var(--se-dur),border-color var(--se-dur),transform var(--se-dur) var(--se-ease)}
+.se-cmd:hover:not([disabled]){background:rgba(63,200,214,.12);border-color:rgba(63,200,214,.5);transform:translateX(3px)}
+.se-cmd.is-last{border-color:var(--se-accent);box-shadow:0 0 0 1px var(--se-accent) inset}
+.se-cmd__n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:4px;background:var(--se-line);font-size:.75rem;font-variant-numeric:tabular-nums;flex:none}
+.se-cmd[disabled]{opacity:.45;cursor:default}
+.se-cmd--back{background:transparent;color:var(--se-fg-dim)}
+.se-toasts{position:fixed;top:56px;right:16px;display:flex;flex-direction:column;gap:8px;z-index:80;pointer-events:none}
+.se-toast{background:rgba(31,42,68,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-left:4px solid var(--se-accent);padding:8px 12px;border-radius:var(--se-radius);font-size:.85rem;max-width:340px;box-shadow:0 6px 20px rgba(0,0,0,.4);animation:tin var(--se-dur) var(--se-ease)}
+.se-toast--fact{border-color:var(--se-fact)} .se-toast--heat{border-color:var(--se-danger)} .se-toast--time{border-color:var(--se-fg-dim)}
+@keyframes tin{from{transform:translateY(-8px);opacity:0}}
+/* drawer */
+.se-notebook{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);background:rgba(20,27,43,.72);backdrop-filter:blur(24px) saturate(1.3);-webkit-backdrop-filter:blur(24px) saturate(1.3);border-left:1px solid rgba(255,255,255,.08);z-index:40;display:flex;flex-direction:column;transform:translateX(100%);transition:transform var(--se-dur) var(--se-ease)}
+.se-notebook.is-open{transform:none}
+.se-notebook__head{display:flex;align-items:center;padding:8px 12px;border-bottom:1px solid var(--se-line)}
+.se-notebook__head h2{font-size:1rem;margin:0;flex:1}
+.se-tabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--se-line)}
+.se-tab{padding:10px 12px;min-height:var(--se-tap);white-space:nowrap;font-size:.85rem;color:var(--se-fg-dim);border-bottom:3px solid transparent}
+.se-tab[aria-selected=true]{color:var(--se-fg);border-color:var(--se-accent)}
+.se-notebook__body{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.se-card{padding:10px 12px;border-radius:var(--se-radius);background:var(--se-surface-2);font-size:.9rem}
+.se-card--fact{border-left:4px solid var(--se-fact)}
+.se-card--theory{border:2px dashed var(--se-theory)}
+.se-card small{display:block;color:var(--se-fg-dim);font-size:.72rem}
+.se-theory-input{width:100%;min-height:80px;font:inherit;background:var(--se-bg);color:var(--se-fg);border:1px solid var(--se-line);border-radius:var(--se-radius);padding:8px}
+/* terminal */
+.se-terminal{position:fixed;inset:0;background:rgba(3,7,10,.82);backdrop-filter:blur(6px);color:var(--se-terminal-fg);z-index:60;display:none;flex-direction:column;padding:16px;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.se-terminal.is-open{display:flex}
+.se-terminal__status{display:flex;flex-wrap:wrap;gap:16px;font-size:.8rem;border-bottom:1px solid #12301f;padding-bottom:8px;margin-bottom:12px}
+.se-terminal__status .off{color:var(--se-danger)}
+.se-terminal__out{flex:1;overflow:auto;white-space:pre-wrap}
+.se-terminal__opts{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.se-terminal__opt{text-align:left;min-height:var(--se-tap);padding:6px 10px;border:1px solid #1e4d33;border-radius:4px}
+.se-terminal__opt:hover{background:#0a1f14}
+/* capture */
+.se-capture{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:radial-gradient(circle,#3a0b0e,#0b0304);text-align:center;padding:24px}
+.se-capture.is-open{display:grid}
+.se-capture h1{font-size:clamp(2.2rem,8vw,4rem);margin:0;letter-spacing:.2em;color:var(--se-danger)}
+.se-capture ul{text-align:left;display:inline-block;color:var(--se-fg-dim)}
+.se-btn{min-height:var(--se-tap);padding:8px 18px;border-radius:var(--se-radius);background:var(--se-accent);color:var(--se-accent-ink);font-weight:700;margin:6px}
+.se-btn--ghost{background:transparent;color:var(--se-fg);border:1px solid var(--se-line)}
+.se-proto-note{position:fixed;left:8px;bottom:6px;font-size:.65rem;color:var(--se-fg-dim);opacity:.6;z-index:5;pointer-events:none}
+/* mobile */
+@media (max-width:899px), (max-height:499px) and (orientation:portrait){
+  .se-app{grid-template-columns:1fr;grid-template-rows:1fr auto;height:100dvh;gap:8px;padding:60px 8px 8px}
+  .se-stage{grid-row:1}
+  .se-commands{grid-column:1;grid-row:2;display:grid;border-radius:20px;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));max-height:50dvh;align-content:start}
+  .se-commands__title{grid-column:1/-1;padding:0 4px}
+  .se-commands[data-step=targets]{grid-template-columns:1fr 1fr}
+  .se-cmd{justify-content:center;gap:6px;min-height:48px;padding:6px 4px;font-size:.9rem;text-align:center}
+  .se-commands[data-step=targets] .se-cmd{flex-direction:row;justify-content:flex-start;text-align:left}
+  .se-hud{top:6px;width:calc(100% - 12px);padding:4px 4px 4px 10px;font-size:.72rem;gap:6px;border-radius:14px}
+  .se-hud__btn{min-width:var(--se-tap);padding:0 6px}
+  .se-hud__btn .lbl{display:none}
+  .se-hud__clock span.d{display:none}
+  .se-heat__lbl{display:none}
+  .se-heat__seg{width:10px}
+  .se-msg{min-height:6.5em;padding:12px 16px;font-size:.95rem}
+  /* portrait phones: show the whole 16:9 picture under the HUD, fill the rest with a blurred copy */
+  .se-proto-note{display:none}
+  /* layered art is drawn edge to edge, phones get a taller crop centred on scene.json focus */
+  .se-scene{inset:56px 0 auto 0;height:min(50dvh,125vw);-webkit-mask-image:linear-gradient(to bottom,#000 82%,transparent);mask-image:linear-gradient(to bottom,#000 82%,transparent)}
+  body{background:radial-gradient(120% 60% at 50% 20%,#1F2A44,#0B0E14 70%)}
+  .se-toasts{top:auto;bottom:48vh;left:12px;right:12px}
+}
+</style>
+</head>
+<body>
+<div class="se-app" id="app">
+      <div class="se-hud se-glass" role="banner">
+        <span class="se-hud__place" id="place"></span>
+        <span class="se-hud__clock" id="clock"></span>
+        <span class="se-hud__spacer"></span>
+        <span class="se-heat" id="heat" role="meter" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
+          <span class="se-heat__lbl" data-i18n="ui.heat"></span>
+          <span class="se-heat__bar" id="heatbar"></span>
+          <span class="se-heat__txt" id="heattxt"></span>
+        </span>
+        <button class="se-hud__btn" id="btnNote" aria-keyshortcuts="N"><span aria-hidden="true">📓</span> <span class="lbl" data-i18n="ui.notebook"></span></button>
+        <button class="se-hud__btn" id="btnLang" aria-keyshortcuts="L">EN</button>
+      </div>
+
+  <section class="se-stage">
+    <div class="se-scene" id="scene"></div>
+    <div class="se-msg se-glass" id="msg" tabindex="0" aria-label="message">
+      <div class="se-msg__who" id="who" hidden></div>
+      <div class="se-msg__text" id="text" aria-live="polite"></div>
+      <span class="se-msg__more" id="more" hidden>▼</span>
+    </div>
+  </section>
+  <nav class="se-commands se-glass" id="cmds" data-step="verbs" aria-label="commands"></nav>
+</div>
+
+<aside class="se-notebook" id="nb" aria-label="notebook" aria-hidden="true">
+  <div class="se-notebook__head"><h2 data-i18n="ui.notebook"></h2><button class="se-hud__btn" id="nbClose">✕</button></div>
+  <div class="se-tabs" role="tablist" id="tabs"></div>
+  <div class="se-notebook__body" id="nbBody"></div>
+</aside>
+
+<div class="se-terminal" id="term" role="dialog" aria-modal="true">
+  <div class="se-terminal__status" id="termStatus"></div>
+  <div class="se-terminal__out" id="termOut"></div>
+  <div class="se-terminal__opts" id="termOpts"></div>
+</div>
+
+<div class="se-capture" id="cap" role="alertdialog" aria-modal="true">
+  <div>
+    <h1 data-i18n="ui.captured"></h1>
+    <p id="capWhere"></p>
+    <p><b data-i18n="ui.gaveAway"></b></p>
+    <ul id="capWhy"></ul>
+    <div><button class="se-btn" id="capRetry" data-i18n="ui.retry"></button></div>
+  </div>
+</div>
+
+<div class="se-fx se-fx--grade" aria-hidden="true"></div>
+<div class="se-toasts" id="toasts" aria-live="polite"></div>
+<div class="se-proto-note" data-i18n="ui.protoNote"></div>
+
+<script>
+/* UX prototype only. Scene text is placeholder for layout testing, not canon. */
+const UI={
+ ja:{"ui.heat":"追跡度","ui.notebook":"手帳","ui.back":"← 戻る","ui.captured":"確保","ui.gaveAway":"何が足取りを残したか","ui.retry":"チェックポイントから再開","ui.verbs":"コマンド","ui.targets":"対象","ui.critical":"危険","ui.placeholderArt":"仮の背景（アートは Art Director 担当）","ui.protoNote":"UXプロトタイプ v0.1 · 文面は仮","tab.facts":"事実","tab.theories":"推理","tab.items":"持ち物","tab.timeline":"時系列","tab.log":"ログ","ui.addTheory":"自分の推理を書く…","ui.save":"メモする","ui.empty":"まだ何もない","t.fact":"事実","toast.time":"時間経過","ui.closeLaptop":"ノートPCを閉じる"},
+ en:{"ui.heat":"HEAT","ui.notebook":"Notebook","ui.back":"← Back","ui.captured":"CAPTURED","ui.gaveAway":"What gave you away","ui.retry":"Retry from checkpoint","ui.verbs":"COMMANDS","ui.targets":"TARGET","ui.critical":"CRITICAL","ui.placeholderArt":"Placeholder art (Art Director owns final art)","ui.protoNote":"UX prototype v0.1 · placeholder text","tab.facts":"Facts","tab.theories":"Theories","tab.items":"Items","tab.timeline":"Timeline","tab.log":"Log","ui.addTheory":"Write your own theory…","ui.save":"Save note","ui.empty":"Nothing yet","t.fact":"Fact","toast.time":"Time passes","ui.closeLaptop":"Close the laptop"}
+};
+const VERBS=[["look",{ja:"見る",en:"Look"}],["talk",{ja:"話す",en:"Talk"}],["use",{ja:"使う",en:"Use"}],["contact",{ja:"連絡",en:"Contact"}],["move",{ja:"移動",en:"Move"}],["think",{ja:"考える",en:"Think"}]];
+const S={lang:(navigator.language||"ja").startsWith("ja")?"ja":"en",heat:0,heatMax:5,time:Date.UTC(2013,5,3,13,0),tz:"Asia/Hong_Kong",
+  place:{ja:"香港・ホテルの一室",en:"Hong Kong · hotel room"},facts:[],theories:[],log:[],timeline:[],reasons:[],flags:{},lastVerb:null,cp:null,queue:[],typing:null,unseen:false,tab:"facts"};
+const $=id=>document.getElementById(id);
+const t=k=>UI[S.lang][k]||k;
+const L=o=>typeof o==="string"?o:o[S.lang];
+
+/* --- placeholder scene data in the engine's shape (verb -> targets -> actions) --- */
+const SCENE={
+ look:[
+  {id:"window",label:{ja:"窓の外",en:"Window"},act:[{say:{ja:"ネオンの街。向かいのビルの窓が、こちらを見返している気がする。",en:"Neon city. The windows across the street seem to look back."}}]},
+  {id:"door",label:{ja:"ドア",en:"Door"},act:[{say:{ja:"ドアの下の隙間から廊下の光が漏れている。枕で塞いでおくべきかもしれない。",en:"Light from the corridor leaks under the door. Maybe block it with a pillow."}},{note:{ja:"部屋の外から中の様子が漏れうる",en:"The room can leak signs of life to the corridor"}}]},
+  {id:"laptop",label:{ja:"ノートPC",en:"Laptop"},act:[{say:{ja:"電源は切ってある。使うなら、どのネットワークにつなぐか考えなければ。",en:"It is powered off. Before using it, think about which network to join."}}]}
+ ],
+ talk:[{id:"self",label:{ja:"自分に言い聞かせる",en:"Yourself"},act:[{who:{ja:"あなた",en:"You"},say:{ja:"焦るな。記者が来るまで、あと少しだ。",en:"Stay calm. The journalists will be here soon."}}]}],
+ use:[{id:"laptop",label:{ja:"ノートPC",en:"Laptop"},act:[{checkpoint:1},{terminal:1}]}],
+ contact:[{id:"j",label:{ja:"記者（暗号化チャット）",en:"Journalist (encrypted chat)"},act:[{who:{ja:"記者",en:"Journalist"},say:{ja:"「合図を決めましょう。ルービックキューブを持って待っていて」",en:"\"Let's agree a signal. Wait holding a Rubik's cube.\""}},{note:{ja:"合図：ルービックキューブ",en:"Signal: a Rubik's cube"}},{time:20}]}],
+ move:[{id:"lobby",label:{ja:"ロビーへ",en:"To the lobby"},act:[{say:{ja:"今は部屋を出るべきではない。（プロトタイプでは移動は未実装）",en:"Not the time to leave. (Movement not in this prototype.)"}}]}],
+ think:[{id:"wait",label:{ja:"身を潜めて待つ（60分）",en:"Lie low and wait (60 min)"},act:[{say:{ja:"灯りを落とし、物音を立てずに一時間をやり過ごした。",en:"Lights off, no sound. You let an hour pass."}},{time:60},{cool:1}]},{id:"_",label:{ja:"状況を整理する",en:"Review the situation"},act:[{say:{ja:"誰が自分を探している？ どこからなら足取りが残る？",en:"Who is looking for me? Where would I leave a trail?"}},{heatInfo:1}]}]
+};
+const TERMINAL={status:()=>({DEV:S.flags.dev||"laptop",NET:S.flags.net||"—",TOR:S.flags.tor?"on":"off",KEY:S.flags.key||"off",ROOM:S.flags.room||"open"}),
+ opts:[
+  {txt:{ja:"> ホテルのWi‑Fiにそのまま接続",en:"> join hotel Wi-Fi as is"},out:{ja:"接続完了。…通信は平文でホテルのネットワークを通った。",en:"Connected. ...traffic crossed the hotel network in the clear."},heat:3,reason:{ja:"ホテルWi‑Fiを保護なしで使った",en:"Used hotel Wi-Fi unprotected"},set:{net:"hotel"}},
+  {txt:{ja:"> 起動用USBから匿名OSを立ち上げ、Tor経由で接続",en:"> boot amnesic OS from USB, connect via Tor"},out:{ja:"起動完了。痕跡を残さないOSでTorに接続した。",en:"Booted. Connected over Tor from an OS that leaves no trace."},heat:0,set:{dev:"live USB",net:"hotel",tor:true},fact:{ja:"安全な接続手順を確立した",en:"Set up a safe connection routine"}},
+  {txt:{ja:"> 個人のメールにログインして近況を確認",en:"> log in to personal email"},out:{ja:"ログインした。アカウントの所在地が更新された。",en:"Logged in. The account's last location updated."},heat:2,reason:{ja:"実名アカウントにログインした",en:"Logged in to a real-name account"}},
+  {txt:{ja:"> 何もせず閉じる",en:"> close without doing anything"},close:true}
+ ]};
+
+/* --- rendering --- */
+function applyI18n(){document.documentElement.lang=S.lang;$("btnNote").setAttribute("aria-label",t("ui.notebook"));document.querySelectorAll("[data-i18n]").forEach(e=>e.textContent=t(e.dataset.i18n));$("btnLang").textContent=S.lang==="ja"?"EN":"JA";$("btnLang").setAttribute("aria-label",S.lang==="ja"?"Switch to English":"日本語に切り替え");renderHud();renderCmds();if(S.cur)showLine(S.cur,true);renderNb()}
+function renderHud(){
+ $("place").textContent=L(S.place);
+ const d=new Date(S.time),loc=S.lang==="ja"?"ja-JP":"en-US";
+ const hm=new Intl.DateTimeFormat(loc,{timeZone:S.tz,hour:"2-digit",minute:"2-digit",hour12:false}).format(d);
+ const tzn=new Intl.DateTimeFormat("en-US",{timeZone:S.tz,timeZoneName:"short"}).formatToParts(d).find(p=>p.type==="timeZoneName").value.replace("GMT+8","HKT");
+ const ymd=new Intl.DateTimeFormat("sv-SE",{timeZone:S.tz}).format(d);
+ $("clock").innerHTML=`<b>${hm}</b> ${tzn}<span class="d"> · ${ymd}</span>`;
+ const bar=$("heatbar");bar.innerHTML="";
+ for(let i=1;i<=S.heatMax;i++){const s=document.createElement("span");s.className="se-heat__seg";if(i<=S.heat){const c=`var(--se-heat-${Math.min(5,Math.ceil(i*5/S.heatMax))})`;s.style.background=c;s.style.color=c;s.classList.add('on')}bar.append(s)}
+ document.documentElement.style.setProperty('--heat',(S.heat/S.heatMax).toFixed(2));$("app").style.setProperty('--heat',(S.heat/S.heatMax).toFixed(2));
+ if(FX&&FX.setTime&&S.fxTime!==S.time){S.fxTime=S.time;FX.setTime(new Date(S.time).toISOString(),S.tz)}
+ if(FX)FX.setHeat(S.heat>=S.heatMax-1?3:S.heat>=S.heatMax*.5?2:S.heat>0?1:0); /* UI heat 0..max -> SceneFX 0..3 */
+ const crit=S.heat>=S.heatMax-1;$("app").classList.toggle("is-critical",crit);
+ $("heattxt").textContent=crit?t("ui.critical"):`${S.heat}/${S.heatMax}`;$("heattxt").style.color=crit?"var(--se-danger)":"";
+ $("heat").setAttribute("aria-valuenow",S.heat);
+ $("btnNote").classList.toggle("badge",S.unseen);
+}
+function renderCmds(){
+ const c=$("cmds"),busy=!!S.typing||S.queue.length>0;c.innerHTML="";
+ const title=document.createElement("div");title.className="se-commands__title";
+ if(c.dataset.step==="verbs"){title.textContent=t("ui.verbs");c.append(title);
+  VERBS.forEach(([v,lab],i)=>c.append(btn(i+1,L(lab),()=>pickVerb(v),busy,v===S.lastVerb)));
+ }else{title.textContent=L(VERBS.find(x=>x[0]===S.verb)[1])+" ›";c.append(title);
+  const b=btn("Esc",t("ui.back"),back,false);b.classList.add("se-cmd--back");c.append(b);
+  SCENE[S.verb].forEach((tg,i)=>c.append(btn(i+1,L(tg.label),()=>pickTarget(tg),busy)));
+  setTimeout(()=>c.querySelectorAll(".se-cmd")[1]?.focus(),0);
+ }
+}
+function btn(n,label,fn,dis,last){const b=document.createElement("button");b.className="se-cmd"+(last?" is-last":"");b.disabled=dis;b.innerHTML=`<span class="se-cmd__n">${n}</span><span>${label}</span>`;b.onclick=fn;return b}
+const vt=f=>document.startViewTransition&&!matchMedia("(prefers-reduced-motion:reduce)").matches?document.startViewTransition(f):f();
+function pickVerb(v){S.verb=v;S.lastVerb=v;vt(()=>{$("cmds").dataset.step="targets";renderCmds()})}
+function back(){vt(()=>{$("cmds").dataset.step="verbs";renderCmds()});$("cmds").querySelector(".se-cmd.is-last")?.focus()}
+function pickTarget(tg){$("cmds").dataset.step="verbs";run(tg.act)}
+
+/* --- action runner --- */
+function run(acts){S.queue.push(...acts);step()}
+function step(){
+ if(S.typing)return;
+ while(S.queue.length){const a=S.queue.shift();
+  if(a.say){S.cur=a;S.log.push(a);showLine(a);$("more").hidden=!S.queue.some(q=>q.say);renderCmds();return}
+  if(a.note){S.facts.push({txt:a.note,at:S.time});S.unseen=true;toast("fact","📝 "+L(a.note))}
+  if(a.time){S.time+=a.time*60000;toast("time","⏱ "+t("toast.time")+` +${a.time}`+(S.lang==="ja"?"分":" min"))}
+  if(a.cool&&S.heat>0){S.heat--;toast("time","▼ "+t("ui.heat")+" −1 — "+(S.lang==="ja"?"動かずにいた":"You stayed still"))}
+  if(a.checkpoint)S.cp=JSON.stringify({heat:S.heat,time:S.time,facts:S.facts,flags:S.flags});
+  if(a.terminal){openTerm();renderHud();return}
+  if(a.heatInfo&&S.reasons.length)toast("heat",(S.lang==="ja"?"これまでの足取り: ":"Trail so far: ")+S.reasons.map(L).join(" / "));
+ }
+ renderHud();renderCmds();renderNb();
+}
+function showLine(a,instant){
+ const who=$("who");if(a.who){who.hidden=false;who.textContent=L(a.who)}else who.hidden=true;
+ const full=L(a.say),el=$("text");clearInterval(S.typing);S.typing=null;
+ if(instant||matchMedia("(prefers-reduced-motion:reduce)").matches){el.textContent=full;return}
+ el.classList.remove("fade");void el.offsetWidth;el.classList.add("fade");
+ let i=0;el.textContent="";S.typing=setInterval(()=>{el.textContent=full.slice(0,++i);if(i>=full.length){clearInterval(S.typing);S.typing=null;renderCmds()}},1000/45);
+}
+function advance(){if(S.typing){clearInterval(S.typing);S.typing=null;$("text").textContent=L(S.cur.say);renderCmds();return}if(S.queue.length)step()}
+function addHeat(n,reason){if(!n)return;S.heat=Math.min(S.heatMax,S.heat+n);S.reasons.push(reason);toast("heat",`▲ ${t("ui.heat")} +${n} — ${L(reason)}`);renderHud();if(S.heat>=S.heatMax)setTimeout(capture,900)}
+function toast(kind,txt){if($("term").classList.contains("is-open")||$("cap").classList.contains("is-open"))return;const e=document.createElement("div");e.className="se-toast se-toast--"+kind;e.textContent=txt;$("toasts").append(e);while($("toasts").children.length>3)$("toasts").firstChild.remove();setTimeout(()=>e.remove(),2600)}
+
+/* --- terminal --- */
+function openTerm(){$("app").classList.add("is-dimmed");$("toasts").innerHTML="";const p=$("term");p.classList.add("is-open");$("termOut").textContent=S.lang==="ja"?"$ 接続方法を選んでください\n":"$ choose how to connect\n";renderTerm();setTimeout(()=>$("termOpts").querySelector("button")?.focus(),0)}
+function renderTerm(){
+ const st=TERMINAL.status();$("termStatus").innerHTML=Object.entries(st).map(([k,v])=>`<span>${k}: <span class="${v==="off"?"off":""}">${v}</span></span>`).join("");
+ const o=$("termOpts");o.innerHTML="";
+ TERMINAL.opts.forEach((op,i)=>{const b=document.createElement("button");b.className="se-terminal__opt";b.textContent=`${i+1}  ${L(op.txt)}`;b.onclick=()=>termPick(op);o.append(b)});
+}
+function termPick(op){
+ if(op.close){$("term").classList.remove("is-open");$("app").classList.remove("is-dimmed");step();return}
+ Object.assign(S.flags,op.set||{});
+ $("termOut").textContent+=L(op.txt)+"\n"+L(op.out)+"\n"+(op.heat?`!! ${t("ui.heat")} +${op.heat}: ${L(op.reason)}\n`:"")+"\n";renderTerm();
+ if(op.fact){S.facts.push({txt:op.fact,at:S.time});S.unseen=true;toast("fact","📝 "+L(op.fact))}
+ S.time+=10*60000;
+ if(op.heat){addHeat(op.heat,op.reason)}
+ renderHud();
+}
+
+/* --- capture --- */
+function capture(){
+ $("toasts").innerHTML="";
+ $("term").classList.remove("is-open");
+ $("capWhere").textContent=L(S.place)+" · "+$("clock").textContent;
+ $("capWhy").innerHTML=S.reasons.slice(-3).map(r=>`<li>${L(r)}</li>`).join("");
+ $("cap").classList.add("is-open");$("capRetry").focus();
+}
+$("capRetry").onclick=()=>{const c=JSON.parse(S.cp||'{"heat":0,"time":'+Date.UTC(2013,5,3,13,0)+',"facts":[],"flags":{}}');Object.assign(S,c);S.reasons=[];S.queue=[];$("cap").classList.remove("is-open");$("app").classList.remove("is-dimmed");S.cur={say:{ja:"……もう一度、慎重に。",en:"...Again, carefully."}};showLine(S.cur);renderHud();renderCmds();renderNb()};
+
+/* --- notebook --- */
+const TABS=["facts","theories","items","timeline","log"];
+function renderNb(){
+ const tabs=$("tabs");tabs.innerHTML="";
+ TABS.forEach(k=>{const b=document.createElement("button");b.className="se-tab";b.role="tab";b.setAttribute("aria-selected",S.tab===k);b.textContent=t("tab."+k);b.onclick=()=>{S.tab=k;renderNb()};tabs.append(b)});
+ const body=$("nbBody");body.innerHTML="";const fmt=ts=>new Intl.DateTimeFormat(S.lang==="ja"?"ja-JP":"en-US",{timeZone:S.tz,month:"short",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(ts));
+ const empty=()=>{const p=document.createElement("p");p.style.color="var(--se-fg-dim)";p.textContent=t("ui.empty");body.append(p)};
+ if(S.tab==="facts"){S.facts.length?S.facts.forEach(f=>body.insertAdjacentHTML("beforeend",`<div class="se-card se-card--fact"><small>${t("t.fact")} · ${fmt(f.at)}</small>${L(f.txt)}</div>`)):empty()}
+ if(S.tab==="theories"){const ta=document.createElement("textarea");ta.className="se-theory-input";ta.placeholder=t("ui.addTheory");const sb=document.createElement("button");sb.className="se-btn";sb.textContent=t("ui.save");sb.onclick=()=>{if(ta.value.trim()){S.theories.push(ta.value.trim());renderNb()}};body.append(ta,sb);S.theories.forEach(x=>{const d=document.createElement("div");d.className="se-card se-card--theory";d.textContent=x;body.append(d)})}
+ if(S.tab==="items"){body.insertAdjacentHTML("beforeend",`<div class="se-card">💻 ${S.lang==="ja"?"ノートPC":"Laptop"}</div><div class="se-card">🧊 ${S.lang==="ja"?"ルービックキューブ":"Rubik's cube"}</div>`)}
+ if(S.tab==="timeline"){S.facts.length?S.facts.forEach(f=>body.insertAdjacentHTML("beforeend",`<div class="se-card"><small>${fmt(f.at)} · ${L(S.place)}</small>${L(f.txt)}</div>`)):empty()}
+ if(S.tab==="log"){S.log.length?S.log.forEach(a=>body.insertAdjacentHTML("beforeend",`<div class="se-card">${a.who?`<small>${L(a.who)}</small>`:""}${L(a.say)}</div>`)):empty()}
+}
+function toggleNb(open){const nb=$("nb"),o=open??!nb.classList.contains("is-open");$("app").classList.toggle("is-dimmed",o);nb.classList.toggle("is-open",o);nb.setAttribute("aria-hidden",!o);if(o){S.unseen=false;renderHud();renderNb();setTimeout(()=>$("tabs").querySelector("[aria-selected=true]")?.focus(),0)}}
+
+/* --- input --- */
+$("msg").onclick=advance;$("btnNote").onclick=()=>toggleNb();$("nbClose").onclick=()=>toggleNb(false);
+$("btnLang").onclick=()=>{S.lang=S.lang==="ja"?"en":"ja";localStorage.setItem("se-lang",S.lang);applyI18n()};
+document.addEventListener("keydown",e=>{
+ if(e.target.tagName==="TEXTAREA")return;
+ const k=e.key;
+ if($("cap").classList.contains("is-open"))return;
+ if($("term").classList.contains("is-open")){const n=+k;if(n>=1)$("termOpts").children[n-1]?.click();if(k==="Escape")termPick({close:true});return}
+ if(k==="Escape"){if($("nb").classList.contains("is-open"))toggleNb(false);else back();return}
+ if(k==="n"||k==="N"){toggleNb();return}
+ if(k==="l"||k==="L"){$("btnLang").click();return}
+ if(k===" "||k==="Enter"){if(document.activeElement.classList.contains("se-cmd"))return;e.preventDefault();advance();return}
+ const n=+k;if(n>=1&&n<=9){const list=[...$("cmds").querySelectorAll(".se-cmd:not(.se-cmd--back)")];list[n-1]?.click()}
+});
+/* --- scene rendering: Art Director's SceneFX (parallax, weather, glow, grain, CCTV heat overlay) --- */
+const FX=window.SceneFX&&window.SCENE_DEF?new SceneFX($("scene")):null;
+if(FX)FX.load(SCENE_DEF);
+S.lang=localStorage.getItem("se-lang")||S.lang;
+applyI18n();
+run([{say:{ja:"2013年6月。香港。\nカーテンを閉め切った部屋で、あなたは記者を待っている。",en:"June 2013. Hong Kong.\nIn a room with the curtains drawn, you wait for the journalists."}},{say:{ja:"ここで一つでも足跡を残せば、すべてが終わる。",en:"Leave a single trace here, and it is all over."}},{checkpoint:1}]);
+</script>
+</body>
+</html>

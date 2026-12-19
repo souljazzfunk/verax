@@ -1,0 +1,806 @@
+{
+ "version": "0.6.0",
+ "owner": "07 Art Director",
+ "doc": "scenes: art + base states per scenario scene (overrides scenario art). when: extra states if a scenario condition holds. commands: \"scene/verb:target\" -> cutin (close-up shown while that command plays, closed when control returns), cutinStates (states applied inside the cut-in), add/remove (scene states that stay for the rest of the visit), art (full scene change until the next scene). choices: \"scene/verb:target#index\" -> same keys, for a pick inside a choice.",
+ "scenes": {
+  "pr_01_tunnel": {
+   "art": "hi_tunnel_ops",
+   "states": []
+  },
+  "pr_02_break": {
+   "art": "hi_tunnel_breakroom",
+   "states": []
+  },
+  "h_home": {
+   "art": "hi_home_night",
+   "states": []
+  },
+  "h_spot_mall": {
+   "art": "hi_spot_mall",
+   "states": [
+    "usb"
+   ]
+  },
+  "h_spot_res": {
+   "art": "hi_spot_res",
+   "states": [
+    "usb"
+   ]
+  },
+  "h_spot_beach": {
+   "art": "hi_spot_beach",
+   "states": [
+    "usb"
+   ]
+  },
+  "h_spot_lib": {
+   "art": "hi_spot_lib",
+   "states": [
+    "usb"
+   ]
+  },
+  "h_spot_univ": {
+   "art": "hi_spot_univ",
+   "states": [
+    "usb"
+   ]
+  },
+  "h_spot_hotel": {
+   "art": "hi_spot_hotel",
+   "states": [
+    "usb"
+   ]
+  },
+  "h_spot_harbor": {
+   "art": "hi_spot_harbor",
+   "states": [
+    "usb"
+   ]
+  },
+  "h_spot_airport": {
+   "art": "hi_spot_airport",
+   "states": [
+    "usb"
+   ]
+  },
+  "h_spot_roof": {
+   "art": "hi_spot_roof",
+   "states": [
+    "usb"
+   ]
+  },
+  "h_spot_town": {
+   "art": "hi_spot_town",
+   "states": [
+    "usb"
+   ]
+  },
+  "p03_car": {
+   "art": "hi_kunia_car",
+   "states": []
+  },
+  "p01_breakroom": {
+   "art": "hi_tunnel_breakroom",
+   "states": [
+    "tv_hearing",
+    "badge"
+   ]
+  },
+  "p02_desk": {
+   "art": "hi_tunnel_ops",
+   "states": [
+    "cube"
+   ]
+  },
+  "h_depart": {
+   "art": "hi_home_night",
+   "states": [
+    "suitcase"
+   ]
+  },
+  "h_airport": {
+   "art": "hi_hnl_airport",
+   "states": []
+  },
+  "c2_01_room": {
+   "art": "hk_mira_1014",
+   "states": [],
+   "when": [
+    {
+     "if": "door_pillows",
+     "states": [
+      "pillows"
+     ]
+    }
+   ]
+  },
+  "c2_02_alligator": {
+   "art": "hk_mira_alligator",
+   "states": [
+    "cube"
+   ]
+  },
+  "c2_03_rules": {
+   "art": "hk_mira_1014",
+   "states": [
+    "journalists",
+    "pillows"
+   ]
+  },
+  "c2_04_interview": {
+   "art": "hk_mira_1014",
+   "states": [
+    "journalists",
+    "pillows"
+   ]
+  },
+  "c2_05_story": {
+   "art": "hk_mira_1014",
+   "states": [
+    "journalists",
+    "pillows",
+    "tv_on"
+   ]
+  },
+  "c2_05b_prism": {
+   "art": "hk_mira_1014",
+   "states": [
+    "journalists",
+    "pillows",
+    "tv_on"
+   ]
+  },
+  "c2_06_alarm": {
+   "art": "hk_mira_1014",
+   "states": [
+    "journalists",
+    "pillows",
+    "alarm"
+   ]
+  },
+  "c2_07_reveal": {
+   "art": "hk_mira_1014",
+   "states": [
+    "journalists",
+    "pillows",
+    "camera"
+   ]
+  },
+  "c2_08_escape": {
+   "art": "hk_mira_1014",
+   "states": [
+    "day",
+    "pillows"
+   ],
+   "when": [
+    {
+     "if": "packed",
+     "states": [
+      "packed"
+     ]
+    }
+   ]
+  },
+  "c3_01_lawyer": {
+   "art": "hk_nathan_rain",
+   "states": []
+  },
+  "c3_02_laichikok": {
+   "art": "hk_flat_lck",
+   "states": [
+    "rain",
+    "family"
+   ]
+  },
+  "c3_03_fight": {
+   "art": "hk_flat_lck",
+   "states": [
+    "rain",
+    "family",
+    "tv_on",
+    "papers"
+   ]
+  },
+  "c3_04_shamshuipo": {
+   "art": "hk_flat_ssp",
+   "states": [
+    "rain",
+    "family",
+    "child"
+   ]
+  },
+  "c3_05_paperwork": {
+   "art": "hk_flat_ssp",
+   "states": [
+    "papers",
+    "tv_on"
+   ]
+  },
+  "c3_06_thirty": {
+   "art": "hk_flat_ken",
+   "states": [
+    "papers",
+    "laptop"
+   ]
+  },
+  "c3_07_airport": {
+   "art": "hk_airport_counter",
+   "states": [
+    "lawyer_far"
+   ]
+  },
+  "c4_01_transfer": {
+   "art": "ru_svo_passport",
+   "states": [
+    "official"
+   ]
+  },
+  "c4_02_suits": {
+   "art": "ru_svo_lounge",
+   "states": [
+    "offer"
+   ]
+  },
+  "c4_03_seat": {
+   "art": "ru_svo_terminal_f",
+   "states": [
+    "press",
+    "tv_on"
+   ]
+  },
+  "c4_04_nowhere": {
+   "art": "ru_svo_terminal_f",
+   "states": [
+    "tv_on",
+    "harrison"
+   ]
+  },
+  "c4_05_morales": {
+   "art": "ru_svo_terminal_f",
+   "states": [
+    "tv_on",
+    "harrison",
+    "night"
+   ]
+  },
+  "c4_06_meeting": {
+   "art": "ru_svo_backroom",
+   "states": []
+  },
+  "c4_06b_holder": {
+   "art": "ru_svo_terminal_f",
+   "states": [
+    "tv_on",
+    "harrison",
+    "night"
+   ]
+  },
+  "c4_07_outside": {
+   "art": "ru_svo_exit",
+   "states": []
+  },
+  "fa_villain_hi": {
+   "art": "fa_offer",
+   "states": []
+  },
+  "fa_villain_hk": {
+   "art": "fa_offer",
+   "states": []
+  },
+  "fa_villain_ru": {
+   "art": "fa_offer",
+   "states": []
+  },
+  "fa_buried_hi": {
+   "art": "fa_screens",
+   "states": []
+  },
+  "fa_traced_hi": {
+   "art": "fa_screens",
+   "states": []
+  },
+  "fa_traced_hk": {
+   "art": "fa_screens",
+   "states": []
+  },
+  "fa_arrested_hi": {
+   "art": "fa_lights",
+   "states": []
+  },
+  "fa_arrested_hk": {
+   "art": "fa_lights",
+   "states": []
+  },
+  "fa_arrested_ru": {
+   "art": "fa_lights",
+   "states": []
+  },
+  "fa_extradited_hi": {
+   "art": "fa_lights",
+   "states": []
+  },
+  "fa_extradited_hk": {
+   "art": "fa_lights",
+   "states": []
+  },
+  "fa_endangered_hi": {
+   "art": "fa_door",
+   "states": []
+  },
+  "fa_endangered_hk": {
+   "art": "fa_door",
+   "states": []
+  }
+ },
+ "commands": {
+  "pr_01_tunnel/look:calls": {
+   "cutin": "ci_pillar_calls"
+  },
+  "pr_01_tunnel/look:prism": {
+   "cutin": "ci_pillar_prism"
+  },
+  "pr_01_tunnel/look:xks": {
+   "cutin": "ci_pillar_xks"
+  },
+  "pr_02_break/look:clipping": {
+   "cutin": "ci_newspaper"
+  },
+  "p01_breakroom/look:tv": {
+   "cutin": "ci_tv_hearing"
+  },
+  "p02_desk/look:monitor": {
+   "cutin": "ci_dashboard"
+  },
+  "p02_desk/look:heatmap": {
+   "cutin": "ci_heatmap"
+  },
+  "p02_desk/look:partners": {
+   "cutin": "ci_partners"
+  },
+  "h_home/look:article": {
+   "cutin": "ci_paper_poitras"
+  },
+  "h_home/look:briefing": {
+   "cutin": "ci_slides"
+  },
+  "h_home/look:news": {
+   "cutin": "ci_tv_news_us"
+  },
+  "h_home/look:check_keys": {
+   "cutin": "ci_key_compare"
+  },
+  "h_home/use:mb4": {
+   "cutin": "ci_cards",
+   "add": [
+    "cards"
+   ]
+  },
+  "h_home/use:mb8": {
+   "cutin": "ci_flight_search"
+  },
+  "h_home/use:mb9": {
+   "cutin": "ci_note",
+   "add": [
+    "note"
+   ]
+  },
+  "h_home/use:home_line": {
+   "cutin": "ci_mail_plaintext"
+  },
+  "h_spot_mall/use:inbox": {
+   "cutin": "ci_mail_encrypted"
+  },
+  "h_spot_mall/use:send": {
+   "add": [
+    "sending"
+   ]
+  },
+  "h_spot_mall/use:research": {
+   "cutin": "ci_flight_search"
+  },
+  "h_spot_mall/move:leave": {
+   "remove": [
+    "sending",
+    "usb"
+   ]
+  },
+  "h_spot_res/use:inbox": {
+   "cutin": "ci_mail_encrypted"
+  },
+  "h_spot_res/use:send": {
+   "add": [
+    "sending"
+   ]
+  },
+  "h_spot_res/use:research": {
+   "cutin": "ci_flight_search"
+  },
+  "h_spot_res/move:leave": {
+   "remove": [
+    "sending",
+    "usb"
+   ]
+  },
+  "h_spot_beach/use:inbox": {
+   "cutin": "ci_mail_encrypted"
+  },
+  "h_spot_beach/use:send": {
+   "add": [
+    "sending"
+   ]
+  },
+  "h_spot_beach/use:research": {
+   "cutin": "ci_flight_search"
+  },
+  "h_spot_beach/move:leave": {
+   "remove": [
+    "sending",
+    "usb"
+   ]
+  },
+  "h_spot_lib/use:inbox": {
+   "cutin": "ci_mail_encrypted"
+  },
+  "h_spot_lib/use:send": {
+   "add": [
+    "sending"
+   ]
+  },
+  "h_spot_lib/use:research": {
+   "cutin": "ci_flight_search"
+  },
+  "h_spot_lib/move:leave": {
+   "remove": [
+    "sending",
+    "usb"
+   ]
+  },
+  "h_spot_univ/use:inbox": {
+   "cutin": "ci_mail_encrypted"
+  },
+  "h_spot_univ/use:send": {
+   "add": [
+    "sending"
+   ]
+  },
+  "h_spot_univ/use:research": {
+   "cutin": "ci_flight_search"
+  },
+  "h_spot_univ/move:leave": {
+   "remove": [
+    "sending",
+    "usb"
+   ]
+  },
+  "h_spot_hotel/use:inbox": {
+   "cutin": "ci_mail_encrypted"
+  },
+  "h_spot_hotel/use:send": {
+   "add": [
+    "sending"
+   ]
+  },
+  "h_spot_hotel/use:research": {
+   "cutin": "ci_flight_search"
+  },
+  "h_spot_hotel/move:leave": {
+   "remove": [
+    "sending",
+    "usb"
+   ]
+  },
+  "h_spot_harbor/use:inbox": {
+   "cutin": "ci_mail_encrypted"
+  },
+  "h_spot_harbor/use:send": {
+   "add": [
+    "sending"
+   ]
+  },
+  "h_spot_harbor/use:research": {
+   "cutin": "ci_flight_search"
+  },
+  "h_spot_harbor/move:leave": {
+   "remove": [
+    "sending",
+    "usb"
+   ]
+  },
+  "h_spot_airport/use:inbox": {
+   "cutin": "ci_mail_encrypted"
+  },
+  "h_spot_airport/use:send": {
+   "add": [
+    "sending"
+   ]
+  },
+  "h_spot_airport/use:research": {
+   "cutin": "ci_flight_search"
+  },
+  "h_spot_airport/move:leave": {
+   "remove": [
+    "sending",
+    "usb"
+   ]
+  },
+  "h_spot_roof/use:inbox": {
+   "cutin": "ci_mail_encrypted"
+  },
+  "h_spot_roof/use:send": {
+   "add": [
+    "sending"
+   ]
+  },
+  "h_spot_roof/use:research": {
+   "cutin": "ci_flight_search"
+  },
+  "h_spot_roof/move:leave": {
+   "remove": [
+    "sending",
+    "usb"
+   ]
+  },
+  "h_spot_town/use:inbox": {
+   "cutin": "ci_mail_encrypted"
+  },
+  "h_spot_town/use:send": {
+   "add": [
+    "sending"
+   ]
+  },
+  "h_spot_town/use:research": {
+   "cutin": "ci_flight_search"
+  },
+  "h_spot_town/move:leave": {
+   "remove": [
+    "sending",
+    "usb"
+   ]
+  },
+  "h_depart/think:lindsay": {
+   "add": [
+    "lindsay"
+   ]
+  },
+  "h_airport/move:board": {
+   "cutin": "ci_departures"
+  },
+  "c2_01_room/look:door": {
+   "cutin": "ci_door_gap"
+  },
+  "c2_01_room/use:phone": {
+   "cutin": "ci_phone_unplug",
+   "cutinStates": [
+    "unplugged"
+   ]
+  },
+  "c2_01_room/look:window": {
+   "cutin": "ci_window_slit"
+  },
+  "c2_01_room/look:ethics": {
+   "cutin": "ci_paper_ethics"
+  },
+  "c2_01_room/use:laptop": {
+   "cutin": "ci_mail_encrypted"
+  },
+  "c2_05_story/use:laptop": {
+   "cutin": "ci_mail_encrypted"
+  },
+  "c2_02_alligator/look:pocket": {
+   "cutin": "ci_cube"
+  },
+  "c3_04_shamshuipo/talk:child": {
+   "cutin": "ci_cube"
+  },
+  "c2_03_rules/look:ceiling": {
+   "cutin": "ci_smoke_detector"
+  },
+  "c2_03_rules/talk:phones": {
+   "cutin": "ci_phones_away"
+  },
+  "c2_04_interview/show:ids": {
+   "cutin": "ci_ids"
+  },
+  "c2_05_story/look:tv": {
+   "cutin": "ci_tv_news"
+  },
+  "c2_05b_prism/look:tv": {
+   "cutin": "ci_tv_news"
+  },
+  "c2_07_reveal/look:tv": {
+   "cutin": "ci_tv_news"
+  },
+  "c3_01_lawyer/look:news": {
+   "cutin": "ci_tv_news"
+  },
+  "c3_03_fight/look:news": {
+   "cutin": "ci_tv_news"
+  },
+  "c3_05_paperwork/look:news": {
+   "cutin": "ci_tv_news"
+  },
+  "c3_05_paperwork/look:iceland": {
+   "cutin": "ci_tv_news"
+  },
+  "c4_04_nowhere/look:tv": {
+   "cutin": "ci_tv_news"
+  },
+  "c4_06b_holder/look:tv": {
+   "cutin": "ci_tv_news"
+  },
+  "c4_03_seat/look:james": {
+   "cutin": "ci_tv_news"
+  },
+  "c2_06_alarm/call:front": {
+   "cutin": "ci_phone_unplug"
+  },
+  "c2_06_alarm/wait:wait": {
+   "remove": [
+    "alarm"
+   ]
+  },
+  "c2_07_reveal/look:preview": {
+   "cutin": "ci_camera_preview"
+  },
+  "c2_08_escape/look:lobby": {
+   "cutin": "ci_lobby_press"
+  },
+  "c2_08_escape/look:door": {
+   "cutin": "ci_door_gap"
+  },
+  "c2_08_escape/use:disguise": {
+   "cutin": "ci_mirror",
+   "cutinStates": [
+    "cap"
+   ]
+  },
+  "c2_08_escape/use:pack": {
+   "add": [
+    "packed"
+   ]
+  },
+  "c2_08_escape/call:lawyer": {
+   "cutin": "ci_waiting_car"
+  },
+  "c2_08_escape/move:out": {
+   "art": "hk_mira_service",
+   "add": [
+    "door_open",
+    "car"
+   ]
+  },
+  "c3_01_lawyer/move:night": {
+   "cutin": "ci_hk_night_car"
+  },
+  "c3_01_lawyer/move:day": {
+   "cutin": "ci_hk_street"
+  },
+  "c3_02_laichikok/look:window": {
+   "cutin": "ci_hk_window"
+  },
+  "c3_02_laichikok/look:paper": {
+   "cutin": "ci_paper_frontpage"
+  },
+  "c3_02_laichikok/move:outside": {
+   "cutin": "ci_newsstand"
+  },
+  "c3_02_laichikok/call:ownphone": {
+   "cutin": "ci_own_phone"
+  },
+  "c3_03_fight/look:paper": {
+   "cutin": "ci_paper_interview"
+  },
+  "c3_03_fight/look:pundit": {
+   "cutin": "ci_tv_news_us"
+  },
+  "c3_06_thirty/look:news": {
+   "cutin": "ci_tv_news_us"
+  },
+  "c3_04_shamshuipo/look:street": {
+   "cutin": "ci_hk_street"
+  },
+  "c3_04_shamshuipo/move:outside": {
+   "cutin": "ci_hk_food"
+  },
+  "c3_06_thirty/talk:harrison": {
+   "cutin": "ci_safe_conduct",
+   "add": [
+    "harrison"
+   ]
+  },
+  "c3_06_thirty/use:map": {
+   "cutin": "ci_route_map",
+   "add": [
+    "map"
+   ]
+  },
+  "c3_06_thirty/use:laptop": {
+   "remove": [
+    "laptop"
+   ]
+  },
+  "c3_06_thirty/move:airport": {
+   "cutin": "ci_cash_pillow",
+   "add": [
+    "packed"
+   ]
+  },
+  "c3_07_airport/show:passport": {
+   "add": [
+    "passport",
+    "checking"
+   ]
+  },
+  "c3_07_airport/move:board": {
+   "add": [
+    "cleared"
+   ],
+   "remove": [
+    "checking"
+   ]
+  },
+  "c4_01_transfer/show:passport": {
+   "cutin": "ci_passport_screen",
+   "add": [
+    "passport",
+    "denied"
+   ]
+  },
+  "c4_03_seat/look:tv": {
+   "cutin": "ci_empty_seat"
+  },
+  "c4_05_morales/look:tv": {
+   "cutin": "ci_airspace"
+  },
+  "c4_04_nowhere/look:around": {
+   "remove": [
+    "harrison"
+   ]
+  },
+  "c4_04_nowhere/talk:harrison": {
+   "add": [
+    "harrison"
+   ]
+  },
+  "c4_04_nowhere/talk:trade": {
+   "art": "ru_svo_lounge",
+   "add": [
+    "refused"
+   ]
+  }
+ },
+ "choices": {
+  "c2_03_rules/use:laptop#1": {
+   "cutin": "ci_red_hood"
+  },
+  "c4_02_suits/talk:answer#2": {
+   "add": [
+    "refused"
+   ],
+   "remove": [
+    "offer"
+   ]
+  }
+ },
+ "portraits": {
+  "greenwald": "greenwald",
+  "poitras": "poitras",
+  "macaskill": "macaskill",
+  "gellman": "gellman",
+  "harrison": "harrison",
+  "kucherena": "kucherena",
+  "tibbo": "tibbo",
+  "ho": "ho",
+  "lindsay": "lindsay",
+  "kay": "kay",
+  "supervisor": "supervisor",
+  "neighbor": "neighbor",
+  "front_desk": "front_desk",
+  "suits": "suits",
+  "wong": "wong",
+  "maricel": "maricel",
+  "ravin": "ravin",
+  "dilini": "dilini",
+  "saman": "saman"
+ }
+}

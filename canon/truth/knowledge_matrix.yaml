@@ -1,0 +1,82 @@
+# knowledge_matrix.yaml
+# Owner: 02 Mystery Architect   ID: CANON-KNOWLEDGE   Version: 0.2.1 (2026-12-15 JST)
+# Who knew what, and from when. This drives pursuer logic: a pursuer can only act on what it knows.
+# Each row: party, fact they learn, earliest date (local), how, grade.
+# Game rule derived from this file: "heat" from a pursuer may rise only after that pursuer's
+# first knowledge row. Before that, only the player's own careless acts (traces) create risk.
+
+parties:
+  NSA:      {ja: "NSA（保安・監査）", en: "NSA security & audit"}
+  FBI:      {ja: "FBI", en: "FBI"}
+  DOJ:      {ja: "米司法省・国務省", en: "US DOJ / State Dept"}
+  HKGOV:    {ja: "香港政府", en: "Hong Kong government"}
+  PRESS:    {ja: "報道陣（一般）", en: "General press pack"}
+  JOURN:    {ja: "協力記者（ポイトラス、グリーンウォルド、マカスキル、ゲルマン）", en: "Partner journalists"}
+  LINDSAY:  {ja: "リンジー・ミルズ", en: "Lindsay Mills"}
+  WIKI:     {ja: "ウィキリークス（ハリソン、アサンジ）", en: "WikiLeaks (Harrison, Assange)"}
+  RUSSIA:   {ja: "ロシア政府", en: "Russian government"}
+  ALLIES:   {ja: "同盟国（英・欧州）", en: "US allies (UK, EU states)"}
+  ECUADOR:  {ja: "エクアドル政府", en: "Ecuador government"}
+
+knowledge:
+  - {party: JOURN,   knows: "an anonymous source with NSA material exists",           from: 2012-12-01, via: "Cincinnatus emails to Greenwald", grade: A}
+  - {party: JOURN,   knows: "source is serious and uses strong crypto",                from: 2013-01,    via: "Poitras exchange", grade: A}
+  - {party: JOURN,   knows: "source's identity and location (Hong Kong)",              from: 2013-06-03, via: "meeting at the Mira", grade: A}
+  # NSA realisation in three stages (research/04 sec.1; Director note RES-000 sec.3)
+  - {party: NSA,     stage: 0, knows: "nothing unusual about his reads",                from: 2012-08, via: "he manages Heartbeat; reads look like his job", grade: B,
+     note: "No pre-publication detection is recorded. In game only player traces can create stage-0 heat."}
+  - {party: NSA,     stage: 1, knows: "he is absent and not where his leave says (Q Group starts tracking)", from: 2013-05 (late), via: "Booz Allen / NSA Q Group (Assoc. Directorate for Security & Counterintelligence)", grade: B,
+     note: "Anonymous-source reporting (Daily Beast). Use as low, quiet heat; never as an arrest trigger."}
+  - {party: NSA,     stage: 2, knows: "he is the prime suspect for the leak",            from: 2013-06-05 (EDT), via: "Verizon-order story + absence + access logs", grade: B}
+  - {party: NSA,     stage: 3, knows: "confirmed: Snowden is the source, in Hong Kong",  from: 2013-06-09 (EDT), via: "his own video", grade: A}
+  - {party: ALL,     knows: "the leaker is Edward Snowden, in Hong Kong",              from: 2013-06-09, via: "his own video", grade: A}
+  - {party: FBI,     knows: "home address; Lindsay as witness (questioning + 24h tail)", from: 2013-06-07, via: "after officials visit the house ~06-06 (C)", grade: B}
+  - {party: PRESS,   knows: "he is (was) at the Mira Hotel",                           from: 2013-06-09..10, via: "video background, hotel staff", grade: A}
+  - {party: PRESS,   knows: "he is somewhere in Hong Kong, location unknown",          from: 2013-06-10, via: "checkout", grade: A}
+  - {party: DOJ,     knows: "enough to file sealed complaint",                         from: 2013-06-14, via: "complaint", grade: A}
+  - {party: HKGOV,   knows: "US wants provisional arrest",                             from: 2013-06-15, via: "US request", grade: A}
+  - {party: HKGOV,   knows: "US papers say 'Edward James Snowden' (he is Joseph) and lack a passport number", from: 2013-06-15..21, via: "own records vs request", grade: A,
+     note: "Whether HK used this as a pretext is disputed (C). Canon shows both statements."}
+  - {party: HKGOV,   knows: "NO notice that the passport was revoked (HK position)", from: 2013-06-23, via: "HK govt statement 16:05 HKT", grade: B,
+     note: "US says it revoked on 06-22 before departure. Conflict stays unresolved in game (C)."}
+  - {party: HKGOV,   knows: "his approximate whereabouts / lawyers",                   from: 2013-06-12..20, via: "his lawyers are public figures (Albert Ho)", grade: B}
+  - {party: ALLIES,  knows: "do not let him board to UK",                              from: 2013-06-14, via: "UK Home Office airline alert", grade: A}
+  - {party: WIKI,    knows: "he wants to leave HK; needs a travel document",           from: 2013-06 (mid), via: "contact through lawyers/journalists", grade: B}
+  - {party: DOJ,     knows: "he boarded SU213",                                         from: 2013-06-23, via: "airline / HK notice", grade: A}
+  - {party: RUSSIA,  knows: "he is arriving",                                           from: 2013-06-23 (before landing at latest), via: "booking/manifest; Putin claims diplomats met him earlier (C)", grade: B}
+  - {party: PRESS,   knows: "booked on SU150 to Havana, seat 17A",                      from: 2013-06-24, via: "booking leak", grade: A}
+  - {party: ALLIES,  knows: "suspicion he is on Morales's plane",                        from: 2013-07-02, via: "US officials", grade: A}
+  - {party: LINDSAY, knows: "nothing about the plan",                                    from: 2013-05-20, via: "-", grade: B}
+  - {party: LINDSAY, knows: "he is the source",                                          from: 2013-06-09, via: "the video, like everyone else", grade: B}
+  - {party: RUSSIA,  knows: "he has no documents with him (his statement)",               from: 2013-06-23, via: "refused lounge offer (claim)", grade: B}
+  - {party: ECUADOR, knows: "US objects to the safe-conduct",                            from: 2013-06-28, via: "Biden-Correa call", grade: A}
+
+pursuer_logic_by_chapter:   # for Scenario Writer fail epilogues and Game Designer heat tuning
+  P: {active_pursuers: [], risk_source: "none (tutorial)"}
+  C1:
+    active_pursuers: [NSA]
+    risk_source: "player traces only (work machine use, home network, unencrypted mail, repeat Wi-Fi spot, telling Lindsay)"
+    canon_note: "NSA does not suspect him historically; any C1 capture is a consequence of a wrong choice (grade F)."
+    fail_epilogues: [LOSS_TRACED, LOSS_BURIED, LOSS_ENDANGERED, LOSS_HAWAII_INTERCEPT, LOSS_HAWAII_AUDIT, LOSS_HAWAII_SUSPECT]
+  C2:
+    active_pursuers_before_0605: [NSA]
+    active_pursuers_after_0605: [NSA, FBI]
+    active_pursuers_after_0609: [NSA, FBI, PRESS]
+    risk_source: "phones in room, password capture, identity forced out before he chooses, staying at the Mira past 06-10"
+    fail_epilogues: [LOSS_TRACED, LOSS_ARRESTED]
+  C3:
+    active_pursuers: [PRESS, HKGOV, DOJ, ALLIES]
+    clock: "06-15 provisional arrest request -> 06-19 Holder call -> 06-21 charges public -> 06-22 passport revoked (exit window closes once HK accepts papers)"
+    risk_source: "going outside, contacting lawyers' public offices, endangering hosts, choosing to fight in court, choosing a Five Eyes/EU route, accepting Chinese help"
+    fail_epilogues: [LOSS_EXTRADITED, LOSS_ENDANGERED, LOSS_COMPROMISED, LOSS_ARRESTED]
+  C4:
+    active_pursuers: [DOJ, ALLIES, RUSSIA]
+    risk_source: "boarding any route via allied airspace, carrying documents, accepting Russia's condition without thinking, accepting Holder's one-way passport"
+    fail_epilogues: [LOSS_INTERCEPTED, LOSS_COMPROMISED, LOSS_ARRESTED]
+
+heat_anchor_dates:   # answer to Game Designer (GD-PZL-001) question on audit dates
+  - {date: 2013-05-20, use: "departure. OK as Game Designer's trigger, but only for NSA stage-1 quiet heat (absence noticed late May, B). Must not cause arrest on its own"}
+  - {date: 2013-06-05, use: "RECOMMENDED extra trigger: first story. NSA leak hunt starts; traces left in C1 now become heat"}
+  - {date: 2013-06-09, use: "identity public: PRESS heat starts; Mira becomes unsafe within ~24 h"}
+  - {date: 2013-06-15, use: "RECOMMENDED: HK provisional-arrest request; HK police heat starts"}
+  - {date: 2013-06-21, use: "charges unsealed; exit window narrowing; passport revoked next day (US time)"}

@@ -1,0 +1,43 @@
+{
+  "id": "hi_spot_res",
+  "title": {
+    "ja": "住宅街の路上",
+    "en": "Residential street"
+  },
+  "stamp": "OAHU 2013-01",
+  "tzLabel": "HST",
+  "focus": [
+    0.45,
+    0.45
+  ],
+  "fx": {
+    "motes": 20,
+    "moteColor": "rgba(180,240,255,",
+    "moteAlpha": 0.35
+  },
+  "grade": "linear-gradient(180deg,rgba(60,120,160,.1),rgba(0,6,14,.45))",
+  "gradeBlend": "multiply",
+  "states": [
+    "sending",
+    "usb"
+  ],
+  "layers": [
+    {
+      "file": "back.svg",
+      "depth": 0.12
+    },
+    {
+      "file": "mid.svg",
+      "depth": 0.5
+    },
+    {
+      "file": "front.svg",
+      "depth": 1.05
+    }
+  ],
+  "version": "0.6.0",
+  "viewBox": [
+    1600,
+    900
+  ]
+}

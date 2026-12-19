@@ -1,0 +1,47 @@
+# id: GD-HEAT-001  version: 0.2.0  owner: 05 Game Designer  updated: 2026-12-15 JST
+# HEAT 変化の理由文（プレイヤーに表示）。engine の "cause": {ja, en} にそのまま使う。
+# TRACE の加算は表示しない（隠しメーター）。監査で HEAT に変換された時だけ AUD-* の理由を表示する。
+# UX: 5セグメント = 0-19 / 20-39 / 40-59 / 60-79 / 80-99、100 で捕縛。
+
+verbs:   # 確定。番号キー 1-9 / 3x3 グリッド（UX 提案を採用）
+  - {key: 1, id: move,    ja: 移動,   en: Move}
+  - {key: 2, id: look,    ja: 見る,   en: Look,    note: "対象指定で『調べる』を兼ねる（3分）"}
+  - {key: 3, id: talk,    ja: 話す,   en: Talk}
+  - {key: 4, id: ask,     ja: 聞く,   en: Ask}
+  - {key: 5, id: show,    ja: 見せる, en: Show}
+  - {key: 6, id: take,    ja: 取る,   en: Take}
+  - {key: 7, id: use,     ja: 使う,   en: Use,     note: "PC 使用 → OPSEC ターミナル"}
+  - {key: 8, id: contact, ja: 連絡,   en: Contact, note: "電話・暗号メール。OPSEC 判定あり"}
+  - {key: 9, id: think,   ja: 考える, en: Think,   note: "サブメニュー: 推理する / 待つ(30分・60分・翌朝) / ヒント"}
+
+sources:
+  - {id: H-SIGHTED,      delta: +8,  ja: "外で誰かに顔を見られた",                en: "Someone saw your face outside"}
+  - {id: H-SIGHTED-PRESS,delta: +15, ja: "記者に居場所を嗅ぎつけられた",          en: "Reporters picked up your trail"}
+  - {id: H-HOTEL-NAME,   delta: +20, ja: "宿泊先の名前が報道された",              en: "Your hotel's name hit the news"}
+  - {id: H-PHONE-ON,     delta: +10, ja: "携帯の電源を入れたままにした",          en: "You left a phone switched on"}
+  - {id: H-OWN-CARD,     delta: +12, ja: "本名のカードで支払った",                en: "You paid with a card in your own name"}
+  - {id: H-HELPERS-OUT,  delta: +10, ja: "潜伏先から外に出た",                    en: "You left the safe house"}
+  - {id: H-COWORKER,     delta: +6,  ja: "同僚が不在の理由を怪しんでいる",        en: "A coworker is wondering where you went"}
+  - {id: H-FLIGHT-BOOK,  delta: +10, ja: "航空券の予約が記録に残った",            en: "Your flight booking left a record"}
+  - {id: H-REVEAL,       delta: +25, ja: "名乗り出た。世界があなたの顔を知った", en: "You came forward. The world knows your face"}
+  - {id: H-CHARGES,      delta: +15, ja: "起訴が公表された",                      en: "The charges were made public"}
+  - {id: H-ROUTE-RISK,   delta: +20, ja: "米国の影響が強い空域を通る経路を選んだ",en: "You chose a route through hostile airspace"}
+  # 遅延変換（TRACE → HEAT）
+  - {id: AUD-1, delta: "trace*0.3", ja: "職場があなたの不在に気づき、端末の記録を調べ始めた", en: "Work noticed you're gone and started checking logs"}
+  - {id: AUD-1b, delta: "trace*0.5", ja: "最初の記事が出た。内部の誰かを探す調査が始まった", en: "The first story ran. The hunt for the insider has begun"}
+  - {id: AUD-2b, delta: "trace*0.4", ja: "香港警察があなたの足取りを追い始めた", en: "Hong Kong police started tracing your movements"}
+  - {id: AUD-2, delta: "trace*0.8", ja: "捜査官があなたの過去の通信を洗い始めた",            en: "Investigators are combing your past connections"}
+  - {id: AUD-3, delta: "trace*0.5", ja: "引渡し手続きのために足取りが再調査された",          en: "Your movements were re-examined for extradition"}
+
+decreases:
+  - {id: H-HIDE,     delta: "-N/h (幕別)", ja: "身を潜めて時間をやり過ごした", en: "You laid low and let time pass"}
+  - {id: H-DISGUISE, delta: -10,          ja: "見た目を変えた",                en: "You changed your appearance"}
+  - {id: H-MOVE-SAFE,delta: -15,          ja: "誰にも知られず居場所を移した",  en: "You moved without being seen"}
+
+terminal_status_flags:   # OPSEC ターミナルのステータス行（UX 提案の NET/VPN/TOR に対応）
+  DEV: [work_pc, own_laptop, tails_live]
+  NET: [home, work, public_far, public_repeat]
+  TOR: [off, on]
+  KEY: [none, unverified, verified]
+  ROOM: [exposed, covered]
+  note: "VPN は史実の手順で中心ではないため TOR を優先。VPN 表示は不要と提案"

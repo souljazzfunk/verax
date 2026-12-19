@@ -1,0 +1,45 @@
+{
+  "id": "hi_tunnel_breakroom",
+  "title": {
+    "ja": "トンネル・休憩室",
+    "en": "The Tunnel, break room"
+  },
+  "stamp": "HI 2013-03-12",
+  "tzLabel": "HST",
+  "focus": [
+    0.5,
+    0.38
+  ],
+  "fx": {
+    "motes": 30,
+    "moteColor": "rgba(240,250,255,",
+    "moteAlpha": 0.4
+  },
+  "grade": "linear-gradient(180deg,rgba(200,230,210,.18),rgba(40,50,60,.3))",
+  "gradeBlend": "multiply",
+  "states": [
+    "badge",
+    "kay",
+    "tv_hearing",
+    "tv_hearing tv_on"
+  ],
+  "layers": [
+    {
+      "file": "back.svg",
+      "depth": 0.12
+    },
+    {
+      "file": "mid.svg",
+      "depth": 0.5
+    },
+    {
+      "file": "front.svg",
+      "depth": 1.05
+    }
+  ],
+  "version": "0.3.0",
+  "viewBox": [
+    1600,
+    900
+  ]
+}

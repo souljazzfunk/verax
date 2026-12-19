@@ -1,0 +1,109 @@
+{
+  "$id": "UX-TOKENS",
+  "version": "0.3.0",
+  "owner": "06 UX Designer",
+  "note": "CSS custom properties use the --se- prefix agreed with Technical Lead. Colours are UI chrome only; Art Director owns scene art palette and may propose changes to the accent colours via message. v0.2: chrome colours mapped to Art Director palette SE-16; scene ratio 16:9 to match 960x540 backgrounds; red #E0393E reserved for danger. v0.3: modern visual treatment (full-bleed scene, glass panels, FX layers) per producer direction 2026-12-15.",
+  "font": {
+    "--se-font": "\"Inter\", \"Noto Sans JP\", \"Hiragino Sans\", \"Yu Gothic UI\", system-ui, sans-serif",
+    "--se-font-mono-look": "\"Inter\", \"Noto Sans JP\", system-ui, sans-serif",
+    "--se-fs-s": "16px",
+    "--se-fs-m": "18px",
+    "--se-fs-l": "21px",
+    "--se-fs-hud": "0.8rem",
+    "--se-fs-title": "clamp(1.8rem, 5vw, 3.2rem)",
+    "--se-lh": "1.7",
+    "--se-tracking-hud": "0.08em",
+    "comment_terminal": "Terminal panel uses the sans stack with tabular-nums and letter-spacing, not a monospace face, to keep the sans-only rule."
+  },
+  "color": {
+    "--se-bg": "#0B0E14",
+    "--se-surface": "#141B2B",
+    "--se-surface-2": "#1F2A44",
+    "--se-line": "#3A4A63",
+    "--se-fg": "#F7F7F2",
+    "--se-fg-dim": "#A9B4C2",
+    "--se-accent": "#3FC8D6",
+    "--se-accent-ink": "#0B0E14",
+    "--se-fact": "#5FA36A",
+    "--se-theory": "#D8C38A",
+    "--se-danger": "#E0393E",
+    "--se-warn": "#F2A541",
+    "--se-terminal-bg": "#03070a",
+    "--se-terminal-fg": "#8ef0b4",
+    "--se-focus": "#ffd54a"
+  },
+  "color_light": {
+    "--se-bg": "#f4f6f8",
+    "--se-surface": "#ffffff",
+    "--se-surface-2": "#e9eef3",
+    "--se-line": "#c9d3dc",
+    "--se-fg": "#0e1720",
+    "--se-fg-dim": "#4a5a6a",
+    "--se-accent": "#0277bd",
+    "--se-accent-ink": "#ffffff",
+    "--se-fact": "#1b7f4b",
+    "--se-theory": "#8a6100",
+    "--se-danger": "#c62828",
+    "--se-warn": "#a15c00"
+  },
+  "heat": {
+    "--se-heat-0": "#3A4A63",
+    "--se-heat-1": "#3FC8D6",
+    "--se-heat-2": "#B9C8A6",
+    "--se-heat-3": "#D8C38A",
+    "--se-heat-4": "#F2A541",
+    "--se-heat-5": "#E0393E"
+  },
+  "space": {
+    "--se-s1": "4px",
+    "--se-s2": "8px",
+    "--se-s3": "12px",
+    "--se-s4": "16px",
+    "--se-s5": "24px",
+    "--se-s6": "32px"
+  },
+  "shape": {
+    "--se-radius": "6px",
+    "--se-radius-lg": "12px",
+    "--se-border": "1px solid var(--se-line)",
+    "--se-tap": "44px"
+  },
+  "layout": {
+    "--se-bp": "900px",
+    "--se-scene-ratio": "16 / 9",
+    "--se-cmd-col": "min(34vw, 340px)",
+    "--se-maxw": "1280px"
+  },
+  "motion": {
+    "--se-dur-fast": "120ms",
+    "--se-dur": "220ms",
+    "--se-ease": "cubic-bezier(.2,.7,.2,1)",
+    "--se-type-cps-normal": "45",
+    "comment": "Typewriter characters per second. Under prefers-reduced-motion, text appears instantly and heat pulse is disabled."
+  },
+  "z": {
+    "--se-z-hud": "10",
+    "--se-z-drawer": "40",
+    "--se-z-modal": "60",
+    "--se-z-toast": "80"
+  },
+  "glass": {
+    "--se-glass-bg": "linear-gradient(160deg,rgba(31,42,68,.62),rgba(20,27,43,.5))",
+    "--se-glass-blur": "blur(18px) saturate(1.4)",
+    "--se-glass-border": "1px solid rgba(247,247,242,.10)",
+    "--se-glass-radius": "18px",
+    "--se-glass-shadow": "0 20px 60px rgba(0,0,0,.45)"
+  },
+  "fx": {
+    "--heat": "0..1, set by engine = heat/heatMax; drives red vignette, desaturation, contrast",
+    "--px/--py": "-0.5..0.5 pointer or gyro parallax",
+    "parallax_px": {
+      "x": 18,
+      "y": 12
+    },
+    "grain_opacity": 0.07,
+    "rain_density_px2_per_drop": 9000,
+    "line_in": "380ms fade+rise+unblur",
+    "dim_on_panel": "blur(10px) brightness(.45)"
+  }
+}

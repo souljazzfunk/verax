@@ -1,0 +1,13 @@
+id: FX-09
+slug: hk_solicitor
+version: 0.1.0
+status: draft
+fiction: true
+composite_of: [CH-08]
+name: {ja: ケネス・ウォン（仮名）, en: Kenneth Wong (pseudonym)}
+role_in_game: 香港の事務弁護士。ティボの指示弁護士。ホテルからの連れ出しと、6/23 の空港への付き添い
+documented_beats_used: [6/10 早朝、ホテルから連れ出す, 倉庫に隠す案を検討して却下, 6/23 朝、赤鱲角空港まで同行]
+speech: {register: 簡潔、指示形, ja_voice: 「警察が来たら、私が話す。君は何も言うな」, en_voice: "If police come, I talk. You say nothing."}
+under_stress: 声を落とし、逃げ道を確認する
+ordinary_day_if_no_event: 事務所で依頼人の書類を整える。
+constraints: [外見・家族・健康の細部を作らない（D-004）]

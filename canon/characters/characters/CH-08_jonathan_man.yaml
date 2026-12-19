@@ -1,0 +1,15 @@
+id: CH-08
+slug: jonathan_man
+version: 0.1.0
+status: draft
+fiction: false
+name: {ja: ジョナサン・マン, en: Jonathan Man}
+research_only: true
+display_policy: {in_game: pseudonym, shown_as: FX-09, reason: "D-004: 公開情報の少ない私人に近い事務弁護士"}
+role_in_game: NPC（弁護士、空港への同行者）
+background: >
+  香港の人権弁護士。倉庫での潜伏案を検討して却下した一人（本人談）。
+  最終日、Albert Ho の依頼で空港（赤鱲角）まで同行した。
+speech: {register: 簡潔、慎重, ja_voice: 「警察が来たら、私が話す。君は何も言うな」}
+ordinary_day_if_no_event: 中環の事務所で依頼人と面談。
+sources: [Gulf News/NYT 2016, SCMP "last 72 hours" 2013]

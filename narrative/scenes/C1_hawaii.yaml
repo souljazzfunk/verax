@@ -1,0 +1,264 @@
+id: NAR-SCENE-C1
+version: 0.1
+status: draft — against CANON-TIMELINE 0.1.1, GD-PZL-001 0.2.0, CD-STYLE-001
+chapter: {ja: "第1章 キンキナトゥス", en: "Chapter 1: Cincinnatus"}
+span: "2012-12-01 (flashback) .. 2013-05-20"
+pursuers: [ADV-WORK, ADV-NET]
+format_note: "Same writer format as P_prologue.yaml"
+
+title_card:
+  - {id: C1-000, tag: D, speaker: narr_newsreel, ja: "第1章　キンキナトゥス", en: "Chapter 1 — Cincinnatus"}
+  - {id: C1-001, tag: D, speaker: narr_newsreel, ja: "古代ローマの農夫キンキナトゥスは、国の危機に呼ばれて権力を握り、務めを終えると畑に戻った。", en: "Cincinnatus, a Roman farmer, was handed power in a crisis, did the job, and went back to his plough."}
+
+scenes:
+# ─────────────────────────────────────────────
+- id: C1-01
+  title: {ja: "返事のない記者", en: "The Reporter Who Won't Encrypt"}
+  clock: {ja: "回想　2012年12月1日　オアフ島", en: "Flashback — December 1, 2012, Oahu"}
+  location: car_parking_lot
+  puzzle: PZ-01-CINCINNATUS
+  source: [TL005, TL006, TL007]
+  on_enter:
+    - {id: C1-01-001, tag: D, speaker: narr, ja: "三か月前。車の中。膝の上のノートパソコン。", en: "Three months earlier. In the car. Laptop on the knees."}
+    - {id: C1-01-002, tag: F, source: TL005, speaker: narr, ja: "宛先は、グレン・グリーンウォルド。監視国家を批判し続けているコラムニストだ。", en: "To: Glenn Greenwald, a columnist who never stops attacking the surveillance state."}
+    - {id: C1-01-003, tag: F, source: TL005, speaker: narr, ja: "名前は書かない。署名は〈キンキナトゥス〉。", en: "No name. Signed: 'Cincinnatus'."}
+  interactions:
+    - trigger: EXAMINE sent_mail
+      grants_evidence: EV_CINCINNATUS_THREAD
+      lines:
+        - {id: C1-01-010, tag: D, speaker: narr, ja: "送信済み：『あなたに伝えたいことがある。ただし、暗号化を設定してからだ』。", en: "Sent: 'I have something you'll want. But first, set up encryption.'"}
+        - {id: C1-01-011, tag: D, speaker: narr, ja: "返信：『興味はある。時間ができたらやってみる』。それきりだ。", en: "Reply: 'Interested. I'll try when I get a moment.' Then nothing."}
+        - note: "Paraphrase, not quote. Greenwald's account (No Place to Hide) is the source; keep tone neutral."
+    - trigger: EXAMINE video_file
+      grants_evidence: EV_GPG_VIDEO
+      lines:
+        - {id: C1-01-020, tag: F, source: TL006, speaker: narr, ja: "一月、手順を一から説明する動画まで作って送った。", en: "In January, even made him a video, walking through the setup step by step."}
+        - {id: C1-01-021, tag: D, speaker: ed, ja: "（再生された形跡は、たぶん、ない）", en: "(Doubt he ever pressed play.)"}
+    - trigger: LOOK newspaper   # Poitras / Binney piece
+      grants_evidence: EV_POITRAS_BINNEY_ARTICLE
+      lines:
+        - {id: C1-01-030, tag: F, source: TL007, speaker: narr, ja: "ローラ・ポイトラスという映画作家の記事。NSAの元職員ビル・ビニーを追った短編について。", en: "A piece by filmmaker Laura Poitras, about her short film on former NSA official Bill Binney."}
+        - {id: C1-01-031, tag: F, speaker: narr, ja: "別の記事には、彼女が空港で何十回も足止めされてきたとある。", en: "Another article says she has been stopped at airports dozens of times."}
+        - {id: C1-01-032, tag: D, speaker: ed, ja: "（監視される側にいる人は、暗号の意味を説明しなくても分かる）", en: "(Someone who's been watched doesn't need encryption explained.)"}
+    - trigger: THINK [EV_CINCINNATUS_THREAD + EV_POITRAS_BINNEY_ARTICLE]
+      produces_inference: I_POITRAS_SAFE
+      lines:
+        - {id: C1-01-040, tag: D, speaker: ed, ja: "（待つのはやめだ。最初の扉は、暗号を知っている人から開けてもらう）", en: "(Stop waiting. The first door should be opened by someone who already knows how locks work.)"}
+    - trigger: USE email ON greenwald (plaintext with details)
+      effects: [{inc: {trace: 20}, cause: {ja: "暗号化なしで記者に用件を書いた", en: "Wrote the details to a reporter without encryption"}}]
+      lines:
+        - {id: C1-01-050, tag: D, speaker: narr, ja: "送信ボタンの上で、指が止まる。", en: "Finger hovering over Send."}
+        - {id: C1-01-051, tag: B, speaker: ed, ja: "（……送った。もう取り消せない。平文の手紙は、封筒のない手紙だ）", en: "(…Sent. No taking it back. Plaintext is a letter with no envelope.)"}
+    - trigger: WAIT
+      effects: [{time: "+7d"}]
+      lines:
+        - {id: C1-01-060, tag: D, speaker: narr, ja: "一週間が過ぎた。受信箱は静かなままだ。", en: "A week passes. The inbox stays quiet."}
+  exit: {requires_inference: I_POITRAS_SAFE, goto: C1-02}
+
+# ─────────────────────────────────────────────
+- id: C1-02
+  title: {ja: "鍵の持ち主", en: "Whose Key Is It?"}
+  clock: {ja: "回想　2013年1月", en: "Flashback — January 2013"}
+  location: car_parking_lot
+  puzzle: PZ-01-KEYCHECK
+  source: [TL007]
+  on_enter:
+    - {id: C1-02-001, tag: D, speaker: narr, ja: "ポイトラスの公開鍵を探す。鍵の一覧に、同じ名前がいくつも並んでいる。", en: "Looking for Poitras's public key. The listing shows the same name more than once."}
+    - {id: C1-02-002, tag: D, speaker: ed, ja: "（名前は誰でも名乗れる。でも、鍵には『指紋』がある。鍵ごとに違う、長い英数字の列だ。持ち主本人から聞いた列と一字残らず一致すれば、その鍵は本物だ）", en: "(Anyone can type a name. But every key has a 'fingerprint': a long string of letters and numbers unique to that key. If it matches, character for character, the string the owner reads out, the key is genuine.)"}
+  interactions:
+    - trigger: TALK intermediary   # Micah Lee, B; not on screen, text only
+      lines:
+        - {id: C1-02-010, tag: F, source: TL007, speaker: narr, ja: "プライバシー団体で働く技術者に、匿名で頼む。『ポイトラスの本物の鍵を、彼女から直接もらって送ってほしい』。", en: "An anonymous request to a technologist at a privacy group: 'Get Poitras's real key from her directly and send it to me.'"}
+        - {id: C1-02-011, tag: D, speaker: narr, ja: "数日後、本人から指紋の列が届く。一覧の鍵の一つと、一字残らず一致した。", en: "Days later, her fingerprint string arrives from her directly. It matches one key in the listing, character for character."}
+        - note: "Intermediary unnamed on screen (Micah Lee is B; Character Designer has no CH for him)."
+    - trigger: USE key (first search result)
+      effects: [{inc: {trace: 15}, cause: {ja: "未確認の鍵で暗号化した", en: "Encrypted to an unverified key"}}, {set: {flag: key_unverified}}]
+      lines:
+        - {id: C1-02-020, tag: B, speaker: ed, ja: "（たぶん、本物だ。……たぶん）", en: "(Probably hers. …Probably.)"}
+  on_complete:
+    - {id: C1-02-030, tag: D, speaker: narr, ja: "最初の暗号文を送る。差出人は〈シチズンフォー〉。", en: "First encrypted message sent. Signed: 'Citizenfour'."}
+    - {id: C1-02-031, tag: D, speaker: narr, ja: "返事は短かった。『わかった。話を聞かせて』。", en: "Her reply is short: 'I'm listening.'"}
+    - {id: C1-02-032, tag: D, speaker: narr, ja: "それから何週間も、暗号文のやりとりが続いた。送るたびに、場所を変えて。", en: "For weeks after that, the encrypted messages go back and forth. Each time, from a different place."}
+    - {id: C1-02-033, tag: D, speaker: ed, ja: "（家からは送らない。同じ場所は続けて使わない。次は、どこから送る？）", en: "(Never from home. Never the same spot twice in a row. So where to send the next one from?)"}
+    - note: "C1-02-031 is D (paraphrase; JA freely rendered as an affirmative). Do not present as her quote."
+  goto: C1-03
+
+# ─────────────────────────────────────────────
+- id: C1-03
+  title: {ja: "車の中の回線", en: "Signal in the Car"}
+  clock: {ja: "2013年3月〜4月　オアフ島", en: "March–April 2013 — Oahu"}
+  location: oahu_map
+  puzzle: PZ-01-WARDRIVE
+  source: [TL008]
+  on_enter:
+    - {id: C1-03-001, tag: D, speaker: narr, ja: "島の地図。次の送信場所を選ぶ。家、職場、ショッピングモール、ホテル街、図書館。", en: "A map of the island. Pick where to send from next: home, work, a mall, the hotel strip, a library."}
+    - {id: C1-03-002, tag: D, speaker: ed, ja: "（同じ場所を続けて使わない。家と職場の近くは使わない。それだけ守ればいい。それだけが難しい）", en: "(Never the same spot twice in a row. Nowhere near home or work. Simple rules. Simple is hard.)"}
+  interactions:
+    - trigger: TALK neighbor   # D: generic neighbor, not a character entry; Character Designer to confirm
+      lines:
+        - {id: C1-03-010, tag: D, speaker: neighbor, ja: "最近よく夜に出かけるね。モールの駐車場で、あんたの車を見たよ。", en: "You've been going out a lot at night. Saw your car at the mall lot."}
+        - {id: C1-03-011, tag: D, speaker: ed, ja: "（……モールは、もう使えない）", en: "(…No more mall.)"}
+    - trigger: MOVE (same spot 3rd time)
+      effects: [{inc: {trace: 10}, cause: {ja: "同じ駐車場から何度も接続した", en: "Connected from the same parking lot again and again"}}]
+      lines:
+        - {id: C1-03-020, tag: B, speaker: narr, ja: "見覚えのある警備員が、こちらの車を一瞥した。", en: "A guard, a familiar face, glances at the car."}
+  exit: {after_sessions: 3, goto: C1-03b}
+
+# ─────────────────────────────────────────────
+- id: C1-03b
+  title: {ja: "閲覧板", en: "The Readboard"}
+  clock: {ja: "2013年4月　クニア", en: "April 2013 — Kunia"}
+  location: kunia_desk
+  note: "Shows only what was published in 2013. Collection of documents is NOT shown; scene cuts away (content boundary)."
+  interactions:
+    - trigger: LOOK readboard
+      grants_evidence: [EV_PRISM_SLIDES, EV_XKS_TRAINING]
+      lines:
+        - {id: C1-03b-010, tag: F, speaker: narr, ja: "スライドの束。見慣れたネット企業のロゴが並び、それぞれに『収集開始日』が添えられている。", en: "A slide deck. Familiar internet-company logos, each with a 'collection began' date."}
+        - {id: C1-03b-011, tag: F, speaker: narr, ja: "別の訓練資料。メールアドレス一つで、その人のメール、チャット、閲覧履歴を検索できる、と書いてある。", en: "A training deck: one email address is enough to search a person's mail, chats and browsing."}
+        - {id: C1-03b-012, tag: D, speaker: ed, ja: "（令状のいらない検索窓。そこに打ち込まれるのは、記者の名前でもおかしくない）", en: "(A search box that needs no warrant. A journalist's name could go in it as easily as anyone's.)"}
+    - trigger: LOOK partners_page
+      grants_evidence: EV_FIVE_EYES_DOC
+      lines:
+        - {id: C1-03b-020, tag: F, speaker: narr, ja: "英国、カナダ、オーストラリア、ニュージーランド。生の傍受データを共有する、四つの同盟機関。", en: "Britain, Canada, Australia, New Zealand: four partner agencies sharing raw intercepts."}
+        - {id: C1-03b-021, tag: D, speaker: ed, ja: "（この国々の空港は、どれも、この建物の延長だ）", en: "(Every airport in those countries is an extension of this building.)"}
+    - trigger: THINK [EV_XKS_TRAINING + EV_HEARTBEAT_LOGS]
+      produces_inference: I_NETWORK_IS_EVIDENCE
+      lines:
+        - {id: C1-03b-030, tag: D, speaker: ed, ja: "（回線そのものが証拠になる。自分と結びつく回線は、使えない）", en: "(The connection itself is evidence. Never use one tied to me.)"}
+  cut_away: {id: C1-03b-090, tag: D, speaker: narr, ja: "……その後の数週間について、ここでは語らない。", en: "…Of the weeks that followed, nothing is told here."}
+  goto: C1-04
+
+# ─────────────────────────────────────────────
+- id: C1-04
+  title: {ja: "何を渡すか", en: "What to Hand Over"}
+  clock: {ja: "2013年4月　自宅", en: "April 2013 — Home"}
+  location: waipahu_home
+  puzzle: PZ-01-SELECTION
+  content_boundary: "Cards show only the gist of stories already published in 2013. No operational detail, no names of individuals."
+  on_enter:
+    - {id: C1-04-001, tag: D, speaker: narr, ja: "テーブルに、カードを並べる。一枚ごとに、一つの文書の要旨。", en: "Cards laid out on the table. Each one is the gist of a document."}
+    - {id: C1-04-002, tag: D, speaker: ed, ja: "（全部を世界にばらまくのは、簡単だ。そして、間違っている）", en: "(Dumping everything on the world would be easy. And wrong.)"}
+  cards:
+    - {key: phone_records, keep: true, ja: "通話記録の一括提出命令（ある通信会社）", en: "Court order: a phone company hands over all call records"}
+    - {key: prism, keep: true, ja: "大手ネット企業のサーバーからの収集計画", en: "Collection program reaching into major internet companies"}
+    - {key: heatmap, keep: true, ja: "国ごとの収集量を示す地図", en: "A map of how much is collected, country by country"}
+    - {key: private_photo, keep: false, ja: "見知らぬ誰かの私的な写真", en: "A stranger's private photo", note: "Ties to Ed's documented account of analysts passing around intimate images (research file §Career). Selecting it to hand over -> disclosure -10."}
+    - {key: agent_names, keep: false, ja: "現場要員の名前が並ぶ一覧（中身は表示しない）", en: "A list naming field personnel (contents never shown)", note: "Handing over -> disclosure -20 and BAD path risk. Never display contents."}
+  interactions:
+    - trigger: THINK
+      lines:
+        - {id: C1-04-010, tag: D, speaker: ed, ja: "（決めるべきじゃないことがある。何を公開するかは、記者が決める。決めるのは、何を記者に預けないかだ）", en: "(Some calls aren't mine. Journalists decide what gets published. Mine is deciding what never leaves my hands.)"}
+        - {id: C1-04-011, tag: F, speaker: ed, ja: "（一つだけ条件をつける。公開の判断は、記者に任せること）", en: "(One condition: the journalists make the publishing decisions.)"}
+  on_complete:
+    - {id: C1-04-020, tag: D, speaker: narr, ja: "仕分けが終わった。残したカードは、記者たちの手に渡る。", en: "The sorting is done. The cards kept will go to the journalists."}
+  goto: C1-05
+
+# ─────────────────────────────────────────────
+- id: C1-05
+  title: {ja: "内部の扉", en: "The Inside Door"}
+  clock: {ja: "2013年4月　クニア", en: "April 2013 — Kunia"}
+  location: kunia_desk
+  source: [TL012]
+  note: "Teaches T03 (internal channels don't protect contractors). Choosing ONLY this path -> LOSS_BURIED."
+  interactions:
+    - trigger: USE work_pc ON legal_office_email
+      grants_evidence: EV_DRAKE_FILE  # placed as a related reading on the intranet
+      lines:
+        - {id: C1-05-010, tag: F, source: TL012, speaker: narr, ja: "法務部門に、一通のメールを書く。ある権限の法的根拠について、教えてほしい。", en: "One email to the Office of General Counsel, asking about the legal basis for an authority."}
+        - {id: C1-05-011, tag: D, speaker: narr, ja: "返事は、規則の条文を一つ指しているだけだった。", en: "The reply points to one regulation and nothing more."}
+        - {id: C1-05-012, tag: D, speaker: ed, ja: "（トーマス・ドレイクも、ビル・ビニーも、内側の手順を踏んだ。その先にあったのは、家宅捜索と起訴だった）", en: "(Thomas Drake and Bill Binney went through channels too. What waited for them was a raid and an indictment.)"}
+    - trigger: TALK supervisor ABOUT concerns
+      lines:
+        - {id: C1-05-020, tag: D, speaker: supervisor, ja: "その件は、君の職務の範囲外だ。仕事に戻ってくれ。", en: "That's outside your remit. Back to work."}
+        - note: "Snowden's claim that he raised concerns with colleagues/supervisors is B/disputed (NSA says no record). Keep generic and short."
+    - trigger: WAIT (for internal answer, 3rd time)
+      ending: LOSS_BURIED
+  goto: C1-06
+
+# ─────────────────────────────────────────────
+- id: C1-06
+  title: {ja: "七十二時間", en: "Seventy-Two Hours"}
+  clock: {ja: "2013年5月中旬", en: "Mid-May 2013"}
+  location: car_parking_lot
+  source: [TL013]
+  interactions:
+    - trigger: EXAMINE gellman_message
+      grants_evidence: EV_POST_72H_REFUSAL
+      lines:
+        - {id: C1-06-010, tag: F, source: TL013, speaker: narr, ja: "ワシントン・ポストのバートン・ゲルマンとも、〈ヴェラックス〉の名でつながった。", en: "Also reached Barton Gellman of the Washington Post, under the name 'Verax'."}
+        - {id: C1-06-011, tag: F, source: TL013, speaker: narr, ja: "七十二時間以内に記事を出してほしい。その条件に、新聞社は首を縦に振らなかった。", en: "Asked for a story within seventy-two hours. The paper wouldn't agree."}
+        - {id: C1-06-012, tag: D, speaker: CH-05, ja: "条件は三つある。一つ目は法務の確認だ。二つ目は政府への事前照会。三つ目は、締切はこちらで決める。", en: "Three conditions. First, legal review. Second, we put it to the government. Third, we set the timing."}
+        - {id: C1-06-013, tag: D, speaker: ed, ja: "（正しい手続きだ。でも、時間がない）", en: "(It's the proper process. But I don't have the time.)"}
+  goto: C1-07
+
+# ─────────────────────────────────────────────
+- id: C1-07
+  title: {ja: "出発の順番", en: "Order of Leaving"}
+  clock: {ja: "2013年5月　ワイパフ／クニア", en: "May 2013 — Waipahu / Kunia"}
+  location: waipahu_home
+  puzzle: PZ-01-DEPARTURE
+  source: [TL014, TL015]
+  on_enter:
+    - {id: C1-07-001, tag: D, speaker: narr, ja: "カレンダー。休職の申請。航空券。リンゼイの予定。", en: "The calendar. The leave request. A plane ticket. Lindsay's plans."}
+    - {id: C1-07-002, tag: D, speaker: ed, ja: "（順番を一つ間違えれば、誰かが不思議に思う。不思議に思った人は、質問をする）", en: "(Get the order wrong and someone wonders. People who wonder ask questions.)"}
+  interactions:
+    - trigger: TALK supervisor ABOUT leave
+      grants_evidence: EV_EPILEPSY_RECORD
+      lines:
+        - {id: C1-07-010, tag: F, source: TL014, speaker: CH-01, ja: "治療のために、少し休みをもらいたいんです。てんかんの。", en: "I need some time off. For treatment. The epilepsy."}
+        - {id: C1-07-011, tag: D, speaker: supervisor, ja: "ああ、もちろん。体を大事にな。", en: "Of course. Take care of yourself."}
+        - {id: C1-07-012, tag: D, speaker: ed, ja: "（嘘じゃない。病気は本当だ。だから、余計に苦しい）", en: "(It isn't a lie. The illness is real. That makes it worse.)"}
+    - trigger: TALK lindsay
+      lines:
+        - {id: C1-07-020, tag: D, speaker: CH-06, ja: "また出張？ ……最近、ずっと遠くにいるみたい。", en: "Another work trip? …You've felt far away lately."}
+        - {id: C1-07-021, tag: D, speaker: CH-01, ja: "少しの間だけだよ。", en: "Just for a little while."}
+        - {id: C1-07-022, tag: D, speaker: ed, ja: "（本当のことを言えば、彼女は共犯になる。言わないことでしか、守れない）", en: "(Tell her the truth and she becomes an accomplice. Silence is the only way to protect her.)"}
+    - trigger: TALK lindsay ABOUT plan (tell the truth)
+      effects: [{set: {flag: F-EXPOSE-LINDSAY}}]
+      ending_risk: LOSS_ENDANGERED
+      lines:
+        - {id: C1-07-030, tag: B, speaker: ed, ja: "（口を開きかけて、彼女の目を見た。……これを聞いたら、彼女は一生、法廷で答えることになる）", en: "(Mouth half open, then her eyes. …Once she hears this, she'll be answering for it in court for the rest of her life.)"}
+        - confirm: {ja: "それでも話す？", en: "Tell her anyway?"}
+    - trigger: USE laptop ON research (away from home)
+      grants_evidence: EV_HK_EXTRADITION_LAW
+      lines:
+        - {id: C1-07-035, tag: F, speaker: narr, ja: "香港と米国の間には、身柄引渡しの取り決めがある。だが審理は香港の裁判所が独自に行い、政治犯罪の例外もある。", en: "Hong Kong has a surrender agreement with the US. But its own courts hear each case, and there's a political-offence exception."}
+    - trigger: THINK [EV_HK_EXTRADITION_LAW + EV_FIVE_EYES_DOC]
+      produces_inference: I_HK_BUYS_TIME
+      lines:
+        - {id: C1-07-036, tag: D, speaker: ed, ja: "（安全な場所じゃない。時間を稼げる場所だ）", en: "(Not a safe place. A place that buys time.)"}
+    - trigger: EXAMINE note
+      grants_evidence: EV_LINDSAY_NOTE
+      lines:
+        - {id: C1-07-040, tag: F, source: TL015, speaker: narr, ja: "キッチンのカウンターに置く、短いメモ。仕事で、しばらく留守にする。", en: "A short note for the kitchen counter: away for work for a while."}
+        - {id: C1-07-041, tag: D, speaker: ed, ja: "（何度書き直しても、これ以上は書けなかった）", en: "(No matter how many times it was rewritten, nothing more would come.)"}
+  order_rules: "GD-PZL-001 PZ-01-DEPARTURE: leave approved -> Lindsay away -> ticket last-minute -> note -> go"
+  wrong_order_lines:
+    - {id: C1-07-050, trigger: "ticket bought weeks early", tag: B, speaker: narr, ja: "旅行会社からの確認メールが、共有の受信箱に届いていた。", en: "The travel agent's confirmation landed in the shared inbox."}
+    - {id: C1-07-051, trigger: "leave without approved leave", tag: B, speaker: narr, ja: "無断欠勤の二日目、職場から自宅に電話がかかってきた。", en: "On the second day of no-show, work called the house."}
+  goto: C1-08
+
+# ─────────────────────────────────────────────
+- id: C1-08
+  title: {ja: "ホノルル空港", en: "Honolulu Airport"}
+  clock: {ja: "2013年5月20日　ホノルル国際空港", en: "May 20, 2013 — Honolulu International Airport"}
+  location: hnl_airport
+  source: [TL015]
+  on_enter:
+    - {id: C1-08-001, tag: D, speaker: narr, ja: "出発ロビー。ハワイの朝の光。観光客のアロハシャツ。", en: "The departures hall. Hawaiian morning light. Tourists in aloha shirts."}
+    - {id: C1-08-002, tag: D, speaker: ed, ja: "（ここで呼び止められたら、全部終わりだ。呼び止められなければ、全部始まる）", en: "(If someone stops me here, it's all over. If no one does, it all begins.)"}
+    - note: "Exact routing HNL->HKG unknown (case_truth historical_unknowns). Do not name an airline or connection."
+  interactions:
+    - trigger: LOOK departures_board
+      lines:
+        - {id: C1-08-010, tag: D, speaker: narr, ja: "掲示板の行き先の一つが、香港。", en: "One of the destinations on the board: Hong Kong."}
+    - trigger: THINK ABOUT hong_kong
+      requires_evidence_note: "EV_HK_EXTRADITION_LAW is granted at home in C1-07 (EXAMINE laptop research)."
+      lines:
+        - {id: C1-08-020, tag: F, source: SRC-004, speaker: ed, ja: "（香港。言論の自由と、政治的な異議を口にする権利を重んじる街。少なくとも、今は）", en: "(Hong Kong. A city that, for now at least, prizes free speech and the right to dissent.)"}
+        - {id: C1-08-021, tag: D, speaker: ed, ja: "（独自の裁判所がある。米国との引渡し条約もある。それでも、時間は稼げる）", en: "(Its own courts. An extradition treaty with the US, yes. But it buys time.)"}
+  audit_on_exit: AUD-1
+  chapter_end:
+    - {id: C1-08-090, tag: F, speaker: narr_newsreel, ja: "2013年5月20日。彼はハワイを発った。恋人は、何も知らなかった。", en: "May 20, 2013. He left Hawaii. The woman he loved knew nothing."}
+  goto: C2-01

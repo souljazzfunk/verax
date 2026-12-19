@@ -1,0 +1,23 @@
+id: NAR-SCENE-ADD-PT01
+version: 0.1
+status: draft — lines added for blind playtest 01 fixes (F1 think hint, F3 internal-channel warning, F5 wardrive narration)
+lines:
+  # C1-01 — F1: Think never dead-ends
+  - {id: C1-01-061, tag: D, speaker: narr, ja: "一日が過ぎた。受信箱は静かなままだ。", en: "A day passes. The inbox stays quiet."}
+  - {id: C1-01-070, tag: D, speaker: ed, ja: "（まだ、考える材料が足りない）", en: "(Not enough to go on yet.)"}
+  - {id: C1-01-071, tag: D, speaker: ed, ja: "（キンキナトゥスには、何を送ったんだっけ。送信済みを見直そう）", en: "(What was actually sent to Cincinnatus? Check the sent mail.)"}
+  - {id: C1-01-072, tag: D, speaker: ed, ja: "（彼のために作った解説動画。あれは、見てもらえたのか）", en: "(The how-to video made for him. Did he ever watch it?)"}
+  - {id: C1-01-073, tag: D, speaker: ed, ja: "（助手席に、ポイトラスの記事が置いたままだ）", en: "(The article about Poitras is still on the passenger seat.)"}
+  # C1-03 — F5: one line per wardrive stop
+  - {id: C1-03-030, tag: D, speaker: narr, ja: "モールの駐車場。エンジンを切り、他人の無線LANに乗って、数分だけ通信する。", en: "The mall lot. Engine off, someone else's Wi-Fi, a few minutes online."}
+  - {id: C1-03-031, tag: D, speaker: narr, ja: "ホテル街。ロビーの電波が、車の中まで届く。観光客の間に紛れて、短く通信する。", en: "The hotel strip. Lobby Wi-Fi reaches the car. A short session, lost among the tourists."}
+  - {id: C1-03-032, tag: D, speaker: narr, ja: "島の反対側の図書館。閉館後の駐車場で、画面の明かりを手で隠す。", en: "A library on the far side of the island. After closing, shading the screen with one hand."}
+  - {id: C1-03-033, tag: D, speaker: narr, ja: "自宅。いちばん楽で、いちばん足がつく。", en: "Home. The easiest connection, and the easiest to trace."}
+  - {id: C1-03-034, tag: D, speaker: narr, ja: "数日が過ぎる。", en: "A few days pass."}
+  - {id: C1-03-012, tag: D, speaker: neighbor, ja: "最近よく夜に出かけるね。仕事、忙しいのかい。", en: "You've been going out a lot at night. Work keeping you busy?"}
+  - {id: C1-03-013, tag: D, speaker: ed, ja: "（見られている。誰にでも、どこにでも）", en: "(People notice. Anyone, anywhere.)"}
+  # C1-03b — F3: warn once the player knows internal channels fail
+  - {id: C1-05-030, tag: D, speaker: ed, ja: "（ドレイクの時と同じ結末になる。それは、もう分かっているはずだ）", en: "(It ends the way it ended for Drake. That much is already clear.)"}
+  # canon v0.3.2 — G1b_POST moved to C2 (Room 1014, 5/24); first Gellman contact stays in C1 (5/16)
+  - {id: C1-06-014, tag: D, speaker: ed, ja: "（これで記者は三人。ワシントン・ポストは大手だ。大手のぶん、慎重でもある）", en: "(That makes three journalists. The Washington Post is big, and big papers are careful.)"}
+  - {id: C2-01-070, tag: F, source: TL013, speaker: narr, ja: "暗号化チャットに、ゲルマンからの返信が届いている。", en: "An encrypted chat message from Gellman is waiting."}

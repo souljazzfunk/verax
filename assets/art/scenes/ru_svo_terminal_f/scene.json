@@ -1,0 +1,47 @@
+{
+  "id": "ru_svo_terminal_f",
+  "title": {
+    "ja": "シェレメチェヴォ乗継区域",
+    "en": "Sheremetyevo transit zone"
+  },
+  "stamp": "SVO 2013-06-24",
+  "focus": [
+    0.5,
+    0.5
+  ],
+  "tzLabel": "MSK",
+  "fx": {
+    "motes": 90,
+    "moteColor": "rgba(240,255,230,",
+    "moteAlpha": 0.5
+  },
+  "grade": "linear-gradient(180deg,rgba(185,200,166,.25),rgba(40,60,50,.35))",
+  "gradeBlend": "multiply",
+  "layers": [
+    {
+      "file": "back.svg",
+      "depth": 0.1
+    },
+    {
+      "file": "mid.svg",
+      "depth": 0.45
+    },
+    {
+      "file": "front.svg",
+      "depth": 1
+    }
+  ],
+  "version": "0.3.0",
+  "viewBox": [
+    1600,
+    900
+  ],
+  "bleed": "4% each edge (layers drawn edge to edge, renderer scales 1.06+)",
+  "states": [
+    "harrison",
+    "night",
+    "official",
+    "press",
+    "tv_on"
+  ]
+}

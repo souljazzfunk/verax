@@ -1,0 +1,43 @@
+{
+  "id": "hk_mira_service",
+  "title": {
+    "ja": "ミラ・ホテル 従業員通路",
+    "en": "The Mira — service corridor"
+  },
+  "stamp": "HK 2013-06-10 11:40",
+  "tzLabel": "HKT",
+  "focus": [
+    0.5,
+    0.5
+  ],
+  "fx": {
+    "motes": 25,
+    "moteColor": "rgba(240,255,230,",
+    "moteAlpha": 0.3
+  },
+  "grade": "linear-gradient(180deg,rgba(220,240,210,.1),rgba(20,24,20,.35))",
+  "gradeBlend": "multiply",
+  "states": [
+    "car",
+    "door_open"
+  ],
+  "layers": [
+    {
+      "file": "back.svg",
+      "depth": 0.12
+    },
+    {
+      "file": "mid.svg",
+      "depth": 0.5
+    },
+    {
+      "file": "front.svg",
+      "depth": 1.05
+    }
+  ],
+  "version": "0.6.0",
+  "viewBox": [
+    1600,
+    900
+  ]
+}

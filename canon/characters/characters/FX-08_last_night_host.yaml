@@ -1,0 +1,13 @@
+id: FX-08
+slug: last_night_host
+version: 0.1.0
+status: draft
+fiction: true
+composite_of: [CH-13]
+name: {ja: サマン（架空）, en: Saman (fictional)}
+canon_host: HOST_3   # Kennedy Town, 1 night (6/21); order and durations per canon TL026b (grade C)
+role_in_game: 匿い手 3（出国前夜、男たちの共同部屋）
+documented_beats_used: [数人の男性と共同生活する部屋で一夜を過ごす]
+backstory_rule: 母国で迫害を受けたと本人が語る、と一文だけ伝える。拷問の描写はしない。
+speech: {ja_voice: 「…寝る場所はある。明日は早いんだろう」, en_voice: "There's a place to sleep. You leave early, yes?"}
+ordinary_day_if_no_event: 同居人と料理当番を回し、申請の面接日を待つ。

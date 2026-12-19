@@ -1,0 +1,92 @@
+id: CD-BEH-001
+version: 0.1.0
+owner: 04 Character Designer
+note: >
+  Rules the engine and the runtime NPC agents follow. Numeric values are proposals for Game Designer (05)
+  to tune. Trust is 0-100 per NPC toward the player. Heat is the engine's existing pursuit meter.
+
+global_rules:
+  real_person_guardrails:
+    - 実在人物（kind real）の創作台詞は、本人の公表された立場から外れない。争点に新しい意見を言わせない。
+    - 実在人物に、記録にない犯罪・不正・私生活の暴露をさせない。
+    - 逐語引用（Q）はデータの quote_id 経由でのみ表示。LLM に引用を生成させない。
+    - OFF-01 の高官は会話ノードを持たない。ニュース演出のみ。
+    - CH-08, CH-10〜13 の実名は本編で表示しない。CH-10〜13 の大人はエピローグの「実在の人々」でのみ実名（DEC-CD-002）。子どもの名前は出さない。
+    - CH-20 は会話ノードを持たない（報道済みの発言の逐語引用のみ）。
+  npc_agent_runtime:
+    allowed_layers: [knows, believes, misbelieves, tells_if_asked, tells_on_condition(when satisfied)]
+    never_send_to_llm: [hides, 他人物の knows, canon/truth]
+    meta_questions: 人物として困惑して返す（例 JA「何の話？」 EN "What are you talking about?"）
+    fallback_when_llm_down: 各人物の canned lines（Scenario Writer 提供の 3〜5 変種）
+
+trust_events:   # applies to any NPC unless overridden
+  - {id: TE-01, when: プレイヤーが OPSEC 手順を守る（電話を離す等）を相手の前で行う, delta: +5, applies_to: [CH-03, CH-07, CH-14]}
+  - {id: TE-02, when: プレイヤーが相手の安全を気遣う選択, delta: +8}
+  - {id: TE-03, when: プレイヤーが嘘をつき、相手が既にその事実を知っている, delta: -15}
+  - {id: TE-04, when: プレイヤーが相手の職業上の原則を軽んじる（記者に「全部そのまま出せ」等）, delta: -10, applies_to: [CH-02, CH-03, CH-04, CH-05]}
+
+characters:
+  CH-01:
+    stress_behaviors:   # player-character tells shown in narration as Heat rises
+      heat_low: 冗談を言う余裕がある
+      heat_mid: 手順を声に出して確認する（チェックリスト化）
+      heat_high: 一文が短くなる。窓とドアを確認する
+  CH-02:
+    trust_start: 55
+    opinion_engine: 早期掲載を推す。慎重案には反論するが、論理で納得すれば従う
+    pushes_player_toward: 早い公表
+    breaks_off_if: trust < 20（「なら他の記者を探せ」）
+  CH-03:
+    trust_start: 70
+    pushes_player_toward: 手順の厳守、撮影の許可
+    reacts_to_opsec_fail: 黙って撮影を止め、一つだけ指摘する
+    breaks_off_if: プレイヤーが暗号化されていない手段で連絡（即 trust -30）
+  CH-04:
+    trust_start: 20
+    verification_gate:
+      description: マカスキルの質問に、記録された経歴どおりに一貫して答えると VERIFIED_BY_EWEN
+      fails_if: 経歴の矛盾（例 CIA 勤務地を偽る）
+      note: 一次資料なし（Logic Auditor）。経歴の一貫性チェックとして作り、具体的な質問を史実として台本化しない
+    risk_behavior: 編集部へ電話したがる。止めるか、条件を付けるかがプレイヤーの選択
+  CH-05:
+    trust_start: 40
+    channel: encrypted_mail_only
+    conflict: 72 時間以内の全文掲載をプレイヤーが要求すると Post 側は保証しない（史実どおり）
+  CH-06:
+    contact_rule: 主人公が連絡を試みる → Heat +大、Lindsay の trust ではなく「危険度」が上がる（B）。史実では連絡していない
+  CH-07:
+    trust_start: 60
+    plan_style: 選択肢を 2〜3 個並べ、リスクを数える
+    tells_on_condition:
+      - {fact: 匿い先の場所, condition: 移動の直前のみ}
+  CH-09:
+    trust_start: 50
+    reports_after: 政府高官との面会（金曜）
+    uncertainty_line_required: true   # 政府の意向は最後まで確定しない
+  CH-14:
+    trust_start: 50
+    plan_style: 搭乗手順を読み上げ、選択肢を消していく
+    stress: 経由地の話になると口数が減る
+  CH-17:
+    trust_start: 40
+    style: 文学の比喩で手続きを説明する
+  FX-02:
+    heat_source: true
+    spawns_when: T3 以降、ホテル周辺・ロビー・電話
+    behavior: 悪意はない。写真と一言を求める。顔を見られると Heat +
+  FX-03:
+    heat_source: true
+    no_dialogue: true
+    representation: 画面端の影、「?」アイコン、不在着信、同じ車
+  FX-05:
+    trust_start: 60
+    if_player_raises_concern: [冗談で流す, 二度目は真顔で「外でその話はするな」]
+  FX-06:
+    trust_start: 50
+    protective_of: 娘
+    never_says: 自分の危険・申請の不利益
+  FX-07:
+    trust_start: 50
+  FX-08:
+    trust_start: 40
+    style: 寡黙

@@ -1,0 +1,450 @@
+{
+ "id": "CD-REL-001",
+ "version": "0.2.1",
+ "owner": "04 Character Designer",
+ "note": "Edges are documented (F) unless 'layer' says D (dramatized) or B (branch). 'trust' is the game's starting value 0-100 toward the target, at game start (2013-06-02 HKT) unless 'from_time' set.",
+ "nodes": [
+  {
+   "id": "CH-01",
+   "label": {
+    "ja": "エドワード・スノーデン",
+    "en": "Edward Snowden"
+   },
+   "kind": "real",
+   "player": true
+  },
+  {
+   "id": "CH-02",
+   "label": {
+    "ja": "グレン・グリーンウォルド",
+    "en": "Glenn Greenwald"
+   },
+   "kind": "real"
+  },
+  {
+   "id": "CH-03",
+   "label": {
+    "ja": "ローラ・ポイトラス",
+    "en": "Laura Poitras"
+   },
+   "kind": "real"
+  },
+  {
+   "id": "CH-04",
+   "label": {
+    "ja": "ユーエン・マカスキル",
+    "en": "Ewen MacAskill"
+   },
+   "kind": "real"
+  },
+  {
+   "id": "CH-05",
+   "label": {
+    "ja": "バートン・ゲルマン",
+    "en": "Barton Gellman"
+   },
+   "kind": "real",
+   "remote": true
+  },
+  {
+   "id": "CH-06",
+   "label": {
+    "ja": "リンゼイ・ミルズ",
+    "en": "Lindsay Mills"
+   },
+   "kind": "real",
+   "remote": true
+  },
+  {
+   "id": "CH-07",
+   "label": {
+    "ja": "ロバート・ティボ",
+    "en": "Robert Tibbo"
+   },
+   "kind": "real"
+  },
+  {
+   "id": "FX-09",
+   "label": {
+    "ja": "ケネス・ウォン（仮名）",
+    "en": "Kenneth Wong (pseudonym)"
+   },
+   "kind": "fictional",
+   "composite_of": [
+    "CH-08"
+   ]
+  },
+  {
+   "id": "CH-09",
+   "label": {
+    "ja": "アルバート・ホー",
+    "en": "Albert Ho"
+   },
+   "kind": "real"
+  },
+  {
+   "id": "CH-14",
+   "label": {
+    "ja": "サラ・ハリソン",
+    "en": "Sarah Harrison"
+   },
+   "kind": "real"
+  },
+  {
+   "id": "CH-15",
+   "label": {
+    "ja": "ジュリアン・アサンジ",
+    "en": "Julian Assange"
+   },
+   "kind": "real",
+   "remote": true
+  },
+  {
+   "id": "CH-16",
+   "label": {
+    "ja": "フィデル・ナルバエス",
+    "en": "Fidel Narváez"
+   },
+   "kind": "real",
+   "remote": true
+  },
+  {
+   "id": "CH-17",
+   "label": {
+    "ja": "アナトリー・クチェレナ",
+    "en": "Anatoly Kucherena"
+   },
+   "kind": "real"
+  },
+  {
+   "id": "CH-18",
+   "label": {
+    "ja": "ラナ・ラム",
+    "en": "Lana Lam"
+   },
+   "kind": "real"
+  },
+  {
+   "id": "CH-19",
+   "label": {
+    "ja": "ベン・ウィズナー",
+    "en": "Ben Wizner"
+   },
+   "kind": "real"
+  },
+  {
+   "id": "FX-01",
+   "label": {
+    "ja": "フロント係",
+    "en": "Front-desk clerk"
+   },
+   "kind": "fictional"
+  },
+  {
+   "id": "FX-02",
+   "label": {
+    "ja": "記者団",
+    "en": "The press pack"
+   },
+   "kind": "fictional"
+  },
+  {
+   "id": "FX-03",
+   "label": {
+    "ja": "監視者",
+    "en": "The Watchers"
+   },
+   "kind": "fictional"
+  },
+  {
+   "id": "FX-04",
+   "label": {
+    "ja": "乗り継ぎエリアの職員",
+    "en": "Transit officials"
+   },
+   "kind": "fictional"
+  },
+  {
+   "id": "FX-05",
+   "label": {
+    "ja": "ケイ・ナカムラ",
+    "en": "Kay Nakamura"
+   },
+   "kind": "fictional"
+  },
+  {
+   "id": "FX-06",
+   "label": {
+    "ja": "マリセル",
+    "en": "Maricel"
+   },
+   "kind": "fictional",
+   "composite_of": [
+    "CH-10"
+   ]
+  },
+  {
+   "id": "FX-07",
+   "label": {
+    "ja": "ラヴィンとディルニ",
+    "en": "Ravin & Dilini"
+   },
+   "kind": "fictional",
+   "composite_of": [
+    "CH-11",
+    "CH-12"
+   ]
+  },
+  {
+   "id": "FX-08",
+   "label": {
+    "ja": "サマン",
+    "en": "Saman"
+   },
+   "kind": "fictional",
+   "composite_of": [
+    "CH-13"
+   ]
+  },
+  {
+   "id": "OFF-01",
+   "label": {
+    "ja": "画面外の高官",
+    "en": "Offstage officials"
+   },
+   "kind": "real",
+   "news_only": true
+  },
+  {
+   "id": "CH-20",
+   "label": {
+    "ja": "ロニー・スノーデン",
+    "en": "Lonnie Snowden"
+   },
+   "kind": "real",
+   "news_only": true
+  }
+ ],
+ "edges": [
+  {
+   "from": "CH-01",
+   "to": "CH-03",
+   "type": "source_of",
+   "since": "2013-01",
+   "layer": "F",
+   "trust": 70,
+   "note": "First encrypted contact as Citizenfour"
+  },
+  {
+   "from": "CH-01",
+   "to": "CH-02",
+   "type": "source_of",
+   "since": "2012-12",
+   "layer": "F",
+   "trust": 55,
+   "note": "As Cincinnatus; Greenwald delayed setting up encryption"
+  },
+  {
+   "from": "CH-01",
+   "to": "CH-05",
+   "type": "source_of",
+   "since": "2013-05-16",
+   "layer": "F",
+   "trust": 40,
+   "note": "As Verax; tension over 72-hour publication demand"
+  },
+  {
+   "from": "CH-03",
+   "to": "CH-02",
+   "type": "colleague",
+   "layer": "F",
+   "trust": 75,
+   "note": "Poitras brought Greenwald in"
+  },
+  {
+   "from": "CH-04",
+   "to": "CH-01",
+   "type": "verifies",
+   "layer": "F",
+   "trust": 20,
+   "note": "Sent by the Guardian; must confirm identity"
+  },
+  {
+   "from": "CH-03",
+   "to": "CH-04",
+   "type": "wary_of",
+   "layer": "F",
+   "trust": 35,
+   "note": "Unplanned extra traveller (per No Place to Hide)"
+  },
+  {
+   "from": "CH-01",
+   "to": "CH-06",
+   "type": "partner",
+   "since": "2009",
+   "layer": "F",
+   "trust": 95,
+   "note": "Told her it was a business trip"
+  },
+  {
+   "from": "CH-06",
+   "to": "CH-01",
+   "type": "partner",
+   "layer": "F",
+   "trust": 90,
+   "knows_plan": false
+  },
+  {
+   "from": "FX-03",
+   "to": "CH-06",
+   "type": "pressures",
+   "layer": "F",
+   "note": "Investigators reportedly visited the Waipahu home around 06-06 (agency and date to verify)"
+  },
+  {
+   "from": "CH-07",
+   "to": "CH-01",
+   "type": "counsel",
+   "from_time": "2013-06-10",
+   "layer": "F",
+   "trust": 80
+  },
+  {
+   "from": "CH-07",
+   "to": "FX-06",
+   "type": "counsel",
+   "layer": "F",
+   "trust": 85,
+   "note": "Hosts were Tibbo's clients"
+  },
+  {
+   "from": "CH-07",
+   "to": "FX-07",
+   "type": "counsel",
+   "layer": "F",
+   "trust": 85
+  },
+  {
+   "from": "CH-07",
+   "to": "FX-08",
+   "type": "counsel",
+   "layer": "F",
+   "trust": 85
+  },
+  {
+   "from": "FX-06",
+   "to": "CH-01",
+   "type": "shelters",
+   "days": 4,
+   "layer": "F",
+   "order": 2,
+   "note": "HOST_2 Sham Shui Po 4 days (TL026b, grade C)"
+  },
+  {
+   "from": "FX-07",
+   "to": "CH-01",
+   "type": "shelters",
+   "days": 7,
+   "layer": "F",
+   "note": "HOST_1 Lai Chi Kok ~1 week (TL026b, grade C)",
+   "order": 1
+  },
+  {
+   "from": "FX-08",
+   "to": "CH-01",
+   "type": "shelters",
+   "days": 1,
+   "layer": "F",
+   "order": 3,
+   "note": "HOST_3 Kennedy Town 1 night, 6/21 (TL026b, grade C)"
+  },
+  {
+   "from": "CH-09",
+   "to": "OFF-01",
+   "type": "negotiates_with",
+   "layer": "F",
+   "note": "Asked HK government about bail and safe passage"
+  },
+  {
+   "from": "FX-09",
+   "to": "CH-01",
+   "type": "escorts",
+   "date": "2013-06-23",
+   "layer": "F",
+   "note": "To Chek Lap Kok airport"
+  },
+  {
+   "from": "CH-15",
+   "to": "CH-16",
+   "type": "requests",
+   "layer": "F",
+   "note": "Emergency travel document"
+  },
+  {
+   "from": "CH-15",
+   "to": "CH-14",
+   "type": "dispatches",
+   "layer": "F"
+  },
+  {
+   "from": "CH-14",
+   "to": "CH-01",
+   "type": "accompanies",
+   "since": "2013-06-23",
+   "until": "2013-11",
+   "layer": "F",
+   "trust": 70
+  },
+  {
+   "from": "CH-17",
+   "to": "CH-01",
+   "type": "counsel",
+   "since": "2013-07",
+   "layer": "F",
+   "trust": 50
+  },
+  {
+   "from": "CH-18",
+   "to": "CH-01",
+   "type": "interviews",
+   "date": "2013-06-12",
+   "layer": "F"
+  },
+  {
+   "from": "FX-02",
+   "to": "CH-01",
+   "type": "hunts",
+   "since": "2013-06-09",
+   "layer": "D"
+  },
+  {
+   "from": "FX-03",
+   "to": "CH-01",
+   "type": "hunts",
+   "layer": "B",
+   "note": "Abstract pressure; never depicts a specific undisclosed operation"
+  },
+  {
+   "from": "OFF-01",
+   "to": "CH-01",
+   "type": "charges",
+   "date": "2013-06-21",
+   "layer": "F",
+   "note": "Complaint filed 06-14, unsealed 06-21; passport revoked 06-22"
+  },
+  {
+   "from": "FX-05",
+   "to": "CH-01",
+   "type": "coworker",
+   "layer": "D",
+   "trust": 60
+  },
+  {
+   "from": "CH-20",
+   "to": "CH-01",
+   "type": "parent",
+   "layer": "F",
+   "note": "Defended his son publicly; quotes only"
+  }
+ ]
+}

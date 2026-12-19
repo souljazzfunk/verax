@@ -1,0 +1,21 @@
+id: FX-06
+slug: shelter_mother
+version: 0.1.0
+status: draft
+fiction: true
+composite_of: [CH-10]
+name: {ja: マリセル（架空）, en: Maricel (fictional)}
+canon_host: HOST_2   # Sham Shui Po, 4 days; order and durations per canon TL026b (grade C)
+role_in_game: 匿い手 1（深水埗の小さな部屋）
+basic: {status: 香港の庇護申請者（元家事労働者）, household: 幼い娘, location: 深水埗}
+documented_beats_used:
+  - 寝室を明け渡し、自分と子どもは別の部屋で寝る
+  - 朝食（エッグマフィンとアイスティー）と英字新聞を買ってくる
+  - 部屋にネット回線がなく、弁護士がモバイル回線を用意する
+values: [信仰, 娘, 弁護士への恩義]
+fears: [強制送還, 娘と引き離されること]
+knows: [客は「弁護士の大事な依頼人」ということだけ]
+learns_when: 新聞の一面の写真を見たとき（確度 B：匿い手本人たちの証言。プレイヤーが新聞を隠すかどうかの選択肢）
+speech: {register: 温かいフィリピン英語、生活の言葉, ja_voice: 「ごはん、食べた？ 顔色が悪いよ」, en_voice: "Have you eaten? You look pale."}
+under_stress: 娘を抱き上げ、声を落とす。自分の危険は口にしない。
+ordinary_day_if_no_event: 就労を禁じられ、教会と支援団体の配給で一日を過ごす。

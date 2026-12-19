@@ -1,0 +1,49 @@
+/* v0.2.1: defaults use :where() (zero specificity), so any host rule wins.
+   Host frames that size themselves (inset/height) should set aspect-ratio:auto; the art is cover-fitted by place() around sceneDef.focus. */
+:where(.sfx){position:relative;aspect-ratio:16/9}
+.sfx{overflow:hidden;background:#05070b;isolation:isolate}
+.sfx-stage,.sfx-layers,.sfx-layer,.sfx-grade,.sfx-canvas,.sfx-heat,.sfx-paint{position:absolute;inset:0}
+.sfx-layer svg{width:100%;height:100%;display:block}
+.sfx-layer{will-change:transform}
+.sfx-canvas{width:100%;height:100%;pointer-events:none}
+.sfx-grade{pointer-events:none}
+.sfx[data-heat="1"] .sfx-stage{filter:saturate(.85) contrast(1.05)}
+.sfx[data-heat="2"] .sfx-stage{filter:saturate(.55) contrast(1.12) brightness(.95)}
+.sfx[data-heat="3"] .sfx-stage{filter:url(#sfx-ca) saturate(.5) brightness(1.15)}
+.sfx-heat{pointer-events:none;opacity:0;transition:opacity .6s}
+.sfx[data-heat="2"] .sfx-heat,.sfx[data-heat="3"] .sfx-heat{opacity:1}
+.sfx-heat .scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);animation:sfxroll 6s linear infinite}
+@keyframes sfxroll{to{background-position:0 90px}}
+.sfx-heat .b{position:absolute;width:6%;height:10%;border:3px solid #E0393E}
+.b.tl{left:3%;top:13%;border-right:0;border-bottom:0}.b.tr{right:3%;top:13%;border-left:0;border-bottom:0}
+.b.bl{left:3%;bottom:4%;border-right:0;border-top:0}.b.br{right:3%;bottom:4%;border-left:0;border-top:0}
+.sfx-heat .rec{position:absolute;left:5%;top:15%;font:600 clamp(9px,1.4vw,14px)/1 Inter,"Noto Sans JP",system-ui,sans-serif;color:#E0393E;letter-spacing:.08em;display:flex;gap:.5em;align-items:center}
+.sfx-heat .rec b{width:.8em;height:.8em;border-radius:50%;background:#E0393E;animation:sfxblink 1s steps(2) infinite}
+@keyframes sfxblink{50%{opacity:0}}
+.sfx-heat .track{position:absolute;left:40%;top:30%;width:16%;height:45%;border:2px dashed #E0393E;opacity:0;transition:all .8s}
+.sfx[data-heat="3"] .sfx-heat .track{opacity:1;animation:sfxtrack 3s ease-in-out infinite alternate}
+@keyframes sfxtrack{to{left:46%;top:28%}}
+.sfx-paint{pointer-events:none;background:#05070b;transform-origin:bottom;transform:scaleY(0)}
+.sfx-paint.go{animation:sfxpaint 1.1s steps(18) forwards}
+.sfx-paint.go::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:#F7F7F2;box-shadow:0 0 18px 4px rgba(63,200,214,.7)}
+@keyframes sfxpaint{from{transform:scaleY(1)}to{transform:scaleY(0)}}
+@media (prefers-reduced-motion: reduce){.sfx-heat .scan,.sfx-heat .track{animation:none}}
+
+/* v0.3 close-up cut-ins: a card in the clear area of the scene (UX glass panels cover bottom 30% / right 27%) */
+.sfx-cutin{position:absolute;inset:0;z-index:5;pointer-events:none}
+.sfx-cutin::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 38% 42%,rgba(5,7,11,.35),rgba(5,7,11,.8));opacity:0;transition:opacity .3s}
+.sfx-cutin.is-in::before{opacity:1}.sfx-cutin.is-out::before{opacity:0}
+.sfx-cutin__card{position:absolute;left:5%;top:13%;width:64%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;
+  box-shadow:0 0 0 1px rgba(232,228,216,.18),0 24px 70px rgba(0,0,0,.7);background:#05070b;transform:scale(.2);opacity:0}
+.sfx-cutin.is-in .sfx-cutin__card{animation:sfxcutin .42s cubic-bezier(.2,.9,.25,1.15) forwards}
+.sfx-cutin.is-out .sfx-cutin__card{animation:sfxcutout .25s ease-in forwards}
+.sfx-cutin__art,.sfx-cutin__art svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sfx-cutin.is-in .sfx-cutin__art{animation:sfxkb 9s ease-out forwards}
+.sfx-cutin__shine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.14) 50%,transparent 65%);transform:translateX(-100%)}
+.sfx-cutin.is-in .sfx-cutin__shine{animation:sfxshine .9s .2s ease-out forwards}
+@keyframes sfxcutin{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes sfxcutout{from{transform:scale(1);opacity:1}to{transform:scale(.92);opacity:0}}
+@keyframes sfxkb{from{transform:scale(1.0)}to{transform:scale(1.07)}}
+@keyframes sfxshine{to{transform:translateX(100%)}}
+@media (max-width:700px){.sfx-cutin__card{left:4%;width:92%;top:10%}}
+@media (prefers-reduced-motion: reduce){.sfx-cutin__card{transform:none;opacity:1;animation:none!important}.sfx-cutin__art,.sfx-cutin__shine{animation:none!important}}

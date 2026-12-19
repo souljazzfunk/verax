@@ -1,0 +1,110 @@
+G3c leave-then-carry block: ok | think i_carry_before_leave offered: false | inf set: true
+G3c after mb5 attempt: warn_audit true ending null
+G3c withdraw path: [["use:mb9","unavailable"],[0,"no-choice"]] flags mb4,mb5,mb7,mb8,mb9,plan_when
+G3c recovery via withdraw -> depart unlocked
+G1d prompt: When does the first story run? | options: After you have left the country and met them / Before you leave: get the public on side first / Leave it to the journalists
+G1d "leave it to the journalists" -> option 2 plan_when open heat 11 -> 20 | note: Plan (timing): left to the journalists. No one knows when the first story runs
+G1 unverified key A -> LOSS_HAWAII_INTERCEPT 
+G1 unverified key B -> LOSS_HAWAII_INTERCEPT 
+single deviations that still reach END_TRUE: 39
+   PROCEEDS  pr_01_tunnel "What do you type into the search box?" -> "An ex's email address" (golden "Nothing. Take your hands off the keyboard") immediate heat +8, trace +8; final heat 51 vs golden 51, disclosure 60 vs 60
+   PROCEEDS  pr_01_tunnel "What do you type into the search box?" -> "A well-known journalist's address" (golden "Nothing. Take your hands off the keyboard") immediate heat +5, trace +5; final heat 51 vs golden 51, disclosure 60 vs 60
+   PROCEEDS  h_spot_mall "Which machine?" -> "The work terminal" (golden "Boot a system that forgets everything") immediate heat +12, trace +12; final heat 51 vs golden 51, disclosure 60 vs 60
+   PROCEEDS  h_spot_mall "Which machine?" -> "Your everyday laptop" (golden "Boot a system that forgets everything") immediate heat +12, trace +12; final heat 51 vs golden 51, disclosure 60 vs 60
+   PROCEEDS  h_spot_mall "Route?" -> "Connect directly" (golden "Through an anonymity network") immediate heat +10, trace +10; final heat 51 vs golden 51, disclosure 60 vs 60
+   PROCEEDS  h_home "Card 1: A secret court order making a phone company hand over every call record" -> "Tear it up here" (golden "Give to the journalists") immediate heat +0, trace +0; final heat 51 vs golden 51, disclosure 50 vs 60
+   PROCEEDS  h_home "Card 2: Slides on collection from internet companies (PRISM)" -> "Tear it up here" (golden "Give to the journalists") immediate heat +0, trace +0; final heat 51 vs golden 51, disclosure 50 vs 60
+   PROCEEDS  h_home "Card 3: A map shading how much is collected from each country" -> "Tear it up here" (golden "Give to the journalists") immediate heat +0, trace +0; final heat 51 vs golden 51, disclosure 50 vs 60
+   PROCEEDS  h_home "Card 4: A stranger's private photo, picked up in collection" -> "Give to the journalists" (golden "Tear it up here") immediate heat +0, trace +0; final heat 51 vs golden 51, disclosure 40 vs 60
+   PROCEEDS  h_home "Card 5: A list naming field personnel (contents never shown)" -> "Give to the journalists" (golden "Tear it up here") immediate heat +15, trace +15; final heat 61 vs golden 51, disclosure 25 vs 60
+   PROCEEDS  h_spot_mall "When does your name come out?" -> "With the first story" (golden "Later, once the stories are out, and you decide") immediate heat +0, trace +0; final heat 51 vs golden 51, disclosure 60 vs 60
+   PROCEEDS  h_spot_mall "When does your name come out?" -> "Never" (golden "Later, once the stories are out, and you decide") immediate heat +0, trace +0; final heat 51 vs golden 51, disclosure 60 vs 60
+   PROCEEDS  h_spot_res "What do you promise Gellman?" -> "Everything, to his paper" (golden "The PRISM material only") immediate heat +10, trace +0; final heat 51 vs golden 51, disclosure 55 vs 60
+   PROCEEDS  h_home "What goes in the reason field?" -> "A short holiday (back soon)" (golden "Treatment for epilepsy") immediate heat +20, trace +0; final heat 59 vs golden 51, disclosure 60 vs 60
+   PROCEEDS  h_home "What goes in the reason field?" -> "Quit without a reason" (golden "Treatment for epilepsy") immediate heat +25, trace +0; final heat 64 vs golden 51, disclosure 60 vs 60
+   PROCEEDS  c2_01_room "The gap under the door?" -> "Leave it" (golden "Line it with pillows") immediate heat +0, trace +0; final heat 51 vs golden 51, disclosure 60 vs 60
+   PROCEEDS  c2_01_room "Do you still give everything to the Post?" -> "Give the Washington Post everything and wait" (golden "Lead with Poitras and Greenwald; Gellman gets PRISM only") immediate heat +15, trace +0; final heat 53 vs golden 51, disclosure 55 vs 60
+   PROCEEDS  c2_03_rules "The phones?" -> "Off, and into the fridge" (golden "Off, and into another room") immediate heat -3, trace +0; final heat 51 vs golden 51, disclosure 60 vs 60
+   PROCEEDS  c2_03_rules "The phones?" -> "Leave them on the desk" (golden "Off, and into another room") immediate heat +12, trace +12; final heat 58 vs golden 51, disclosure 60 vs 60
+   PROCEEDS  c2_03_rules "Enter the passphrase" -> "Just type" (golden "Pull a red cloth over your head and the laptop") immediate heat +12, trace +12; final heat 58 vs golden 51, disclosure 60 vs 60
+   PROCEEDS  c2_08_escape "How do you reach them?" -> "The room phone, to the journalists' room" (golden "Encrypted chat on the laptop") immediate heat +5, trace +5; final heat 56 vs golden 51, disclosure 60 vs 60
+   PROCEEDS  c2_08_escape "What do you take?" -> "Everything" (golden "Laptop, memory cards, one change of clothes") immediate heat +5, trace +0; final heat 58 vs golden 51, disclosure 60 vs 60
+   PROCEEDS  c2_08_escape "How?" -> "Vanish without a word" (golden "Phone the desk from the room; settle on the card") immediate heat +20, trace +0; final heat 71 vs golden 51, disclosure 60 vs 60
+   PROCEEDS  c2_08_escape "Which way out?" -> "Guest lift, through the lobby" (golden "Stairs to another floor, then the service corridor out the back") immediate heat +20, trace +0; final heat 73 vs golden 51, disclosure 60 vs 60
+   PROCEEDS  c2_08_escape "Which way out?" -> "Wait until the reporters leave" (golden "Stairs to another floor, then the service corridor out the back") immediate heat +40, trace +0; final heat 93 vs golden 51, disclosure 60 vs 60
+   PROCEEDS  c3_06_thirty "The laptop?" -> "Leave it in this flat" (golden "Wipe it and take it") immediate heat +15, trace +0; final heat 66 vs golden 51, disclosure 60 vs 60
+   PROCEEDS  c3_06_thirty "Who does it, and when?" -> "Ask the man who owns the flat" (golden "You, tonight") immediate heat +10, trace +0; final heat 61 vs golden 51, disclosure 55 vs 60
+   PROCEEDS  c3_06_thirty "Who does it, and when?" -> "Give it to the lawyers" (golden "You, tonight") immediate heat +10, trace +0; final heat 61 vs golden 51, disclosure 55 vs 60
+   PROCEEDS  c3_07_airport "What do you hand over?" -> "The passport and the Ecuadorian safe-conduct" (golden "Your US passport") immediate heat +15, trace +0; final heat 66 vs golden 51, disclosure 60 vs 60
+   PROCEEDS  c3_07_airport "What do you hand over?" -> "Only the safe-conduct" (golden "Your US passport") immediate heat +15, trace +0; final heat 66 vs golden 51, disclosure 60 vs 60
+   RE-ASKED  c3_07_airport "What do you do?" -> "Ask, "Is there a problem?"" (heat +5, trace +0)
+   RE-ASKED  c3_07_airport "What do you do?" -> "Ask, "Is there a problem?"" (heat +5, trace +0)
+   PROCEEDS  c3_07_airport "What do you do?" -> "Ask, "Is there a problem?"" (golden "Wait in silence") immediate heat +5, trace +0; final heat 56 vs golden 51, disclosure 60 vs 60
+   PROCEEDS  c4_01_transfer "What do you hand over?" -> "The passport and the Ecuadorian safe-conduct" (golden "Your US passport") immediate heat +10, trace +0; final heat 51 vs golden 51, disclosure 60 vs 60
+   PROCEEDS  c4_01_transfer "What do you hand over?" -> "Only the safe-conduct" (golden "Your US passport") immediate heat +10, trace +0; final heat 51 vs golden 51, disclosure 60 vs 60
+   RE-ASKED  c4_01_transfer "What do you do?" -> "Ask, "Is there a problem?"" (heat +0, trace +0)
+   RE-ASKED  c4_01_transfer "What do you do?" -> "Ask, "Is there a problem?"" (heat +0, trace +0)
+   PROCEEDS  c4_01_transfer "What do you do?" -> "Ask, "Is there a problem?"" (golden "Wait in silence") immediate heat +0, trace +0; final heat 51 vs golden 51, disclosure 60 vs 60
+   PROCEEDS  c4_01_transfer "What do you do?" -> "Step out of the line" (golden "Wait in silence") immediate heat +0, trace +0; final heat 51 vs golden 51, disclosure 60 vs 60
+random walks from Hawaii board (3000 x 400 steps): {"still-hawaii":2883,"LOSS_BURIED":117}
+hawaii order matrix (rule set -> outcome counts, of 720 orders):
+   leave-before-plan                                            {"DEPART":9}
+   leave-before-plan,note-before-leave                          {"NO-DEPART":15}
+   note-before-leave                                            {"NO-DEPART":15}
+   valid                                                        {"DEPART":3}
+   plan-before-dest/carry,leave-before-plan                     {"NO-DEPART":3}
+   plan-before-dest/carry,leave-before-plan,note-before-leave   {"NO-DEPART":3}
+   plan-before-dest/carry,note-before-leave                     {"NO-DEPART":57}
+   plan-before-dest/carry                                       {"NO-DEPART":15}
+   leave-before-carry,leave-before-plan                         {"NO-DEPART":33}
+   leave-before-carry,plan-before-dest/carry,leave-before-plan  {"NO-DEPART":75}
+   leave-before-carry,leave-before-plan,note-before-leave       {"NO-DEPART":15}
+   leave-before-carry,plan-before-dest/carry,leave-before-plan,note-before-leave {"NO-DEPART":27}
+   leave-before-carry,plan-before-dest/carry,note-before-leave  {"NO-DEPART":48}
+   leave-before-carry,plan-before-dest/carry                    {"NO-DEPART":42}
+   carry-before-sort,leave-before-plan                          {"NO-DEPART":33}
+   carry-before-sort,leave-before-plan,note-before-leave        {"NO-DEPART":33}
+   carry-before-sort,note-before-leave                          {"NO-DEPART":33}
+   carry-before-sort                                            {"NO-DEPART":9}
+   plan-before-dest/carry,carry-before-sort,leave-before-plan   {"NO-DEPART":15}
+   plan-before-dest/carry,carry-before-sort,leave-before-plan,note-before-leave {"NO-DEPART":9}
+   plan-before-dest/carry,carry-before-sort,note-before-leave   {"NO-DEPART":75}
+   plan-before-dest/carry,carry-before-sort                     {"NO-DEPART":33}
+   leave-before-carry,carry-before-sort,leave-before-plan       {"NO-DEPART":33}
+   leave-before-carry,plan-before-dest/carry,carry-before-sort,leave-before-plan {"NO-DEPART":39}
+   leave-before-carry,carry-before-sort,leave-before-plan,note-before-leave {"NO-DEPART":9}
+   leave-before-carry,plan-before-dest/carry,carry-before-sort,leave-before-plan,note-before-leave {"NO-DEPART":9}
+   leave-before-carry,plan-before-dest/carry,carry-before-sort,note-before-leave {"NO-DEPART":12}
+   leave-before-carry,plan-before-dest/carry,carry-before-sort  {"NO-DEPART":18}
+S2	G4b_RENDEZVOUS	at the gate ("Where should the meeting be?", 2013-05-24) I_RECOGNITION could not yet be deduced on any earlier step of the golden path — credit only after the choice (R2-18 check 4)
+S3	G3c_CARRY	decided in-game on 2013-04-25, canon date 2013-05-01
+S3	EV_LINDSAY_NOTE	granted 2013-05-19 (local), canon available_from 2013-05-20
+S3	G4b_RENDEZVOUS	decided in-game on 2013-05-24, canon date 2013-06-03
+S3	EV_NSA_POLICE_VISIT	granted 2013-06-06 (local), canon available_from 2013-06-07
+S3	G8_HK_STRATEGY	decided in-game on 2013-06-12, canon date 2013-06-21
+S3	EV_JAMES_ERROR	granted 2013-06-24 (local), canon available_from 2013-06-25
+S3	G12b_ASYLUM	decided in-game on 2013-07-12, canon date 2013-07-16
+S3	EV_HOLDER_LETTER	granted 2013-07-24 (local), canon available_from 2013-07-26
+S3	G6_REVEAL	gate moment not identified on golden path (no prompt/step mapping)
+S3	I_CRYPTO_REQUIRED	h_home: credit on EV_XKS_TRAINING alone, but canon requires all_of EV_PRISM_SLIDES
+S3	I_VERIFY_THEN_SEND	h_home: credit on EV_XKS_TRAINING alone, but canon requires all_of EV_KEY_FINGERPRINT
+S3	I_PUBLISH_AFTER_EXIT	h_home: credit on EV_DRAKE_FILE alone, but canon requires all_of EV_LEAK_HUNT_SPEED
+S3	I_WHERE_FIRST	h_home: credit on EV_HK_EXTRADITION_LAW alone, but canon requires all_of EV_FOUR_TO_SIX_WEEKS
+S3	I_PUBLISH_ON_TIME	c2_01_room: credit on EV_POST_PRACTICE alone, but canon requires all_of EV_POST_72H_REFUSAL
+S3	I_PHONES_ARE_MICS	c2_03_rules: credit on EV_XKS_TRAINING alone, but canon requires all_of EV_MINIBAR+EV_PHONE_MIC
+S3	I_HUNT_BEGINS	c2_05_story: credit on EV_LEAK_HUNT_SPEED alone, but canon requires all_of EV_HEADLINES
+S3	I_HUNT_BEGINS	c2_05_story: credit on EV_HEARTBEAT_LOGS alone, but canon requires all_of EV_HEADLINES
+S3	I_EXIT_WINDOW	c3_03_fight: credit on EV_PROVISIONAL_ARREST alone, but canon requires all_of EV_TIBBO_ADVICE
+S3	I_EXIT_WINDOW	c3_03_fight: credit on EV_INTERMEDIARY_MESSAGE alone, but canon requires all_of EV_TIBBO_ADVICE
+S3	I_EXIT_WINDOW	c3_05_paperwork: credit on EV_PROVISIONAL_ARREST alone, but canon requires all_of EV_TIBBO_ADVICE
+S3	I_EXIT_WINDOW	c3_05_paperwork: credit on EV_INTERMEDIARY_MESSAGE alone, but canon requires all_of EV_TIBBO_ADVICE
+S3	I_AIRSPACE	c3_06_thirty: credit on EV_UK_AIRLINE_ALERT alone, but canon requires all_of EV_FIVE_EYES_DOC
+S3	I_AIRSPACE	c3_06_thirty: credit on EV_ROUTE_MAP alone, but canon requires all_of EV_FIVE_EYES_DOC
+S3	I_TRANSIT_TRAP	c4_05_morales: credit on EV_MORALES_NEWS alone, but canon requires all_of EV_TRANSIT_ZONE+EV_ASYLUM_REPLIES
+S3	I_TRANSIT_TRAP	c4_05_morales: credit on EV_SAFE_CONDUCT_VOID alone, but canon requires all_of EV_TRANSIT_ZONE+EV_ASYLUM_REPLIES
+S3	I_AIRSPACE	c4_05_morales: credit on EV_UK_AIRLINE_ALERT alone, but canon requires all_of EV_FIVE_EYES_DOC
+S3	I_AIRSPACE	c4_05_morales: credit on EV_ROUTE_MAP alone, but canon requires all_of EV_FIVE_EYES_DOC
+S3	I_TRANSIT_TRAP	c4_06_meeting: credit on EV_MORALES_NEWS alone, but canon requires all_of EV_TRANSIT_ZONE+EV_ASYLUM_REPLIES
+S3	I_TRANSIT_TRAP	c4_06_meeting: credit on EV_SAFE_CONDUCT_VOID alone, but canon requires all_of EV_TRANSIT_ZONE+EV_ASYLUM_REPLIES
+S3	THINK	the correct conclusion is the longest option in 23/35 deduction questions — answerable by length
+# S0=0 S1=0 S2=1 S3=30

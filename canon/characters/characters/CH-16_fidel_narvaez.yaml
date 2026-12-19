@@ -1,0 +1,10 @@
+id: CH-16
+slug: fidel_narvaez
+version: 0.1.0
+status: draft
+fiction: false
+name: {ja: フィデル・ナルバエス, en: Fidel Narváez}
+role_in_game: 遠隔 NPC（ロンドンのエクアドル領事）
+background: 緊急渡航文書（safe-conduct）に署名。のちにコレア大統領が「誤り」として撤回。
+speech: {register: 外交的, ja_voice: 「書類は有効だ。少なくとも、今は」}
+sources: [Wikipedia project file]

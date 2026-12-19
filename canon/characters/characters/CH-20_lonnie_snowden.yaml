@@ -1,0 +1,10 @@
+id: CH-20
+slug: lonnie_snowden
+version: 0.1.0
+status: draft
+fiction: false
+name: {ja: ロニー・スノーデン, en: Lonnie Snowden}
+role_in_game: 画面越しの NPC（テレビ・報道の発言のみ）。父
+background: 元沿岸警備隊の准尉。6/9 の報道で知り「衝撃を受けた」と公に語った。6/10 に FBI が訪問（報道）。弁護士 Bruce Fein とともに息子を公に擁護。
+rule: 公の発言（報道済み）の逐語引用だけ。創作台詞は与えない。母と姉は登場させない。
+sources: [research/04_pursuers_people_programs.md §2]

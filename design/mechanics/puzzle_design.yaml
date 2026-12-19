@@ -1,0 +1,194 @@
+# id: GD-PZL-001  version: 0.2.0  owner: 05 Game Designer  updated: 2026-12-15 JST
+# パズル設計。fact_tags: F=取材で確認済 / V=要検証 / D=脚色提案
+# すべてのパズルは clue_sources（事前に入手できる手がかり）を持つこと。
+# 正解は「唯一の手順」でなく「満たすべき条件」で判定する（別解許容）。
+
+types:
+  OPSEC:      "PC・通信の5スロット判断（game_mechanics.md §5）"
+  PROTOCOL:   "合図・合言葉・面会手順の推理"
+  DOCUMENT:   "文書の中身を読み、何を証明できるか・何を渡さないかを判断"
+  ORDER:      "日付・締切に対して行動の順序を組む"
+  ROUTE:      "航路・書類・法域の制約を満たす経路を選ぶ"
+  TRUST:      "誰に何を話すか。証言の矛盾から相手を見極める"
+
+puzzles:
+  # ───────── 序章 ─────────
+  - id: PZ-00-TESTIMONY
+    act: prologue
+    type: DOCUMENT
+    title: {ja: "議会の答弁", en: "The Testimony"}
+    goal: "長官の答弁（データ収集を否定）と、手元の職務知識の矛盾を手帳で結ぶ"
+    clue_sources: ["TV中継のテキスト", "職場で見た社内資料の記憶（概要のみ）"]
+    solution_conditions: ["THINK で 答弁 + 社内資料 を結合 → 推論 'R-LIE'"]
+    on_fail: "なし（チュートリアル。ヒント即時）"
+    fact_tags: {F: ["2013/3/12 クラッパー証言を本人が転機と語る"]}
+
+  - id: PZ-00-FIRSTSESSION
+    act: prologue
+    type: OPSEC
+    title: {ja: "最初の一通", en: "First Message"}
+    goal: "OPSEC セッションの操作を学ぶ。この1回だけ即時フィードバック"
+    clue_sources: ["自室の本棚（暗号・Tor関連）", "CryptoParty のチラシ"]
+    fact_tags: {F: ["2012年12月 ホノルルで CryptoParty を開催", "Tor リレー運用"], V: ["チラシの具体的文言"]}
+
+  # ───────── 第1幕 ハワイ ─────────
+  - id: PZ-01-CINCINNATUS
+    act: 1
+    type: TRUST
+    title: {ja: "暗号を使わない記者", en: "The Reporter Who Won't Encrypt"}
+    goal: "Greenwald に匿名で接触するが暗号化を設定してもらえない。待つか、別の相手を探すかを判断"
+    clue_sources: ["送信済みメール（解説動画を送ったが返事がない）", "Salon の記事: Poitras が監視対象になった経緯", "Poitras の Binney に関する記事"]
+    solution_conditions: ["Poitras を次の接触先に選ぶ推論 'R-POITRAS' を作る"]
+    wrong_paths:
+      - {action: "平文で要件を書いて Greenwald に送る", effect: "trace +20"}
+      - {action: "待ち続ける", effect: "1週間経過ごとに締切圧が上がる（時間）"}
+    fact_tags: {F: ["Cincinnatus 名義で接触", "Greenwald は暗号化を面倒がった", "Poitras を選んだ理由（Binney 記事、Salon 記事）"]}
+
+  - id: PZ-01-KEYCHECK
+    act: 1
+    type: OPSEC
+    title: {ja: "鍵の持ち主", en: "Whose Key Is It?"}
+    goal: "Poitras の公開鍵が本物かを、別経路で確かめる"
+    clue_sources: ["鍵サーバー上の同名の鍵が複数ある", "信頼できる第三者（技術者）経由で鍵を受け取れる"]
+    solution_conditions: ["key スロット = 別経路で指紋確認"]
+    wrong_paths: [{action: "検索で出た鍵をそのまま使う", effect: "trace +15, 後で 'なりすまし' 疑惑イベント"}]
+    fact_tags: {F: ["Poitras の鍵を第三者（Micah Lee）経由で入手"], V: ["鍵サーバーの状況は脚色"]}
+
+  - id: PZ-01-WARDRIVE
+    act: 1
+    type: OPSEC
+    title: {ja: "車の中の回線", en: "Signal in the Car"}
+    goal: "自宅から離れ、自分と結びつかない公衆Wi‑Fiを探して接続する"
+    clue_sources: ["ホノルルの地図（自宅・職場・商業地区）", "近所の人に車を見られたという会話"]
+    solution_conditions: ["network = 自宅・職場以外 かつ 同じ場所を連続使用しない"]
+    wrong_paths: [{action: "同じ駐車場を3回使う", effect: "trace +10 / 回"}]
+    fact_tags: {F: ["回想録で車から公衆Wi‑Fiを探したと記述（wardriving）", "場所は汎用（駐車場・商業地区など）。具体地名は使わない"]}
+
+  - id: PZ-01-SELECTION
+    act: 1
+    type: DOCUMENT
+    title: {ja: "何を渡すか", en: "What to Hand Over"}
+    goal: "公益性の証明に必要な文書と、渡すべきでない情報を区別する（記者に判断を委ねる前提）"
+    clue_sources: ["文書カード（抽象化したサマリー）", "自分で書いた原則メモ"]
+    solution_conditions: ["記者への引き渡し + '公開判断は記者' 条件に同意", "無関係な個人情報カードを除外"]
+    scoring: "disclosure ±"
+    content_boundary: "文書は実在の公開済み報道の要旨レベル。現実の作戦詳細・個人名は扱わない"
+    fact_tags: {F: ["記者に判断を委ねたと説明"], V: ["選別の具体的手順"], D: ["カード化"]}
+
+  - id: PZ-01-DEPARTURE
+    act: 1
+    type: ORDER
+    title: {ja: "出発の順番", en: "Order of Leaving"}
+    goal: "休職申請・恋人への置き手紙・機材の処分・航空券を、怪しまれない順序で行う"
+    clue_sources: ["上司の会話（休職理由）", "Lindsay の旅行予定", "カレンダー"]
+    solution_conditions: ["休職理由 = 持病の治療", "航空券は直前", "置き手紙は出発後に読まれる場所に（Lindsay の当日の所在は解法条件にしない: canon 未確認）"]
+    fact_tags: {F: ["てんかん治療を理由に休職", "5/20 香港へ"], V: ["Lindsay の当日の所在（未確認、解法に使わない）"]}
+
+  # ───────── 第2幕 ミラホテル ─────────
+  - id: PZ-02-POST
+    act: 2
+    location: "Room 1014（6/3 面会前）"
+    type: TRUST
+    canon_gate: G1b_POST
+    title: {ja: "72時間の条件", en: "The 72-Hour Condition"}
+    goal: "5/24、Post に全てを渡すか、Poitras と Greenwald を主軸にし Gellman には PRISM のみを渡すか"
+    clue_sources: ["EV_POST_72H_REFUSAL（香港で受信）", "EV_POST_PRACTICE（Post の掲載慣行）", "Post が72時間以内の全41枚掲載を保証しなかった件"]
+    solution_conditions: ["Poitras/Greenwald 主軸、Gellman は PRISM のみ"]
+    fact_tags: {F: ["Post は72時間以内の全41枚掲載を保証せず（Gellman）"]}
+
+  - id: PZ-02-RENDEZVOUS
+    act: 2
+    type: PROTOCOL
+    title: {ja: "ルービックキューブの男", en: "The Man with the Rubik's Cube"}
+    goal: "記者と互いを確認する合図・合言葉・場所を、事前のメッセージから組み立てる"
+    clue_sources: ["暗号メールの断片（時刻 10:00、不成立なら 10:20、目印は緑のプラスチックのワニ）", "ホテルの館内図"]
+    solution_conditions: ["ワニの置物の前で待つ", "合図の物 = ルービックキューブ（D-005: 合図としてのみ使用）", "問い『レストランは何時に開く？』に正しく応じ、続けて『でも料理はまずい』（文言は B: 資料により揺れあり、TL018。判定は意味一致）", "10:00 に不成立なら 10:20 に再試行"]
+    fact_tags: {F: ["ルービックキューブを目印に面会", "緑のプラスチックのワニ", "10:00 / 10:20 予備"], B: ["合言葉の文言", "キューブを持つ手"], note: "レストラン名は不明。汎用名を使う"}
+
+  - id: PZ-02-ROOM1014
+    act: 2
+    type: OPSEC
+    title: {ja: "1014号室", en: "Room 1014"}
+    goal: "記者を迎え入れる部屋の物理的対策（携帯、ドア、パスワード入力時の覆い）"
+    clue_sources: ["記者の持ち物を『見る』", "ドアの隙間", "ホテルの電話"]
+    solution_conditions: ["携帯 = 遠ざける（電源・場所。冷蔵庫に限定しない）", "パスワード入力時 = 覆いをかける", "ドア下の隙間を枕でふさぐ"]
+    fact_tags: {F: ["パスワード入力時に頭と画面を覆った", "ドア下に枕（Citizenfour, A）"], B: ["部屋番号1014（Greenwald）"], C: ["携帯をミニバーに入れさせた（D-006）"]}
+
+  - id: PZ-02-REVEAL
+    act: 2
+    type: ORDER
+    title: {ja: "名乗り出る日", en: "Coming Forward"}
+    goal: "報道開始（6/5）後、同僚が疑われる前に、自分の意思で名乗り出るタイミングを選ぶ"
+    clue_sources: ["ニュース速報で『内部の誰か』探しが始まる", "職場の同僚が疑われているという報"]
+    solution_conditions: ["6/9 前後に動画公開を選ぶ"]
+    wrong_paths: [{action: "名乗らない", effect: "disclosure −、同僚が尋問されるイベント"}]
+    fact_tags: {F: ["6/5 Guardian 報道開始", "6/9 動画公開"]}
+
+  - id: PZ-02-CHECKOUT
+    act: 2
+    type: ROUTE
+    title: {ja: "ロビーの報道陣", en: "Press in the Lobby"}
+    goal: "名乗り出後、報道陣に見つからずにホテルを出る"
+    clue_sources: ["窓から見えるロビーの様子", "弁護士の指示", "変装に使える物"]
+    solution_conditions: ["disguise 使用", "人の多い時間帯", "荷物は最小限"]
+    fact_tags: {F: ["ミラホテルを出た"], V: ["変装・脱出の具体"]}
+
+  # ───────── 第3幕 潜伏 ─────────
+  - id: PZ-03-SAFEHOUSE
+    act: 3
+    type: TRUST
+    title: {ja: "見知らぬ家族", en: "Strangers' Home"}
+    goal: "かくまってくれる家族を危険にさらさない行動を選ぶ（外出、ニュース視聴、端末）"
+    clue_sources: ["家族の会話（在留資格の不安）", "テレビに自分の顔"]
+    solution_conditions: ["F-EXPOSE-HELPERS を立てない", "外出しない"]
+    fact_tags: {F: ["難民家族の部屋に潜伏（Tibbo 手配）", "後にカナダへ渡った家族"], V: ["個々の描写。実在個人のため Character Designer と慎重に"]}
+
+  - id: PZ-03-DEADLINE
+    act: 3
+    type: ORDER
+    title: {ja: "書類の綻び", en: "The Flaw in the Paperwork"}
+    goal: "米国の引渡し要請の書類不備・旅券失効の時間差を読み、出国の窓を見つける"
+    clue_sources: ["弁護士の説明（香港法の要件）", "ニュースの日付", "航空会社の時刻表"]
+    solution_conditions: ["6/23 の便を選ぶ", "旅券がまだ使える時間内に出国審査を通る"]
+    fact_tags: {F: ["香港当局は要請が香港法に適合しないとして出国を止めず", "6/22 旅券失効、6/23 SU213"]}
+
+  - id: PZ-03-ROUTE
+    act: 3
+    type: ROUTE
+    title: {ja: "どの空を飛ぶか", en: "Which Sky to Fly"}
+    goal: "最終目的地（中南米）まで、米国の影響下の空港・上空を避ける経路を組む"
+    clue_sources: ["路線図", "各国の上空通過の記事", "エクアドルの渡航文書"]
+    solution_conditions: ["香港→モスクワ→ハバナ→… の『遠回りだが安全な』経路を選ぶ"]
+    fact_tags: {F: ["WikiLeaks は『遠回りだが安全な経路』と説明", "ハバナ行きの席を予約"]}
+
+  # ───────── 終幕 モスクワ ─────────
+  - id: PZ-04-HAVANA
+    act: 4
+    type: TRUST
+    canon_gate: G12a_HAVANA
+    title: {ja: "ハバナ行きの席", en: "The Seat to Havana"}
+    goal: "6/24、旅券失効のまま予約済みのハバナ便に搭乗を強行するか、留まるか"
+    clue_sources: ["旅券失効の通知", "機内に記者が詰めかけているという報"]
+    solution_conditions: ["搭乗を強行しない"]
+    fact_tags: {F: ["ハバナ行きの席を予約していたが搭乗せず"]}
+
+  - id: PZ-04-ASYLUM
+    act: 4
+    type: TRUST
+    canon_gate: G12b_ASYLUM
+    title: {ja: "トランジットの檻", en: "Cage of Transit"}
+    goal: "7/16、大統領専用機に乗る / ロシアと取引する / 一時亡命を申請する のいずれかを選ぶ"
+    clue_sources: ["各国の回答（『領土内にいないと申請できない』等）", "モラレス大統領機の着陸ニュース", "Putin の条件（『米国を害する活動をやめる』）"]
+    solution_conditions: ["一時亡命を申請（モラレス機事件から推論 'R-AIRSPACE'）", "取引は致命フラグ F-FOREIGN-GOV"]
+    wrong_paths: [{action: "大統領専用機に乗る", effect: "END-LATAM（非史実 IF、明示ラベル）または BAD-CAPTURE（H12b_PRES_PLANE）"}]
+    fact_tags: {F: ["21か国に申請", "モラレス機がオーストリアに着陸", "7/16 一時亡命申請、8/1 付与"]}
+
+  - id: PZ-04-HOLDER
+    act: 4
+    type: DOCUMENT
+    canon_gate: G12c_HOLDER
+    title: {ja: "片道旅券", en: "One-Way Passport"}
+    goal: "7/26、米国への直行に限る旅券の申し出（Holder 書簡）を受けるか、待つか"
+    clue_sources: ["書簡の要旨（拷問・死刑なし、民間裁判）", "Espionage Act では公益の抗弁ができないという弁護士の説明"]
+    solution_conditions: ["待つ → 8/1 TRUE END"]
+    fact_tags: {F: ["7/23 付 Holder 書簡（canon の日付を優先）"]}

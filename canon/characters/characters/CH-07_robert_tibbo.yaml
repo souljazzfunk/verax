@@ -1,0 +1,21 @@
+id: CH-07
+slug: robert_tibbo
+version: 0.1.0
+status: draft
+fiction: false
+name: {ja: ロバート・ティボ, en: Robert Tibbo}
+role_in_game: 中盤のキーパーソン（脱出ルートの設計者）
+basic: {nationality: Canada, occupation_2013: 香港の人権弁護士（難民・庇護申請者を多く担当）}
+background: >
+  スノーデンの法律顧問に。6/10 頃、夜陰に乗じてミラホテルから移送し、自らの依頼人である庇護申請者の家に
+  匿う計画を立てた。「誰も彼をそこには探さない」。UNHCR 関連の手続きも並行。
+values: [弱者の権利, 法の手続き]
+desires: [依頼人を守る（スノーデンも、難民家族も）]
+fears: [難民家族が報復されること（後に現実化）]
+surface_goal: 身柄拘束を防ぐ
+true_goal: 法的に争える状態を保ちつつ安全な出国を探る
+speech: {register: 実務的、低い声、英語（カナダ）, ja_voice: 「次の移動は日没後だ。荷物は一つだけ」}
+under_stress: 計画を即座に組み替える
+ordinary_day_if_no_event: 法律扶助事務所で、何年も待たされている依頼人の庇護申請書類を作る。
+portrayal_notes: 後年、自身も香港を離れた（2017）。エピローグ情報として使用可。
+sources: [HKFP 2016-09-07, Gulf News/NYT 2016, Wikipedia project file]

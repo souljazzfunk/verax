@@ -1,0 +1,38 @@
+id: NAR-SCENE-ADD-v03
+version: 0.1
+status: draft — lines added for canon v0.3.x (gates G1b, G4, G12a, G12c; EV_POST_PRACTICE, EV_ICELAND_JET, EV_CARRY_RISK; EV_JAMES_ERROR moved to C4)
+lines:
+  # C1 — press ethics (EV_POST_PRACTICE), Post negotiation (G1b)
+  - {id: C1-06-020, tag: F, speaker: narr, ja: "報道倫理の記事。大手紙は国家安全保障に関わる記事を、政府に事前に知らせるのが通例だ。", en: "An article on press ethics. Big papers routinely warn the government before national-security stories."}
+  - {id: C1-06-021, tag: F, speaker: narr, ja: "ニューヨーク・タイムズは、令状なし盗聴の記事を、政府の求めで一年以上止めていた。", en: "The New York Times sat on its warrantless-wiretapping story for over a year at the government's request."}
+  - {id: C1-06-022, tag: D, speaker: ed, ja: "（先に知らせれば、止める時間を与えることになる）", en: "(Warn them first, and they get time to stop it.)"}
+  - {id: C1-06-030, tag: D, speaker: ed, ja: "（ワシントン・ポストに全部を預けて、待つか。それとも……）", en: "(Give the Washington Post everything and wait? Or…)"}
+  - {id: C1-06-031, tag: B, speaker: narr_newsreel, ja: "記事は、法務の確認と政府への照会を経て、数週間先に延びた。その間に、彼の不在は気づかれた。", en: "The story went through legal review and a call to the government, and slipped by weeks. In that time, his absence was noticed."}
+  - {id: C1-06-032, tag: D, speaker: ed, ja: "（主軸は、ポイトラスとグリーンウォルド。ゲルマンには、PRISMだけを）", en: "(Lead with Poitras and Greenwald. Gellman gets PRISM only.)"}
+  # C1 — flight search (destination gate G4)
+  - {id: C1-07-060, tag: F, speaker: narr, ja: "航空会社のサイト。ホノルルからレイキャビクへの便は、どれも米本土かヨーロッパで乗り継ぐ。", en: "An airline site. Every Honolulu–Reykjavik itinerary connects through the US mainland or Europe."}
+  - {id: C1-07-061, tag: D, speaker: ed, ja: "（アイスランドは、NATOの一員だ。米国との引渡し条約も古くからある。香港のような、独自の裁判の壁もない）", en: "(Iceland is in NATO. It has an old extradition treaty with the US. And no separate legal system to slow a request, like Hong Kong has.)"}
+  - {id: C1-08-030, tag: D, speaker: ed, ja: "（どこへ飛ぶか。記者たちと会える場所。すぐには手が届かない場所）", en: "(Where to fly. Somewhere the journalists can reach. Somewhere they can't reach me at once.)"}
+  # C3 — night talk (EV_CARRY_RISK)
+  - {id: C3-03-050, tag: D, speaker: CH-07, ja: "国境を越えるたびに、ノートPCの中身は写し取られうる。あなたを押さえた者が、あなたの持ち物も押さえる。そして世界は、あなたが売ったと言う。", en: "Every border you cross, they can image your laptop. Whoever holds you holds whatever you carry, and the world will say you sold it."}
+  - {id: C3-03-051, tag: D, speaker: ed, ja: "（なら、何も持たなければいい）", en: "(Then carry nothing.)"}
+  # C3 — Tibbo on the request (replaces 'James' lines, which are not public until 06-23..25)
+  - {id: C3-05-013, tag: D, speaker: CH-07, ja: "政府からは、何の連絡もない。書類がまだ整っていないのか、整ったのか。沈黙は、どちらとも読める。", en: "Nothing from the government. Either the papers aren't ready, or they are. Silence reads both ways."}
+  # C3 — Iceland (EV_ICELAND_JET)
+  - {id: C3-05-070, tag: B, speaker: tv_news, ja: "アイスランドの実業家が、スノーデン氏のためにプライベートジェットを用意したと発表しました。", en: "An Icelandic businessman says a private jet is ready for Mr. Snowden."}
+  - {id: C3-05-071, tag: F, speaker: tv_news, ja: "アイスランド政府は、庇護の申請は国内でしか受け付けないとしています。", en: "Iceland's government says asylum can only be requested on Icelandic soil."}
+  - {id: C3-05-072, tag: D, speaker: ed, ja: "（着いてからでないと、申請もできない。着くまでの空は、誰のものだ？）", en: "(Can't even apply until landing. And whose sky is it until then?)"}
+  # C4 — James error reveal (payoff)
+  - {id: C4-03-030, tag: F, speaker: tv_news, ja: "香港政府によると、米国の要請書にはスノーデン氏のミドルネームが『ジェームズ』と記され、旅券番号もありませんでした。", en: "According to Hong Kong, the US request gave Mr. Snowden's middle name as 'James' and listed no passport number."}
+  - {id: C4-03-031, tag: D, speaker: ed, ja: "（ジョセフだ。……その一語の間違いが、扉の隙間だった）", en: "(It's Joseph. …That one wrong word was the gap in the door.)"}
+  # C4 — paperless (G12a)
+  - {id: C4-03-040, tag: D, speaker: ed, ja: "（無効な書類で動けば、捕まえる口実を自分から差し出すことになる。乗らない）", en: "(Move on void papers and the arrest is handed to them. Not boarding.)"}
+  # C4 — Holder letter (G12c, 07-26)
+  - {id: C4-06-020, tag: F, speaker: tv_news, ja: "米司法長官はロシア司法相への書簡で、スノーデン氏に死刑は求めず、拷問もしないと約束しました。米国への直行便にのみ使える旅券を発行するとしています。", en: "In a letter to Russia's justice minister, the US Attorney General promised no death penalty and no torture, and offered a passport valid only for a direct flight to the US."}
+  - {id: C4-06-021, tag: Q, source: "TL045 Holder letter 2013-07-23", speaker: tv_news, ja: "（字幕・拙訳）スノーデン氏は拷問されない。米国では拷問は違法である。", en: "Mr. Snowden will not be tortured. Torture is unlawful in the U.S."}
+  - {id: C4-06-022, tag: D, speaker: ed, ja: "（スパイ活動法の裁判では、公益のためだったと訴えることすらできない。ドレイクのときと同じだ）", en: "(In an Espionage Act trial, not even the public-interest argument is allowed. Same as Drake.)"}
+  - {id: C4-06-023, tag: D, speaker: ed, ja: "（檻から出してくれるという。行き先は、別の檻だ）", en: "(They're offering me a way out of the cage. Into another one.)"}
+  # LA-027: 06-22 beat
+  - {id: C3-06-050, tag: F, source: TL035, speaker: narr, ja: "6月22日（土）。サラ・ハリソンが、ロンドンから届いた一枚の紙を持ってきた。", en: "Saturday, June 22. Sarah Harrison arrives with a single sheet of paper from London."}
+  # fire alarm: no smoke
+  - {id: C2-06-003, tag: D, speaker: narr, ja: "煙の匂いはしない。廊下から、人の声も聞こえない。", en: "No smell of smoke. No voices in the corridor."}

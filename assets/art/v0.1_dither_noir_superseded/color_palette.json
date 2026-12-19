@@ -1,0 +1,22 @@
+{
+  "name": "SE-16",
+  "version": "0.1.0",
+  "colors": {
+    "ink": "#0B0E14",
+    "night": "#141B2B",
+    "navy": "#1F2A44",
+    "steel": "#3A4A63",
+    "fog": "#8A97A8",
+    "paper": "#E8E4D8",
+    "white": "#F7F7F2",
+    "red": "#E0393E",
+    "amber": "#F2A541",
+    "magenta": "#D9468F",
+    "cyan": "#3FC8D6",
+    "teal": "#1E6B66",
+    "palm": "#5FA36A",
+    "sand": "#D8C38A",
+    "fluoro": "#B9C8A6",
+    "concrete": "#6E6A64"
+  }
+}

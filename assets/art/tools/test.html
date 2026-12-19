@@ -1,0 +1,6 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="scene-fx.css">
+<style>body{margin:0;background:#000}#s{width:1280px;height:720px}</style></head><body><div id="s"></div>
+<script src="scene-fx.js"></script><script src="allscenes.js"></script>
+<script>const q=new URLSearchParams(location.search);window.fx=new SceneFX(document.getElementById('s'));fx.setReducedMotion(true);
+fx.load(ALL[q.get('id')]);fx.setStates((q.get('st')||'').split(',').filter(Boolean));if(q.get('h'))fx.setHeat(+q.get('h'));
+if(q.get('cut'))fx.cutin(CUT[q.get('cut')]);</script></body></html>

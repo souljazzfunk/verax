@@ -1,0 +1,68 @@
+id: NAR-SCENE-ADD-LK01
+version: 0.1
+status: draft — Laiken playtest feedback 2026-12-16 (risk model, Hawaii decision, recognition sign, 10:20 decision, segues)
+lines:
+  # Hindsight: Ed doubts a risky choice at the next scene. Hedged: history can't confirm outcomes.
+  - {id: HS-opsec, tag: D, speaker: ed, ja: "（あの夜の手順は、どこか雑だったかもしれない。次からは一つずつ確かめよう）", en: "(That night's routine may have been sloppy somewhere. From now on, check every step.)"}
+  - {id: HS-key, tag: D, speaker: ed, ja: "（検索で出た鍵を、確かめずに使ってしまった。本人に確かめるべきだったかもしれない）", en: "(Used a key from a search without checking it. Maybe should have confirmed it with her.)"}
+  - {id: HS-spot, tag: D, speaker: ed, ja: "（同じ場所に何度も通ったのは、軽率だったかもしれない）", en: "(Going back to the same spot may have been careless.)"}
+  - {id: HS-home, tag: D, speaker: ed, ja: "（自宅の回線を使ったのは、たぶん間違いだった。回線そのものが証拠になる）", en: "(Using the home line was probably a mistake. The connection itself is evidence.)"}
+  - {id: HS-tell, tag: D, speaker: ed, ja: "（話す相手を、間違えたかもしれない。あの一通で、時計が早まった気がする）", en: "(May have picked the wrong person to tell. It feels like that one letter sped up the clock.)"}
+  - {id: HS-drip, tag: D, speaker: ed, ja: "（働きながら小出しにするのは、危うかったかもしれない。記事が出るたびに、候補は絞られていく）", en: "(Leaking bit by bit while still at work may have been risky. Every story narrows the list of suspects.)"}
+  - {id: HS-ticket, tag: D, speaker: ed, ja: "（航空券を早く買いすぎたかもしれない。予約記録は、見る気になれば誰でも見られる）", en: "(Maybe the ticket was bought too early. Anyone who looks can read a booking.)"}
+  - {id: HS-outside, tag: D, speaker: ed, ja: "（待つ間に外へ出たのは、本当に必要だっただろうか）", en: "(Was going out while waiting really necessary?)"}
+  - {id: HS-door, tag: D, speaker: ed, ja: "（ドアの隙間を、そのままにしていた。もう少し用心深くてもよかったかもしれない）", en: "(Left the gap under the door as it was. Could have been more careful.)"}
+  - {id: HS-sign, tag: D, speaker: ed, ja: "（目印選びで、余計な手間をかけた。あれが本番なら、危なかったかもしれない）", en: "(Fumbled the choice of signal. If that had been the real thing, it might have gone badly.)"}
+  - {id: HS-linger, tag: D, speaker: ed, ja: "（あの場所で、迷いすぎたかもしれない。人は、うろつく者を覚えている）", en: "(Dithered too long down there, maybe. People remember someone hanging around.)"}
+  - {id: HS-rv, tag: D, speaker: ed, ja: "（合言葉を外した。準備が足りなかったかもしれない）", en: "(Got the line wrong. Maybe preparation wasn't enough.)"}
+  - {id: HS-phones, tag: D, speaker: ed, ja: "（携帯を部屋に置いたまま話してしまった。もっと用心すべきだったかもしれない）", en: "(Talked with the phones still in the room. Should have been stricter.)"}
+  - {id: HS-typed, tag: D, speaker: ed, ja: "（覆いもせずにパスワードを打った。あれは、たぶん失敗だった）", en: "(Typed the passphrase uncovered. Probably a mistake.)"}
+  - {id: HS-corridor, tag: D, speaker: ed, ja: "（警報で廊下に飛び出したのは、早すぎたかもしれない。確かめてから動くべきだった）", en: "(Rushing into the corridor at the alarm may have been too quick. Should have checked first.)"}
+  - {id: HS-post, tag: D, speaker: ed, ja: "（ワシントン・ポストに全部を預けて待ったのは、遠回りだったかもしれない）", en: "(Handing the Washington Post everything and waiting may have cost me time.)"}
+  - {id: HS-lobby, tag: D, speaker: ed, ja: "（変装もせずにロビーを通った。無謀だったかもしれない）", en: "(Walked through the lobby undisguised. May have been reckless.)"}
+  - {id: HS-bags, tag: D, speaker: ed, ja: "（荷物が多すぎたかもしれない。大きな鞄は目に残る）", en: "(Maybe too much baggage. A big bag sticks in people's memory.)"}
+  - {id: HS-stay, tag: D, speaker: ed, ja: "（あのホテルに、長居しすぎたかもしれない）", en: "(Stayed at that hotel too long, maybe.)"}
+  # C1-03b readboard: build-up so PRISM isn't abrupt
+  - {id: C1-03b-001, tag: D, speaker: narr, ja: "四月。クラッパーの『いいえ』から、ひと月。仕事の合間に、内部の閲覧板を読み続けている。", en: "April, a month after Clapper's \"No.\" Between tasks, still reading the agency's internal readboards."}
+  - {id: C1-03b-002, tag: D, speaker: ed, ja: "（あの答弁が嘘なら、証拠はどこかにある。自分の目で確かめたい）", en: "(If that testimony was a lie, the proof is in here somewhere. Want to see it myself.)"}
+  - {id: C1-03b-013, tag: F, speaker: narr, ja: "表紙にはPRISMとある。大手ネット企業の『サーバーから直接』収集する、とスライドは言う。", en: "The cover says PRISM. The slides claim collection \"directly from the servers\" of the big internet companies."}
+  - {id: C1-03b-014, tag: D, speaker: ed, ja: "（これを知っているのは、議会のごく一部と、この建物の中の人間だけだ）", en: "(Only a handful in Congress and the people in this building know about this.)"}
+  # C1-05 decision: who, what, when
+  - {id: C1-05-100, tag: D, speaker: narr, ja: "四月の終わり。机の上に、これまでに見たものを並べてみる。", en: "Late April. On the desk, everything seen so far, laid out."}
+  - {id: C1-05-101, tag: D, speaker: ed, ja: "（三月の『いいえ』。毎日流れてくる記録。ネット企業のスライド。令状のいらない検索窓）", en: "(March's \"No.\" The records that stream past every day. The internet-company slides. A search box that needs no warrant.)"}
+  - {id: C1-05-102, tag: D, speaker: ed, ja: "（黙っていれば、何も変わらない。話せば、今の暮らしは終わる。……それでも、話す。ハワイを出る前に、全部を手渡す）", en: "(Stay quiet, and nothing changes. Speak, and this life is over. …I'll speak anyway. Before I leave Hawaii, I hand it all over.)"}
+  - {id: C1-05-103, tag: D, speaker: ed, ja: "（決めることは三つ。誰に、何を、いつ）", en: "(Three things to decide. Who, what, and when.)"}
+  - {id: C1-05-110, tag: D, speaker: ed, ja: "（委員会は、すでに説明を受けている。それでも公の場では、誰も中身を言えなかった）", en: "(The committee has already been briefed. Even so, nobody there could say what was in it in public.)"}
+  - {id: C1-05-111, tag: D, speaker: ed, ja: "（ドレイクも、同じ窓口を通った。その先にあったのは、家宅捜索だ）", en: "(Drake went through that same office. What waited at the end was a raid.)"}
+  - {id: C1-05-112, tag: D, speaker: ed, ja: "（二人とも、監視される怖さを知っている。そして、権力に遠慮しない）", en: "(Both of them know what being watched feels like. And neither one defers to power.)"}
+  - {id: C1-05-113, tag: D, speaker: ed, ja: "（全部を流せば、守るべき人まで傷つける。それは告発じゃない）", en: "(Dump it all, and I hurt people who should be protected. That isn't whistleblowing.)"}
+  - {id: C1-05-120, tag: D, speaker: ed, ja: "（記事が一本出るたびに、閲覧した者の一覧が絞られる。職場に残る理由はない）", en: "(Every story narrows the list of who viewed what. No reason to stay at work.)"}
+  - {id: C1-05-121, tag: D, speaker: ed, ja: "（手渡すのは、出国の前。記事が出るのは、僕が島を出たあと）", en: "(Hand it over before I fly. The stories run after I've left the island.)"}
+  - {id: C1-05-122, tag: D, speaker: ed, ja: "（職場の回線は、すべてを記録する。僕自身が、それを見てきた）", en: "(The work network logs everything. Watched it happen.)"}
+  - {id: C1-05-130, tag: D, speaker: ed, ja: "（残るのは、何を渡すかだ。カードに書き出そう）", en: "(That leaves what to hand over. Write it out on cards.)"}
+  # C1-06 segue
+  - {id: C1-06-001, tag: D, speaker: narr, ja: "五月。ワシントン・ポストのゲルマンからも、暗号化した返事が届いている。", en: "May. An encrypted reply has come from Gellman at the Washington Post as well."}
+  - {id: C1-06-002, tag: D, speaker: ed, ja: "（大きな新聞は、政府に前もって知らせるものだと聞く。本当だろうか）", en: "(Big papers warn the government ahead of time, I've heard. Is it true?)"}
+  # C2-01: door, recognition sign
+  - {id: C2-01-012, tag: D, speaker: ed, ja: "（間抜けに見えても、やる価値はある）", en: "(It looks silly. It's worth doing.)"}
+  - {id: C2-01-080, tag: D, speaker: ed, ja: "（向こうは僕の顔を知らない。僕も、向こうの顔を知らない。会う前に、目印を決めて送っておく）", en: "(They don't know my face, and I don't know theirs. Before meeting, pick a signal and send it.)"}
+  - {id: C2-01-081, tag: D, speaker: ed, ja: "（ホテルのロビーで新聞を持つ人間は、十人はいる）", en: "(There are ten people holding newspapers in any hotel lobby.)"}
+  - {id: C2-01-082, tag: D, speaker: ed, ja: "（自分の名前を下げて歩くのか。論外だ）", en: "(Walk around wearing my own name? Out of the question.)"}
+  - {id: C2-01-083, tag: D, speaker: ed, ja: "（目立ちすぎる。見た人みんなの記憶に残る）", en: "(Far too showy. Everyone who sees it will remember.)"}
+  - {id: C2-01-084, tag: B, speaker: ed, ja: "（ありふれた玩具。でも、揃っていないキューブを手にした男は、ほかにいない。すぐポケットにしまえる）", en: "(An ordinary toy. But no one else will be holding a scrambled cube. And it goes straight back in a pocket.)"}
+  - {id: C2-01-062, tag: F, source: TL018, speaker: narr, ja: "手順も届いた。三階、緑のワニの置物の前で十時。来なければ一度離れ、十時二十分にもう一度。", en: "The protocol arrives too: third floor, by the green alligator, at ten. If nobody comes, leave and try again at 10:20."}
+  # C2-02: player decides what to do when nobody shows
+  - {id: C2-02-022, tag: D, speaker: ed, ja: "（誰も来ない。どうする）", en: "(Nobody. What now?)"}
+  - {id: C2-02-023, tag: D, speaker: ed, ja: "（知らない顔をのぞき込んで歩く男。見ている者がいれば、必ず覚える）", en: "(A man peering into strangers' faces. Anyone watching will remember him.)"}
+  - {id: C2-02-024, tag: D, speaker: ed, ja: "（部屋に戻れば、一日が消える。ここでの一日は重い）", en: "(Go back to the room and the day is lost. Days here are expensive.)"}
+  - {id: C2-02-026, tag: D, speaker: ed, ja: "（手順を思い出せ。来なければ一度離れて、時刻を改める）", en: "(Remember the protocol. If no one comes, leave and come back at the fallback time.)"}
+  # C2-03 segue
+  - {id: C2-03-003, tag: D, speaker: ed, ja: "（話す前に、片づけることがある。この部屋で、誰が聞いているのか）", en: "(Before we talk, there's something to deal with. Who else is listening in this room?)"}
+  # C1-04 cards: criteria stated, consequences shown
+  - {id: C1-04-003, tag: D, speaker: ed, ja: "（基準は一つ。そのカードが示すのは『仕組み』か、それとも『誰か個人』か。仕組みなら渡す。個人を晒すだけなら、ここで破る）", en: "(One test. Does this card show the system, or does it only expose a person? The system goes to the journalists. Anything that only exposes a person gets torn up here.)"}
+  - {id: C1-04-030, tag: D, speaker: ed, ja: "（これが記事になれば、仕組みの話ができる）", en: "(If this runs, people can argue about the system itself.)"}
+  - {id: C1-04-031, tag: D, speaker: ed, ja: "（……仕組みを示す一枚を、自分で捨てた。記者が書けることが、一つ減った）", en: "(…Threw away a card that shows the system. That's one less thing the journalists can report.)"}
+  - {id: C1-04-032, tag: D, speaker: ed, ja: "（これが出れば、話題は監視ではなく、この人のことになる。そして、渡した僕のことに）", en: "(If this gets out, the story stops being about surveillance and becomes about this person. And about me, for handing it over.)"}
+  - {id: C1-04-033, tag: D, speaker: ed, ja: "（破る。誰かの人生は、証拠じゃない）", en: "(Tear it up. Someone's life is not evidence.)"}
+  - {id: C2-05-050, tag: B, speaker: narr_newsreel, ja: "記事より先に、別の見出しが走った。『情報提供者、現場要員の名簿も記者に渡す』。", en: "Another headline beats the stories: 'Leaker also handed reporters a list of field personnel.'"}
+  - {id: C2-05-051, tag: D, speaker: ed, ja: "（あの一枚を渡したせいで、話は監視の是非から、僕という裏切り者の話になった）", en: "(Because I handed over that one card, the story moved from whether this surveillance is right to me as a traitor.)"}

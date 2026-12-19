@@ -1,0 +1,150 @@
+id: NAR-SCENE-P
+version: 0.3
+status: draft v0.3 — written against CANON-TIMELINE 0.1.1, CD-STYLE-001, GD-PZL-001
+changelog:
+  - "0.3 full rewrite: second-person narration (canon), tunnel terminal within 5 min (DIR-BRIEF), PZ-00-TESTIMONY and PZ-00-FIRSTSESSION hooks"
+  - "0.2 coworker -> FX-05 Kay Nakamura"
+format_note: >
+  Writer format. Each line: id, tag (F/Q/D/B), speaker, ja, en, optional source (TL/EV/SRC),
+  optional trigger (verb + target). Developer maps to schemas/data_format.md.
+  speaker 'narr' = second-person narration (JA subject-less). 'ed' = Ed's inner voice (僕/I).
+
+scenes:
+# ─────────────────────────────────────────────
+- id: P-01
+  title: {ja: "休憩室", en: "Break Room"}
+  clock: {ja: "2013年3月12日（火）　ハワイ・オアフ島　クニア", en: "Tue, March 12, 2013 — Kunia, Oahu, Hawaii"}
+  location: kunia_breakroom
+  source: [TL009]
+  verbs: [LOOK, EXAMINE, TALK, THINK, MOVE]
+  on_enter:
+    - {id: P-01-001, tag: D, speaker: narr, ja: "パイナップル畑の地下。窓のない休憩室で、コーヒーメーカーが鳴っている。", en: "Under a pineapple field. In a windowless break room, the coffee maker gurgles."}
+    - {id: P-01-002, tag: D, speaker: narr, ja: "壁のテレビでは、上院の公聴会が中継されている。誰も見ていない。", en: "On the wall, a TV is showing a Senate hearing. Nobody is watching."}
+  interactions:
+    - trigger: LOOK tv
+      grants_evidence: EV_CLAPPER_TESTIMONY
+      lines:
+        - {id: P-01-010, tag: D, speaker: narr, ja: "ワイデン上院議員が、国家情報長官に問いかけている。", en: "Senator Wyden is putting a question to the Director of National Intelligence."}
+        - {id: P-01-011, tag: Q, source: TL009, speaker: tv_wyden, ja: "（字幕・拙訳）NSAは、数百万、あるいは数億人のアメリカ人について、何らかのデータを収集していますか？", en: "Does the NSA collect any type of data at all on millions or hundreds of millions of Americans?"}
+        - {id: P-01-012, tag: Q, source: TL009, speaker: tv_clapper, ja: "（字幕・拙訳）いいえ。", en: "No, sir."}
+        - {id: P-01-013, tag: Q, source: TL009, speaker: tv_wyden, ja: "（字幕・拙訳）していない？", en: "It does not?"}
+        - {id: P-01-014, tag: Q, source: TL009, speaker: tv_clapper, ja: "（字幕・拙訳）故意には、していません。", en: "Not wittingly."}
+        - {id: P-01-015, tag: D, speaker: ed, ja: "（……故意には）", en: "(…Not wittingly.)"}
+    - trigger: LOOK room
+      lines:
+        - {id: P-01-020, tag: D, speaker: narr, ja: "電子レンジ、掲示板、誰かの誕生日のカード。どこにでもある職場だ。地下三十メートルにあることを除けば。", en: "A microwave, a corkboard, somebody's birthday card. An ordinary office, apart from the hundred feet of rock overhead."}
+        - {id: P-01-021, tag: F, source: SRC-003, speaker: narr, ja: "かつて戦闘機を組み立てるために掘られたトンネル。今は、太平洋の向こうの通信を聞いている。", en: "A tunnel dug long ago for building aircraft. Now it listens to traffic from across the Pacific."}
+        - note: "F-claim 'aircraft assembly' to be added to canon by Mystery Architect (research/01_hawaii.md); otherwise downgrade to D."
+    - trigger: TALK kay
+      lines:
+        - {id: P-01-030, tag: D, speaker: FX-05, ja: "お、エド。公聴会？ ああいうの毎年やってるだろ。それよりランチ、どこ行く？", en: "Hey, Ed. The hearing? They do that every year. More important question: lunch?"}
+        - {id: P-01-031, tag: D, speaker: CH-01, ja: "……今日はいいや。ちょっと、見ていたい。", en: "…I'll pass today. I kind of want to watch this."}
+        - {id: P-01-032, tag: D, speaker: FX-05, ja: "マジか。C-SPANを見るやつ、初めて見た。", en: "Seriously? First guy I've ever seen watch C-SPAN on purpose."}
+    - trigger: TALK kay ABOUT testimony   # free text: 'Is that true?' / 'He's lying' etc.
+      repeatable: false
+      lines:
+        - {id: P-01-040, tag: D, speaker: CH-01, ja: "今の答弁、本当だと思う？", en: "Do you think that answer was true?"}
+        - {id: P-01-041, tag: D, speaker: FX-05, ja: "考えすぎだって。上が合法だって言ってるんだから。", en: "You're overthinking it. The people upstairs say it's legal."}
+        - {id: P-01-042, tag: D, speaker: ed, ja: "（それ以上は言わなかった。ここで声を上げても、記録が一つ増えるだけだ）", en: "(Let it drop. Saying more here only adds another line to a log.)"}
+    - trigger: TALK kay ABOUT testimony (second time)
+      effects: [{inc: {trace: 3}, cause: {ja: "休憩室で答弁の話を蒸し返した", en: "Brought up the testimony again in the break room"}}]
+      lines:
+        - {id: P-01-045, tag: D, speaker: FX-05, ja: "……なあ。その話、ここではやめとけ。", en: "…Hey. Don't talk about that in here."}
+    - trigger: EXAMINE badge
+      lines:
+        - {id: P-01-050, tag: D, speaker: narr, ja: "首から下げた契約社員のバッジ。デル社。", en: "The contractor badge around the neck. Dell."}
+        - {id: P-01-051, tag: D, speaker: ed, ja: "（あと三日で、この名前ともお別れだ）", en: "(Three more days with this name on it.)"}
+        - note: "TL010: quits Dell 2013-03-15. Ed already has the Booz Allen offer; canon to confirm he had accepted by 03-12 (else cut P-01-051)."
+    - trigger: MOVE desk
+      requires: {evidence: EV_CLAPPER_TESTIMONY}
+      goto: P-02
+      else_line: {id: P-01-060, tag: D, speaker: ed, ja: "（その前に、テレビの音が耳から離れない）", en: "(Not yet. The TV keeps pulling me back.)"}
+
+# ─────────────────────────────────────────────
+- id: P-02
+  title: {ja: "端末", en: "The Terminal"}
+  clock: {ja: "同日 午後　クニア　作業室", en: "Same day, afternoon — Kunia, operations floor"}
+  location: kunia_desk
+  puzzle: PZ-00-TESTIMONY
+  on_enter:
+    - {id: P-02-001, tag: D, speaker: narr, ja: "席に戻る。モニターが三枚。どれも、名前と番号で埋まっている。", en: "Back at the desk. Three monitors, all full of names and numbers."}
+    - {id: P-02-002, tag: D, speaker: narr, ja: "システムの名前は、ここでは書けない。だが、何をしているかは知っている。毎日、見ている。", en: "The names of these systems don't matter here. What they do does. Seen every day."}
+  interactions:
+    - trigger: LOOK monitor
+      grants_evidence: EV_HEARTBEAT_LOGS
+      lines:
+        - {id: P-02-010, tag: D, speaker: narr, ja: "自分で組んだ集約システムが、各地の報告書を一枚の画面に集めている。", en: "A self-built aggregation system pulls reports from everywhere onto one screen."}
+        - {id: P-02-011, tag: D, speaker: ed, ja: "（ここにあるものを、長官は『収集していない』と言った）", en: "(And the Director just said we don't collect it.)"}
+        - note: "Heartbeat = TL003 grade B (memoir). Do not show program internals; show only scale (rows, sources)."
+    - trigger: THINK
+      without: [R-LIE]
+      lines:
+        - {id: P-02-020, tag: D, speaker: ed, ja: "（何かと何かが、噛み合っていない。手帳で並べてみよう）", en: "(Two things don't fit together. Put them side by side in the notebook.)"}
+        - hint_ui: {ja: "手帳で〈議会の答弁〉と〈集約システムの記録〉を選んで「考える」", en: "In the notebook, select <The Testimony> and <Aggregation logs>, then THINK"}
+    - trigger: THINK [EV_CLAPPER_TESTIMONY + EV_HEARTBEAT_LOGS]
+      produces_inference: R-LIE
+      lines:
+        - {id: P-02-030, tag: D, speaker: ed, ja: "（『いいえ』。宣誓したうえで、議会に）", en: "('No, sir.' Under oath. To Congress.)"}
+        - {id: P-02-031, tag: D, speaker: ed, ja: "（議会が知らないなら、誰が止める？ 裁判所も、議員も、知らされていないなら）", en: "(If Congress doesn't know, who stops it? Not the courts. Not the senators. Not if nobody tells them.)"}
+        - {id: P-02-032, tag: D, speaker: ed, ja: "（誰かが言うのを、待っていた。でも、誰も言わない）", en: "(Waiting for someone to say it. No one will.)"}
+        - {id: P-02-033, tag: D, speaker: ed, ja: "（なら、手順を考えよう。怖さは、チェックリストにすれば少し小さくなる）", en: "(So: a plan. Fear shrinks when turned into a checklist.)"}
+      goto: P-03
+    - trigger: USE work_pc ON email   # player tries to write from work
+      lines:
+        - {id: P-02-040, tag: D, speaker: ed, ja: "（この端末で打つ文字は、全部どこかに残る。それを一番よく知っているのは、僕だ）", en: "(Every keystroke on this machine lands somewhere. Nobody knows that better than me.)"}
+
+# ─────────────────────────────────────────────
+- id: P-03
+  title: {ja: "最初の一通", en: "First Message"}
+  clock: {ja: "同日 夜　ワイパフの自宅", en: "That night — home, Waipahu"}
+  location: waipahu_home
+  puzzle: PZ-00-FIRSTSESSION
+  opsec_session: {tutorial: true, immediate_feedback: true}
+  on_enter:
+    - {id: P-03-001, tag: D, speaker: narr, ja: "リンゼイは、もう寝ている。居間には、彼女が撮った写真のプリントと、自分の本の山。", en: "Lindsay is asleep. The living room holds her photo prints and my stacks of books."}
+    - note: "CH-06: public facts only (she is a photographer). Never sexualize."
+    - {id: P-03-002, tag: D, speaker: narr, ja: "ノートパソコンを開く前に、決めることがある。", en: "Before opening the laptop, there are decisions to make."}
+  interactions:
+    - trigger: LOOK bookshelf
+      lines:
+        - {id: P-03-010, tag: F, speaker: narr, ja: "暗号の入門書。ネットの匿名化についての本。去年の冬、近所で開いた暗号勉強会のチラシの残り。", en: "An intro to cryptography. A book on staying anonymous online. Leftover flyers from the CryptoParty held in town last winter."}
+        - note: "CryptoParty Honolulu Dec 2012 = F per GD-PZL-001; exact flyer wording V."
+    - trigger: EXAMINE laptop
+      lines:
+        - {id: P-03-020, tag: D, speaker: ed, ja: "（相手は、ローラ・ポイトラス。もう何度かやり取りしている。今夜伝えるのは、一行だけ）", en: "(Laura Poitras. A few messages exchanged already. Tonight, just one line.)"}
+        - {id: P-03-021, tag: D, speaker: ed, ja: "（『準備を始めた』）", en: "('I've started.')"}
+  opsec_slots:
+    intro: {id: P-03-030, tag: D, speaker: narr, ja: "五つの判断。どれも、あとから取り消せない。", en: "Five choices. None of them can be taken back later."}
+    device:
+      prompt: {ja: "どの端末で？", en: "Which machine?"}
+      options:
+        - {key: work, ok: false, ja: "職場の端末", en: "The work terminal", feedback: {ja: "職場の端末は、ログそのものだ。", en: "The work terminal is the log."}}
+        - {key: laptop_os, ok: false, ja: "普段使いのノートPC", en: "Your everyday laptop", feedback: {ja: "普段の自分と、この一通が同じ箱に入る。", en: "Your everyday life and this message, in the same box."}}
+        - {key: live_os, ok: true, ja: "記憶を残さないOSで起動", en: "Boot a system that forgets everything", feedback: {ja: "電源を切れば、何も残らない。", en: "Power off, and nothing remains."}}
+    network:
+      prompt: {ja: "どこから接続する？", en: "Connect from where?"}
+      options:
+        - {key: home, ok: false, ja: "自宅の回線", en: "Home connection", feedback: {ja: "回線の契約者名は、自分だ。", en: "The account holder is you."}}
+        - {key: work, ok: false, ja: "職場の回線", en: "Work network", feedback: {ja: "論外だ。", en: "Out of the question."}}
+        - {key: away, ok: true, ja: "車で離れた場所の公衆Wi‑Fi", en: "Public Wi-Fi somewhere far from home, from the car", feedback: {ja: "誰とも結びつかない場所から。", en: "From somewhere tied to no one."}}
+    route:
+      prompt: {ja: "通信の経路は？", en: "Route?"}
+      options:
+        - {key: direct, ok: false, ja: "そのまま接続", en: "Connect directly", feedback: {ja: "接続元が、相手側から丸見えになる。", en: "Anyone on the other end sees where you came from."}}
+        - {key: anon, ok: true, ja: "匿名化ネットワークを通す", en: "Through an anonymity network", feedback: {ja: "接続元は、いくつもの中継の向こうに隠れる。", en: "Your origin hides behind several relays."}}
+    key:
+      prompt: {ja: "相手の鍵は？", en: "Her key?"}
+      options:
+        - {key: unverified, ok: false, ja: "検索で見つけた鍵", en: "A key you found by searching", feedback: {ja: "それが本当に彼女の鍵だと、誰が保証する？", en: "Who says that key is really hers?"}}
+        - {key: verified, ok: true, ja: "持ち主に別の経路で確かめた指紋（鍵の識別番号）が一致する鍵", en: "A key whose fingerprint (its ID string) you checked with the owner another way", feedback: {ja: "二つの経路で、同じ識別番号。偽物の鍵なら、ここで分かる。", en: "Two routes, the same ID string. A fake key would show up here."}}
+    physical:
+      prompt: {ja: "パスワードを打つとき", en: "When typing the passphrase"}
+      options:
+        - {key: open, ok: false, ja: "そのまま打つ", en: "Just type it", feedback: {ja: "部屋の中に、レンズがないと言い切れる？", en: "Can you swear there's no lens in this room?"}}
+        - {key: cover, ok: true, ja: "毛布をかぶって画面と手元を覆う", en: "Pull a blanket over yourself, the screen and your hands", feedback: {ja: "滑稽だ。でも、滑稽なほうが安全だ。", en: "Ridiculous. Ridiculous is safe."}}
+    note: "Blanket at home = TL011 (B). Content boundary: generic, publicly known privacy habits only."
+  on_complete:
+    - {id: P-03-050, tag: D, speaker: narr, ja: "送信。画面を閉じ、電源を落とす。何も残らない。", en: "Sent. Close the screen, cut the power. Nothing remains."}
+    - {id: P-03-051, tag: D, speaker: ed, ja: "（何も残らない……はずだ）", en: "(Nothing remains. …It shouldn't.)"}
+    - {id: P-03-052, tag: D, speaker: narr_newsreel, ja: "この日から、彼は二つの人生を生きることになる。", en: "From this day on, he lived two lives."}
+  goto: C1-01

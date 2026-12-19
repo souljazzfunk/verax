@@ -1,0 +1,49 @@
+{
+  "id": "hk_mira_1014",
+  "title": {
+    "ja": "ミラホテル 1014号室",
+    "en": "Mira Hotel, room 1014"
+  },
+  "stamp": "HK 2013-06-10",
+  "focus": [
+    0.56,
+    0.55
+  ],
+  "tzLabel": "HKT",
+  "fx": {
+    "lightning": 0.12,
+    "motes": 25,
+    "moteColor": "rgba(180,230,255,",
+    "moteAlpha": 0.6
+  },
+  "grade": "radial-gradient(ellipse at 35% 60%,rgba(63,200,214,.12),rgba(20,10,40,.35))",
+  "layers": [
+    {
+      "file": "back.svg",
+      "depth": 0.1
+    },
+    {
+      "file": "mid.svg",
+      "depth": 0.5
+    },
+    {
+      "file": "front.svg",
+      "depth": 1.1
+    }
+  ],
+  "version": "0.3.0",
+  "viewBox": [
+    1600,
+    900
+  ],
+  "bleed": "4% each edge (layers drawn edge to edge, renderer scales 1.06+)",
+  "states": [
+    "alarm",
+    "camera",
+    "day",
+    "journalists",
+    "packed",
+    "pillows",
+    "tv_on"
+  ]
+}

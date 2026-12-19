@@ -1,0 +1,26 @@
+id: SND-ADAPTIVE
+version: 1.1.0
+owner: 08 Sound Director
+input: "intensity = clamp(heat / heat_max, 0, 1)  via Sound.heat(value, max)"
+layers:
+  - { layer: 0, from: 0.00, content: "base cue" }
+  - { layer: 1, from: 0.34, content: "rhythm / bass / pad" }
+  - { layer: 2, from: 0.67, content: "hats, ostinato, dissonant sustain" }
+fades: { layer_time_constant_s: 0.6, cue_crossfade_s: 1.2, ambience_crossfade_s: 1.5 }
+tempo: "bpm * (1 + heatTempo * intensity); heatTempo per cue in assets/music/cues.js (0 to 0.12)"
+heartbeat: { from: 0.85, bpm: "80 at 85% to 120 at 100%", bus: sfx }
+ambience_duck: "ambience volume * (1 - 0.35 * intensity)"
+sting_duck: { depth: 0.35, hold_s: 1.2, release_s: 0.8 }
+endings:
+  captured: { sting: danger, music: captured, ambience: none, intensity_reset: true }
+  escaped:  { music: ending_escape, ambience: none, intensity_reset: true }
+  neutral:  { music: transit, ambience: airport, intensity_reset: true }
+visibility: "AudioContext suspends while the tab is hidden"
+scene_direction:   # R2
+  input: "Sound.scene({ music, ambience, scene }) — scene = scenario scene id"
+  hold: "In a climax scene, music none/silence plays the scene's build-up cue (hold / hold_cold) instead of nothing. The hold cues sit at about -28 to -33 dBFS and speed up with heat (heatTempo 0.15)."
+  climax_sting: "decision/relief remap to the scene's climax. The climax replaces the music (0.3 s fade), plays once, then hands over to afterglow, which loops until the next scene's music."
+  ambience_sequence: "[id, seconds] steps, then the last id; cancelled on scene change"
+r3:
+  weight: "Sound.clock(ms) on scene enter and every time event. In scenes with SCENE_SOUND.weight [from, to], weight = 0.75 * progress. Layers use max(heat, weight); tempo and heartbeat use heat only."
+  fade: "Sound.fade('out', ms) from fadeOut(); Sound.fade('in') from fadeIn() and ending(). Fader sits on music + ambience (+ reverb return), not SFX."

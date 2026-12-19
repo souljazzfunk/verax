@@ -1,0 +1,82 @@
+# id: GD-INT-001  version: 0.2.0  owner: 05 Game Designer  updated: 2026-12-15 JST
+# engine の data_format（engine スレッド提案）に合わせたルール定義。
+# action 名は engine 仕様（say, set/inc flag, give/take item, note, heat, time, goto, choice, checkpoint, ending）を使用。
+# 追加要望は requires_engine: true で示す。
+
+counters:
+  heat:      {min: 0, max: 100, capture_at: 100, native: true}
+  trace:     {min: 0, max: 100, visible: false, requires_engine: true}   # 汎用カウンタで代替可
+  disclosure: {min: -100, max: 100, visible: false, requires_engine: true}
+
+heat_bands:
+  - {id: calm,      range: [0, 39]}
+  - {id: curious,   range: [40, 69], effect: "BGM変調、外出時に目撃判定"}
+  - {id: closing,   range: [70, 99], effect: "ノック・電話イベント、移動先が制限"}
+  - {id: capture,   range: [100, 100], effect: "BAD-CAPTURE"}
+
+heat_decay_per_hour:       # 潜伏(wait)時のみ
+  act1_hawaii: 2
+  act2_mira: 1
+  act3_hiding: 3
+  act4_moscow: 0           # 減らない＝動かないことで増えもしない
+
+audits:                    # TRACE→HEAT 変換。日付到達で自動発火
+  - {id: AUD-1, at: "2013-05-20T12:00:00Z", factor: 0.2, heat_cap: 39, note: "静かな熱のみ。単独で捕縛させない"}
+  - {id: AUD-1b, at: "2013-06-05T00:00:00Z", factor: 0.5, note: "初報、内部犯探し"}
+  - {id: AUD-2, at: "2013-06-09T00:00:00Z", factor: 0.8, note: "名乗り出直後"}
+  - {id: AUD-2b, at: "2013-06-15T00:00:00Z", factor: 0.4, note: "香港への仮拘束要請"}
+  - {id: AUD-3, at: "2013-06-21T00:00:00Z", factor: 0.5, note: "起訴公開"}
+audits_requires_engine: true
+
+cause_log:                 # ゲームオーバー時に原因上位3件を表示
+  record_on: [heat, inc_trace]
+  fields: [timestamp, scene_id, action_label_ja, action_label_en, delta]
+audits_requires_engine: true
+
+opsec_session:
+  slots: [device, network, route, key, physical]
+  weights: {device: 12, network: 15, route: 10, key: 15, physical: 8}
+  scoring: "誤りスロットごとに weight を trace に加算"
+  immediate_feedback: {tutorial_only: true}
+  implementation_fallback: "choice を5つ連結し、最後に合算"
+  content_boundary: "公知のプライバシー保護手順まで。機密施設からの持ち出し手順は描写しない"
+
+movement:
+  outdoor_sighting_check:
+    applies_when: "heat_band >= curious and not disguised"
+    heat_delta: +8
+  disguise: {heat_delta_on_move: -50%, item: disguise_kit}
+
+fatal_flags:               # 倫理的ゲームオーバー
+  - {id: F-FOREIGN-GOV, desc: "外国政府に文書を渡す"}
+  - {id: F-EXPOSE-JOURNALIST, desc: "記者の身元・所在を平文で晒す"}
+  - {id: F-EXPOSE-HELPERS, desc: "かくまってくれた家族の所在を晒す"}
+
+time:
+  calendar_start: "2013-03-12"
+  hard_deadlines:
+    - {id: DL-PASSPORT, at: "2013-06-22", desc: "旅券失効 [F]"}
+    - {id: DL-DEPART,  at: "2013-06-23T23:59:00+08:00", desc: "出国できなければ BAD-TIME"}
+  free_actions: [think, notebook, settings, invalid_combination]
+
+retry:
+  checkpoint: "シーン終了時に自動"
+  on_game_over: "直近チェックポイント / 幕の冒頭 を選べる"
+  keep_notebook_on_retry: true   # 知識は持ち越す（推理ゲームとして公平）
+
+anti_frustration:
+  - "総当たりで進行しない（無効組み合わせは時間0・ペナルティなし）"
+  - "正確な単語入力を要求しない（自由記述は意図分類）"
+  - "クリック領域の隠し探しをしない"
+  - "進行不能状態を作らない（すべてのシーンに退出手段、締切前に必ず救済ルート）"
+
+# ── v0.1.1 (2026-12-15 JST): engine 側で requires_engine 項目すべて対応済み（Tech Lead 回答）。実装構文:
+engine_mapping:
+  counters: '"counters": {"trace": {"initial":0,"min":0,"max":100,"track":true}, "disclosure": {"min":-100,"max":100}}'
+  inc: '{"inc": {"trace": 5}}'
+  condition: '{"flag": "trace", "gte": 60}'
+  audit_trigger: '{"id":"AUD-1","if":{"time":{"gte":"2013-05-20T00:00:00Z"}},"actions":[{"heatFrom":{"counter":"trace","factor":0.3,"reset":false}}]}'
+  cause_label: '"cause": {"ja": "...", "en": "..."}  # 省略時はコマンド／選択肢ラベル'
+  opsec_session: "choice を5段連結し、最後の {\"if\": ...} で蓄積フラグを採点"
+  fatal_ethics: '"ending" の "type": "failed"'
+  spec: snowden-game/schemas/data_format.md

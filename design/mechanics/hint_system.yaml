@@ -1,0 +1,19 @@
+# id: GD-HINT-001  version: 0.2.0  owner: 05 Game Designer  updated: 2026-12-15 JST
+# 段階ヒント。入口は「考える」コマンド。ヒント使用は記録するが減点しない（難易度設定で回数制限のみ）。
+levels:
+  1: {name: {ja: "気づき", en: "Nudge"},    content: "注目すべき場所・人物を示す（答えは言わない）"}
+  2: {name: {ja: "手がかり", en: "Clue"},    content: "手帳の中の、結合すべき事実を1つ強調"}
+  3: {name: {ja: "推論", en: "Deduction"},  content: "結合すべき2事実を示し、推論は自分で確定させる"}
+  4: {name: {ja: "答え", en: "Answer"},     content: "解法を明示。確認ダイアログ付き"}
+triggers:
+  idle_minutes_realtime: 5     # 実時間で詰まりを検知したら「考える」が点滅
+  repeated_invalid_actions: 6
+difficulty_modes:
+  story:    {hint_limit: null, heat_multiplier: 0.6, trace_multiplier: 0.5, opsec_feedback: immediate}
+  standard: {hint_limit: null, heat_multiplier: 1.0, trace_multiplier: 1.0, opsec_feedback: delayed}
+  paranoid: {hint_limit: 3_per_act, heat_multiplier: 1.3, trace_multiplier: 1.3, opsec_feedback: delayed, extra: "時刻表・路線図を自分で読む"}
+telemetry_for_playtests:       # Blind Playtester / 分析ダッシュボード用
+  - hint_level_used_per_puzzle
+  - time_to_solve_per_puzzle
+  - trace_at_each_audit
+  - game_over_cause_distribution

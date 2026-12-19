@@ -1,0 +1,294 @@
+id: NAR-SCENE-C2
+version: 0.1
+status: draft — against CANON-TIMELINE (canon v0.2.0), GD-PZL-001 0.2.0, CD-STYLE-001
+chapter: {ja: "第2章 1014号室", en: "Chapter 2: Room 1014"}
+span: "2013-05-21 .. 2013-06-10 ~12:00 HKT"
+pursuers: {before_0605: [NSA], after_0605: [NSA, FBI], after_0609: [NSA, FBI, PRESS]}
+staging_note: >
+  Do not copy Citizenfour's shot composition. The room is described through objects the player
+  interacts with, not through camera framings of the film.
+
+title_card:
+  - {id: C2-000, tag: D, speaker: narr_newsreel, ja: "第2章　1014号室", en: "Chapter 2 — Room 1014"}
+
+scenes:
+# ─────────────────────────────────────────────
+- id: C2-01
+  title: {ja: "待つ部屋", en: "The Waiting Room"}
+  clock: {ja: "2013年5月21日〜6月2日　香港・尖沙咀　ミラ・ホテル", en: "May 21 – June 2, 2013 — The Mira Hotel, Tsim Sha Tsui, Hong Kong"}
+  location: mira_room_1014
+  source: [TL016]
+  on_enter:
+    - {id: C2-01-001, tag: F, source: TL016, speaker: narr, ja: "十階の部屋。カーテンは閉めたまま。食事はルームサービスだけ。", en: "A room on the tenth floor. Curtains shut. Room service only."}
+    - {id: C2-01-002, tag: D, speaker: ed, ja: "（ハワイでは、そろそろ誰かが僕の空席に気づく頃だ）", en: "(Back in Hawaii, someone must be noticing my empty chair by now.)"}
+  interactions:
+    - trigger: EXAMINE door
+      lines:
+        - {id: C2-01-010, tag: F, source: TL019, speaker: narr, ja: "ドアの下に隙間。廊下の光と、たぶん音も通る。", en: "A gap under the door. Light from the corridor gets in. So might sound."}
+        - {id: C2-01-011, tag: D, speaker: ed, ja: "（枕を並べよう。見た目は間抜けでも）", en: "(Pillows along it. Looks silly. Do it anyway.)"}
+      effects: [{set: {flag: door_pillows}}]
+    - trigger: EXAMINE room_phone
+      lines:
+        - {id: C2-01-020, tag: F, source: TL019, speaker: narr, ja: "ホテルの電話。コードを、壁から抜く。", en: "The hotel phone. Its cord, pulled out of the wall."}
+      effects: [{set: {flag: phone_unplugged}}]
+    - trigger: LOOK window
+      lines:
+        - {id: C2-01-030, tag: D, speaker: narr, ja: "カーテンの隙間から、ネイザン・ロードの看板と人の流れ。誰もこちらを見ていない。今のところは。", en: "Through a slit in the curtains: Nathan Road's signs and the crowd. Nobody is looking up. Yet."}
+    - trigger: MOVE outside
+      effects: [{inc: {trace: 5}, cause: {ja: "待機中に何度も外出した", en: "Went out repeatedly while waiting"}}]
+      lines:
+        - {id: C2-01-040, tag: B, speaker: narr, ja: "コンビニまで往復した。防犯カメラが三台あった。", en: "A round trip to the convenience store. Three security cameras on the way."}
+    - trigger: WAIT
+      effects: [{time: "+1d"}]
+      lines:
+        - {id: C2-01-050, tag: D, speaker: ed, ja: "（待つのは得意なはずだった。ハワイでは、何年も待った。でも、この部屋の一日は長い）", en: "(Thought I was good at waiting. Waited years in Hawaii. A day in this room is longer.)"}
+    - trigger: USE laptop (message from journalists)
+      condition: {date_gte: "2013-06-02"}
+      grants_evidence: EV_ALLIGATOR_PROTOCOL
+      lines:
+        - {id: C2-01-060, tag: D, speaker: narr, ja: "暗号メッセージ。『到着した。明日、指定の場所で』。", en: "Encrypted message: 'Landed. Tomorrow, the agreed place.'"}
+        - {id: C2-01-061, tag: F, source: TL017, speaker: ed, ja: "（グリーンウォルドとポイトラス。それに、ガーディアンのベテラン記者がもう一人来るらしい）", en: "(Greenwald and Poitras. And, apparently, a veteran Guardian reporter is coming too.)"}
+      goto_on_wait: C2-02
+
+# ─────────────────────────────────────────────
+- id: C2-02
+  title: {ja: "ルービックキューブの男", en: "The Man with the Rubik's Cube"}
+  clock: {ja: "2013年6月3日（月）9:50　ミラ・ホテル　3階", en: "Mon, June 3, 2013, 9:50 — The Mira, 3rd floor"}
+  location: mira_alligator
+  puzzle: PZ-02-RENDEZVOUS
+  source: [TL018]
+  note: "Restaurant name unknown: never name it. Which hand holds the cube varies by source: do not specify."
+  on_enter:
+    - {id: C2-02-001, tag: F, source: TL018, speaker: narr, ja: "レストランの近く。巨大な緑色のプラスチックのワニ。その横のソファ。", en: "Near a restaurant: a giant green plastic alligator. A sofa beside it."}
+    - {id: C2-02-002, tag: D, speaker: ed, ja: "（九時五十分。約束は十時。ここで待つ）", en: "(Nine-fifty. The meeting is at ten. Wait here.)"}
+  interactions:
+    - trigger: EXAMINE pocket
+      grants_evidence: EV_RUBIKS_CUBE
+      lines:
+        - {id: C2-02-010, tag: F, source: TL018, speaker: narr, ja: "揃っていないルービックキューブ。揃えてはいけない。これは目印だ。", en: "A scrambled Rubik's Cube. Don't solve it. It's a signal."}
+    - trigger: WAIT (until 10:00)
+      lines:
+        - {id: C2-02-020, tag: F, source: TL018, speaker: narr, ja: "十時。アメリカ人の二人連れは、まだ来ない。", en: "Ten o'clock. No American pair in sight."}
+        - {id: C2-02-021, tag: D, speaker: ed, ja: "（決めた通りにする。一度、離れる）", en: "(Stick to the plan. Leave, for now.)"}
+      effects: [{set: {flag: first_attempt_failed}}]
+    - trigger: WAIT (stay past 10:05 without leaving)
+      effects: [{inc: {trace: 5}, cause: {ja: "面会場所に長く留まった", en: "Lingered at the meeting point"}}]
+      lines:
+        - {id: C2-02-025, tag: B, speaker: narr, ja: "掃除係が、二度目に前を通った。", en: "A cleaner walks past for the second time."}
+    - trigger: MOVE alligator (10:20)
+      requires: {flag: first_attempt_failed}
+      lines:
+        - {id: C2-02-030, tag: D, speaker: narr, ja: "十時二十分。ソファの近くに、男と女が立っている。男は、落ち着きなく辺りを見回している。", en: "10:20. A man and a woman stand by the sofa. The man keeps scanning the room."}
+  password_exchange:
+    prompt: {ja: "男が近づいてくる。", en: "The man approaches."}
+    line_in: {id: C2-02-040, tag: B, source: TL018, speaker: CH-02, ja: "……レストランは、何時に開く？", en: "…What time does the restaurant open?"}
+    note: "Q-like but wording varies by source (B): treat as protocol line, not a quote. Free-text accepted by intent."
+    correct_reply_intent: "noon + warn the food is bad"
+    correct_lines:
+      - {id: C2-02-041, tag: B, source: TL018, speaker: CH-01, ja: "正午だよ。でも、やめておいたほうがいい。料理がまずいから。", en: "At noon. But don't go there. The food is bad."}
+      - {id: C2-02-042, tag: D, speaker: CH-01, ja: "ついてきて。", en: "Follow me."}
+    wrong_reply_lines:
+      - {id: C2-02-045, tag: B, speaker: narr, ja: "男の顔に、わずかな迷いが浮かぶ。女が、男の袖を引いた。", en: "Doubt flickers on the man's face. The woman tugs his sleeve."}
+      - {id: C2-02-046, tag: B, speaker: ed, ja: "（間違えた。もう一度は、ない。今日は）", en: "(Wrong. No second try. Not today.)"}
+      - effect: {time: "+1d", inc: {trace: 5}}
+  on_complete:
+    - {id: C2-02-050, tag: D, speaker: ed, ja: "（グリーンウォルドは、僕をもっと年上だと思っていたらしい。顔に書いてある）", en: "(Greenwald expected someone much older. It's written all over his face.)"}
+    - {id: C2-02-051, tag: F, speaker: narr, ja: "白いTシャツにジーンズ。二十九歳。細くて、青白い。", en: "White T-shirt, jeans. Twenty-nine. Thin, pale."}
+  goto: C2-03
+
+# ─────────────────────────────────────────────
+- id: C2-03
+  title: {ja: "部屋の作法", en: "House Rules"}
+  clock: {ja: "6月3日 午前　1014号室", en: "June 3, late morning — Room 1014"}
+  location: mira_room_1014
+  puzzle: PZ-02-ROOM1014
+  source: [TL019]
+  on_enter:
+    - {id: C2-03-001, tag: D, speaker: CH-03, ja: "……撮ってもいい？", en: "…Can I film?"}
+    - {id: C2-03-002, tag: D, speaker: CH-01, ja: "いいよ。その前に、少しだけ。", en: "Sure. First, a few things."}
+  interactions:
+    - trigger: LOOK journalists
+      grants_evidence: EV_MINIBAR
+      lines:
+        - {id: C2-03-010, tag: D, speaker: narr, ja: "グリーンウォルドのポケットが、スマートフォンの形に膨らんでいる。", en: "Greenwald's pocket bulges in the shape of a phone."}
+    - trigger: TALK greenwald ABOUT phones
+      lines:
+        - {id: C2-03-020, tag: D, speaker: CH-01, ja: "電話は、電源を切って、遠くへ。……ごめん、癖なんだ。", en: "Phones off, and far away. …Sorry. Habit."}
+        - {id: C2-03-021, tag: D, speaker: CH-02, ja: "電源を切ってるのに？ 何が問題なんだ？", en: "They're off. What's the problem?"}
+        - {id: C2-03-022, tag: D, speaker: CH-01, ja: "電源が切れているかどうかを決めるのは、電話のほうだから。", en: "Because the phone decides whether it's really off."}
+      options_ui:
+        note: "Accepted solutions (any): phones in another room / out of the room / powered off and sealed in the fridge. Fridge = option, not history (grade C, D-006)."
+      effects: [{set: {flag: phones_away}}]
+    - trigger: USE laptop (type passphrase)
+      requires_choice: true
+      choices:
+        - {key: open, ja: "そのまま打つ", en: "Just type", effects: [{inc: {trace: 12}, cause: {ja: "人のいる部屋で覆わずにパスワードを入力した", en: "Typed a passphrase uncovered with others in the room"}}]}
+        - {key: hood, ja: "赤い布を頭とノートPCにかぶせる", en: "Pull a red cloth over your head and the laptop", effects: [{set: {flag: hood_used}}]}
+      grants_evidence_on_look: {trigger: LOOK ceiling, evidence: EV_RED_HOOD, line: {id: C2-03-025, tag: D, speaker: narr, ja: "机の真上に、煙感知器。天井の隅の暗がり。", en: "A smoke detector right above the desk. A dark corner of the ceiling."}}
+      hood_lines:
+        - {id: C2-03-030, tag: F, source: TL019, speaker: narr, ja: "赤い布を頭からかぶり、ノートPCごと覆う。", en: "Red cloth over the head, over the laptop too."}
+        - {id: C2-03-031, tag: D, speaker: CH-02, ja: "……それは、冗談だろう？", en: "…You're kidding, right?"}
+        - {id: C2-03-032, tag: F, speaker: CH-01, ja: "〈魔法の力のマント〉だよ。天井にカメラがないと、誰が言える？", en: "My 'Magic Mantle of Power.' Who says there's no camera in the ceiling?"}
+        - note: "'Magic Mantle of Power' is his documented nickname (TL019, A); the sentence around it is D."
+  exit: {requires_flags_any_two_of: [door_pillows, phone_unplugged, phones_away, hood_used], goto: C2-04}
+
+# ─────────────────────────────────────────────
+- id: C2-04
+  title: {ja: "本人だと証明する", en: "Proving Who You Are"}
+  clock: {ja: "6月4日　1014号室", en: "June 4 — Room 1014"}
+  location: mira_room_1014
+  source: [TL019]
+  note: "MacAskill joins 06-04 and verifies identity (A). WHAT he asked has no primary source: all his lines are D (Character Designer v0.2.2)."
+  on_enter:
+    - {id: C2-04-001, tag: D, speaker: CH-04, ja: "はじめまして。ユーエン・マカスキルだ。いくつか、確かめさせてもらう。", en: "Ewen MacAskill. Pleased to meet you. I'll need to check a few things."}
+  interactions:
+    - trigger: TALK macaskill
+      lines:
+        - {id: C2-04-010, tag: D, speaker: CH-04, ja: "念のため、もう一度。ジュネーブには何年いた？", en: "Just once more. How long were you in Geneva?"}
+        - {id: C2-04-011, tag: D, source: TL001, speaker: CH-01, ja: "二〇〇七年から、二年ほど。", en: "From 2007. About two years."}
+        - {id: C2-04-012, tag: D, speaker: CH-04, ja: "その前は？", en: "And before that?"}
+    - trigger: USE evidence_box ON macaskill
+      choices:
+        - {key: id_docs, ok: true, ja: "古い身分証と、外交旅券のコピー", en: "Old ID cards and a copy of the diplomatic passport", lines: [{id: C2-04-020, tag: D, speaker: CH-04, ja: "……なるほど。本物だ。", en: "…Right. These are real."}]}
+        - {key: full_archive, ok: false, ja: "全文書の一覧を見せる", en: "Show him the full archive index", effects: [{inc: {disclosure: -5}}], lines: [{id: C2-04-021, tag: D, speaker: CH-04, ja: "それは、今は見せなくていい。まずは、君が誰かだ。", en: "No need for that yet. First, who you are."}]}
+    - trigger: TALK macaskill ABOUT yokota   # flashback hook
+      goto_flashback: FB-YOKOTA
+  goto: C2-05
+
+# ─────────────────────────────────────────────
+- id: C2-05
+  title: {ja: "最初の記事", en: "The First Story"}
+  clock: {ja: "6月6日 早朝（香港時間）　1014号室", en: "June 6, early morning HKT — Room 1014"}
+  location: mira_room_1014
+  source: [TL020, TL021, TL022, TL023, TL024]
+  audit: {id: AUD-0605, note: "Mystery Architect recommends extra audit at first story"}
+  on_enter:
+    - {id: C2-05-001, tag: F, source: TL020, speaker: narr, ja: "ガーディアンのサイトに、記事が載った。ある通信会社に、全通話記録の提出を命じた裁判所命令。", en: "It's up on the Guardian site: a court order forcing a phone company to hand over all its call records."}
+    - {id: C2-05-002, tag: D, speaker: ed, ja: "（出た。もう、戻れない）", en: "(It's out. No going back.)"}
+  interactions:
+    - trigger: LOOK tv
+      grants_evidence: EV_HEADLINES
+      lines:
+        - {id: C2-05-010, tag: F, source: TL021, speaker: tv_news, ja: "続報です。PRISMと呼ばれる計画で、大手ネット企業の利用者データが……", en: "Breaking: a program called PRISM gives access to user data from major internet companies…"}
+        - {id: C2-05-011, tag: F, source: TL022, speaker: tv_news, ja: "サイバー攻撃の標的リスト作成を指示した大統領指令が……", en: "A presidential directive ordering a list of targets for cyber operations…"}
+        - {id: C2-05-012, tag: F, source: TL023, speaker: tv_news, ja: "国ごとの収集量を示す内部ツールの存在が……", en: "An internal tool that maps how much data is collected from each country…"}
+        - note: "Each headline is revealed on its own date: 06-06, 06-07 (PPD-20), 06-08 (BOUNDLESSINFORMANT)."
+    - trigger: LOOK tv (after 06-07)
+      grants_evidence: EV_COLLEAGUE_SUSPICION
+      lines:
+        - {id: C2-05-020, tag: D, speaker: tv_news, ja: "情報機関は、内部の協力者の特定を急いでいるとみられます。", en: "Intelligence officials are reported to be hunting for the insider."}
+        - {id: C2-05-021, tag: D, speaker: ed, ja: "（このままだと、ハワイの同僚が一人ずつ呼び出される。ケイも）", en: "(If this goes on, they'll call my colleagues in one by one. Kay too.)"}
+    - trigger: USE laptop (news from home)   # TL024, B
+      grants_evidence: EV_NSA_POLICE_VISIT
+      lines:
+        - {id: C2-05-030, tag: B, source: TL024, speaker: narr, ja: "ハワイの家に、捜査員が来たらしい。リンゼイは何も知らない。知らないまま、質問に答えている。", en: "Investigators have reportedly come to the house in Hawaii. Lindsay knows nothing. She's answering their questions anyway."}
+        - {id: C2-05-031, tag: D, speaker: ed, ja: "（何も話さなかったことが、今、彼女を守っている。それでも、胸がつぶれる）", en: "(Telling her nothing is what protects her now. It still crushes me.)"}
+        - note: "Which agency and exact date need re-check (TL024 grade B). Keep 'investigators'."
+    - trigger: TALK greenwald
+      lines:
+        - {id: C2-05-040, tag: D, speaker: CH-02, ja: "待つ理由は何だ？ 一日遅れれば、向こうに一日やることになる。", en: "Why wait? Every day we hold it is a day we hand them."}
+  goto: C2-06
+
+# ─────────────────────────────────────────────
+- id: C2-06
+  title: {ja: "火災報知器", en: "The Fire Alarm"}
+  clock: {ja: "6月　取材中　1014号室", en: "June, mid-interview — Room 1014"}
+  location: mira_room_1014
+  source: [TL019b]
+  grants_evidence: EV_FIRE_ALARM
+  on_enter:
+    - {id: C2-06-001, tag: F, source: TL019b, speaker: narr, ja: "突然、警報が鳴る。止まる。また鳴る。", en: "An alarm starts. Stops. Starts again."}
+    - {id: C2-06-002, tag: D, speaker: ed, ja: "（火事なら全員が廊下に出る。廊下に出れば、顔を見られる。それが狙いなら……）", en: "(If it's a fire, everyone goes into the corridor. In the corridor, faces get seen. If that's the point…)"}
+  interactions:
+    - trigger: MOVE corridor
+      effects: [{inc: {heat: 10}, cause: {ja: "警報に反応して廊下に出た", en: "Went into the corridor when the alarm sounded"}}]
+      lines:
+        - {id: C2-06-010, tag: B, speaker: narr, ja: "廊下には、誰もいなかった。監視カメラが一台だけ、こちらを向いていた。", en: "The corridor is empty. One camera points this way."}
+    - trigger: USE room_phone (plug in, call front desk)
+      lines:
+        - {id: C2-06-020, tag: F, source: TL019b, speaker: FX-01, ja: "ご迷惑をおかけします。火災報知器の点検中でございます。", en: "Our apologies. We're testing the fire alarms."}
+        - {id: C2-06-021, tag: D, speaker: ed, ja: "（点検。……たぶん、本当に）", en: "(Testing. …Probably true.)"}
+    - trigger: WAIT
+      lines:
+        - {id: C2-06-030, tag: D, speaker: narr, ja: "警報が止んだ。部屋の誰もが、少しの間、黙っていた。", en: "The alarm stops. For a while, nobody in the room says anything."}
+  goto: C2-07
+
+# ─────────────────────────────────────────────
+- id: C2-07
+  title: {ja: "名乗り出る", en: "Coming Forward"}
+  clock: {ja: "6月6日〜9日　1014号室", en: "June 6–9 — Room 1014"}
+  location: mira_room_1014
+  puzzle: PZ-02-REVEAL
+  source: [TL025]
+  interactions:
+    - trigger: THINK [EV_COLLEAGUE_SUSPICION + EV_HEADLINES]
+      produces_inference: I_REVEAL_ON_OWN_TERMS
+      lines:
+        - {id: C2-07-010, tag: D, speaker: ed, ja: "（隠れたままなら、疑いは周りに降りかかる。名乗れば、僕一人に集まる）", en: "(Stay hidden, and suspicion lands on everyone around me. Say my name, and it lands on me alone.)"}
+        - {id: C2-07-011, tag: D, speaker: ed, ja: "（それに、名前を明かすのが僕の意思なら、物語を書くのも僕だ。捕まって暴かれたら、書くのは向こうだ）", en: "(And if saying it is my own call, the story is mine to tell. If they drag it out of me, they tell it.)"}
+    - trigger: TALK poitras ABOUT video
+      requires_inference: I_REVEAL_ON_OWN_TERMS
+      lines:
+        - {id: C2-07-020, tag: D, speaker: CH-03, ja: "……今、撮る？", en: "…Now?"}
+        - {id: C2-07-021, tag: D, speaker: CH-01, ja: "今だ。", en: "Now."}
+        - {id: C2-07-022, tag: Q, source: TL025, speaker: CH-01, ja: "（拙訳）僕の名前は、エド・スノーデン。", en: "My name's Ed Snowden."}
+    - trigger: EXAMINE camera_preview
+      grants_evidence: EV_VIDEO_BACKGROUND
+      lines:
+        - {id: C2-07-030, tag: D, speaker: narr, ja: "プレビューの背景に、窓、カーテン、ランプ。どこにでもあるホテルの部屋……のはずだ。", en: "In the background of the preview: a window, curtains, a lamp. Any hotel room. …Supposedly."}
+        - {id: C2-07-031, tag: D, speaker: ed, ja: "（どこにでもある、は、誰にも分からない、ではない）", en: "('Any hotel room' isn't the same as 'no one can tell.')"}
+    - trigger: WAIT past 06-10 without reveal
+      effects: [{inc: {disclosure: -15}}, {set: {flag: colleagues_questioned}}]
+      lines:
+        - {id: C2-07-040, tag: B, speaker: narr_newsreel, ja: "ハワイでは、同僚たちが一人ずつ呼び出され、事情を聴かれた。", en: "In Hawaii, his colleagues were called in, one by one, for questioning."}
+  goto: C2-08
+
+# ─────────────────────────────────────────────
+- id: C2-08
+  title: {ja: "ロビーの報道陣", en: "Press in the Lobby"}
+  clock: {ja: "6月10日（月）3:00〜12:00　ミラ・ホテル", en: "Mon, June 10, 3:00–12:00 — The Mira"}
+  location: mira_room_1014
+  puzzle: PZ-02-CHECKOUT
+  source: [TL025b, TL026]
+  timer: {deadline: "2013-06-10T12:00+08:00", on_expire: LOSS_ARRESTED_or_EXPOSED, note: "Mira unsafe within ~24h of video (T06). Historically he left 15–20 min ahead of the press (B)."}
+  on_enter:
+    - {id: C2-08-001, tag: F, source: TL025b, speaker: narr, ja: "動画の公開から数時間。ネットの誰かが、ランプと家具から、このホテルの名前を割り出した。", en: "A few hours after the video went live, someone online matched the lamp and furniture to this hotel."}
+    - {id: C2-08-002, tag: D, speaker: ed, ja: "（警察より先に、記者が来る。記者の後ろには、カメラが来る）", en: "(The press will get here before the police. And behind the press come the cameras.)"}
+  interactions:
+    - trigger: LOOK window
+      grants_evidence: EV_PRESS_SWARM
+      lines:
+        - {id: C2-08-010, tag: D, speaker: narr, ja: "ホテルの前に、中継車が一台。二台。", en: "Outside the hotel: one broadcast van. Two."}
+    - trigger: USE disguise_kit
+      lines:
+        - {id: C2-08-020, tag: D, speaker: narr, ja: "髪型を変え、眼鏡を外し、帽子をかぶる。鏡の中に、ほとんど知らない男。", en: "New hair, no glasses, a cap. In the mirror, a near stranger."}
+      effects: [{set: {flag: disguised}}]
+      note: "Exact disguise V; keep generic."
+    - trigger: EXAMINE bags
+      choices:
+        - {key: light, ok: true, ja: "ノートパソコンと最小限の着替えだけ", en: "Laptop and a change of clothes", effects: []}
+        - {key: everything, ok: false, ja: "全部持っていく", en: "Take everything", effects: [{inc: {heat: 10}, cause: {ja: "大荷物でホテルを出た", en: "Left the hotel with heavy luggage"}}]}
+    - trigger: MOVE lobby
+      requires: {flag: disguised}
+      lines:
+        - {id: C2-08-030, tag: D, speaker: narr, ja: "エレベーターの扉が開く。ロビーの奥に、マイクを持った人の群れ。誰もこちらを見ない。", en: "The elevator doors open. At the far end of the lobby, a knot of people with microphones. No one looks this way."}
+        - {id: C2-08-031, tag: F, source: TL026, speaker: narr, ja: "正午ごろ、チェックアウト。", en: "Around noon, check-out."}
+    - trigger: MOVE lobby (not disguised)
+      effects: [{inc: {heat: 40}, cause: {ja: "変装せずにロビーを通った", en: "Walked through the lobby undisguised"}}]
+      lines:
+        - {id: C2-08-040, tag: B, speaker: narr, ja: "フラッシュが一つ。それから、十。", en: "One flash. Then ten."}
+  chapter_end:
+    - {id: C2-08-090, tag: F, speaker: narr_newsreel, ja: "6月10日。彼がホテルを出た十数分後、ロビーは記者で埋まった。", en: "June 10. Minutes after he left, the lobby was full of reporters."}
+  goto: C3-01
+
+# ─────────────────────────────────────────────
+flashbacks:
+- id: FB-YOKOTA
+  clock: {ja: "回想　2009年　東京・横田基地", en: "Flashback — 2009, Yokota Air Base, Tokyo"}
+  source: [TL002]
+  lines:
+    - {id: FB-Y-001, tag: F, source: TL002, speaker: narr, ja: "東京の西、横田。契約社員として、NSAの施設で働いていた。", en: "Yokota, west of Tokyo. A contractor at an NSA facility."}
+    - {id: FB-Y-002, tag: F, source: TL002, speaker: narr, ja: "中国の大規模監視について、説明資料を作る仕事を任された。", en: "Asked to brief on China's mass surveillance."}
+    - {id: FB-Y-003, tag: D, speaker: ed, ja: "（調べれば調べるほど、思った。僕たちに、同じことができないはずがない）", en: "(The deeper the digging, the stronger the thought: there's no way we can't do the same.)"}
+    - {id: FB-Y-004, tag: D, speaker: ed, ja: "（そして、できることは、たいてい、やっている）", en: "(And what we can do, we usually do.)"}
+  grants_evidence_note: "Unlocks motive note for notebook. No evidence ID yet; Mystery Architect may add EV_YOKOTA_BRIEFING."

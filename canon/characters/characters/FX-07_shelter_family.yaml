@@ -1,0 +1,18 @@
+id: FX-07
+slug: shelter_family
+version: 0.1.0
+status: draft
+fiction: true
+composite_of: [CH-11, CH-12]
+name: {ja: ラヴィンとディルニ（架空の夫婦）, en: Ravin and Dilini (fictional couple)}
+canon_host: HOST_1   # Lai Chi Kok, about 1 week; order and durations per canon TL026b (grade C)
+role_in_game: 匿い手 2（ライチーコックの 250 平方フィートの部屋）
+documented_beats_used:
+  - 夫婦と幼い娘の三人暮らし。狭い部屋に客を迎える
+  - 去り際、客は枕の下に 200 ドルを残す（家族は娘の必需品に使った）
+knows: [客は弁護士の依頼人, 外で話してはいけない]
+speech:
+  ravin: {ja_voice: 「狭いけど、ここは安全です」, en_voice: "It's small. But it's safe."}
+  dilini: {ja_voice: 「お茶、どうぞ。熱いから気をつけて」, en_voice: "Tea. Careful, it's hot."}
+under_stress: 夫は窓のカーテンを確かめ、妻は子どもを奥へ。
+ordinary_day_if_no_event: 支援食料を受け取り、子どもを公園へ連れていく。

@@ -1,0 +1,29 @@
+id: CH-06
+slug: lindsay_mills
+version: 0.1.0
+status: draft
+fiction: false
+name: {ja: リンゼイ・ミルズ, en: Lindsay Mills}
+age_in_2013: 28   # exact birth date omitted per D-004 / LA-020
+role_in_game: 感情の軸（遠隔、のちモスクワで再会）
+basic: {occupation_2013: パフォーマー・写真ブロガー（公開情報の範囲）, home: ハワイ・ワイパフ（二人の家）}
+background: >
+  2009 年頃から交際。メリーランド、日本、ハワイで同居。5/20、スノーデンは「出張」と告げて出発。
+  6 月初旬、捜査関係者が家を訪れる。6/9 の公表後、ブログに "I feel alone, lost, overwhelmed..." と記し、
+  翌日には全投稿を削除。2014 年にモスクワへ。2017 年に結婚。
+values: [表現, 自由, 二人の生活]
+desires: [彼が無事でいること, 説明]
+fears: [メディアの晒し, 捜査機関]
+secrets: [事前に計画を知らなかった（本人・父の談）。→ ゲーム上「知らない」ことが重要]
+self_misperception: 自分は彼をよく知っていると思っていた
+speech: {register: 率直、感情豊か、ユーモア, ja_voice: 「ねえ、どこにいるの？」}
+under_stress: 外部との連絡を断つ（ブログ削除）
+ordinary_day_if_no_event: 写真の編集と稽古。夜は彼と夕食。（私生活の細部は創作しない）
+real_quotes:
+  - text: "I feel alone, lost, overwhelmed, and desperate for a reprieve."
+    source: her blog, June 2013 (via Wikipedia "Lindsay Mills")
+portrayal_notes: >
+  D-004: 実名だが私生活は描かない。外見・健康・ダンス写真など私的な画像や細部を使わない。性的に扱わない。
+  2014 年以降の家族（子ども）には触れない。家宅訪問の主体（NSA か FBI か）と日付は要確認。
+  プレイヤーが彼女に連絡を取ると彼女を危険にさらす、という OPSEC ジレンマとして使う。
+sources: [Wikipedia "Lindsay Mills", Citizenfour]

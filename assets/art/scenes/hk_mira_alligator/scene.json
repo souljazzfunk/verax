@@ -1,0 +1,44 @@
+{
+  "id": "hk_mira_alligator",
+  "title": {
+    "ja": "ミラホテル3階・ワニの前",
+    "en": "The Mira, 3rd floor: the alligator"
+  },
+  "stamp": "HK 2013-06-03",
+  "tzLabel": "HKT",
+  "focus": [
+    0.42,
+    0.55
+  ],
+  "fx": {
+    "motes": 30,
+    "moteColor": "rgba(200,255,220,",
+    "moteAlpha": 0.4
+  },
+  "grade": "linear-gradient(180deg,rgba(255,120,180,.08),rgba(20,0,40,.3))",
+  "gradeBlend": "soft-light",
+  "states": [
+    "cleaner",
+    "cube",
+    "journalists"
+  ],
+  "layers": [
+    {
+      "file": "back.svg",
+      "depth": 0.12
+    },
+    {
+      "file": "mid.svg",
+      "depth": 0.5
+    },
+    {
+      "file": "front.svg",
+      "depth": 1.05
+    }
+  ],
+  "version": "0.3.0",
+  "viewBox": [
+    1600,
+    900
+  ]
+}

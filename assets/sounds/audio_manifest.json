@@ -1,0 +1,914 @@
+{
+  "id": "SND-MANIFEST",
+  "version": "1.2.0",
+  "owner": "08 Sound Director",
+  "generated": "2026-12-17 JST",
+  "runtime": {
+    "module": "assets/sounds/sound-engine.js",
+    "data": "assets/music/cues.js",
+    "files_needed": 0,
+    "note": "All audio is synthesized in the browser. MP3 previews are for listening only and are not loaded by the game."
+  },
+  "music": [
+    {
+      "id": "title",
+      "name": {
+        "ja": "スノー・エスケープ（メインテーマ）",
+        "en": "Snow Escape (Main Theme)"
+      },
+      "bpm": 96,
+      "loop": true,
+      "loop_seconds": 20,
+      "layers": 3,
+      "previews": [
+        "assets/music/previews/music_title.mp3",
+        "assets/music/previews/music_title_heat.mp3"
+      ],
+      "license": "original, studio-owned"
+    },
+    {
+      "id": "hawaii",
+      "name": {
+        "ja": "ワイパフの午後",
+        "en": "Afternoon in Waipahu"
+      },
+      "bpm": 84,
+      "loop": true,
+      "loop_seconds": 11.4,
+      "layers": 3,
+      "previews": [
+        "assets/music/previews/music_hawaii.mp3",
+        "assets/music/previews/music_hawaii_heat.mp3"
+      ],
+      "license": "original, studio-owned"
+    },
+    {
+      "id": "facility",
+      "name": {
+        "ja": "トンネルの中",
+        "en": "Inside the Tunnel"
+      },
+      "bpm": 72,
+      "loop": true,
+      "loop_seconds": 13.3,
+      "layers": 3,
+      "previews": [
+        "assets/music/previews/music_facility.mp3",
+        "assets/music/previews/music_facility_heat.mp3"
+      ],
+      "license": "original, studio-owned"
+    },
+    {
+      "id": "opsec",
+      "name": {
+        "ja": "エアギャップ",
+        "en": "Air Gap"
+      },
+      "bpm": 112,
+      "loop": true,
+      "loop_seconds": 8.6,
+      "layers": 3,
+      "previews": [
+        "assets/music/previews/music_opsec.mp3",
+        "assets/music/previews/music_opsec_heat.mp3"
+      ],
+      "license": "original, studio-owned"
+    },
+    {
+      "id": "hk_hotel",
+      "name": {
+        "ja": "1014号室",
+        "en": "Room 1014"
+      },
+      "bpm": 76,
+      "loop": true,
+      "loop_seconds": 12.6,
+      "layers": 3,
+      "previews": [
+        "assets/music/previews/music_hk_hotel.mp3",
+        "assets/music/previews/music_hk_hotel_heat.mp3"
+      ],
+      "license": "original, studio-owned"
+    },
+    {
+      "id": "hk_city",
+      "name": {
+        "ja": "九龍の雑踏",
+        "en": "Kowloon Crowds"
+      },
+      "bpm": 100,
+      "loop": true,
+      "loop_seconds": 9.6,
+      "layers": 3,
+      "previews": [
+        "assets/music/previews/music_hk_city.mp3",
+        "assets/music/previews/music_hk_city_heat.mp3"
+      ],
+      "license": "original, studio-owned"
+    },
+    {
+      "id": "chase",
+      "name": {
+        "ja": "追跡",
+        "en": "Pursuit"
+      },
+      "bpm": 150,
+      "loop": true,
+      "loop_seconds": 6.4,
+      "layers": 3,
+      "previews": [
+        "assets/music/previews/music_chase.mp3",
+        "assets/music/previews/music_chase_heat.mp3"
+      ],
+      "license": "original, studio-owned"
+    },
+    {
+      "id": "transit",
+      "name": {
+        "ja": "トランジット・ゾーン",
+        "en": "Transit Zone"
+      },
+      "bpm": 58,
+      "loop": true,
+      "loop_seconds": 16.6,
+      "layers": 3,
+      "previews": [
+        "assets/music/previews/music_transit.mp3",
+        "assets/music/previews/music_transit_heat.mp3"
+      ],
+      "license": "original, studio-owned"
+    },
+    {
+      "id": "ending_escape",
+      "name": {
+        "ja": "国境の向こう",
+        "en": "Beyond the Border"
+      },
+      "bpm": 88,
+      "loop": true,
+      "loop_seconds": 21.8,
+      "layers": 1,
+      "previews": [
+        "assets/music/previews/music_ending_escape.mp3"
+      ],
+      "license": "original, studio-owned"
+    },
+    {
+      "id": "captured",
+      "name": {
+        "ja": "拘束",
+        "en": "Detained"
+      },
+      "bpm": 80,
+      "loop": false,
+      "loop_seconds": 6,
+      "layers": 1,
+      "previews": [
+        "assets/music/previews/music_captured.mp3"
+      ],
+      "license": "original, studio-owned"
+    },
+    {
+      "id": "hawaii_last_night",
+      "name": {
+        "ja": "ワイパフ最後の夜",
+        "en": "Last Night in Waipahu"
+      },
+      "bpm": 76,
+      "loop": true,
+      "loop_seconds": 12.6,
+      "layers": 3,
+      "previews": [
+        "assets/music/previews/music_hawaii_last_night.mp3",
+        "assets/music/previews/music_hawaii_last_night_heat.mp3"
+      ],
+      "license": "original, studio-owned"
+    },
+    {
+      "id": "climax_hawaii",
+      "name": {
+        "ja": "山場1・出発",
+        "en": "Climax 1: Departure"
+      },
+      "bpm": 72,
+      "loop": false,
+      "loop_seconds": 10,
+      "layers": 1,
+      "previews": [
+        "assets/music/previews/music_climax_hawaii.mp3"
+      ],
+      "license": "original, studio-owned"
+    },
+    {
+      "id": "climax_reveal",
+      "name": {
+        "ja": "山場2・名乗り出",
+        "en": "Climax 2: The Name"
+      },
+      "bpm": 84,
+      "loop": false,
+      "loop_seconds": 11.4,
+      "layers": 1,
+      "previews": [
+        "assets/music/previews/music_climax_reveal.mp3"
+      ],
+      "license": "original, studio-owned"
+    },
+    {
+      "id": "climax_counter",
+      "name": {
+        "ja": "山場3・出国審査",
+        "en": "Climax 3: The Counter"
+      },
+      "bpm": 96,
+      "loop": false,
+      "loop_seconds": 10,
+      "layers": 1,
+      "previews": [
+        "assets/music/previews/music_climax_counter.mp3"
+      ],
+      "license": "original, studio-owned"
+    },
+    {
+      "id": "climax_lounge",
+      "name": {
+        "ja": "山場4・ラウンジ",
+        "en": "Climax 4: The Lounge"
+      },
+      "bpm": 60,
+      "loop": false,
+      "loop_seconds": 12,
+      "layers": 1,
+      "previews": [
+        "assets/music/previews/music_climax_lounge.mp3"
+      ],
+      "license": "original, studio-owned"
+    },
+    {
+      "id": "afterglow",
+      "name": {
+        "ja": "余韻",
+        "en": "Afterglow"
+      },
+      "bpm": 60,
+      "loop": true,
+      "loop_seconds": 16,
+      "layers": 1,
+      "previews": [
+        "assets/music/previews/music_afterglow.mp3"
+      ],
+      "license": "original, studio-owned"
+    },
+    {
+      "id": "hold",
+      "name": {
+        "ja": "溜め",
+        "en": "Hold"
+      },
+      "bpm": 60,
+      "loop": true,
+      "loop_seconds": 16,
+      "layers": 2,
+      "previews": [
+        "assets/music/previews/music_hold.mp3",
+        "assets/music/previews/music_hold_heat.mp3"
+      ],
+      "license": "original, studio-owned"
+    },
+    {
+      "id": "mira_mall",
+      "name": {
+        "ja": "ミラの3階",
+        "en": "The Mira, 3rd Floor"
+      },
+      "bpm": 92,
+      "loop": true,
+      "loop_seconds": 10.4,
+      "layers": 3,
+      "previews": [
+        "assets/music/previews/music_mira_mall.mp3",
+        "assets/music/previews/music_mira_mall_heat.mp3"
+      ],
+      "license": "original, studio-owned"
+    },
+    {
+      "id": "night_drive",
+      "name": {
+        "ja": "駐車場の夜",
+        "en": "Parking Lot, Night"
+      },
+      "bpm": 66,
+      "loop": true,
+      "loop_seconds": 14.5,
+      "layers": 2,
+      "previews": [
+        "assets/music/previews/music_night_drive.mp3",
+        "assets/music/previews/music_night_drive_heat.mp3"
+      ],
+      "license": "original, studio-owned"
+    },
+    {
+      "id": "transit_days",
+      "name": {
+        "ja": "39日間",
+        "en": "Thirty-Nine Days"
+      },
+      "bpm": 58,
+      "loop": true,
+      "loop_seconds": 33.1,
+      "layers": 3,
+      "previews": [
+        "assets/music/previews/music_transit_days.mp3",
+        "assets/music/previews/music_transit_days_heat.mp3"
+      ],
+      "license": "original, studio-owned"
+    },
+    {
+      "id": "fail_villain",
+      "name": {
+        "ja": "取引",
+        "en": "The Offer"
+      },
+      "bpm": 70,
+      "loop": true,
+      "loop_seconds": 13.7,
+      "layers": 2,
+      "previews": [
+        "assets/music/previews/music_fail_villain.mp3",
+        "assets/music/previews/music_fail_villain_heat.mp3"
+      ],
+      "license": "original, studio-owned"
+    },
+    {
+      "id": "fail_traced",
+      "name": {
+        "ja": "逆探知",
+        "en": "Traced"
+      },
+      "bpm": 84,
+      "loop": true,
+      "loop_seconds": 11.4,
+      "layers": 2,
+      "previews": [
+        "assets/music/previews/music_fail_traced.mp3",
+        "assets/music/previews/music_fail_traced_heat.mp3"
+      ],
+      "license": "original, studio-owned"
+    },
+    {
+      "id": "fail_arrested",
+      "name": {
+        "ja": "包囲",
+        "en": "Closing In"
+      },
+      "bpm": 96,
+      "loop": true,
+      "loop_seconds": 10,
+      "layers": 2,
+      "previews": [
+        "assets/music/previews/music_fail_arrested.mp3",
+        "assets/music/previews/music_fail_arrested_heat.mp3"
+      ],
+      "license": "original, studio-owned"
+    },
+    {
+      "id": "fail_endangered",
+      "name": {
+        "ja": "巻き添え",
+        "en": "Collateral"
+      },
+      "bpm": 56,
+      "loop": true,
+      "loop_seconds": 17.1,
+      "layers": 1,
+      "previews": [
+        "assets/music/previews/music_fail_endangered.mp3"
+      ],
+      "license": "original, studio-owned"
+    },
+    {
+      "id": "hold_cold",
+      "name": {
+        "ja": "溜め（寒）",
+        "en": "Hold (cold)"
+      },
+      "bpm": 56,
+      "loop": true,
+      "loop_seconds": 17.1,
+      "layers": 1,
+      "previews": [
+        "assets/music/previews/music_hold_cold.mp3"
+      ],
+      "license": "original, studio-owned"
+    }
+  ],
+  "ambience": [
+    {
+      "id": "hawaii_night",
+      "name": {
+        "ja": "ハワイの夜（虫の声・風）",
+        "en": "Hawaii night (insects, wind)"
+      },
+      "previews": [
+        "assets/music/previews/ambience_hawaii_night.mp3"
+      ]
+    },
+    {
+      "id": "office_hum",
+      "name": {
+        "ja": "施設（換気・蛍光灯）",
+        "en": "Facility (ventilation, fluorescent hum)"
+      },
+      "previews": [
+        "assets/music/previews/ambience_office_hum.mp3"
+      ]
+    },
+    {
+      "id": "hotel_room",
+      "name": {
+        "ja": "ホテルの部屋（空調・遠い車道）",
+        "en": "Hotel room (AC, distant traffic)"
+      },
+      "previews": [
+        "assets/music/previews/ambience_hotel_room.mp3"
+      ]
+    },
+    {
+      "id": "hk_street",
+      "name": {
+        "ja": "香港の街路（車・群衆・横断歩道）",
+        "en": "HK street (traffic, crowd, crossing signal)"
+      },
+      "previews": [
+        "assets/music/previews/ambience_hk_street.mp3"
+      ]
+    },
+    {
+      "id": "airport",
+      "name": {
+        "ja": "空港ターミナル（反響・チャイム）",
+        "en": "Airport terminal (reverb hall, chimes)"
+      },
+      "previews": [
+        "assets/music/previews/ambience_airport.mp3"
+      ]
+    },
+    {
+      "id": "hotel_lobby",
+      "name": {
+        "ja": "ホテルのロビー（ざわめき・エレベーター）",
+        "en": "Hotel lobby (murmur, lift chime)"
+      },
+      "previews": [
+        "assets/music/previews/ambience_hotel_lobby.mp3"
+      ]
+    },
+    {
+      "id": "cabin",
+      "name": {
+        "ja": "機内（エンジン・ベルト着用サイン）",
+        "en": "Aircraft cabin (engines, seatbelt chime)"
+      },
+      "previews": [
+        "assets/music/previews/ambience_cabin.mp3"
+      ]
+    },
+    {
+      "id": "rain",
+      "name": {
+        "ja": "雨",
+        "en": "Rain"
+      },
+      "previews": [
+        "assets/music/previews/ambience_rain.mp3"
+      ]
+    },
+    {
+      "id": "hk_flat",
+      "name": {
+        "ja": "香港の隠れ家（冷蔵庫・隣のテレビ・遠い電車）",
+        "en": "HK safe flat (fridge, neighbour TV, distant train)"
+      },
+      "previews": [
+        "assets/music/previews/ambience_hk_flat.mp3"
+      ]
+    },
+    {
+      "id": "hk_flat_rain",
+      "name": {
+        "ja": "隠れ家・雨の窓（6/10〜16）",
+        "en": "Safe flat, rain on the windows (Jun 10-16)"
+      },
+      "previews": [
+        "assets/music/previews/ambience_hk_flat_rain.mp3"
+      ]
+    },
+    {
+      "id": "night_car",
+      "name": {
+        "ja": "夜の車内（エンジン・ワイパー・ウインカー）",
+        "en": "Night car (engine, wipers, indicator)"
+      },
+      "previews": [
+        "assets/music/previews/ambience_night_car.mp3"
+      ]
+    },
+    {
+      "id": "hk_street_rain",
+      "name": {
+        "ja": "雨の九龍",
+        "en": "Kowloon in the rain"
+      },
+      "previews": [
+        "assets/music/previews/ambience_hk_street_rain.mp3"
+      ]
+    },
+    {
+      "id": "ssp_street",
+      "name": {
+        "ja": "深水埗の通り（屋台・ミニバス・信号）",
+        "en": "Sham Shui Po street (stalls, minibus, crossing)"
+      },
+      "previews": [
+        "assets/music/previews/ambience_ssp_street.mp3"
+      ]
+    },
+    {
+      "id": "mira_service",
+      "name": {
+        "ja": "ミラ・従業員通路（厨房・業務用エレベーター）",
+        "en": "Mira service corridor (kitchen, service lift)"
+      },
+      "previews": [
+        "assets/music/previews/ambience_mira_service.mp3"
+      ]
+    },
+    {
+      "id": "comms_mall",
+      "name": {
+        "ja": "ショッピングモール（空調・噴水・人波）",
+        "en": "Shopping mall (HVAC, fountain, crowd)"
+      },
+      "previews": [
+        "assets/music/previews/ambience_comms_mall.mp3"
+      ]
+    },
+    {
+      "id": "comms_residential",
+      "name": {
+        "ja": "住宅街の夜（室外機・虫）",
+        "en": "Residential street at night (AC units, insects)"
+      },
+      "previews": [
+        "assets/music/previews/ambience_comms_residential.mp3"
+      ]
+    },
+    {
+      "id": "comms_beach",
+      "name": {
+        "ja": "夜の海岸（波・風）",
+        "en": "Beach at night (surf, wind)"
+      },
+      "previews": [
+        "assets/music/previews/ambience_comms_beach.mp3"
+      ]
+    },
+    {
+      "id": "comms_library",
+      "name": {
+        "ja": "図書館（静寂・時計・ページ）",
+        "en": "Library (quiet, clock, pages)"
+      },
+      "previews": [
+        "assets/music/previews/ambience_comms_library.mp3"
+      ]
+    },
+    {
+      "id": "counter_hkg",
+      "name": {
+        "ja": "香港空港・出国審査（スタンプ・3音チャイム）",
+        "en": "HKG departure control (stamps, 3-tone chime)"
+      },
+      "previews": [
+        "assets/music/previews/ambience_counter_hkg.mp3"
+      ]
+    },
+    {
+      "id": "counter_svo",
+      "name": {
+        "ja": "シェレメチェボ・入国審査（同じ構図・低い2音チャイム）",
+        "en": "SVO passport control (same layout, low 2-tone chime)"
+      },
+      "previews": [
+        "assets/music/previews/ambience_counter_svo.mp3"
+      ]
+    },
+    {
+      "id": "comms_univ",
+      "name": {
+        "ja": "大学キャンパス（夜の中庭・噴水・自転車）",
+        "en": "University campus (night quad, fountain, bikes)"
+      },
+      "previews": [
+        "assets/music/previews/ambience_comms_univ.mp3"
+      ]
+    },
+    {
+      "id": "comms_hotel",
+      "name": {
+        "ja": "ワイキキのホテルロビー（ざわめき・ピアノの遠音・チャイム）",
+        "en": "Waikiki hotel lobby (murmur, lift chime)"
+      },
+      "previews": [
+        "assets/music/previews/ambience_comms_hotel.mp3"
+      ]
+    },
+    {
+      "id": "comms_harbor",
+      "name": {
+        "ja": "港（波止場・ロープのきしみ・汽笛）",
+        "en": "Harbor (pier, creaking ropes, ship horn)"
+      },
+      "previews": [
+        "assets/music/previews/ambience_comms_harbor.mp3"
+      ]
+    },
+    {
+      "id": "comms_airport",
+      "name": {
+        "ja": "空港の駐車場（ジェット・シャトルバス）",
+        "en": "Airport lot (jets, shuttle bus)"
+      },
+      "previews": [
+        "assets/music/previews/ambience_comms_airport.mp3"
+      ]
+    },
+    {
+      "id": "comms_roof",
+      "name": {
+        "ja": "屋上（風・空調機・遠い街）",
+        "en": "Rooftop (wind, condensers, distant city)"
+      },
+      "previews": [
+        "assets/music/previews/ambience_comms_roof.mp3"
+      ]
+    },
+    {
+      "id": "comms_town",
+      "name": {
+        "ja": "田舎町（虫・犬・遠い車）",
+        "en": "Country town (insects, dog, distant car)"
+      },
+      "previews": [
+        "assets/music/previews/ambience_comms_town.mp3"
+      ]
+    },
+    {
+      "id": "svo_lounge",
+      "name": {
+        "ja": "シェレメチェボのラウンジ（カップ・遠いジェット）",
+        "en": "SVO lounge (cups, distant jets)"
+      },
+      "previews": [
+        "assets/music/previews/ambience_svo_lounge.mp3"
+      ]
+    }
+  ],
+  "sfx": [
+    "ui_move",
+    "ui_select",
+    "ui_cancel",
+    "text_blip",
+    "page",
+    "item_get",
+    "note_add",
+    "checkpoint",
+    "heat_up",
+    "alert",
+    "knock",
+    "door",
+    "phone_ring",
+    "typing",
+    "usb",
+    "crypto_ok",
+    "shutter",
+    "footsteps",
+    "heartbeat",
+    "plane"
+  ],
+  "stings": [
+    "discovery",
+    "deduction",
+    "danger",
+    "checkpoint",
+    "decision",
+    "tension",
+    "relief",
+    "climax_hawaii",
+    "climax_reveal",
+    "climax_counter",
+    "climax_lounge"
+  ],
+  "aliases": {
+    "music": {
+      "hk_lobby": "hk_hotel",
+      "hong_kong": "hk_city",
+      "moscow": "transit",
+      "sheremetyevo": "transit",
+      "laptop": "opsec",
+      "thinking": "opsec",
+      "pursuit": "chase",
+      "nsa": "facility",
+      "kunia": "facility",
+      "ending": "ending_escape",
+      "gameover": "captured"
+    },
+    "ambience": {
+      "lobby": "hotel_lobby",
+      "mira": "hotel_room",
+      "street": "hk_street",
+      "office": "office_hum",
+      "tunnel": "office_hum",
+      "terminal": "airport",
+      "plane": "cabin",
+      "night": "hawaii_night"
+    }
+  },
+  "scene_direction": {
+    "h_spot_mall": {
+      "ambience": "comms_mall"
+    },
+    "h_spot_res": {
+      "ambience": "comms_residential"
+    },
+    "h_spot_beach": {
+      "ambience": "comms_beach"
+    },
+    "h_spot_lib": {
+      "ambience": "comms_library"
+    },
+    "h_spot_univ": {
+      "ambience": "comms_univ"
+    },
+    "h_spot_hotel": {
+      "ambience": "comms_hotel"
+    },
+    "h_spot_harbor": {
+      "ambience": "comms_harbor"
+    },
+    "h_spot_airport": {
+      "ambience": "comms_airport"
+    },
+    "h_spot_roof": {
+      "ambience": "comms_roof"
+    },
+    "h_spot_town": {
+      "ambience": "comms_town"
+    },
+    "p03_car": {
+      "music": "night_drive",
+      "ambience": "night_car"
+    },
+    "c2_02_alligator": {
+      "music": "mira_mall"
+    },
+    "c4_03_seat": {
+      "music": "transit_days",
+      "weight": [
+        "2013-06-24",
+        "2013-07-31"
+      ]
+    },
+    "c4_04_nowhere": {
+      "music": "transit_days",
+      "weight": [
+        "2013-06-24",
+        "2013-07-31"
+      ]
+    },
+    "c4_05_morales": {
+      "music": "transit_days",
+      "weight": [
+        "2013-06-24",
+        "2013-07-31"
+      ]
+    },
+    "c4_06_meeting": {
+      "music": "transit_days",
+      "weight": [
+        "2013-06-24",
+        "2013-07-31"
+      ]
+    },
+    "c4_06b_holder": {
+      "music": "transit_days",
+      "weight": [
+        "2013-06-24",
+        "2013-07-31"
+      ]
+    },
+    "fa_villain_hi": {
+      "hold": "fail_villain"
+    },
+    "fa_villain_hk": {
+      "hold": "fail_villain"
+    },
+    "fa_villain_ru": {
+      "hold": "fail_villain"
+    },
+    "fa_traced_hi": {
+      "hold": "fail_traced"
+    },
+    "fa_traced_hk": {
+      "hold": "fail_traced"
+    },
+    "fa_buried_hi": {
+      "hold": "fail_traced"
+    },
+    "fa_arrested_hi": {
+      "hold": "fail_arrested"
+    },
+    "fa_arrested_hk": {
+      "hold": "fail_arrested"
+    },
+    "fa_arrested_ru": {
+      "hold": "fail_arrested"
+    },
+    "fa_extradited_hi": {
+      "hold": "fail_arrested"
+    },
+    "fa_extradited_hk": {
+      "hold": "fail_arrested"
+    },
+    "fa_endangered_hi": {
+      "hold": "fail_endangered"
+    },
+    "fa_endangered_hk": {
+      "hold": "fail_endangered"
+    },
+    "h_airport": {
+      "hold": "hold",
+      "stings": {
+        "relief": "climax_hawaii"
+      }
+    },
+    "p02_desk": {},
+    "c2_07_reveal": {
+      "hold": "hold",
+      "stings": {
+        "decision": "climax_reveal"
+      }
+    },
+    "c2_08_escape": {
+      "ambience": "mira_service"
+    },
+    "c3_01_lawyer": {
+      "ambience": "hk_street_rain"
+    },
+    "c3_02_laichikok": {
+      "ambience": [
+        [
+          "night_car",
+          28
+        ],
+        "hk_flat_rain"
+      ]
+    },
+    "c3_03_fight": {
+      "ambience": "hk_flat_rain"
+    },
+    "c3_04_shamshuipo": {
+      "ambience": [
+        [
+          "ssp_street",
+          35
+        ],
+        "hk_flat"
+      ]
+    },
+    "c3_05_paperwork": {
+      "ambience": "hk_flat"
+    },
+    "c3_06_thirty": {
+      "ambience": "hk_flat"
+    },
+    "c3_07_airport": {
+      "ambience": "counter_hkg",
+      "hold": "hold",
+      "stings": {
+        "relief": "climax_counter"
+      }
+    },
+    "c4_01_transfer": {
+      "ambience": "counter_svo",
+      "hold": "hold"
+    },
+    "c4_02_suits": {
+      "ambience": "svo_lounge",
+      "hold": "hold_cold",
+      "stings": {
+        "decision": "climax_lounge"
+      }
+    }
+  }
+}

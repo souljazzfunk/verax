@@ -1,0 +1,20 @@
+{
+  "id": "blind-02-hypotheses",
+  "version": "1.0",
+  "note": "Confidence values are my own estimates at the time. See spoiler disclosure in play_session_log.json.",
+  "hypotheses": [
+    {"when": "Ch1", "h": "Telling Lindsay would endanger her", "conf": 0.7, "outcome": "Confirmed later (何も話さなかったことが今彼女を守っている)"},
+    {"when": "Ch2 wait loop", "h": "Something other than waiting is needed to get the message", "conf": 0.5, "outcome": "Wrong: only repeated waiting worked"},
+    {"when": "Ch2 crocodile", "h": "The cube is the recognition signal", "conf": 0.8, "outcome": "Confirmed"},
+    {"when": "Ch2 interview", "h": "Self-identifying is safer than being exposed", "conf": 0.6, "outcome": "Confirmed by game"},
+    {"when": "Ch3", "h": "Calling Lindsay or going outside are traps", "conf": 0.85, "outcome": "Avoided; not verified"},
+    {"when": "Ch3", "h": "Carrying nothing protects Ed and the hosts (chapter title)", "conf": 0.75, "outcome": "Consistent with Ch4; possibly biased by spoiler"},
+    {"when": "Ch4 6/24", "h": "Boarding the Havana flight is a trap", "conf": 0.7, "outcome": "Did not board; 17A empty scene"},
+    {"when": "Ch4 6/25", "h": "Must stay in the transit area", "conf": 0.6, "outcome": "SU150 game over confirmed it"},
+    {"when": "Ch4 6/25", "h": "Trading info for protection is a trap", "conf": 0.9, "outcome": "Confirmed (accidental game over 取引材料)"},
+    {"when": "Ch4 7/1", "h": "Watching TV more will advance the date", "conf": 0.6, "outcome": "Wrong: needed to Talk to Harrison (new option)"},
+    {"when": "Ch4 7/3", "h": "A presidential plane cannot get out (Morales + route map)", "conf": 0.85, "outcome": "Chose asylum instead; consistent"},
+    {"when": "Ch4 7/26", "h": "Accepting the one-way passport home is a trap", "conf": 0.8, "outcome": "Refused; reached ending"}
+  ],
+  "suspicion": "No 'culprit' structure; the pursuer is the system. Main question was 'which move is safe', not 'who did it'."
+}

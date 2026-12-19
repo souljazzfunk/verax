@@ -1,0 +1,47 @@
+{
+  "id": "hk_flat_ssp",
+  "title": {
+    "ja": "深水埗の部屋",
+    "en": "A room in Sham Shui Po"
+  },
+  "stamp": "HK 2013-06-16",
+  "tzLabel": "HKT",
+  "focus": [
+    0.42,
+    0.45
+  ],
+  "fx": {
+    "motes": 30,
+    "moteColor": "rgba(240,240,220,",
+    "moteAlpha": 0.35
+  },
+  "grade": "linear-gradient(180deg,rgba(255,200,150,.12),rgba(30,15,10,.45))",
+  "gradeBlend": "multiply",
+  "states": [
+    "child",
+    "cube",
+    "family",
+    "papers",
+    "rain",
+    "tv_on"
+  ],
+  "layers": [
+    {
+      "file": "back.svg",
+      "depth": 0.12
+    },
+    {
+      "file": "mid.svg",
+      "depth": 0.5
+    },
+    {
+      "file": "front.svg",
+      "depth": 1.05
+    }
+  ],
+  "version": "0.6.0",
+  "viewBox": [
+    1600,
+    900
+  ]
+}

@@ -1,0 +1,16 @@
+S1	H12_HOLDER	UNFAIR: no non-circular rejecting clue held by 2013-07-23 (outcome LOSS_ARRESTED)
+S2	H12_HAVANA_FORCE	circular clue EV_HAVANA_SEAT: empty seat 17A is footage of the flight leaving
+S2	H12_HOLDER	circular clue EV_HOLDER_LETTER: the option IS the letter
+S2	H12_HOLDER	option only exists from 2013-07-23, after the historical decision 2013-07-16; split G12_TRANSIT_EXIT into dated sub-gates
+S2	H1_POITRAS	inference I_INTERNAL_FUTILE not reachable by story date 2013-01-11 (missing ['EV_CLAPPER_TESTIMONY']) — flashback: player has it from the prologue, but the real Snowden did not; frame as hindsight or drop from requires_inference
+S2	H1_POST_ONLY	circular clue EV_POST_72H_REFUSAL: the refusal is learnt only by going to the Post
+S2	H1_POST_ONLY	UNFAIR: no non-circular rejecting clue held by 2013-01-11 (outcome SOFT_FAIL_DELAY)
+S2	H5c_FLEE	circular clue EV_FIRE_ALARM: player_sees already contains the front desk's answer, which is the result of H5c_CHECK
+S2	H5c_FLEE	UNFAIR: no non-circular rejecting clue held by 2013-06-05 (outcome HEAT_UP)
+S2	I_EXIT_WINDOW	EV_JAMES_ERROR cannot be known before departure (name error first made public in HK govt/SJ statements 06-23..25, after SU213 left); remove from pre-06-23 inference
+S3	H10_KEEP	EV_PUTIN_CONDITION (2013-07-01) arrives after option date 2013-06-22: payoff only
+S3	H11_DIRECT_LATAM	EV_ROUTE_MAP (2013-06-23) arrives after option date 2013-06-22: payoff only
+S3	H12_PRES_PLANE	EV_MORALES_NEWS (2013-07-03) arrives after option date 2013-07-02: payoff only
+S3	H1_INTERNAL	EV_CLAPPER_TESTIMONY (2013-03-12) arrives after option date 2013-01-11: payoff only
+S3	H3_TELL_ALL	EV_NSA_POLICE_VISIT (2013-06-07) arrives after option date 2013-05-20: payoff only
+# total=15 S0=0 S1=1 S2=9 S3=5
