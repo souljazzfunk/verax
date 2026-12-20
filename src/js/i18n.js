@@ -74,7 +74,7 @@ export const UI = {
   went_wrong:       { ja: 'ここで道を誤った', en: 'Where it went wrong' },
   retry_arc:        { ja: 'その選択の前からやり直す', en: 'Retry from before that choice' },
   board:            { ja: 'ボード', en: 'Board' },
-  board_hint:       { ja: '順番は書いていない。条件メモは、推理すると埋まる。', en: 'The order is not written down. Notes fill in as you work it out.' },
+  board_hint:       { ja: '自宅で着手できる項目を選ぶと、行動が「どうする？」に並ぶ。', en: 'At home, select an open task to see its actions.' },
   board_count:      { ja: '完了', en: 'Done' },
   board_done:       { ja: '完了', en: 'Done' },
   board_open:       { ja: '着手できる', en: 'Can start' },
@@ -86,7 +86,7 @@ export const UI = {
   target_prompt_talk:    { ja: '誰と？', en: 'With whom?' },
   target_prompt_call:    { ja: '誰に？', en: 'Who?' },
   target_prompt_ask:     { ja: '何を聞く？', en: 'Ask about?' },
-  target_prompt_wait:    { ja: 'いつまで待つ？', en: 'Wait for?' },
+  target_prompt_wait:    { ja: 'どう過ごす？', en: 'How to pass the time?' },
   target_prompt_decide:  { ja: '何を決める？', en: 'Decide what?' },
   target_prompt_show:    { ja: '何を見せる？', en: 'Show what?' },
   target_prompt_think:   { ja: '何を考える？', en: 'Think about?' },
@@ -112,7 +112,7 @@ export const UI = {
   speed_normal:     { ja: '普通', en: 'Normal' },
   speed_instant:    { ja: '瞬時', en: 'Instant' },
   settings:         { ja: '設定', en: 'Settings' },
-  keyboard_help:    { ja: '数字キー：コマンド選択　Enter：次へ　S：早送り　Esc：戻る　N：手帳　M：消音　L：言語', en: 'Number keys: pick  Enter: next  S: skip  Esc: back  N: notebook  M: mute  L: language' },
+  keyboard_help:    { ja: '数字キー：コマンド選択　Enter：次へ　S：早送り　Esc：戻る　H：会話ログ　N：手帳　M：消音　L：言語', en: 'Number keys: pick  Enter: next  S: skip  Esc: back  H: log  N: notebook  M: mute  L: language' },
 };
 
 export function t(pair, lang) {

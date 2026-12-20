@@ -15,7 +15,7 @@ Flags written (all per inference id i, lower-case):
     credit_<i>     solved on the first try (deduction credit, inferences.yaml)
     mis_<name>     a wrong conclusion the player currently believes (read by gate_echo)
 """
-import os, yaml
+import os, random, yaml
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WRONG_CONCLUSION_MIN = 20
@@ -35,12 +35,20 @@ class Deductions:
         d, T, k = self.spec[i], self.T, i.lower()
         q = d['question']
         miss, credit, flag = 'miss_' + k, 'credit_' + k, self.inf_flag(i)
-        right = next(c for c in d['conclusions'] if c.get('correct'))
+        right, = [c for c in d['conclusions'] if c.get('correct')]
+        g = d['grounds']
+        evidence = g['accept'] + g['distractors']
+        if not g['accept'] or len(evidence) != len(set(evidence)):
+            raise ValueError(f'{i}: missing or duplicate evidence')
+        first_try = {'not': {'flag': miss, 'gt': 0}}
+        # D-012: a scenario rule can decide the answer. Credit also needs its documented premise.
+        if 'credit_requires' in g:
+            first_try = {'all': [first_try, self.evf(g['credit_requires'])]}
         mis_flags = sorted({c['mis'] for c in d['conclusions'] if c.get('mis')})
 
         success = list(extra_actions) + [
             {'set': {flag: True}},
-            {'if': {'not': {'flag': miss, 'gt': 0}}, 'then': [{'set': {credit: True}}]},
+            {'if': first_try, 'then': [{'set': {credit: True}}]},
             {'note': {'id': i, 'text': right['text'], 'kind': 'guess'}},
             {'sfx': 'crypto_ok'},
         ]
@@ -48,16 +56,18 @@ class Deductions:
             success.append({'if': m, 'then': [{'set': {m: False}}, {'note': {'id': 'MIS_' + k, 'text': T(
                 '（訂正）さっきの考えは違った', '(Revised) The earlier idea was wrong'), 'kind': 'guess'}}]})
 
-        g = d['grounds']
         hint = g.get('hint')
         wrong_ground = [{'inc': {miss: 1}}, {'time': WRONG_GROUNDS_MIN},
                         self.say('それだけでは言い切れない。', "That alone doesn't prove it.", 'ed_inner')]
         if hint:
             wrong_ground.append({'if': {'flag': miss, 'gte': 2}, 'then': [self.say(hint['ja'], hint['en'], 'ed_inner')]})
-        dist = list(g['distractors'])  # only listed ones: prerequisites are valid reasons, never wrong answers
-        grounds = {'prompt': T('『' + right['text']['ja'] + '』——そう言える決め手は？', 'What proves "' + right['text']['en'] + '"?'), 'cancel': True, 'choice':
-                   [self._ev_option(e, success) for e in g['accept']] +
-                   [self._ev_option(e, wrong_ground) for e in dist]}
+        # A stable order per question keeps retries and language changes consistent.
+        random.Random(i).shuffle(evidence)
+        grounds = {'prompt': T('『' + right['text']['ja'] + '』——そう言える決め手は？',
+                               'Which clue supports “' + right['text']['en'] + '”?'),
+                   'cancel': True, 'choice': [
+                       self._ev_option(e, success if e in g['accept'] else wrong_ground)
+                       for e in evidence]}
 
         options = []
         for c in d['conclusions']:

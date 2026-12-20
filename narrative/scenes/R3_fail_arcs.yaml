@@ -95,7 +95,7 @@ lines:
   - {id: FC-BAD_DUMP-1b, tag: D, speaker: narr, ja: "最初のコメントは、計画ではなく、載っている名前についてだった。", en: "The first comment is not about the programs but about the names listed."}
   - {id: FC-LOSS_COMPROMISED-1, tag: D, speaker: narr, ja: "部屋の隅の鞄に、誰かの視線が、一度だけ向いた。", en: "Someone's eyes flick to the bag in the corner, once."}
   - {id: FC-LOSS_COMPROMISED-2, tag: D, speaker: narr, ja: "握手の手は、思ったより温かかった。紙には、まだ何も書かれていない。", en: "The handshake was warmer than expected. The paper is still blank."}
-  - {id: FC-LOSS_COMPROMISED-3, tag: D, speaker: narr, ja: "相手は、うなずいた。そのうなずきが、少しだけ長かった。", en: "The man nods. The nod lasts a little too long."}
+  - {id: FC-LOSS_COMPROMISED-3, tag: D, speaker: narr, ja: "見せられるものは一枚もない。部屋は手配されず、取引を持ちかけたという話だけが外に漏れた。", en: "I have nothing to show. No room materializes. Only the story of my offer makes it out."}
   - {id: FC-LOSS_COMPROMISED-4, tag: D, speaker: narr, ja: "電話の向こうで、返事まで、短い間があった。「検討する」", en: "On the phone, a short pause before the answer. 'We will consider it.'"}
   - {id: FC-LOSS_COMPROMISED-5, tag: D, speaker: narr, ja: "条件は、紙一枚に収まっていた。ペンは、もう机の上にある。", en: "The terms fit on a single sheet. The pen is already on the desk."}
   - {id: FC-LOSS_COMPROMISED_CHINA-1, tag: D, speaker: narr, ja: "返事は、思ったより早かった。丁寧で、温かく、条件の話が一行も出てこない。", en: "The reply came sooner than expected. Courteous, warm, and not one line about terms."}

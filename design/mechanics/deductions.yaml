@@ -1,4 +1,4 @@
-# id: GD-DEDUCE-001  version: 0.3.0  owner: 05 Game Designer  updated: 2026-12-16 JST
+# id: GD-DEDUCE-001  version: 0.4.0  owner: 05 Game Designer  updated: 2026-12-19 JST
 # 「考える → 推理する」の問い。完成済みの結論を1つ出す方式（think_target）を置き換える。
 # 仕様: design/mechanics/deduction_system.md / 実装: design/mechanics/deduction_builder.py
 #
@@ -13,21 +13,21 @@
 
 deductions:
   - id: R_LIE
-    question: {ja: "長官の答弁について、何が言える？", en: "What does the Director's answer tell you?"}
+    question: {ja: "長官は米国民のデータの大量収集を否定した。手元の資料と合うか？", en: "The Director denied mass collection of Americans’ data. Does the evidence agree?"}
     conclusions:
-      - {text: {ja: "長官は現場を知らされていないだけだ", en: "He simply hasn't been told what goes on"}, mis: mis_uninformed}
+      - {text: {ja: "矛盾はない。局内の閲覧記録は職員だけのものだ", en: "It fits. Internal access logs cover staff alone"}, mis: mis_uninformed}
       - {text: {ja: "答弁は、自分が毎日見ているものと矛盾する", en: "His answer contradicts what you see every day"}, correct: true}
-      - {text: {ja: "「故意には」と言った以上、嘘とは言えない", en: "He said 'not wittingly', so it isn't technically a lie"}, mis: mis_technicality}
+      - {text: {ja: "「故意には」という留保で、毎日の一括収集も説明がつく", en: "The qualification about intent explains daily bulk collection"}, mis: mis_technicality}
     grounds:
-      accept: [EV_HEARTBEAT_LOGS]
-      distractors: [EV_CLAPPER_TESTIMONY]
+      accept: [EV_BULK_PHONE_RECORDS]
+      distractors: [EV_HEARTBEAT_LOGS, EV_CLAPPER_TESTIMONY]
       hint: {ja: "答弁そのものは主張にすぎない。反証になるのはどれか", en: "The testimony is only a claim. What refutes it?"}
 
   - id: I_INTERNAL_FUTILE
-    question: {ja: "内部の窓口に訴えたら、どうなる？", en: "What happens if you go through internal channels?"}
+    question: {ja: "内部で声を上げると、どんな危険がある？", en: "What risk comes with speaking up inside the agency?"}
     conclusions:
       - {text: {ja: "正式な手続きなら、法に守られて是正される", en: "The proper process protects you and fixes it"}, mis: mis_trust_ig, echo: {gate: G1_CHANNEL, option: H1_INTERNAL}}
-      - {text: {ja: "握りつぶされ、訴えた者が狙われる", en: "It gets buried, and the messenger is targeted"}, correct: true}
+      - {text: {ja: "手続きを守っても、訴えた本人が捜査の対象になりうる", en: "Even following procedure can leave the whistleblower under investigation"}, correct: true}
       - {text: {ja: "上層部は知らないのだから、知らせれば止まる", en: "The top doesn't know; tell them and it stops"}, mis: mis_trust_ig, echo: {gate: G1_CHANNEL, option: H1_INTERNAL}}
     grounds:
       accept: [EV_DRAKE_FILE]
@@ -37,14 +37,14 @@ deductions:
     question: {ja: "暗号化しない相手に送ると、何が起きる？", en: "What happens if you send to someone who won't encrypt?"}
     conclusions:
       - {text: {ja: "大手のメールなら中身までは読まれない", en: "A big provider keeps the content private"}, mis: mis_plaintext_ok, echo: {gate: G1_CHANNEL, option: H1_GREENWALD_PLAIN}}
-      - {text: {ja: "暗号化していないものは、NSAにも渡したのと同じ", en: "Anything unencrypted is something the NSA can read"}, correct: true}
+      - {text: {ja: "平文なら、傍受されたときに本文まで読まれる", en: "If intercepted, a plaintext message exposes its contents"}, correct: true}
       - {text: {ja: "偽名を使えば、中身を読まれても自分とは結びつかない", en: "A pseudonym keeps it from being tied to you"}, mis: mis_plaintext_ok, echo: {gate: G1_CHANNEL, option: H1_GREENWALD_PLAIN}}
     grounds:
       accept: [EV_PRISM_SLIDES, EV_XKS_TRAINING]
-      distractors: [EV_CINCINNATUS_THREAD, EV_GPG_VIDEO]
+      distractors: [EV_HEARTBEAT_LOGS, EV_DRAKE_FILE]
 
   - id: I_POITRAS_SAFE
-    question: {ja: "最初に連絡すべきは誰か？", en: "Who should you contact first?"}
+    question: {ja: "グリーンウォルドから返事がない。次は誰に連絡する？", en: "Greenwald hasn’t replied. Who should I contact next?"}
     conclusions:
       - {text: {ja: "グリーンウォルド。設定してくれるまで待てばいい", en: "Greenwald. Just wait until he sets it up"}, mis: mis_wait_greenwald, echo: {gate: G1_CHANNEL, option: H1_GREENWALD_PLAIN}}
       - {text: {ja: "ポイトラス。監視されてきた彼女は、すでに身を守る術を持っている", en: "Poitras. Long watched, she already protects herself"}, correct: true}
@@ -55,22 +55,22 @@ deductions:
       hint: {ja: "連絡が取れない理由ではなく、彼女を選ぶ理由はどれか", en: "Not why he fails — why does she fit?"}
 
   - id: I_NETWORK_IS_EVIDENCE
-    question: {ja: "どの回線なら使える？", en: "Which connection can you use?"}
+    question: {ja: "本文を暗号化しても、接続元から何が分かる？", en: "Even with the message encrypted, what could the connection reveal?"}
     conclusions:
-      - {text: {ja: "自宅の回線でも、暗号化すれば中身は守れる", en: "Home internet is fine if the content is encrypted"}, mis: mis_home_ok, echo: {gate: G2_NETWORK, option: H2_HOME}}
-      - {text: {ja: "回線そのものが証拠になる。自分と結びつく回線は使えない", en: "The connection itself is evidence; never use one tied to you"}, correct: true}
-      - {text: {ja: "見つからない公衆Wi‑Fiを一つ決めて、そこだけ使う", en: "Find one safe public Wi-Fi and always use it"}, mis: mis_samespot, echo: {gate: G2_NETWORK, option: H2_SAMESPOT}}
-      - {text: {ja: "職場の回線なら監視側の内側だから安全だ", en: "The work network is inside the watchers' walls, so it's safe"}, mis: mis_work_ok, echo: {gate: G2_NETWORK, option: H2_WORK}}
+      - {text: {ja: "暗号化すれば、自宅から送ったことも分からない", en: "Encryption also hides the fact I sent it from home"}, mis: mis_home_ok, echo: {gate: G2_NETWORK, option: H2_HOME}}
+      - {text: {ja: "自宅の回線なら、接続元から僕にたどり着ける", en: "A connection from home could lead back to me"}, correct: true}
+      - {text: {ja: "同じ公衆回線を何度使っても、利用場所は分からない", en: "Repeated connections from one public network reveal nothing about location"}, mis: mis_samespot, echo: {gate: G2_NETWORK, option: H2_SAMESPOT}}
+      - {text: {ja: "職場からなら、内部の通信は記録に残らない", en: "Internal connections from work leave no record"}, mis: mis_work_ok, echo: {gate: G2_NETWORK, option: H2_WORK}}
     grounds:
-      accept: [EV_XKS_TRAINING, EV_HEARTBEAT_LOGS]
-      distractors: [EV_PRISM_SLIDES, EV_FIVE_EYES_DOC]
-      hint: {ja: "接続の記録は、誰と誰の間で共有されるか", en: "Connection records — who shares them with whom?"}
+      accept: [EV_XKS_TRAINING]
+      distractors: [EV_HEARTBEAT_LOGS, EV_PRISM_SLIDES]
+      hint: {ja: "訓練画面の検索欄。メールアドレス以外に何を入れられた？", en: "What could I enter besides an email address on the training screen?"}
 
   - id: I_IGNORANCE_PROTECTS
     question: {ja: "リンゼイに何を伝えるべきか？", en: "What should you tell Lindsay?"}
     conclusions:
       - {text: {ja: "すべて話す。彼女には知る権利がある", en: "Everything. She deserves to know"}, mis: mis_tell_all, echo: {gate: G3_LINDSAY, option: H3_TELL_ALL}}
-      - {text: {ja: "何も知らないことだけが、彼女を守る", en: "Only not knowing protects her"}, correct: true}
+      - {text: {ja: "計画は話さない。聞かれても、彼女は本当に知らないと言える", en: "Keep the plan to myself so she can truthfully say she didn’t know"}, correct: true}
       - {text: {ja: "一緒に連れて行けば、守れる", en: "Take her along and you can protect her"}, mis: mis_take_her, echo: {gate: G3_LINDSAY, option: H3_TAKE_HER}}
     grounds:
       accept: [EV_LINDSAY_NOTE]
@@ -87,25 +87,25 @@ deductions:
       distractors: [EV_LINDSAY_NOTE, EV_DRAKE_FILE]
 
   - id: I_HK_BUYS_TIME
-    question: {ja: "記者と会うのに、どこが最も持ちこたえられるか？", en: "Where can you hold out long enough to meet the journalists?"}
+    question: {ja: "引き渡しを求められても、現地で審理を受ける時間を見込めるのは？", en: "Where does the evidence suggest a local hearing could buy time before extradition?"}
     conclusions:
       - {text: {ja: "ロンドン。ガーディアンの本社がある", en: "London. The Guardian is there"}, mis: mis_london, echo: {gate: G4_DESTINATION, option: H4_UK}}
       - {text: {ja: "アイスランド。報道の自由で知られている", en: "Iceland. Famous for press freedom"}, mis: mis_iceland, echo: {gate: G4_DESTINATION, option: H4_ICELAND}}
-      - {text: {ja: "香港。安全ではないが、裁判所が時間を稼いでくれる", en: "Hong Kong. Not safe, but its courts buy time"}, correct: true}
+      - {text: {ja: "香港。引き渡しの前に現地の裁判所で争える", en: "Hong Kong. I can contest extradition in a local court"}, correct: true}
     grounds:
-      accept: [EV_HK_EXTRADITION_LAW, EV_FIVE_EYES_DOC]
-      distractors: [EV_DRAKE_FILE]
+      accept: [EV_HK_EXTRADITION_LAW]
+      distractors: [EV_FIVE_EYES_DOC, EV_DRAKE_FILE]
       hint: {ja: "どこも引き渡しはありうる。違いは手続きにかかる時間", en: "Anywhere can extradite. The difference is how long it takes"}
 
   - id: I_PUBLISH_ON_TIME
     question: {ja: "ポストの72時間の返事は、何を意味する？", en: "What does the Post's 72-hour answer mean?"}
     conclusions:
       - {text: {ja: "慎重なだけだ。全部渡せば必ず載せてくれる", en: "Just caution. Give them everything and they'll print"}, mis: mis_big_paper, echo: {gate: G1b_POST, option: H1b_POST_ALL}}
-      - {text: {ja: "政府に先に知らせる新聞では、記事が出る前に止められる", en: "A paper that warns the government first can be stopped before it prints"}, correct: true}
+      - {text: {ja: "ポスト一紙に任せたら、期限までに記事が出る保証はない", en: "If I rely on the Post alone, I cannot count on publication by the deadline"}, correct: true}
       - {text: {ja: "ゲルマンは信用できない。もう誰にも渡すべきではない", en: "Gellman can't be trusted. Give no one anything"}, mis: mis_trust_none}
     grounds:
-      accept: [EV_POST_PRACTICE, EV_POST_72H_REFUSAL]
-      distractors: [EV_POITRAS_BINNEY_ARTICLE]
+      accept: [EV_POST_72H_REFUSAL]
+      distractors: [EV_POITRAS_BINNEY_ARTICLE, EV_PRISM_SLIDES]
 
   - id: I_RECOGNITION
     question: {ja: "会ったことのない記者を、どう確かめる？", en: "How do you recognise journalists you've never met?"}
@@ -114,7 +114,7 @@ deductions:
       - {text: {ja: "ロビーで顔を見れば分かる", en: "You'll know them by sight in the lobby"}, mis: mis_lobby, echo: {gate: G4b_RENDEZVOUS, option: H4b_LOBBY}}
       - {text: {ja: "知らない者同士は、決めた合図でしか確かめられない", en: "Strangers can only verify each other by a pre-agreed sign"}, correct: true}
     grounds:
-      accept: [EV_ALLIGATOR_PROTOCOL, EV_RUBIKS_CUBE]
+      accept: [EV_ALLIGATOR_PROTOCOL]
       distractors: [EV_XKS_TRAINING]
 
   - id: I_PHONES_ARE_MICS
@@ -124,15 +124,15 @@ deductions:
       - {text: {ja: "携帯は、持ち主の知らないうちにマイクになる", en: "A phone can be a microphone its owner doesn't control"}, correct: true}
       - {text: {ja: "記者の携帯までは狙われていない", en: "No one is targeting the journalists' phones"}, mis: mis_phone_off, echo: {gate: G5_ROOM, option: H5_IGNORE}}
     grounds:
-      accept: [EV_XKS_TRAINING, EV_MINIBAR]
-      distractors: [EV_RED_HOOD, EV_RUBIKS_CUBE]
-      hint: {ja: "研修資料で、何ができると書いてあったか", en: "What did the training slides say they could do?"}
+      accept: [EV_PHONE_MIC]
+      distractors: [EV_MINIBAR, EV_XKS_TRAINING, EV_RED_HOOD]
+      hint: {ja: "実際に携帯を使って、部屋の会話を録音した事例は？", en: "Which report describes a phone actually recording a room?"}
 
   - id: I_ROOM_IS_WATCHED
     question: {ja: "パスワードを打つとき、何に気をつける？", en: "What do you guard against when typing a password?"}
     conclusions:
       - {text: {ja: "部屋に入るのは信頼できる記者だけだ。心配はない", en: "Only trusted journalists are in the room. No worry"}, mis: mis_room_safe, echo: {gate: G5b_PASSWORD, option: H5b_OPEN}}
-      - {text: {ja: "この部屋のどこにカメラがあってもおかしくない", en: "Any corner of this room could hold a camera"}, correct: true}
+      - {text: {ja: "天井の死角から、手元を撮られる可能性がある", en: "A camera out of sight overhead could record my hands"}, correct: true}
       - {text: {ja: "キー入力は暗号化されるから、見られても意味がない", en: "Keystrokes are encrypted; seeing them is useless"}, mis: mis_room_safe, echo: {gate: G5b_PASSWORD, option: H5b_OPEN}}
     grounds:
       accept: [EV_RED_HOOD]
@@ -149,14 +149,14 @@ deductions:
       distractors: [EV_RED_HOOD, EV_MINIBAR]
 
   - id: I_REVEAL_ON_OWN_TERMS
-    question: {ja: "いつ、名乗るべきか？", en: "When should you come forward?"}
+    question: {ja: "制度の報道が始まった。今も匿名を通すと、誰に疑いがかかる？", en: "The programs are in the news. Who bears the suspicion if I stay anonymous?"}
     conclusions:
-      - {text: {ja: "名乗らない。匿名のほうが安全だ", en: "Never. Anonymity is safer"}, mis: mis_stay_anon, echo: {gate: G6_REVEAL, option: H6_HIDE}}
-      - {text: {ja: "最初の記事と同時に。隠す理由はない", en: "With the first story. Nothing to hide"}, mis: mis_reveal_early, echo: {gate: G6_REVEAL, option: H6_REVEAL_EARLY}}
-      - {text: {ja: "議論が制度に向いた今、自分から名乗れば同僚を守れる", en: "Now that the debate is about the programs, naming yourself protects your colleagues"}, correct: true}
+      - {text: {ja: "誰にも。情報源が匿名なら、局も調べようがない", en: "Nobody. With an anonymous source the agency has no leads"}, mis: mis_stay_anon, echo: {gate: G6_REVEAL, option: H6_HIDE}}
+      - {text: {ja: "記者だけだ。局内にまで捜査は及ばない", en: "Only the reporters. The inquiry won’t reach the agency"}, mis: mis_reveal_early, echo: {gate: G6_REVEAL, option: H6_REVEAL_EARLY}}
+      - {text: {ja: "同僚たちだ。僕から名乗れば、彼らへの疑いを晴らせる", en: "My colleagues. Coming forward could clear their names"}, correct: true}
     grounds:
-      accept: [EV_COLLEAGUE_SUSPICION, EV_HEADLINES]
-      distractors: [EV_SPY_NARRATIVE]
+      accept: [EV_COLLEAGUE_SUSPICION]
+      distractors: [EV_HEADLINES, EV_MINIBAR]
       hint: {ja: "見出しは時期を示す。名乗る理由を示すのはどれか", en: "Headlines show the timing. What gives you the reason?"}
 
   - id: I_HOTEL_BURNED
@@ -170,34 +170,34 @@ deductions:
       distractors: [EV_HEADLINES]
 
   - id: I_HOSTS_AT_RISK
-    question: {ja: "かくまってくれる家族の部屋で、何をしてはいけない？", en: "In your hosts' flat, what must you never do?"}
+    question: {ja: "短い外出や一本の電話でも、何を危険にさらす？", en: "What could even a short walk or a single call jeopardize?"}
     conclusions:
       - {text: {ja: "少しの外出なら、気づかれない", en: "A short walk won't be noticed"}, mis: mis_go_out, echo: {gate: G9_HOSTS, option: H9_GO_OUT}}
-      - {text: {ja: "自分の不注意は、かくまう家族の人生を奪う", en: "Your carelessness costs your hosts everything"}, correct: true}
+      - {text: {ja: "僕の居場所が割れれば、家族の庇護申請まで危うくなる", en: "If I’m found here, the family’s asylum claim could be at risk"}, correct: true}
       - {text: {ja: "自分の携帯なら、弁護士と直接話しても大丈夫", en: "Your own phone is fine for calling the lawyers"}, mis: mis_own_phone, echo: {gate: G9_HOSTS, option: H9_PHONE}}
     grounds:
       accept: [EV_HELPERS_STATUS]
       distractors: [EV_PRESS_SWARM, EV_TIBBO_ADVICE]
 
   - id: I_EXIT_WINDOW
-    question: {ja: "香港で戦うか、出るか？", en: "Fight in Hong Kong, or leave?"}
+    question: {ja: "香港で裁判を選べば、自由に動けるか？", en: "Would I be free to move while fighting the case in Hong Kong?"}
     conclusions:
-      - {text: {ja: "香港の裁判で戦えば勝てる", en: "Fight it in the HK courts and win"}, mis: mis_fight_hk, echo: {gate: G8_HK_STRATEGY, option: H8_FIGHT}}
-      - {text: {ja: "出る。書類が受理される前の、数日の窓しかない", en: "Leave. There's only a window of days before the papers are accepted"}, correct: true}
-      - {text: {ja: "北京に保護を頼めば、米国は手を出せない", en: "Ask Beijing; Washington can't touch you then"}, mis: mis_china, echo: {gate: G8_HK_STRATEGY, option: H8_CHINA}}
+      - {text: {ja: "審理が続く限り、香港で自由に暮らせる", en: "I can live freely in Hong Kong throughout the hearings"}, mis: mis_fight_hk, echo: {gate: G8_HK_STRATEGY, option: H8_FIGHT}}
+      - {text: {ja: "何年も拘置されかねない。出られるうちに出よう", en: "I could spend years in custody. Leave while I still can"}, correct: true}
+      - {text: {ja: "北京に頼めば、保釈は保証される", en: "Beijing can guarantee my release on bail"}, mis: mis_china, echo: {gate: G8_HK_STRATEGY, option: H8_CHINA}}
     grounds:
-      accept: [EV_TIBBO_ADVICE, EV_PROVISIONAL_ARREST, EV_INTERMEDIARY_MESSAGE]
+      accept: [EV_TIBBO_ADVICE]
       distractors: [EV_SPY_NARRATIVE, EV_HELPERS_STATUS]
 
   - id: I_NO_LEVERAGE
     question: {ja: "資料を持って出るべきか？", en: "Should you carry the files with you?"}
     conclusions:
       - {text: {ja: "保険として持つ。いざという時の交渉材料になる", en: "Keep a copy as insurance, for bargaining"}, mis: mis_keep_copy, echo: {gate: G10_DOCUMENTS, option: H10_KEEP}}
-      - {text: {ja: "何も持っていなければ、誰の取引材料にもならない", en: "Carry nothing, and no one can use you"}, correct: true}
+      - {text: {ja: "持たずに出る。国境で資料をコピーされる危険をなくせる", en: "Leave the files behind so they cannot be copied at the border"}, correct: true}
       - {text: {ja: "暗号化して持てば、誰にも読まれない", en: "Encrypted, no one can read them"}, mis: mis_keep_copy, echo: {gate: G10_DOCUMENTS, option: H10_KEEP}}
     grounds:
-      accept: [EV_CARRY_RISK, EV_SPY_NARRATIVE]
-      distractors: [EV_HELPERS_STATUS]
+      accept: [EV_CARRY_RISK]
+      distractors: [EV_HELPERS_STATUS, EV_TIBBO_ADVICE]
 
   - id: I_SECOND_DOCUMENT
     question: {ja: "旅券だけで飛べるか？", en: "Can you fly on the passport alone?"}
@@ -206,47 +206,48 @@ deductions:
       - {text: {ja: "旅券は空の上で消えうる。二枚目の書類が要る", en: "A passport can vanish mid-air; you need a second document"}, correct: true}
     grounds:
       accept: [EV_PASSPORT_WARNING]
+      credit_requires: EV_LAISSEZ_PASSER
       distractors: [EV_UK_AIRLINE_ALERT, EV_HARRISON_ROUTE]
 
   - id: I_AIRSPACE
-    question: {ja: "どの経路が安全か？", en: "Which route is safe?"}
+    question: {ja: "西欧での乗り継ぎを避けて、中南米へ向かうには？", en: "How could I reach Latin America without changing planes in Western Europe?"}
     conclusions:
       - {text: {ja: "一番速い、中東・欧州の乗り継ぎ", en: "The fastest: Gulf or European hubs"}, mis: mis_fast_route, echo: {gate: G11_EXIT_ROUTE, option: H11_DIRECT_LATAM}}
-      - {text: {ja: "米国の同盟国の空を一度でも通れば終わり", en: "One pass through allied airspace ends it"}, correct: true}
+      - {text: {ja: "モスクワへ。そこからハバナ経由で中南米を目指せる", en: "Moscow. From there I can try to reach Latin America via Havana"}, correct: true}
       - {text: {ja: "アイスランドのジェットなら、どの空も通れる", en: "Iceland's jet can cross any sky"}, mis: mis_iceland_jet, echo: {gate: G11_EXIT_ROUTE, option: H11_EUROPE}}
     grounds:
-      accept: [EV_FIVE_EYES_DOC, EV_UK_AIRLINE_ALERT, EV_ROUTE_MAP]
-      distractors: [EV_LAISSEZ_PASSER, EV_HK_EXTRADITION_LAW]
-      hint: {ja: "どの国が情報を共有しているか", en: "Which countries share intelligence?"}
+      accept: [EV_HARRISON_ROUTE]
+      distractors: [EV_FIVE_EYES_DOC, EV_LAISSEZ_PASSER, EV_HK_EXTRADITION_LAW]
+      hint: {ja: "ハリソンの旅程案で、ハバナの一つ前はどこだ？", en: "Which city comes before Havana in Harrison’s proposal?"}
 
   - id: I_PAPERLESS
-    question: {ja: "旅券が使えない。ハバナ行きに乗るべきか？", en: "Your passport is void. Board the Havana flight?"}
+    question: {ja: "ハバナ行きの便に、今の旅券で乗れる見込みはあるか？", en: "Can I count on boarding the Havana flight with this passport?"}
     conclusions:
       - {text: {ja: "何としても乗る。ここに残るほうが危ない", en: "Board somehow. Staying is worse"}, mis: mis_force_board, echo: {gate: G12a_HAVANA, option: H12a_FORCE}}
-      - {text: {ja: "無効な書類で動けば、その場で捕まる口実を与える", en: "Moving on void papers hands them the arrest"}, correct: true}
+      - {text: {ja: "乗らない。もう一度旅券を出しても、有効な書類として通らない", en: "Stay here. Presenting the same rejected passport again won’t get me through"}, correct: true}
     grounds:
       accept: [EV_PASSPORT_REVOKED]
       distractors: [EV_HAVANA_SEAT, EV_LAISSEZ_PASSER]
 
   - id: I_TRANSIT_TRAP
-    question: {ja: "この空港から、どう出る？", en: "How do you get out of this airport?"}
+    question: {ja: "友好国の大統領機なら、確実にここを出られるか？", en: "Would a friendly president’s aircraft guarantee a way out?"}
     conclusions:
       - {text: {ja: "友好国の大統領機なら、誰も止められない", en: "A friendly president's jet can't be stopped"}, mis: mis_pres_plane, echo: {gate: G12b_ASYLUM, option: H12b_PRES_PLANE}}
-      - {text: {ja: "出口はすべて塞がれた。動かないことだけが安全", en: "Every exit is a trap; staying put is the only safe move"}, correct: true}
-      - {text: {ja: "ロシアに何かを差し出せば、出してもらえる", en: "Offer Russia something and they'll let you out"}, mis: mis_trade, echo: {gate: G12b_ASYLUM, option: H12b_RUSSIA_TRADE}}
+      - {text: {ja: "大統領機でも領空通過を拒まれる。ここで庇護を求めよう", en: "Even a presidential plane can be denied overflight. Seek asylum here"}, correct: true}
+      - {text: {ja: "ロシアの出発許可さえあれば、どの国の上空も通れる", en: "Russian clearance for takeoff lets the plane cross any airspace"}, mis: mis_trade, echo: {gate: G12b_ASYLUM, option: H12b_RUSSIA_TRADE}}
     grounds:
-      accept: [EV_MORALES_NEWS, EV_ASYLUM_REPLIES, EV_SAFE_CONDUCT_VOID, EV_TRANSIT_ZONE]
-      distractors: [EV_HAVANA_SEAT, EV_LOUNGE_OFFER]
+      accept: [EV_MORALES_NEWS]
+      distractors: [EV_HAVANA_SEAT, EV_LOUNGE_OFFER, EV_SAFE_CONDUCT_VOID]
 
   - id: I_NO_FAIR_TRIAL
-    question: {ja: "ホルダー書簡を信じて戻れるか？", en: "Can you go home on the Holder letter's promises?"}
+    question: {ja: "ホルダー書簡は、告発の動機を法廷で争えると約束しているか？", en: "Does Holder’s letter guarantee I can argue my motives in court?"}
     conclusions:
       - {text: {ja: "死刑も拷問もないなら、戻って法廷で訴えればいい", en: "No death penalty, no torture — go back and argue in court"}, mis: mis_go_home, echo: {gate: G12c_HOLDER, option: H12c_ACCEPT}}
-      - {text: {ja: "公益を訴えられない裁判に、約束だけを信じて戻れない", en: "A trial with no public-interest defence is not one you can win"}, correct: true}
+      - {text: {ja: "死刑と拷問には触れている。公益のためだったと弁明できる保証はない", en: "It addresses execution and torture. It gives no guarantee of a public-interest defence"}, correct: true}
     grounds:
-      accept: [EV_DRAKE_FILE]
-      distractors: [EV_HOLDER_LETTER, EV_PUTIN_CONDITION]
-      hint: {ja: "約束の中身ではなく、前例を見る", en: "Not what's promised — what happened before"}
+      accept: [EV_HOLDER_LETTER]
+      distractors: [EV_DRAKE_FILE, EV_PUTIN_CONDITION]
+      hint: {ja: "書簡には、裁判で何を主張できるかまで書かれていたか？", en: "Did the letter say what arguments I could make at trial?"}
 
   # ───── R2 (2026-12-17 JST): ハワイの順序の推理とニュース後の推理。ボードの順番を明かさないよう、すべて問いの形にする ─────
   - id: I_VERIFY_THEN_SEND
@@ -256,19 +257,20 @@ deductions:
       - {text: {ja: "返事が来ても本人とは限らない。鍵を別の経路で照合してから送る", en: "A reply is not proof; verify the key by a second channel first"}, correct: true}
       - {text: {ja: "仲介者が鍵をくれたのだから、もう確かめることはない", en: "The intermediary gave you the key; nothing left to check"}, mis: mis_reply_is_proof, echo: {gate: G1_CHANNEL, option: H1_SEND_UNVERIFIED}}
     grounds:
-      accept: [EV_KEY_FINGERPRINT, EV_XKS_TRAINING]
-      distractors: [EV_GPG_VIDEO, EV_POITRAS_BINNEY_ARTICLE]
+      accept: [EV_KEY_FINGERPRINT]
+      distractors: [EV_XKS_TRAINING, EV_GPG_VIDEO, EV_POITRAS_BINNEY_ARTICLE]
       hint: {ja: "仲介者は、鍵とは別に何を送ってきたか", en: "What did the intermediary send besides the key?"}
 
   - id: I_CARRY_BEFORE_LEAVE
     question: {ja: "休職の申請は、いつ出す？", en: "When do you request leave?"}
     conclusions:
       - {text: {ja: "先に申請する。休みの間に時間をかけて持ち出せばいい", en: "First. Then use the time off to finish carrying"}, mis: mis_leave_first, echo: {gate: G3c_CARRY, option: H3c_AFTER_LEAVE}}
-      - {text: {ja: "持ち出しを終えてから。休職中は閲覧が止まり、記録が見直される", en: "After you finish. Leave freezes access and triggers a review"}, correct: true}
+      - {text: {ja: "持ち出しを終えてから。休職中は閲覧できず、復帰時に記録を調べられる", en: "Finish first. Access stops during leave and the logs are reviewed on return"}, correct: true}
       - {text: {ja: "いつでもいい。休職中でも夜なら出入りできる", en: "Any time. You can still get in at night on leave"}, mis: mis_leave_first, echo: {gate: G3c_CARRY, option: H3c_AFTER_LEAVE}}
     grounds:
-      accept: [EV_LEAVE_ACCESS_REVIEW, EV_HEARTBEAT_LOGS]
-      distractors: [EV_EPILEPSY_RECORD, EV_LINDSAY_NOTE]
+      accept: [EV_LEAVE_ACCESS_REVIEW]
+      credit_requires: EV_HEARTBEAT_LOGS
+      distractors: [EV_HEARTBEAT_LOGS, EV_DRAKE_FILE]
       hint: {ja: "休職中のアクセスについて、何と書いてあったか", en: "What does the rule say about access while on leave?"}
 
   - id: I_PUBLISH_AFTER_EXIT
@@ -278,28 +280,28 @@ deductions:
       - {text: {ja: "国を出てから。記事が出れば、閲覧記録から数日で絞り込まれる", en: "After you're gone. Once a story runs, the logs point to you within days"}, correct: true}
       - {text: {ja: "記者に任せる。時期を決めるのは彼らの仕事だ", en: "Leave it to the journalists. Timing is their job"}, mis: mis_publish_whenever, echo: {gate: G1d_PLAN, option: H1d_JOURNALISTS_DECIDE}}
     grounds:
-      accept: [EV_LEAK_HUNT_SPEED, EV_DRAKE_FILE]
-      distractors: [EV_PRISM_SLIDES, EV_CLAPPER_TESTIMONY]
+      accept: [EV_LEAK_HUNT_SPEED]
+      distractors: [EV_DRAKE_FILE, EV_PRISM_SLIDES, EV_CLAPPER_TESTIMONY]
 
   - id: I_WHERE_FIRST
-    question: {ja: "行き先は、記者との段取りの前と後、どちらで決める？", en: "Do you pick your destination before or after agreeing the plan with the journalists?"}
+    question: {ja: "記者と合流の日程を詰める。行き先はいつ決める？", en: "Do you pick your destination before or after agreeing the plan with the journalists?"}
     conclusions:
       - {text: {ja: "後で。段取りが決まってから、それに合う国を選ぶ", en: "After. Agree the plan, then pick a country to fit it"}, mis: mis_where_later}
-      - {text: {ja: "先に。「着いたら知らせる」と言えるのは、行き先が決まってからだ", en: "Before. You can only say 'I'll tell you when I land' once you know where"}, correct: true}
+      - {text: {ja: "先に行き先を決めてから、合流の日程を詰める", en: "Pick the destination first, then settle the dates"}, correct: true}
       - {text: {ja: "記者に決めてもらう。彼らの来やすい場所がいい", en: "Let the journalists choose somewhere easy for them"}, mis: mis_where_by_press, echo: {gate: G4_DESTINATION, option: H4_STAY_US}}
     grounds:
-      accept: [EV_HK_EXTRADITION_LAW]
+      accept: [EV_FOUR_TO_SIX_WEEKS]
       distractors: [EV_FIVE_EYES_DOC, EV_DRAKE_FILE]
-      hint: {ja: "行き先を決める材料は、もう手帳にある", en: "What you need to choose a place is already in the notebook"}
+      hint: {ja: "ローラは何をいつまでに知りたがっていた？", en: "What did Laura need to know, and by when?"}
 
   - id: I_HUNT_BEGINS
-    question: {ja: "最初の記事が出た。NSAは何を始める？", en: "The first story is out. What does the NSA start doing?"}
+    question: {ja: "局内に残った何を使えば、資料を読んだ人間を絞れる？", en: "Which internal record could identify who read the files?"}
     conclusions:
       - {text: {ja: "否定の声明に追われ、内部はまだ動かない", en: "Busy with denials; nothing moves inside yet"}, mis: mis_no_hunt, echo: {gate: G6_REVEAL, option: H6_HIDE}}
       - {text: {ja: "閲覧記録をさかのぼって、内部の犯人探しを始める", en: "Go back through the access logs to find the insider"}, correct: true}
       - {text: {ja: "新聞社を調べて、記者から情報源を聞き出そうとする", en: "Go after the paper and press the reporters for their source"}, mis: mis_no_hunt, echo: {gate: G6_REVEAL, option: H6_HIDE}}
     grounds:
-      accept: [EV_LEAK_HUNT_SPEED, EV_HEARTBEAT_LOGS]
+      accept: [EV_HEARTBEAT_LOGS]
       distractors: [EV_PRISM_SLIDES, EV_CLAPPER_TESTIMONY]
 
   - id: I_PLAN_HOLDS
@@ -311,4 +313,4 @@ deductions:
     grounds:
       accept: [EV_HEADLINES]
       distractors: [EV_PRISM_SLIDES, EV_RED_HOOD]
-      hint: {ja: "手帳の「段取り」ページと、見出しの日付を並べる", en: "Put your plan page next to the headline dates"}
+      hint: {ja: "最初の記事で読者に明かされたのは、制度か、情報源の名前か？", en: "Did the first story identify the program or its source?"}

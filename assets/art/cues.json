@@ -69,6 +69,12 @@
     "usb"
    ]
   },
+  "h_spot_other": {
+   "art": "hi_car_night",
+   "states": [
+    "usb"
+   ]
+  },
   "h_spot_town": {
    "art": "hi_spot_town",
    "states": [
@@ -249,18 +255,51 @@
    ]
   },
   "c4_04_nowhere": {
-   "art": "ru_svo_terminal_f",
-   "states": [
-    "tv_on",
-    "harrison"
+   "art": "ru_svo_room",
+   "states": [],
+   "when": [
+    {
+     "if": "shirt_hung",
+     "states": [
+      "laundry"
+     ]
+    },
+    {
+     "if": "receipts",
+     "states": [
+      "supper"
+     ]
+    },
+    {
+     "if": "books_here",
+     "states": [
+      "books"
+     ]
+    }
    ]
   },
   "c4_05_morales": {
-   "art": "ru_svo_terminal_f",
-   "states": [
-    "tv_on",
-    "harrison",
-    "night"
+   "art": "ru_svo_room",
+   "states": [],
+   "when": [
+    {
+     "if": "shirt_hung",
+     "states": [
+      "laundry"
+     ]
+    },
+    {
+     "if": "receipts",
+     "states": [
+      "supper"
+     ]
+    },
+    {
+     "if": "books_here",
+     "states": [
+      "books"
+     ]
+    }
    ]
   },
   "c4_06_meeting": {
@@ -268,11 +307,27 @@
    "states": []
   },
   "c4_06b_holder": {
-   "art": "ru_svo_terminal_f",
-   "states": [
-    "tv_on",
-    "harrison",
-    "night"
+   "art": "ru_svo_room",
+   "states": [],
+   "when": [
+    {
+     "if": "shirt_hung",
+     "states": [
+      "laundry"
+     ]
+    },
+    {
+     "if": "receipts",
+     "states": [
+      "supper"
+     ]
+    },
+    {
+     "if": "books_here",
+     "states": [
+      "books"
+     ]
+    }
    ]
   },
   "c4_07_outside": {
@@ -333,6 +388,9 @@
   }
  },
  "commands": {
+  "pr_01_tunnel/look:logs": {
+   "cutin": "ci_dashboard"
+  },
   "pr_01_tunnel/look:calls": {
    "cutin": "ci_pillar_calls"
   },
@@ -557,6 +615,23 @@
     "usb"
    ]
   },
+  "h_spot_other/use:inbox": {
+   "cutin": "ci_mail_encrypted"
+  },
+  "h_spot_other/use:send": {
+   "add": [
+    "sending"
+   ]
+  },
+  "h_spot_other/use:research": {
+   "cutin": "ci_flight_search"
+  },
+  "h_spot_other/move:leave": {
+   "remove": [
+    "sending",
+    "usb"
+   ]
+  },
   "h_depart/think:lindsay": {
    "add": [
     "lindsay"
@@ -749,17 +824,12 @@
   "c4_03_seat/look:tv": {
    "cutin": "ci_empty_seat"
   },
-  "c4_05_morales/look:tv": {
+  "c4_05_morales/look:map": {
    "cutin": "ci_airspace"
   },
-  "c4_04_nowhere/look:around": {
-   "remove": [
-    "harrison"
-   ]
-  },
-  "c4_04_nowhere/talk:harrison": {
+  "c4_06b_holder/ask:papers": {
    "add": [
-    "harrison"
+    "books"
    ]
   },
   "c4_04_nowhere/talk:trade": {

@@ -14,7 +14,7 @@ lines:
   - {id: R3H-012, tag: D, speaker: ed, ja: "（誰に、どの回線で。決まった。出かけよう）", en: "(Who, and over which line. Settled. Time to go out.)"}
   # ===== R3-04/R3-26: back home; days pass only by waiting =====
   - {id: R3R-000, tag: D, speaker: narr, ja: "家に戻る。返事を待つ日が始まる。", en: "Back home. The days of waiting for a reply begin."}
-  - {id: R3R-001, tag: D, speaker: narr, ja: "何日かが過ぎた。", en: "Some days go by."}
+  - {id: R3R-001, tag: D, speaker: narr, ja: "あれから何日かが過ぎた。", en: "Several days have passed since then."}
   - {id: R3R-011, tag: D, speaker: ed, ja: "（バックミラーに、同じ車が映っていた気がする。気のせいだ。たぶん）", en: "(Thought the same car was in the mirror. Imagination. Probably.)"}
   - {id: R3R-012, tag: D, speaker: ed, ja: "（リンゼイに『最近、疲れてるね』と言われた。うまく笑えなかった）", en: "(Lindsay said I looked tired lately. Couldn't quite manage a smile.)"}
   - {id: R3R-013, tag: D, speaker: ed, ja: "（眠りが浅い。夜中に、車のドアの音で目が覚める）", en: "(Sleeping lightly. A car door in the night, and wide awake.)"}
@@ -27,7 +27,7 @@ lines:
   - {id: R3S-010, tag: D, speaker: narr, ja: "手帳の一覧に、使える場所が増えた。大学、ホテル、港。", en: "More places on the list in the notebook: the university, a hotel, the harbour."}
   - {id: R3S-011, tag: B, speaker: narr, ja: "職場が変わった。ブーズ・アレン・ハミルトン。通う道が変わり、行ける場所も広がる。", en: "A new employer: Booz Allen Hamilton. A new commute, and more places within reach."}
   # ===== R3-09: destination cards =====
-  - {id: R3D-000, tag: D, speaker: narr, ja: "手帳に、行き先の候補を八枚のカードにして並べる。利点と欠点。欠点が分かったものから、線を引いて消していく。", en: "In the notebook, eight cards for eight destinations. Upside and flaw. Once a flaw is known, a line goes through the card."}
+  - {id: R3D-000, tag: D, speaker: narr, ja: "記者と落ち合えるか。記事が出るまで時間を稼げるか。八つの候補を比べよう。", en: "Can we meet there? Will I have time for the story to come out? Eight possibilities."}
   - {id: R3D-009, tag: D, speaker: narr, ja: "欠点：まだ分からない。", en: "Flaw: not known yet."}
   - {id: R3D-010, tag: B, speaker: narr, ja: "1　米国内で記者と会う。利点：移動の危険がない。", en: "1. Meet the journalists inside the US. Upside: no travel risk."}
   - {id: R3D-011, tag: B, speaker: narr, ja: "欠点：記事が出る前に捕まれば、何も渡せない。契約社員を守る法はない。ドレイクの前例。", en: "Flaw: caught before the story runs, nothing gets handed over. No law protects a contractor. Drake's precedent."}
@@ -37,7 +37,7 @@ lines:
   - {id: R3D-031, tag: B, speaker: narr, ja: "欠点：米国に強く求められて、政治犯の引き渡しを断れるとは思えない。", en: "Flaw: under hard US pressure, unlikely to refuse handing over a political offender."}
   - {id: R3D-040, tag: A, speaker: narr, ja: "4　アイスランド。利点：報道の自由を守る法を整えてきた。考え方が近い国。", en: "4. Iceland. Upside: laws built to protect a free press. A country that shares the same values."}
   - {id: R3D-041, tag: A, speaker: narr, ja: "欠点：小さな国。世論が動く前に、米国が素早く圧力をかけられる。着く前に止められるおそれもある。", en: "Flaw: a small country. The US can lean on it fast, before the public has a say. And the trip could be stopped on the way."}
-  - {id: R3D-042, tag: A, speaker: ed, ja: "（本当は、ここへ行きたい。でも、先週のニュースを見れば、追う側の速さは分かる）", en: "(Honestly, this is where I'd want to go. But last week's news shows how fast the hunters move.)"}
+  - {id: R3D-042, tag: A, speaker: ed, ja: "（本当は、ここへ行きたい。でも、あのニュースで追う側の速さを思い知った）", en: "(This is where I\u2019d like to go. But that news story showed me how quickly they can move.)"}
   - {id: R3D-050, tag: B, speaker: narr, ja: "5　中南米かアフリカの国。利点：米国に逆らう政府なら、受け入れるかもしれない。", en: "5. A country in Latin America or Africa. Upside: a government that defies the US might take me in."}
   - {id: R3D-051, tag: B, speaker: narr, ja: "欠点：米国が昔から好きに動いてきた地域だ。連れ去られる危険がある。", en: "Flaw: the US has long acted freely in these regions. The risk of being snatched."}
   - {id: R3D-060, tag: B, speaker: narr, ja: "6　中国かロシア。利点：米国の手が届かない。", en: "6. China or Russia. Upside: out of US reach."}

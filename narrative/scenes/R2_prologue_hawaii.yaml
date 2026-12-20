@@ -21,7 +21,7 @@ lines:
   - {id: R2P-021, tag: F, speaker: narr, ja: "スライドは『これらの企業のサーバーから直接』収集すると書いている。企業の側は、のちにそれを否定する。", en: "The slides say collection comes 'directly from the servers' of these companies. The companies will later deny that."}
   - {id: R2P-022, tag: D, speaker: ed, ja: "（メール、写真、チャット、通話。世界中の人が、ここに人生を預けている。その預け先が、こちらと繋がっている）", en: "(Mail, photos, chats, calls. People everywhere keep their lives with these companies. And the companies are wired to us.)"}
   # pillar 3 — XKEYSCORE search form
-  - {id: R2P-030, tag: F, speaker: narr, ja: "三つ目。分析官が使う検索画面。メールアドレスを一つ入れて、理由の欄を埋めれば、その人のメール、チャット、閲覧履歴が引ける。", en: "Three: the search screen analysts use. Type in one email address, fill in a reason, and that person's email, chats and browsing history come up."}
+  - {id: R2P-030, tag: F, speaker: narr, ja: "三つ目。分析官の検索画面。検索欄にはメールアドレスのほか、接続元のIPアドレスも指定できる。理由を記入すれば、メールやチャット、閲覧履歴が引ける。", en: "Third file. An analyst can search by email address or source IP address. Enter a reason to search mail, chats and browsing history."}
   - {id: R2P-031, tag: F, speaker: narr, ja: "理由の欄に、令状はいらない。上司の承認も、その場ではいらない。", en: "The reason field asks for no warrant. No supervisor signs off on the spot."}
   - {id: R2P-032, tag: D, speaker: ed, ja: "（試しに、誰かを入れてみるか？）", en: "(Try it on someone?)"}
   - {id: R2P-033, tag: F, speaker: narr, ja: "実際に、恋人や元の配偶者を検索した分析官がいたことが、のちに局の監察官の報告で明らかになる。局内では『LOVEINT』という冗談めいた呼び名まである。", en: "Analysts really did search lovers and ex-spouses; the agency's own inspector general would later document cases. Inside, there's even a joking name for it: LOVEINT."}
@@ -29,9 +29,9 @@ lines:
   - {id: R2P-035, tag: D, speaker: ed, ja: "（……画面に、検索結果が並ぶ。この一行は、ログにも残る。何をしているんだ）", en: "(…The results fill the screen. And this search is in the logs too. What am I doing?)"}
   - {id: R2P-036, tag: D, speaker: ed, ja: "（記者の名前でも、議員の名前でも、同じように引ける。止めるものは、何もない）", en: "(A journalist's name, a senator's name: it works just the same. Nothing stops it.)"}
   # Japan hook (optional)
-  - {id: R2P-040, tag: B, speaker: ed, ja: "（横田にいたころの仕事も、似たようなものだった。人の『生活のパターン』を描き出すこと）", en: "(My work at Yokota was something like this: drawing out a person's 'pattern of life'.)"}
+  - {id: R2P-040, tag: B, speaker: ed, ja: "（三つのファイルを閉じた。ふと、横田で書いた報告書のことを思い出した）", en: "(Closed all three files. Suddenly I was thinking about a report I’d written at Yokota.)"}
   # nobody else will
-  - {id: R2P-050, tag: D, speaker: narr, ja: "休憩室。同僚がコーヒーを片手に、検索画面で見た誰かの写真を笑っている。", en: "The break room. A coworker, coffee in hand, is laughing about some photo he came across in a search."}
+  - {id: R2P-050, tag: D, speaker: narr, ja: "同僚がコーヒーを片手に、検索画面で見た誰かの写真を笑っている。", en: "A coworker, coffee in hand, is laughing about some photo he came across in a search."}
   - {id: R2P-051, tag: D, speaker: FX-05, ja: "気にするなよ。それが仕事だろ。どうせ誰も見てないさ。", en: "Don't overthink it. It's the job. Nobody's watching anyway."}
   - {id: R2P-052, tag: D, speaker: ed, ja: "（見ているのは、僕らだ）", en: "(We're the ones watching.)"}
   - {id: R2P-053, tag: F, speaker: narr, ja: "ニュースの切り抜き。トーマス・ドレイク。局の無駄と違法を内部で訴え、やがて自宅を捜索され、スパイ防止法で起訴された元幹部。", en: "A news clipping: Thomas Drake, a former senior official who reported waste and illegality inside the agency. His home was raided, and he was charged under the Espionage Act."}
@@ -89,7 +89,7 @@ lines:
   - {id: R2X-055, tag: D, speaker: ed, ja: "（返事は来た。名前も合っている。本物だろう。……たぶん）", en: "(She replied. The name matches. It's probably her. …Probably.)"}
   - {id: R2X-056, tag: D, speaker: ed, ja: "（鍵Bには、まだ何も送っていない。危なかった）", en: "(Nothing's gone to key B yet. That was close.)"}
   # Clapper climax (Hawaii, 3/12) — reuse P-01/P-02 lines plus Boundless Informant
-  - {id: R2C-001, tag: F, speaker: narr, ja: "2013年3月12日。トンネルの休憩室。テレビが、上院の公聴会を中継している。", en: "March 12, 2013. The break room in the tunnel. The TV is showing a Senate hearing live."}
+  - {id: R2C-001, tag: F, speaker: narr, ja: "2013年3月12日。いつもの休憩室。今日は、テレビの音がやけに大きい。", en: "March 12, 2013. Same break room. The TV seems unusually loud today."}
   - {id: R2C-010, tag: F, speaker: narr, ja: "自席の画面に、局内の集計ツール。国ごとの収集量を、緑から赤の色で塗り分けた世界地図。", en: "At the desk, an internal tally tool: a world map shaded green to red by how much is collected from each country."}
   - {id: R2C-011, tag: F, speaker: narr, ja: "この三十日間の数字。世界全体で、およそ九百七十億件。そして米国内からも、何十億件。", en: "The figure for the last thirty days: about 97 billion records worldwide. And billions from inside the United States too."}
   - {id: R2C-012, tag: D, speaker: ed, ja: "（『いいえ』。今朝、長官はそう答えた。数百万人のアメリカ人のデータを集めているか、と聞かれて）", en: "(\"No.\" That's what the Director said this morning, when asked whether they collect data on millions of Americans.)"}
@@ -111,9 +111,9 @@ lines:
   - {id: R2T-045, tag: D, speaker: narr, ja: "上司が言う。「休職中の人の端末、来週まとめて棚卸しするから」。", en: "The supervisor mentions: 'We're auditing the machines of people on leave next week.'"}
   - {id: R2T-046, tag: D, speaker: ed, ja: "（休職を出してから持ち出すのは、やめたほうがいい）", en: "(Carrying things out after I've asked for leave: better not.)"}
   - {id: R2T-050, tag: D, speaker: narr, ja: "行き先を比べる。記者と会えて、しかもすぐには手が届かない場所。", en: "Comparing destinations. Somewhere the journalists can reach, and where nobody can grab me straight away."}
-  - {id: R2T-051, tag: D, speaker: ed, ja: "（行き先が決まれば、記者に『着いたら知らせる』と言える）", en: "(Once I know where, I can tell the journalists: I'll let you know when I land.)"}
+  - {id: R2T-051, tag: D, speaker: ed, ja: "（香港だ。これで、二人にいつ来てもらうか、話を詰められる）", en: "(Hong Kong. Now we can work out when the two of them should come.)"}
   - {id: R2T-060, tag: D, speaker: narr, ja: "ポイトラスとグリーンウォルドに、最後の段取りを送る。三つのことを決める。", en: "The final plan goes to Poitras and Greenwald. Three things to settle."}
-  - {id: R2T-061, tag: D, speaker: ed, ja: "（記事が出るのは、僕が国を出て、記者と会ってから。行き先は、着いてから伝える）", en: "(The stories run after I've left the country and met them. I'll say where once I've landed.)"}
+  - {id: R2T-061, tag: D, speaker: ed, ja: "（記事は二人と会ってから。香港に着いたら連絡を入れる。二人が飛ぶまでに、一週間は取れる）", en: "(The stories can wait until we meet. I\u2019ll write from Hong Kong. That gives them at least a week before they fly.)"}
   - {id: R2T-062, tag: D, speaker: narr, ja: "上司が、席の前で足を止めた。「最近、何か変わったことは？」", en: "The supervisor stops by the desk. 'Anything new with you lately?'"}
   - {id: R2T-063, tag: D, speaker: ed, ja: "（まだ国内にいるうちに記事を出させるのは、やめたほうがいい）", en: "(Letting the stories run while I'm still in the country: better not.)"}
   - {id: R2T-070, tag: F, speaker: narr, ja: "ポイトラスを通じて、ワシントン・ポストのバートン・ゲルマンが加わる。彼には〈ヴェラックス〉と名乗る。『真実を語る者』という意味だ。", en: "Through Poitras, Barton Gellman of the Washington Post comes on board. To him, signing as Verax: the truth-teller."}

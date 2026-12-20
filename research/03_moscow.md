@@ -474,3 +474,25 @@ flowchart TD
 - AP, Snowden takes oath, receives passport (2022-12) — https://apnews.com/article/putin-europe-united-states-moscow-edward-snowden-48d05f2699466f1c5c9b5d04f57d553b
 
 > 注：今回の調査中に Web 取得の回数制限に達したため、Harrison の LRB 手記、Guardian の当日ライブブログ、Kommersant 原文は本文を直接確認できていない。該当箇所は【報道】【噂】として扱い、§16 にまとめた。
+
+### ラウンジとテレビの演出（D-030）
+
+スノーデンの回想をもとにした「友人」の申し出と、ゲーム上の取引の具体的な条件は区別する。宿の手配、資料を求める理由と上司との関係、表紙を要求されてはったりが破綻し、取引の話だけが漏れる展開はすべて創作。実在の担当者の発言や行動としては扱わない。
+
+[7月1日の発言を伝えたロイター記事](https://world-news.mpelembe.net/world-news/putin-calls-on-snowden-to-stop-harming-our-american-partners)に沿い、プーチンの条件はロシアへの滞在を希望する場合の話だと明示し、「我々のパートナーである米国」と訳した。
+
+### D-032　SU213と到着時の車
+
+- [Vogue のハリソン取材](https://www.vogue.com/article/sarah-harrison-edward-snowden-wikileaks-nsa)によれば、二人が初めて対面したのは出発当日の車内。服装と沈黙はその回想に基づく。離陸してやっと忍者の冗談を言ったというくだりは意訳。6月22日までの連絡手段は特定しない。旅券の問題は乗り継ぎ手続きまで本人に明かさない。空港の窓のない部屋、洗面台での洗濯と映画も同じ取材に基づく。ゲーム内での具体的な日付は演出。
+- [Los Angeles Times 2013年6月23日](https://www.latimes.com/world/worldnow/la-fg-wn-snowden-in-moscow-20130623-story.html)は、赤いナンバーの黒い車を機の近くで見たという乗客の証言を掲載。誰を迎えに来た車か、本人が車を見たかは確定しない。機内の男、反射、飲み物、空席、本人の視点から見た車と内心は創作。男と車の関係や追跡者の同乗は事実として扱わない。
+
+### D-033　乗り継ぎ区域での生活
+
+- [The Register のハリソン取材](https://www.theregister.com/offbeat/2016/09/12/edward-snowdens-40-days-in-a-russian-airport-by-the-woman-who-helped-him-escape/493348)と[Vogue のインタビュー](https://www.vogue.com/article/sarah-harrison-edward-snowden-wikileaks-nsa)によれば、二人は窓がなくドアを閉められる部屋を共有した。食事を調達しに出られる時間は限られ、バーガーキングに飽き、洗面台で洗濯し、ノートPCで映画を観た。部屋の所在と間取りは特定していない。ゲームの室内画は想像図。本人たちの回想では40日、ゲームは6月23日から8月1日までの経過日数で39日とする。
+- [7月6日付 Guardian](https://www.theguardian.com/world/2013/jul/06/venezuela-nicaragua-offer-asylum-edward-snowden)で中南米三か国の受け入れ意思を確認。申し出を受けても安全な経路がないことを、7日に機内誌を再び開いて体験する構成。紙袋の地図や会話は創作。
+- [7月24日付 Guardian](https://www.theguardian.com/world/2013/jul/24/edward-snowden-stay-russia-lawyer)と[同日の Los Angeles Times](https://www.latimes.com/world/la-xpm-2013-jul-24-la-fg-russia-snowden-20130725-story.html)で、書類交付の先走った報道と弁護士の否定、ピザ、服、ドストエフスキー『罪と罰』とチェーホフ短編集の差し入れを確認。この日に期待されたのは申請の受理を示す書類。8月1日の一時庇護証明書とは別。
+- SV-01〜39のうち、家事の日付、時計の読み違い、鞄や紙コップとレシート、映画を止めるきっかけ、選んだ本と読書の進み具合、私的な会話は演出。身柄の危険や庇護の結果を左右する正解は置かず、日常の選択を後の描写で回収する。
+
+### D-037　7月12日の二つの意思表示と後日談
+[声明](https://www.theguardian.com/world/2013/jul/12/edward-snowden-full-statement-moscow)で受け入れたのは各国の支援と庇護。渡航までロシアで庇護を求めるため協力を要請。[同席したロクシナの証言](https://www.latimes.com/world/la-xpm-2013-jul-12-la-fg-wn-snowden-asylum-russia-20130712-story.html)によれば本人は米国に害を与えておらず条件を守れると考えた。RU8 はその趣旨を独白と台詞に再構成。正式申請は16日。
+[2014年の同居再開](https://www.theguardian.com/us-news/2014/oct/11/edward-snowden-girlfriend-moscow-documentary-poitras)、[2022年12月の旅券取得と家族](https://www.theguardian.com/us-news/2022/dec/02/edward-snowden-gets-russian-passport-after-swearing-oath-of-allegiance)。後日談は両脱出成功ルートで史実と明示する。

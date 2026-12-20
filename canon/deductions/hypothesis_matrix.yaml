@@ -121,8 +121,8 @@ gates:
     question: {ja: "部屋に入った記者の携帯をどうするか", en: "The journalists' phones?"}
     options:
       - {id: H5_IGNORE, text: {ja: "そのまま", en: "Leave them"}, rejected_by: [EV_MINIBAR, EV_XKS_TRAINING], outcome: HEAT_UP, grade: F}
-      - {id: H5_AWAY, text: {ja: "携帯を遠ざけ、客室電話の線を抜く", en: "Get the phones away from the conversation; unplug the room phone"}, historical: true, requires_inference: [I_PHONES_ARE_MICS], grade: A,
-         note: "Exact method (minibar etc.) is grade C at the Mira per D-006; do not depict as fact. Batteries out / out of the room are both accepted."}
+      - {id: H5_AWAY, text: {ja: "携帯を会話の場から遠ざける", en: "Move the phones away from the conversation"}, historical: true, requires_inference: [I_PHONES_ARE_MICS], grade: A,
+         note: "Exact method (minibar etc.) is grade C at the Mira per D-006; do not depict as fact. D-032 keeps only the minibar as the playable precaution. Unplugging the landline is separate."}
   - gate: G4b_RENDEZVOUS
     chapter: C2
     date: 2013-06-03
@@ -197,7 +197,7 @@ gates:
     options:
       - {id: H11_EUROPE, text: {ja: "欧州経由、またはアイスランドの飛行機でアイスランドへ", en: "To Iceland, via Europe or on the offered jet"}, rejected_by: [EV_ICELAND_JET, EV_UK_AIRLINE_ALERT, EV_FIVE_EYES_DOC], outcome: LOSS_ARRESTED, grade: F}
       - {id: H11_DIRECT_LATAM, text: {ja: "中東・欧州経由で中南米へ", en: "Gulf/Europe hubs to Latin America"}, rejected_by: [EV_HARRISON_ROUTE, EV_FIVE_EYES_DOC, EV_UK_AIRLINE_ALERT, EV_ROUTE_MAP], outcome: LOSS_ARRESTED, grade: F}
-      - {id: H11_MOSCOW_HAVANA, text: {ja: "モスクワ→ハバナ→キト（遠回りだが安全）", en: "Moscow -> Havana -> Quito (long but avoids US allies)"}, historical: true, requires_inference: [I_SECOND_DOCUMENT, I_AIRSPACE], grade: A}
+      - {id: H11_MOSCOW_HAVANA, text: {ja: "モスクワへ飛び、ハバナ経由でキトを目指す", en: "Fly to Moscow, then try to reach Quito via Havana"}, historical: true, requires_inference: [I_SECOND_DOCUMENT, I_AIRSPACE], grade: A}
 
   # ======================= C4 =======================
   - gate: G11a_COUNTER

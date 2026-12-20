@@ -8,7 +8,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const scenarioPath = process.argv[2] || join(ROOT, 'src/data/scenario.json');
+const scenarioPath = process.argv[2] || join(ROOT, 'narrative/build/scenario.json');
 const scenario = JSON.parse(readFileSync(scenarioPath, 'utf8'));
 
 // Art: SceneFX runtime plus every scene the scenario references, SVG layers inlined.

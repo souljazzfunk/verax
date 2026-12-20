@@ -117,9 +117,9 @@
    "id": "EV_LINDSAY_NOTE",
    "type": "evidence",
    "chapter": "C1",
-   "available_from": "2013-05-20",
+   "available_from": "2013-05-19",
    "label": {
-    "ja": "リンジーへの書き置き",
+    "ja": "リンゼイへの書き置き（白紙のカード）",
     "en": "Note to Lindsay"
    }
   },
@@ -557,16 +557,16 @@
    "id": "I_INTERNAL_FUTILE",
    "type": "inference",
    "label": {
-    "ja": "内部の窓口では握りつぶされ、自分が狙われる",
-    "en": "Internal channels bury it and target the messenger"
+    "ja": "手続きを守っても、訴えた本人が捜査の対象になりうる",
+    "en": "Even following procedure can leave the whistleblower under investigation"
    }
   },
   {
    "id": "I_CRYPTO_REQUIRED",
    "type": "inference",
    "label": {
-    "ja": "暗号化していない相手に渡せば、NSAにも渡したのと同じ",
-    "en": "Anything not encrypted is something the NSA can read"
+    "ja": "平文なら、傍受されたときに本文まで読まれる",
+    "en": "If intercepted, a plaintext message exposes its contents"
    }
   },
   {
@@ -581,24 +581,24 @@
    "id": "I_NETWORK_IS_EVIDENCE",
    "type": "inference",
    "label": {
-    "ja": "回線そのものが証拠になる。自分と結びつく回線は使えない",
-    "en": "The connection itself is evidence; never use one tied to you"
+    "ja": "自宅の回線なら、接続元から僕にたどり着ける",
+    "en": "A connection from home could lead back to me"
    }
   },
   {
    "id": "I_IGNORANCE_PROTECTS",
    "type": "inference",
    "label": {
-    "ja": "知らないことだけが、彼女を守る",
-    "en": "Only not knowing protects her"
+    "ja": "計画は話さない。聞かれても、彼女は本当に知らないと言える",
+    "en": "Keep the plan to myself so she can truthfully say she didn’t know"
    }
   },
   {
    "id": "I_HK_BUYS_TIME",
    "type": "inference",
    "label": {
-    "ja": "香港は安全ではないが、時間を稼げる",
-    "en": "Hong Kong is not safe, but it buys time"
+    "ja": "香港。引き渡しの前に現地の裁判所で争える",
+    "en": "Hong Kong. I can contest extradition in a local court"
    }
   },
   {
@@ -613,8 +613,8 @@
    "id": "I_REVEAL_ON_OWN_TERMS",
    "type": "inference",
    "label": {
-    "ja": "議論が制度に向いた今、自分から名乗れば同僚を守れる",
-    "en": "Once the debate is about the programs, naming yourself protects your colleagues"
+    "ja": "同僚たちだ。僕から名乗れば、彼らへの疑いを晴らせる",
+    "en": "My colleagues. Coming forward could clear their names"
    }
   },
   {
@@ -629,24 +629,24 @@
    "id": "I_HOSTS_AT_RISK",
    "type": "inference",
    "label": {
-    "ja": "自分の不注意は、かくまう家族の人生を奪う",
-    "en": "Your carelessness costs your hosts everything"
+    "ja": "僕の居場所が割れれば、家族の庇護申請まで危うくなる",
+    "en": "If I’m found here, the family’s asylum claim could be at risk"
    }
   },
   {
    "id": "I_EXIT_WINDOW",
    "type": "inference",
    "label": {
-    "ja": "書類が受理される前の、数日の窓しかない",
-    "en": "There is a window of days before the papers are accepted"
+    "ja": "何年も拘置されかねない。出られるうちに出よう",
+    "en": "I could spend years in custody. Leave while I still can"
    }
   },
   {
    "id": "I_NO_LEVERAGE",
    "type": "inference",
    "label": {
-    "ja": "何も持っていなければ、誰の取引材料にもならない",
-    "en": "Carry nothing, and no one can use you"
+    "ja": "持たずに出る。国境で資料をコピーされる危険をなくせる",
+    "en": "Leave the files behind so they cannot be copied at the border"
    }
   },
   {
@@ -661,16 +661,16 @@
    "id": "I_AIRSPACE",
    "type": "inference",
    "label": {
-    "ja": "米国の同盟国の空を一度でも通れば終わり",
-    "en": "One pass through allied airspace ends it"
+    "ja": "モスクワへ。そこからハバナ経由で中南米を目指せる",
+    "en": "Moscow. From there I can try to reach Latin America via Havana"
    }
   },
   {
    "id": "I_TRANSIT_TRAP",
    "type": "inference",
    "label": {
-    "ja": "出口はすべて塞がれた。動かないことだけが安全",
-    "en": "Every exit is a trap; staying put is the only safe move"
+    "ja": "大統領機でも領空通過を拒まれる。ここで庇護を求めよう",
+    "en": "Even a presidential plane can be denied overflight. Seek asylum here"
    }
   },
   {
@@ -693,8 +693,8 @@
    "id": "I_ROOM_IS_WATCHED",
    "type": "inference",
    "label": {
-    "ja": "この部屋のどこにカメラがあってもおかしくない",
-    "en": "Any corner of this room could hold a camera"
+    "ja": "天井の死角から、手元を撮られる可能性がある",
+    "en": "A camera out of sight overhead could record my hands"
    }
   },
   {
@@ -709,32 +709,32 @@
    "id": "I_PUBLISH_ON_TIME",
    "type": "inference",
    "label": {
-    "ja": "政府に先に知らせる新聞では、記事が出る前に止められる",
-    "en": "A paper that warns the government first can be stopped before it prints"
+    "ja": "ポスト一紙に任せたら、期限までに記事が出る保証はない",
+    "en": "If I rely on the Post alone, I cannot count on publication by the deadline"
    }
   },
   {
    "id": "I_PAPERLESS",
    "type": "inference",
    "label": {
-    "ja": "無効な書類で動けば、その場で捕まる口実を与える",
-    "en": "Moving on void papers hands them the arrest"
+    "ja": "乗らない。もう一度旅券を出しても、有効な書類として通らない",
+    "en": "Stay here. Presenting the same rejected passport again won’t get me through"
    }
   },
   {
    "id": "I_NO_FAIR_TRIAL",
    "type": "inference",
    "label": {
-    "ja": "公益を訴える場のない裁判に、約束だけを信じて戻ることはできない",
-    "en": "A trial with no public-interest defence is not a trial you can win, whatever is promised"
+    "ja": "死刑と拷問には触れている。公益のためだったと弁明できる保証はない",
+    "en": "It addresses execution and torture. It gives no guarantee of a public-interest defence"
    }
   },
   {
    "id": "I_CARRY_BEFORE_LEAVE",
    "type": "inference",
    "label": {
-    "ja": "休職を出せば閲覧は止まり、記録は見直される。持ち出しはその前に終える",
-    "en": "Leave freezes your access and triggers a review: finish before you ask"
+    "ja": "持ち出しを終えてから。休職中は閲覧できず、復帰時に記録を調べられる",
+    "en": "Finish first. Access stops during leave and the logs are reviewed on return"
    }
   },
   {
@@ -749,7 +749,7 @@
    "id": "I_VERIFY_THEN_SEND",
    "type": "inference",
    "label": {
-    "ja": "返事が来ても本人とは限らない。鍵を別経路で照合してから送る",
+    "ja": "返事が来ても本人とは限らない。鍵を別の経路で照合してから送る",
     "en": "A reply is not proof; verify the key by a second channel first"
    }
   },
@@ -757,16 +757,16 @@
    "id": "I_WHERE_FIRST",
    "type": "inference",
    "label": {
-    "ja": "「着いたら知らせる」と言うには、先に行き先を決めておく",
-    "en": "You can only say 'I'll tell you when I land' once you know where"
+    "ja": "記者が航空券を取れるよう、合流の日程を詰める前に行き先を決める",
+    "en": "Pick the destination before fixing meeting dates so the reporters can book flights"
    }
   },
   {
    "id": "I_HUNT_BEGINS",
    "type": "inference",
    "label": {
-    "ja": "記事が出た今、局内で閲覧記録からの犯人探しが始まる",
-    "en": "Now the story is out, the hunt through the access logs begins"
+    "ja": "閲覧記録をさかのぼって、内部の犯人探しを始める",
+    "en": "Go back through the access logs to find the insider"
    }
   },
   {
@@ -1181,8 +1181,8 @@
    "historical": true,
    "outcome": "PASS",
    "label": {
-    "ja": "携帯を遠ざけ、客室電話の線を抜く",
-    "en": "Get the phones away from the conversation; unplug the room phone"
+    "ja": "携帯を会話の場から遠ざける",
+    "en": "Move the phones away from the conversation"
    }
   },
   {
@@ -1511,8 +1511,8 @@
    "historical": true,
    "outcome": "PASS",
    "label": {
-    "ja": "モスクワ→ハバナ→キト（遠回りだが安全）",
-    "en": "Moscow -> Havana -> Quito (long but avoids US allies)"
+    "ja": "モスクワへ飛び、ハバナ経由でキトを目指す",
+    "en": "Fly to Moscow, then try to reach Quito via Havana"
    }
   },
   {
@@ -1713,16 +1713,6 @@
    "rel": "required"
   },
   {
-   "from": "EV_CLAPPER_TESTIMONY",
-   "to": "I_INTERNAL_FUTILE",
-   "rel": "alternative"
-  },
-  {
-   "from": "EV_DRAKE_FILE",
-   "to": "I_INTERNAL_FUTILE",
-   "rel": "alternative"
-  },
-  {
    "from": "EV_PRISM_SLIDES",
    "to": "I_CRYPTO_REQUIRED",
    "rel": "required"
@@ -1768,17 +1758,7 @@
    "rel": "required"
   },
   {
-   "from": "EV_FIVE_EYES_DOC",
-   "to": "I_NETWORK_IS_EVIDENCE",
-   "rel": "required"
-  },
-  {
    "from": "EV_LINDSAY_NOTE",
-   "to": "I_IGNORANCE_PROTECTS",
-   "rel": "required"
-  },
-  {
-   "from": "EV_DRAKE_FILE",
    "to": "I_IGNORANCE_PROTECTS",
    "rel": "required"
   },
@@ -1801,11 +1781,6 @@
    "from": "EV_PHONE_MIC",
    "to": "I_PHONES_ARE_MICS",
    "rel": "required"
-  },
-  {
-   "from": "EV_XKS_TRAINING",
-   "to": "I_PHONES_ARE_MICS",
-   "rel": "alternative"
   },
   {
    "from": "EV_HEADLINES",
@@ -1880,17 +1855,7 @@
   {
    "from": "EV_HARRISON_ROUTE",
    "to": "I_AIRSPACE",
-   "rel": "alternative"
-  },
-  {
-   "from": "EV_ROUTE_MAP",
-   "to": "I_AIRSPACE",
-   "rel": "alternative"
-  },
-  {
-   "from": "EV_UK_AIRLINE_ALERT",
-   "to": "I_AIRSPACE",
-   "rel": "alternative"
+   "rel": "required"
   },
   {
    "from": "EV_TRANSIT_ZONE",
@@ -1905,25 +1870,10 @@
   {
    "from": "EV_MORALES_NEWS",
    "to": "I_TRANSIT_TRAP",
-   "rel": "alternative"
-  },
-  {
-   "from": "EV_HAVANA_SEAT",
-   "to": "I_TRANSIT_TRAP",
-   "rel": "alternative"
-  },
-  {
-   "from": "EV_SAFE_CONDUCT_VOID",
-   "to": "I_TRANSIT_TRAP",
-   "rel": "alternative"
-  },
-  {
-   "from": "EV_EPILEPSY_RECORD",
-   "to": "I_TRUE_COVER",
    "rel": "required"
   },
   {
-   "from": "EV_HEARTBEAT_LOGS",
+   "from": "EV_EPILEPSY_RECORD",
    "to": "I_TRUE_COVER",
    "rel": "required"
   },
@@ -1939,11 +1889,6 @@
   },
   {
    "from": "EV_RED_HOOD",
-   "to": "I_ROOM_IS_WATCHED",
-   "rel": "required"
-  },
-  {
-   "from": "EV_XKS_TRAINING",
    "to": "I_ROOM_IS_WATCHED",
    "rel": "required"
   },
@@ -1983,16 +1928,6 @@
    "rel": "required"
   },
   {
-   "from": "EV_DRAKE_FILE",
-   "to": "I_NO_FAIR_TRIAL",
-   "rel": "required"
-  },
-  {
-   "from": "EV_CLAPPER_TESTIMONY",
-   "to": "I_NO_FAIR_TRIAL",
-   "rel": "alternative"
-  },
-  {
    "from": "EV_HEARTBEAT_LOGS",
    "to": "I_CARRY_BEFORE_LEAVE",
    "rel": "required"
@@ -2000,7 +1935,7 @@
   {
    "from": "EV_LEAVE_ACCESS_REVIEW",
    "to": "I_CARRY_BEFORE_LEAVE",
-   "rel": "alternative"
+   "rel": "required"
   },
   {
    "from": "EV_LEAK_HUNT_SPEED",
@@ -2023,19 +1958,9 @@
    "rel": "required"
   },
   {
-   "from": "EV_XKS_TRAINING",
-   "to": "I_VERIFY_THEN_SEND",
-   "rel": "alternative"
-  },
-  {
    "from": "EV_FOUR_TO_SIX_WEEKS",
    "to": "I_WHERE_FIRST",
    "rel": "required"
-  },
-  {
-   "from": "EV_HK_EXTRADITION_LAW",
-   "to": "I_WHERE_FIRST",
-   "rel": "alternative"
   },
   {
    "from": "EV_HEADLINES",
@@ -2043,14 +1968,9 @@
    "rel": "required"
   },
   {
-   "from": "EV_LEAK_HUNT_SPEED",
-   "to": "I_HUNT_BEGINS",
-   "rel": "alternative"
-  },
-  {
    "from": "EV_HEARTBEAT_LOGS",
    "to": "I_HUNT_BEGINS",
-   "rel": "alternative"
+   "rel": "required"
   },
   {
    "from": "EV_HEADLINES",

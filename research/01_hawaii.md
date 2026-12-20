@@ -250,3 +250,10 @@ timeline
 3. 香港行きの航空会社と経路(Harding、*Permanent Record* 原文)。
 4. Wired(Bamford 2014)の原文で「breaking point」と「dual-hat」の正確な文脈を確認する。
 5. 6月6日に自宅へ来たのが NSA か FBI か(資料によって異なる)。
+
+### 持ち出しの日の勤務（D-034）
+
+[Forbes のハワイ勤務時の同僚取材](https://www.forbes.com/sites/andygreenberg/2013/12/16/an-nsa-coworker-remembers-the-real-edward-snowden-a-genius-among-geniuses/)から、憲法の冊子を机に置いていたという回想を採用。障害報告、同僚との短いやり取り、読み飛ばしと帰宅後の疲労は複数日にわたる勤務を表現する創作。5月1日の時刻はゲーム内の構成。
+
+### D-037　退勤時のキューブ
+Edward Snowden, Permanent Record (2019) の警備員とキューブを話題にした回想と、[元同僚の証言](https://www.forbes.com/sites/andygreenberg/2013/12/16/an-nsa-coworker-remembers-the-real-edward-snowden-a-genius-among-geniuses/)を参照。HI8 の呼び止め、台詞、夜の疑念は創作。監視された証拠として扱わない。

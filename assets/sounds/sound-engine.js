@@ -460,6 +460,25 @@ export const SFX = {
   checkpoint:(c, o, t) => [784, 1175].forEach((f, i) => fmVoice(c, o, t + i * 0.12, f, 0.4, 0.12, FM.bell)),
   heat_up:   (c, o, t) => { sweep(c, o, t, 110, 70, 0.35, 0.35); noiseHit(c, o, t, { type: 'lowpass', freq: 300, dur: 0.3, vel: 0.2 }); },
   alert:     (c, o, t) => { for (let i = 0; i < 3; i++) { tone(c, o, t + i * 0.22, 1480, 0.1, 0.08, 'square'); tone(c, o, t + i * 0.22, 1568, 0.1, 0.06, 'square'); } },
+  // Same uneven caster squeal on the first evening and during the CNN broadcast.
+  trolley: (c, o, t) => {
+    noiseHit(c, o, t, { freq: 330, q: 1, dur: 1.3, vel: 0.14, a: 0.14 });
+    [0, 0.43, 0.92].forEach((d, i) => {
+      sweep(c, o, t + d, 985, 1240, 0.07, 0.056 - i * 0.009);
+      sweep(c, o, t + d + 0.07, 1240, 870, 0.06, 0.03);
+    });
+  },
+  compressor: (c, o, t) => {
+    noiseHit(c, o, t, { freq: 700, dur: 0.045, vel: 0.24 });
+    sweep(c, o, t + 0.04, 155, 100, 0.19, 0.16);
+    for (const f of [100, 201]) tone(c, o, t + 0.14, f, 1.45, 0.075, 'triangle', 0.12, 0.52);
+  },
+  ice: (c, o, t) => {
+    for (const d of [0, 0.14, 0.21]) {
+      noiseHit(c, o, t + d, { freq: 2600, dur: 0.035, vel: 0.15 });
+      tone(c, o, t + d, 1830 - 500 * d, 0.055, 0.055, 'sine', 0.002, 0.16);
+    }
+  },
   knock:     (c, o, t) => [0, 0.22, 0.44].forEach((d) => { sweep(c, o, t + d, 180, 90, 0.08, 0.5); noiseHit(c, o, t + d, { type: 'lowpass', freq: 900, dur: 0.05, vel: 0.3 }); }),
   door:      (c, o, t) => { noiseHit(c, o, t, { type: 'bandpass', freq: 400, q: 3, dur: 0.5, vel: 0.12, a: 0.1 }); sweep(c, o, t + 0.5, 120, 60, 0.15, 0.4); },
   // Hotel room phone: classic dual-tone ring, two bursts.

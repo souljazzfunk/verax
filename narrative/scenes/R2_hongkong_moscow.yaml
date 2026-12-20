@@ -66,7 +66,7 @@ lines:
   - {id: R2R-043, tag: D, speaker: ed, ja: "（まだ決められない。一晩、考えよう）", en: "(Can't decide yet. Sleep on it.)"}
   - {id: R2R-050, tag: D, speaker: narr, ja: "ポイトラスがカメラの位置を直す。グリーンウォルドが、最初の質問を胸の中で繰り返している。部屋の音が、消える。", en: "Poitras adjusts the camera. Greenwald runs his first question over in his head. The room goes quiet."}
   - {id: R2R-060, tag: D, speaker: narr, ja: "撮り終えた。誰も、すぐには口をきかなかった。", en: "It's done. For a while, nobody speaks."}
-  - {id: R2R-061, tag: D, speaker: ed, ja: "（もう、隠れる理由はない。隠れる場所も）", en: "(There's no reason to hide now. And nowhere to.)"}
+  - {id: R2R-061, tag: D, speaker: ed, ja: "（映像が出たら、この部屋にいられるのは、あと何時間だろう）", en: "(Once that video goes up, how long can I stay in this room?)"}
   - {id: R2R-062, tag: F, source: TL025, speaker: narr_newsreel, ja: "6月10日午前3時（香港時間）、動画が公開された。", en: "At 3 a.m. on June 10, Hong Kong time, the video went live."}
   # ===== MIRA ESCAPE 6/10 (R2-10) =====
   - {id: R2E-001, tag: D, speaker: narr, ja: "午前11時半。暗号チャットに、グリーンウォルドから一行。『記者たちがミラに向かっている。急げ』。", en: "11:30 a.m. One line from Greenwald on the encrypted chat: 'Reporters are heading for the Mira. Hurry.'"}
@@ -102,7 +102,7 @@ lines:
   - {id: R2K-020, tag: D, speaker: CH-07, ja: "建物の管理人が、家族に『最近お客さんがいるのか』と聞いたそうだ。今夜、移る。", en: "The building caretaker asked the family if they have a guest these days. We move tonight."}
   - {id: R2K-021, tag: D, speaker: ed, ja: "（ここも、知られかけた。彼らの書類のためにも、出ていく）", en: "(Someone's noticing. For the sake of their papers, time to go.)"}
   - {id: R2K-025, tag: D, speaker: narr, ja: "深水埗の夜。電器部品の露店が片付けを始め、雨よけのビニールが風に鳴る。", en: "Night in Sham Shui Po. The electronics stalls are packing up; plastic rain covers snap in the wind."}
-  - {id: R2K-030, tag: D, speaker: CH-07, ja: "米国が書類を直してくるのは時間の問題だ。最後の晩は、空港へ出やすい場所にいてもらう。", en: "It's only a matter of time before the US fixes its paperwork. Your last night should be somewhere close to the airport road."}
+  - {id: R2K-030, tag: D, speaker: CH-07, ja: "香港側がいつ動くか、こちらに知らせてくれる保証はない。今のうちに空港へ出やすい場所に移っておこう。", en: "We can\u2019t count on advance notice if Hong Kong acts. Let\u2019s get you somewhere closer to the airport while we can."}
   - {id: R2K-031, tag: D, speaker: ed, ja: "（ここで世話になるのも、今夜までだ）", en: "(Tonight is the last night I'll impose on them.)"}
   # ===== DISPOSAL 6/22 (R2-13) =====
   - {id: R2Z-001, tag: D, speaker: narr, ja: "6月22日の夜。机の上に、ノートPCと、小さな記憶カードが数枚。", en: "Night of June 22. On the table: the laptop and a few small memory cards."}
@@ -115,7 +115,7 @@ lines:
   - {id: HS-left, tag: D, speaker: ed, ja: "（ノートPCを、あの部屋に置いてきた。彼に迷惑がかからなければいいが）", en: "(Left the laptop in that flat. Hope it doesn't come back on him.)"}
   # ===== HKG DEPARTURE COUNTER 6/23 — climax 3 (R2-14) =====
   - {id: R2A-001, tag: D, speaker: narr, ja: "夜明け前の雨。タクシーの窓を、ケネディタウンの坂が流れていく。", en: "Rain before dawn. The hills of Kennedy Town slide past the taxi window."}
-  - {id: R2A-002, tag: D, speaker: ed, ja: "（米国の書類は、まだ香港で受理されていない。旅券は、まだ生きている。……はずだ）", en: "(The US papers haven't been accepted in Hong Kong yet. My passport is still alive. …It should be.)"}
+  - {id: R2A-002, tag: D, speaker: ed, ja: "（香港が米国の要請にどう答えたか、僕には分からない。旅券はまだ使える。……そのはずだ）", en: "(I don\u2019t know how Hong Kong answered the US request. My passport should still work. \u2026It should.)"}
   - {id: R2A-003, tag: D, speaker: narr, ja: "列が進む。前の客が、カウンターを離れる。", en: "The line moves. The passenger ahead steps away from the counter."}
   - {id: R2A-010, tag: D, speaker: narr, ja: "係員が見慣れない紙を裏返し、受話器を取った。", en: "The agent turns the unfamiliar paper over and picks up the phone."}
   - {id: R2A-020, tag: D, speaker: narr, ja: "係員が画面を見る。指が止まる。", en: "The agent looks at the screen. Her finger stops."}

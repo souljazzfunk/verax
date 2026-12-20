@@ -368,3 +368,20 @@ flowchart TD
 **気象**
 - 香港天文台「A hot June」（2013年6月の月報） https://www.info.gov.hk/gia/general/201307/03/P201307030653_print.htm
 - 香港天文台 Bebinca 報告 https://www.hko.gov.hk/en/informtc/bebinca/report.htm
+
+### R5 | 映像公開とホテル退去
+
+[マカスキルの現地取材記](https://www.theguardian.com/world/2013/jun/11/edward-snowden-nsa-whistleblower-profile)では映像の照明や家具を照合してホテルが特定された。[6月10日付のロイター配信記事](https://freebeacon.com/national-security/nsa-leaker-drops-out-of-sight-faces-legal-battle/)によると、ホテル職員は月曜正午のチェックアウトを証言している。映像公開後に退去する順序を維持する。撮影後に宿を探す会話、受け入れ先の返答待ち、荷造りで得る時間はゲーム内の創作。本人が滞在を余儀なくされた具体的な理由は未確認。
+
+### 撮影場面の再構成（D-030）
+
+[2013年6月の取材記録](https://www.mic.com/articles/47355/edward-snowden-interview-transcript-full-text-read-the-guardian-s-entire-interview-with-the-man-who-leaked-prism)にある年齢、ハワイでの勤務先と職務、管理者が組織の活動を横断的に知る立場だったという説明、市民自身が判断すべきだという主張を短い問答に編集した。ゲーム中の質問、順序と名乗りに続く台詞は逐語引用ではない。
+
+### D-032　ミラのドアと冷蔵庫
+
+- [Guardian 2013年6月9日の現地取材](https://www.theguardian.com/world/2013/jun/09/edward-snowden-nsa-whistleblower-surveillance)には、食事を部屋で取ったこと、ドアを枕で塞いだこと、CNNでブリッツァーが情報源について出演者に尋ねる様子を本人が見ていたことが記されている。[Guardian の後年の取材記録](https://www.theguardian.com/world/2014/feb/01/edward-snowden-intelligence-leak-nsa-contractor-extract)によると、本人名義で投宿していた。
+- 配膳係が名前を呼ぶ、電話がつながらず訪ねてくる、伝票、隣室の客、放送中に再び聞こえる音は創作。配膳を警戒したという本人の証言は確認できず。CNNを見た時刻と廊下の出来事の同時性も演出。電話線と枕は従来の選択を参照し、その時点でしていないことを回想しない。
+- [グリーンウォルド著 No Place to Hide の抜粋](https://deuceofclubs.com/books/314greenwald.htm)にはブラジルでしか使えない電話について、電池を外すかミニバーの冷蔵庫に入れるよう求められたとの回想がある。前掲の未確認事項に対する補足。実際にどちらを実行したかは区別する。小瓶、モーター音、二人の反応は創作。ゲームの評価は携帯を会話から離した判断に対するもの。冷蔵庫の遮音や電波遮断を保証しない。
+
+### D-037　深水埗の夜
+[Vanessa Rodel と幼い娘の住まいに関する取材](https://www.aljazeera.com/amp/features/2017/3/7/asylum-seekers-pay-price-for-sheltering-edward-snowden)を参照。HK8 は作中のマリセル親子に重ねた創作。鍵音、隣室、翌朝のやり取りは実際の侵入や目撃の証言ではない。

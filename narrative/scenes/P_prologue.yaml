@@ -25,10 +25,10 @@ scenes:
       grants_evidence: EV_CLAPPER_TESTIMONY
       lines:
         - {id: P-01-010, tag: D, speaker: narr, ja: "ワイデン上院議員が、国家情報長官に問いかけている。", en: "Senator Wyden is putting a question to the Director of National Intelligence."}
-        - {id: P-01-011, tag: Q, source: TL009, speaker: tv_wyden, ja: "（字幕・拙訳）NSAは、数百万、あるいは数億人のアメリカ人について、何らかのデータを収集していますか？", en: "Does the NSA collect any type of data at all on millions or hundreds of millions of Americans?"}
-        - {id: P-01-012, tag: Q, source: TL009, speaker: tv_clapper, ja: "（字幕・拙訳）いいえ。", en: "No, sir."}
-        - {id: P-01-013, tag: Q, source: TL009, speaker: tv_wyden, ja: "（字幕・拙訳）していない？", en: "It does not?"}
-        - {id: P-01-014, tag: Q, source: TL009, speaker: tv_clapper, ja: "（字幕・拙訳）故意には、していません。", en: "Not wittingly."}
+        - {id: P-01-011, tag: Q, source: TL009, speaker: tv_wyden, ja: "NSAは、数百万、あるいは数億人のアメリカ人について、何らかのデータを収集していますか？", en: "Does the NSA collect any type of data at all on millions or hundreds of millions of Americans?"}
+        - {id: P-01-012, tag: Q, source: TL009, speaker: tv_clapper, ja: "いいえ。", en: "No, sir."}
+        - {id: P-01-013, tag: Q, source: TL009, speaker: tv_wyden, ja: "していない？", en: "It does not?"}
+        - {id: P-01-014, tag: Q, source: TL009, speaker: tv_clapper, ja: "故意には、していません。", en: "Not wittingly."}
         - {id: P-01-015, tag: D, speaker: ed, ja: "（……故意には）", en: "(…Not wittingly.)"}
     - trigger: LOOK room
       lines:

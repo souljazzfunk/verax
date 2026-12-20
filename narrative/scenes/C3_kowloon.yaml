@@ -176,7 +176,7 @@ scenes:
     - trigger: THINK [EV_PROVISIONAL_ARREST + EV_TIBBO_ADVICE + (EV_JAMES_ERROR | EV_INTERMEDIARY_MESSAGE | EV_HK_EXTRADITION_LAW)]
       produces_inference: I_EXIT_WINDOW
       lines:
-        - {id: C3-05-060, tag: D, speaker: ed, ja: "（書類が直される前。旅券がまだ生きているうち。窓は、数日しか開いていない）", en: "(Before the papers are fixed. While the passport still works. The window is open for days, not weeks.)"}
+        - {id: C3-05-060, tag: D, speaker: ed, ja: "（返事がない。明日も旅券が使えるとは限らない。動けるうちに出よう）", en: "(No word. My passport might not work tomorrow. I should leave while I can.)"}
   resolves_gate: G8_HK_STRATEGY
 
 # ─────────────────────────────────────────────
@@ -203,7 +203,7 @@ scenes:
     - trigger: THINK [EV_FIVE_EYES_DOC + (EV_HARRISON_ROUTE | EV_UK_AIRLINE_ALERT)]
       produces_inference: I_AIRSPACE
       lines:
-        - {id: C3-06-007, tag: D, speaker: ed, ja: "（同盟国の空を一度でも通れば、終わりだ）", en: "(Cross an ally's airspace even once, and it's over.)"}
+        - {id: C3-06-007, tag: D, speaker: ed, ja: "（モスクワで乗り継ぐ。ハバナまでの空が開いているうちに）", en: "(Change in Moscow. While the way to Havana is still open.)"}
     - trigger: LOOK news (night)
       lines:
         - {id: C3-06-010, tag: F, source: TL033, speaker: tv_news, ja: "米国で、スノーデン氏の訴追内容が公開されました。スパイ活動法違反など三つの罪です。", en: "US prosecutors have unsealed charges against Mr. Snowden: three counts, including under the Espionage Act."}

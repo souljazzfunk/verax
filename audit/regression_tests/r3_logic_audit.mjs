@@ -99,7 +99,9 @@ function thinkScan(e) {
     thinkScan(e2);
     if (e2.state.clock < lastClock) F('S2', 'clock', `clock runs backwards before step ${i} ${s} in ${e2.state.scene}`); lastClock = e2.state.clock;
     if (typeof s === 'string' && s.startsWith('move:') && !e2.state.pending) {
-      const d0 = local(e2.state), sc0 = e2.state.scene; const c = clone(e2); const [v, t] = s.split(':'); if (cmdList(c).includes(s)) { c.act(v, t); if (!c.state.ending && local(c.state) !== d0) moveDate.push([sc.scenes[c.state.scene].tz !== sc.scenes[sc0].tz ? 'S3' : 'S2', `${sc0} ${s}: ${d0} -> ${local(c.state)} (${c.state.scene}${sc.scenes[c.state.scene].tz !== sc.scenes[sc0].tz ? ', a flight across time zones' : ''})`]); }
+      const d0 = local(e2.state), sc0 = e2.state.scene; const c = clone(e2); const [v, t] = s.split(':'); if (cmdList(c).includes(s)) { c.act(v, t); const scheduledArrival = sc0 === 'h_airport' && s === 'move:board' && c.state.scene === 'c2_01_room'
+          && d0 === '2013-05-20' && local(c.state) === '2013-05-21' && c.state.clock > e2.state.clock;
+        if (!scheduledArrival && !c.state.ending && local(c.state) !== d0) moveDate.push([sc.scenes[c.state.scene].tz !== sc.scenes[sc0].tz ? 'S3' : 'S2', `${sc0} ${s}: ${d0} -> ${local(c.state)} (${c.state.scene}${sc.scenes[c.state.scene].tz !== sc.scenes[sc0].tz ? ', a flight across time zones' : ''})`]); }
     }
     for (const [k, v] of Object.entries(e2.state.flags)) if (v === true && k.startsWith('ev_') && !evSeen[k]) {
       evSeen[k] = local(e2.state); const id = 'EV_' + k.slice(3).toUpperCase(); const af = EV[id]?.available_from;
@@ -127,7 +129,16 @@ for (const [sid, s] of Object.entries(sc.scenes)) for (const c of s.commands || 
   const accepted = (proofQ?.choice || []).filter(o => JSON.stringify(o.actions).includes(`"inf_${t.id}":true`)).map(o => 'EV_' + String(o.if).slice(3).toUpperCase());
   const allowed = new Set([...(inf.all_of || []), ...(inf.any_of || [])]);
   for (const a of accepted) if (!allowed.has(a)) F('S2', t.id.toUpperCase(), `${sid}: accepts ${a} as proof, not in canon all_of/any_of`);
-  for (const a of accepted) if (EV[a]?.grade === 'F') F((inf.all_of || []).some(x => x !== a && EV[x]?.grade !== 'F') ? 'S3' : 'S2', t.id.toUpperCase(), `${sid}: credit on grade-F ${a}`);
+  // D-038: a game rule can resolve a question, but never award credit alone.
+  for (const a of accepted.filter(id => EV[id]?.grade === 'F')) {
+    const opt = proofQ.choice.find(o => o.if === a.toLowerCase());
+    const credit = opt.actions.filter(act => JSON.stringify(act).includes(`"credit_${t.id}":true`));
+    const supported = (inf.all_of || []).filter(id => ['A', 'B'].includes(EV[id]?.grade));
+    for (const act of credit) {
+      if (!supported.some(id => act.if?.all?.includes(id.toLowerCase())))
+        F('S2', t.id.toUpperCase(), `${sid}: grade-F ${a} awards credit without required A/B evidence`);
+    }
+  }
 }
 console.log(`deduction questions: ${qs}; right answer is the longest option in ${longestRight}`);
 

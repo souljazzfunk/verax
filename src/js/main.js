@@ -1,4 +1,5 @@
 // Verax (formerly Snow Escape) UI controller. Renders engine output; never edits game state itself.
+import { showTravelView } from './travel.js';
 import { Engine, createState, check, boardView } from './engine.js';
 import { LANGS, UI, t, ui } from './i18n.js';
 import { interpret } from './parser.js';
@@ -92,7 +93,7 @@ function showTitle() {
 }
 
 function langButton(cls = '') {
-  return h('button', { class: `se-btn se-btn--ghost ${cls}`, 'aria-label': U('lang_toggle_aria'), onclick: toggleLang }, U('lang_toggle'));
+  return h('button', { class: `se-btn se-btn--ghost ${cls}`, 'aria-label': U('lang_toggle_aria'), 'aria-keyshortcuts': 'L', title: U('lang_toggle_aria') + ' (L)', onclick: toggleLang }, U('lang_toggle'), h('kbd', { class: 'se-shortcut' }, 'L'));
 }
 
 function toggleLang() {
@@ -116,6 +117,11 @@ function newGame() {
 }
 
 function startPlay(events) {
+  app.office = false;
+  showTravelView(null);
+  app.shownClock = app.engine.state.clock;
+  app.shownHeat = app.engine.state.heat;
+  app.task = null; app.prevClock = null;
   app.mode = 'play';
   app.queue = []; app.waiting = false; app.current = null; app.verb = null;
   closeOverlay();
@@ -138,11 +144,22 @@ function renderGame() {
   renderCommands();
 }
 
-function scene() { return app.sc.scenes[app.engine.state.scene]; }
+function scene() {
+  const sc = app.sc.scenes[app.engine.state.scene];
+  return app.office ? { ...sc, location: app.sc.scenes.p02_desk.location,
+    sublocation: { ja: '作業フロア', en: 'Operations floor' }, music: 'facility', ambience: 'office_hum' } : sc;
+}
+function setOffice(active) {
+  app.office = active;
+  renderScene();
+  refreshHud();
+  const sc = scene();
+  Sound.scene({ music: sc.music, ambience: sc.ambience, scene: active ? 'p02_desk' : app.engine.state.scene });
+}
 
 function renderScene() {
   const sc = scene();
-  const id = app.engine.state.scene;
+  const id = app.office ? 'p02_desk' : app.engine.state.scene;
   enterScene(id);
   showScene(sc, { overlay: app.sc.meta.heat?.overlay, label: L(sc.location), sceneId: id })
     .then(() => refreshStates(id, app.engine.state, check));
@@ -172,7 +189,7 @@ function formatClock(ms, tz, short = false) {
 }
 
 function renderHud() {
-  const st = app.engine.state;
+  const st = { ...app.engine.state, clock: app.shownClock, heat: app.shownHeat };
   const sc = scene();
   const max = app.sc.meta.heat?.max ?? 100;
   const level = heatLevel();
@@ -189,13 +206,14 @@ function renderHud() {
       h('span', { class: 'se-heat__num' }, st.heat)),
     h('span', { class: 'se-hud__actions' },
       boardView(app.sc, st) && h('button', { class: 'se-btn se-btn--board', onclick: () => openNotebook('board') }, U('board')),
+      h('button', { class: 'se-btn', onclick: openLog, 'aria-keyshortcuts': 'H', title: U('log') + ' (H)' }, U('log')),
       h('button', { class: 'se-btn', onclick: () => openNotebook() }, U('notebook')),
       h('button', { class: 'se-btn', onclick: () => openMenu('main') }, U('menu'))),
     muteButton(),
     h('span', { class: 'se-hud__actions' }, langButton()));
 }
 
-// R2-23 mobile: on portrait phones the HUD keeps only status + mute, and these four sit in a thumb-reach dock
+// R2-23 mobile: on portrait phones the HUD keeps only status + mute, and the controls sit in a thumb-reach dock
 // at the bottom (design/ux/mobile_spec.md). CSS shows either the HUD buttons or the dock, never both.
 function renderDock() {
   const st = app.engine.state;
@@ -203,6 +221,7 @@ function renderDock() {
     h('span', { class: 'se-dock__ico', 'aria-hidden': 'true' }, icon), h('span', { class: 'se-dock__lbl' }, label));
   return h('nav', { class: 'se-dock se-glass', id: 'dock', 'aria-label': U('menu') },
     boardView(app.sc, st) && item('▦', U('board'), () => openNotebook('board'), 'se-dock__btn--board'),
+    item('☷', U('log'), openLog),
     item('✎', U('notebook'), () => openNotebook()),
     item('☰', U('menu'), () => openMenu('main')),
     item('文A', U('lang_toggle'), toggleLang, '', { 'aria-label': U('lang_toggle_aria') }));
@@ -240,12 +259,12 @@ function countdownChip(sc, st) {
 
 function heatLevel() {
   const max = app.sc.meta.heat?.max ?? 100;
-  return Math.min(5, Math.ceil((app.engine.state.heat / max) * 5));
+  return Math.min(5, Math.ceil((app.shownHeat / max) * 5));
 }
 
 function refreshHeatFx() {
-  setClock(app.engine.state.clock, scene().tz);
-  setHeat(app.engine.state.heat / (app.sc.meta.heat?.max ?? 100));
+  setClock(app.shownClock, scene().tz);
+  setHeat(app.shownHeat / (app.sc.meta.heat?.max ?? 100));
 }
 
 function refreshHud() {
@@ -257,9 +276,27 @@ function refreshHud() {
 
 // ---------------- message playback ----------------
 
-function play(events) {
+function play(events, verb) {
   if (!app.queue.length && !app.waiting) app.batch = { said: false, scene: false, time: false };
-  app.queue.push(...events);
+  // Compare calendar days at the two locations, including late-night moves.
+  const day = (clock, timeZone) => new Intl.DateTimeFormat('en-CA', { timeZone }).format(clock);
+  const st = app.engine.state;
+  let clock = app.shownClock, zone = app.prevZone || scene().tz;
+  for (const e of events) {
+    if (e.type === 'time' || e.type === 'scene') {
+      const nextZone = e.scene ? app.sc.scenes[e.scene].tz : zone;
+      const nextClock = e.clock ?? st.clock;
+      const transition = e.type === 'scene' || verb === 'wait' || e.dayBreak;
+      if (transition && !e.noFade && clock != null && day(clock, zone) !== day(nextClock, nextZone)) {
+        const last = app.queue.at(-1);
+        if (last?.type !== 'fade') app.queue.push({ type: 'fade', dir: 'out', ms: 650 });
+        app.queue.push({ type: 'pause', ms: 1000 });
+      }
+      clock = nextClock;
+      zone = nextZone;
+    }
+    app.queue.push(e);
+  }
   pump();
 }
 
@@ -267,6 +304,7 @@ function play(events) {
 // R3 staging. A hold stops the queue for a moment; S (skip) and reduced motion shorten it.
 function hold(ms) {
   app.holding = true;
+  $('#cmds')?.replaceChildren();
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   app.holdTimer = setTimeout(() => { app.holding = false; app.holdTimer = null; pump(); }, reduce ? Math.min(ms, 300) : ms);
 }
@@ -282,7 +320,7 @@ function fadeIn() {
   const el = $('#fade'); if (!el) return;
   el.id = ''; el.classList.remove('is-on');
   Sound.fade('in');
-  setTimeout(() => el.remove(), 900);
+  setTimeout(() => el.remove(), 1300);
 }
 
 function narrateIfSilent() {
@@ -298,11 +336,18 @@ function narrateIfSilent() {
 function pump() {
   while (app.queue.length && !app.waiting && !app.holding) {
     const e = app.queue.shift();
-    if ((e.type === 'scene' || e.type === 'say' || e.type === 'choice' || e.type === 'ending') && $('#fade')) fadeIn();
+    if ((e.type === 'say' || e.type === 'choice' || e.type === 'ending') && $('#fade')) fadeIn();
     switch (e.type) {
       case 'fade': if (e.dir === 'out') { fadeOut(e.ms); return; } fadeIn(); break;
       case 'pause': hold(e.ms); return;
+      case 'view':
+        closeCutin();
+        if (e.id === 'office' || e.id === 'home') setOffice(e.id === 'office');
+        else showTravelView(e.id);
+        break;
       case 'scene': {
+        showTravelView(null);
+        app.shownClock = e.clock ?? app.engine.state.clock;
         // A new place starts with a clean message window (blind-01 F6).
         app.current = null;
         if (app.batch) app.batch.scene = true;
@@ -315,8 +360,9 @@ function pump() {
         refreshHud();
         renderScene();
         const sc = scene();
-        Sound.clock(app.engine.state.clock);
+        Sound.clock(app.shownClock);
         Sound.scene({ music: sc.music, ambience: sc.ambience, scene: app.engine.state.scene });
+        fadeIn();
         break;
       }
       case 'say': if (app.batch) app.batch.said = true; showSay(e); return;
@@ -328,14 +374,8 @@ function pump() {
           break;
         }
         toast(`${U('new_note')}: ${L(e.note.text)}`); Sound.sfx('note_add'); break;
-      case 'heat':
-        refreshHud();
-        Sound.heat(app.engine.state.heat, app.sc.meta.heat?.max ?? 100);
-        if (e.delta > 0) { heatBurst(e.delta, e.reason); toast(`${U('heat')} +${e.delta}${e.reason ? ' — ' + L(e.reason) : ''}`, 'danger', 4600); Sound.sfx('heat_up'); }
-        // A precaution that lowers pursuit is shown too, in the 'fact' colour (Scenario 12/16 risk model).
-        else if (e.delta < 0) { toast(`${U('heat')} −${-e.delta}${e.reason ? ' — ' + L(e.reason) : ''}`, 'ok'); Sound.sfx('crypto_ok'); }
-        break;
-      case 'time': if (app.batch) app.batch.time = true; refreshHud(); Sound.clock(app.engine.state.clock); break;
+      case 'heat': showHeat(e); break;
+      case 'time': app.shownClock = e.clock ?? app.engine.state.clock; if (app.batch) app.batch.time = true; refreshHud(); Sound.clock(app.shownClock); break;
       case 'checkpoint': autosave(); toast(U('checkpoint')); Sound.sfx('checkpoint'); break;
       case 'sfx': Sound.sfx(e.id); break;
       case 'sting': Sound.sting(e.id); break;
@@ -352,10 +392,7 @@ function pump() {
     refreshStates(app.engine.state.scene, app.engine.state, check);
     refreshHud();
     renderCommands();
-    // R2 §1.1: the board opens by itself the first time it appears, right after the intro lines.
-    const st = app.engine.state;
-    if (!st.pending && !st.boardSeen && !$('#overlay') && boardView(app.sc, st)) { st.boardSeen = true; openNotebook('board'); }
-    autosave();
+
   }
 }
 
@@ -383,7 +420,18 @@ function showSay(e, instant = false) {
   app.typingFull = () => { textEl.textContent = full; doneTyping(); };
 }
 
+function showHeat(e) {
+  app.shownHeat = e.value;
+  refreshHud();
+  Sound.heat(app.shownHeat, app.sc.meta.heat?.max ?? 100);
+  if (e.delta > 0) { heatBurst(e.delta, e.reason); toast(`${U('heat')} +${e.delta}${e.reason ? ' — ' + L(e.reason) : ''}`, 'danger', 4600); Sound.sfx('heat_up'); }
+  // A precaution that lowers pursuit is shown too, in the 'fact' colour (Scenario 12/16 risk model).
+  else if (e.delta < 0) { toast(`${U('heat')} −${-e.delta}${e.reason ? ' — ' + L(e.reason) : ''}`, 'ok'); Sound.sfx('crypto_ok'); }
+}
+
 function doneTyping() {
+  // Let the player read the consequence before the meter moves.
+  if (app.queue[0]?.type === 'heat' && app.queue[0].delta > 0) showHeat(app.queue.shift());
   clearInterval(app.typing); app.typing = null; app.typingFull = null;
   const msg = $('#msg');
   if (msg && !$('.se-msg__next', msg)) msg.append(h('span', { class: 'se-msg__next', 'aria-hidden': 'true' }, '▼'));
@@ -401,7 +449,7 @@ function advance() {
 
 // Fast-forward to the next decision or menu (playtest 12/16 #11). Stops at any choice.
 function skipLines() {
-  if (app.holdTimer) { clearTimeout(app.holdTimer); app.holdTimer = null; app.holding = false; }
+  if (app.holdTimer) { clearTimeout(app.holdTimer); app.holdTimer = null; app.holding = false; pump(); }
   for (let i = 0; i < 300 && app.waiting && app.mode === 'play' && !$('#ending'); i++) {
     if (app.typingFull) app.typingFull();
     advance();
@@ -420,11 +468,24 @@ function renderMsgIdle() {
 
 // ---------------- commands ----------------
 
+// At home the notebook is the entry point. Other locations keep their local controls.
+function homeBoard() {
+  return app.engine.homeTasks();
+}
+function visibleCommands(tasks = homeBoard()) {
+  if (!tasks) return app.engine.commands();
+  // Pending choices temporarily hide commands, but do not finish the current task.
+  if (!app.engine.state.pending && !tasks.some(t => t.id === app.task && t.status === 'open')) app.task = null;
+  return tasks.find(t => t.id === app.task)?.commands || [];
+}
+
 function renderCommands() {
   const el = $('#cmds'); if (!el) return;
   const eng = app.engine;
   const busy = app.waiting || !!eng.state.pending || !!eng.state.ending;
-  const cmds = eng.commands();
+  if (app.holding) { el.replaceChildren(); return; }
+  const home = homeBoard();
+  const cmds = visibleCommands(home);
   let head, list;
   const sel = app.verb && cmds.find(c => c.verb === app.verb);
   if (!sel) app.verb = null;
@@ -458,7 +519,7 @@ function renderCommands() {
     head = h('div', { class: 'se-cmds__head' }, `${L(sel.label)} — ${UI['target_prompt_' + sel.verb] ? U('target_prompt_' + sel.verb) : U('target_prompt')}`);
     list = h('div', { class: 'se-cmds__list se-cmds__list--targets' },
       sel.targets.map((tg, i) => h('button', { class: `se-btn${spotClass(tg.id)}`, 'data-pick': i + 1, title: spotTitle(tg.id), onclick: () => !locked() && doAct(sel.verb, tg.id) },
-        h('span', { class: 'se-key' }, i + 1), L(tg.label), isNew(sel.verb, tg.id) && badge())),
+        h('span', { class: 'se-key' }, i + 1), L(tg.label), spotUses(tg.id) === 1 && h('small', { class: 'se-repeat' }, U('spot_used')), isNew(sel.verb, tg.id) && badge())),
       h('button', { class: 'se-btn se-btn--ghost', onclick: () => { Sound.sfx('ui_cancel'); app.verb = null; swapCommands(); } },
         h('span', { class: 'se-key' }, 'Esc'), U('back')));
   } else if (obj) {
@@ -470,10 +531,13 @@ function renderCommands() {
       h('button', { class: 'se-btn se-btn--ghost', onclick: () => { Sound.sfx('ui_cancel'); app.obj = null; swapCommands(); } },
         h('span', { class: 'se-key' }, 'Esc'), U('back')));
   } else if (!eng.state.pending) {
-    head = h('div', { class: 'se-cmds__head' }, U('command_prompt'));
+    const selected = home?.find(t => t.id === app.task);
+    head = h('div', { class: 'se-cmds__head' }, U('command_prompt'), selected ? '　' + L(selected.label) : '');
     const groups = cmds.filter(c => GROUP_VERBS.includes(c.verb));
     let n = 0;
     list = h('div', { class: 'se-cmds__list' },
+      home && h('button', { class: 'se-btn', 'data-pick': ++n, onclick: () => !locked() && openNotebook('board') },
+        h('span', { class: 'se-key' }, n), U('board')),
       objs.map(o => { const one = o.acts.length === 1 ? o.acts[0] : null; n += 1; return h('button', { class: 'se-btn se-obj', 'data-pick': n,
         onclick: () => !locked() && (one ? doAct(one.verb, one.tg.id) : pickObject(o)) },
         h('span', { class: 'se-key' }, n), L(o.label),
@@ -489,7 +553,7 @@ function renderCommands() {
     h('label', { class: 'se-sr', for: 'free' }, U('free_input')),
     h('input', { id: 'free', name: 'free', autocomplete: 'off', placeholder: U('free_input'), disabled: busy || null }),
     h('button', { class: 'se-btn', type: 'submit', disabled: busy || null }, U('free_send')));
-  el.replaceChildren(head, list, free, h('div', { class: 'se-cmds__help' }, U('keyboard_help')));
+  el.replaceChildren(head, list, ...(home && !app.task ? [] : [free]), h('div', { class: 'se-cmds__help' }, U('keyboard_help')));
   const panel = sel ? 'targets:' + sel.verb : obj ? 'obj:' + obj.id : showsNext ? 'next' : 'verbs';
   if (app.kbNav) { if (app.lastFocusPanel !== panel) app.focusIdx = 0; app.lastFocusPanel = panel; restoreFocus(); }
   $('#msg')?.classList.toggle('is-stale', !!(sel || obj) && !app.waiting);
@@ -508,7 +572,7 @@ function lockCommands(el) {
 function locked() { return performance.now() < (app.lockUntil || 0); }
 
 // R3-12 comms spots: 0 uses white, 1 yellow (been here before), 2 grey (burned).
-function spotUses(id) { return /^spot_/.test(id) ? +(app.engine.state.flags[id + '_uses'] || 0) : null; }
+function spotUses(id) { return id === 'spot_other' ? null : /^spot_/.test(id) ? +(app.engine.state.flags[id + '_uses'] || 0) : null; }
 function spotClass(id) { const n = spotUses(id); return n == null ? '' : n >= 2 ? ' se-spot se-spot--burned' : n === 1 ? ' se-spot se-spot--used' : ' se-spot'; }
 function spotTitle(id) { const n = spotUses(id); return n == null ? null : U(n >= 2 ? 'spot_burned' : n === 1 ? 'spot_used' : 'spot_fresh'); }
 
@@ -551,22 +615,23 @@ function doAct(verb, target) {
   Sound.sfx('ui_move');
   app.verb = null; app.obj = null;
   app.lastCmd = { scene: app.engine.state.scene, verb, target };
-  app.prevClock = app.engine.state.clock;
+  app.prevZone = scene().tz; app.prevClock = app.engine.state.clock;
   playCue(cueFor(app.engine.state.scene, verb, target));
-  play(app.engine.act(verb, target));
+  play(app.engine.act(verb, target), verb);
   renderCommands();
+  if (target === 'dest' && scene() === app.sc.scenes.h_home) openDestinations();
 }
 
 function onFree(ev) {
   ev.preventDefault();
   const input = ev.target.free.value;
-  const hit = interpret(input, app.engine.commands(), app.engine.verbs);
+  const hit = interpret(input, visibleCommands(), app.engine.verbs);
   ev.target.free.value = '';
   ev.target.free.blur(); // hand number keys back to the menu (blind-01 F11)
   if (hit) doAct(hit.verb, hit.target);
   else {
     // Say what can be tried here, so a miss teaches the vocabulary (playtest 12/16 #9).
-    const ex = app.engine.commands().filter(c => ['look', 'talk', 'ask', 'move'].includes(c.verb)).flatMap(c => c.targets.slice(0, 1).map(tg => `${L(c.label || app.engine.verbs[c.verb])} ${L(tg.label)}`)).slice(0, 3);
+    const ex = visibleCommands().filter(c => ['look', 'talk', 'ask', 'move'].includes(c.verb)).flatMap(c => c.targets.slice(0, 1).map(tg => `${L(c.label || app.engine.verbs[c.verb])} ${L(tg.label)}`)).slice(0, 3);
     $('#msg').replaceChildren(h('div', { class: 'se-msg__text' }, U('free_unknown') + (ex.length ? `\n${U('free_examples')}: ${ex.join(' / ')}` : '')));
     Sound.sfx('ui_cancel');
   }
@@ -574,12 +639,45 @@ function onFree(ev) {
 
 // ---------------- choices ----------------
 
+function openDestinations(focus = 0) {
+  const state = app.engine.state;
+  const cards = app.sc.destinationCards;
+  const excluded = state.excludedPlaces || [];
+  const remaining = cards.length - excluded.length;
+  const ja = app.lang === 'ja';
+  const list = h('div', { class: 'se-destinations' });
+  cards.forEach((card, i) => {
+    const crossed = excluded.includes(i);
+    const researched = check(card.clue, state);
+    const text = crossed ? (ja ? '候補に戻す' : 'Restore') : (ja ? '候補から外す' : 'Rule out');
+    const toggle = h('button', { class: 'se-btn', 'data-pick': i + 1,
+      disabled: !crossed && remaining === 1,
+      onclick: () => {
+        app.engine.toggleDestination(i);
+        openDestinations(i);
+      } }, text);
+    list.append(h('article', { class: crossed ? 'is-crossed' : '' },
+      h('strong', {}, L(card.advantage)),
+      h('div', {}, researched ? L(card.risk) : (ja ? '懸念点は未調査' : 'Risks still unknown')),
+      researched && card.context && h('small', {}, L(card.context)),
+      toggle));
+  });
+  const scroll = $('.se-destinations')?.parentElement.scrollTop || 0;
+  modal(ja ? '行き先の候補　残り' + remaining + '件' : 'Destinations · ' + remaining + ' remaining', list);
+  list.parentElement.scrollTop = scroll;
+  const button = list.querySelector('[data-pick="' + (focus + 1) + '"]:enabled') || list.querySelector('button:enabled');
+  button?.focus({preventScroll: true});
+  app.overlay = () => openDestinations(focus);
+}
+
 function renderChoice(e) {
   const opts = app.engine.choiceOptions();
+  const destinations = e.ui === 'destinations';
+  const excluded = destinations ? app.engine.state.excludedPlaces || [] : [];
   const pick = (i) => { Sound.sfx('ui_select'); closeTerminal(); $('#msg')?.replaceChildren();
     const lc = app.lastCmd; if (lc) playCue(choiceCueFor(lc.scene, lc.verb, lc.target, i));
-    app.prevClock = app.engine.state.clock;
-    play(app.engine.choose(i)); };
+    app.prevZone = scene().tz; app.prevClock = app.engine.state.clock;
+    play(app.engine.choose(i), lc?.verb); };
   // Full-screen choice panels: the green terminal, the laptop screen (R2-02) and the passport counter (R2-14/15).
   if (['terminal', 'laptop', 'counter'].includes(e.ui)) {
     const kind = e.ui;
@@ -617,9 +715,11 @@ function renderChoice(e) {
   // The question heads its own options, so a nested step (e.g. 決め手は？) never reads as a generic menu.
   el.replaceChildren(h('div', { class: 'se-cmds__head' }, e.prompt ? L(e.prompt) : U('command_prompt')),
     h('div', { class: 'se-cmds__list se-cmds__list--targets' },
-      opts.map((o, i) => h('button', { class: 'se-btn', 'data-pick': i + 1, onclick: () => !locked() && pick(i) },
+      destinations && h('button', { class: 'se-btn se-btn--ghost', onclick: () => openDestinations() },
+        app.lang === 'ja' ? '候補のカードを見直す' : 'Review destination cards'),
+      opts.map((o, i) => !excluded.includes(i) && h('button', { class: 'se-btn', 'data-pick': i + 1, onclick: () => !locked() && pick(i) },
         h('span', { class: 'se-key' }, i + 1), L(o.label))),
-      // Deduction questions can be put aside and asked again later (GD-DEDUCE-001).
+      // Esc puts the whole command aside, including nested prompts.
       app.engine.state.pending?.cancel && h('button', { class: 'se-btn se-btn--ghost', onclick: cancelChoice },
         h('span', { class: 'se-key' }, 'Esc'), U('back'))));
   app.overlay = () => renderChoice(e);
@@ -627,10 +727,28 @@ function renderChoice(e) {
 }
 
 function cancelChoice() {
-  if (app.engine.cancel()) { Sound.sfx('ui_cancel'); closeTerminal(); renderMsgIdle(); renderCommands(); }
+  if (!app.engine.cancel()) return;
+  clearInterval(app.typing);
+  clearTimeout(app.holdTimer);
+  app.holding = false;
+  app.holdTimer = app.typingFull = app.batch = app.lastCmd = app.obj = null;
+  fadeIn();
+  closeCutin();
+  setPortrait(null);
+  startPlay([]);
+  Sound.clock(app.shownClock);
+  Sound.scene({ music: scene().music, ambience: scene().ambience, scene: app.engine.state.scene });
+  Sound.sfx('ui_cancel');
 }
 
-function closeSheet() { $('#overlay')?.remove(); app.overlay = null; setDimmed(!!$('#terminal')); anchorSoon(); }
+function closeSheet() {
+  const review = $('.se-destinations');
+  $('#overlay')?.remove();
+  app.overlay = null;
+  setDimmed(!!$('#terminal'));
+  if (review && app.engine.state.pending?.ui === 'destinations') renderChoice(app.engine.state.pending);
+  anchorSoon();
+}
 function closeTerminal() { $('#terminal')?.remove(); app.overlay = null; setDimmed(!!$('#overlay')); }
 
 function clearToasts() { $('#toasts')?.replaceChildren(); }
@@ -756,6 +874,8 @@ function loadState(state) {
   closeOverlay();
   $('#ending')?.remove();
   startPlay([]);
+  if (state.pending?.rest.some(a => a.view === 'home')) setOffice(true);
+  if (state.pending?.travelView) showTravelView(state.pending.travelView);
   if (state.pending) renderChoice({ prompt: state.pending.prompt, ui: state.pending.ui });
   else if (state.log.length) openRecap();
 }
@@ -773,7 +893,7 @@ function modal(title, body, onClose) {
       body));
   document.body.append(ov);
   sheetSwipe(ov, close);
-  $('.se-modal button', ov)?.focus();
+  ($('.se-board__task.is-open button', ov) || $('.se-modal button', ov))?.focus();
 }
 
 // R2-23: on phones the modal is a bottom sheet; a downward drag that starts on its head closes it.
@@ -855,13 +975,23 @@ function openCredits() {
   ]);
 }
 
+function openLog() {
+  // Engine actions can emit several lines at once. Keep queued dialogue out of history.
+  const unseen = new Set(app.queue.filter(e => e.type === 'say').map(e => e.text));
+  const entries = app.engine.state.log.filter(e => !unseen.has(e.text)).reverse();
+  modal(U('log'), [h('ul', { class: 'se-list' }, entries.map(e => h('li', {},
+    e.speaker && h('b', {}, (L(app.sc.characters?.[e.speaker]?.name) || e.speaker) + ' '), L(e.text))))]);
+  app.overlay = openLog;
+}
+
 function openNotebook(tab = 'notes') {
   const draw = () => {
     const st = app.engine.state;
-    const board = boardView(app.sc, st);
+    const selectable = !app.waiting && !app.holding && !st.pending && homeBoard();
+    const board = selectable || boardView(app.sc, st);
     const isComms = (n) => /^COMMS_/.test(n.id || '');
     const comms = st.notes.filter(isComms);
-    const tabs = [...(board ? ['board'] : []), 'notes', ...(comms.length ? ['comms'] : []), 'theories', 'items', 'timeline', 'log'];
+    const tabs = [...(board ? ['board'] : []), 'notes', ...(comms.length ? ['comms'] : []), 'theories', 'items', 'timeline'];
     if (!tabs.includes(tab)) tab = 'notes';
     const tabBar = h('div', { class: 'se-tabs', role: 'tablist' }, tabs.map(k =>
       h('button', { class: 'se-tab', role: 'tab', 'aria-selected': tab === k ? 'true' : 'false', onclick: () => { tab = k; draw(); } },
@@ -874,12 +1004,20 @@ function openNotebook(tab = 'notes') {
         U(n.confidence || (n.kind === 'guess' ? 'guess' : 'fact'))),
       n.was && h('s', { class: 'se-note-was' }, L(n.was)), ' ', L(n.text))) : [h('li', {}, U('empty'))];
     if (tab === 'board') {
+      const picks = new Map(board.filter(t => selectable && t.status === 'open' && t.commands.length)
+        .map((t, i) => [t.id, String(i + 1)]));
       const name = Object.fromEntries(board.map(t => [t.id, L(t.label)]));
       const done = board.filter(t => t.status === 'done').length;
-      body = [h('li', { class: 'se-board__head' }, `${U('board_count')} ${done}/${board.length}`, h('small', {}, U('board_hint'))),
+      body = [h('li', { class: 'se-board__head' }, `${U('board_count')} ${done}/${app.sc.meta.missionBoard.tasks.length}`, h('small', {}, U('board_hint'))),
         ...board.map(t => h('li', { class: `se-board__task is-${t.status}` },
           h('span', { class: 'se-board__mark', 'aria-hidden': 'true' }, t.status === 'done' ? '✓' : t.status === 'open' ? '○' : '·'),
-          h('b', {}, L(t.label)), h('span', { class: 'se-board__status' }, U('board_' + t.status)),
+          picks.has(t.id)
+            ? h('button', { class: 'se-btn', 'data-pick': picks.get(t.id), 'aria-keyshortcuts': picks.get(t.id), onclick: () => {
+                app.task = t.id; app.verb = app.obj = null;
+                closeSheet(); renderCommands();
+              } }, h('span', { class: 'se-key' }, picks.get(t.id)), L(t.label))
+            : h('b', {}, L(t.label)),
+          h('span', { class: 'se-board__status' }, U('board_' + t.status)),
           t.note ? h('small', { class: 'se-board__note is-solved' }, '🔑 ',
               t.note.after.length ? U('board_after') + t.note.after.map(id => name[id]).join('、') + ' ― ' : '',
               t.note.before.length ? U('board_before') + t.note.before.map(id => name[id]).join('、') + ' ― ' : '',
@@ -891,8 +1029,6 @@ function openNotebook(tab = 'notes') {
     if (tab === 'timeline') body = st.timeline.slice().reverse().map(e => e.choice
       ? h('li', { class: 'se-tl-choice' }, `▶ ${L(e.choice)}`, h('small', {}, formatClock(e.clock, app.sc.scenes[e.scene].tz)))
       : h('li', {}, L(app.sc.scenes[e.scene].location), h('small', {}, formatClock(e.clock, app.sc.scenes[e.scene].tz))));
-    if (tab === 'log') body = st.log.slice().reverse().map(e => h('li', {},
-      e.speaker && h('b', {}, (L(app.sc.characters?.[e.speaker]?.name) || e.speaker) + ' '), L(e.text)));
     if (tab === 'theories') {
       const ta = h('textarea', { class: 'se-textarea se-theories', placeholder: U('theories_hint'),
         oninput: (ev) => { st.theories = ev.target.value; } });
@@ -977,6 +1113,11 @@ document.addEventListener('focusout', anchorSoon);
 function onKey(e) {
   if (e.target.matches?.('input, textarea')) { if (e.key === 'Escape') e.target.blur(); return; }
   const k = e.key;
+  if (app.holding) {
+    e.preventDefault();
+    if (k === 's' || k === 'S') skipLines();
+    return;
+  }
   const scope = $('#ending') || $('#terminal') || $('#overlay') || $('#cmds') || $('#app');
   if (k === 'ArrowDown' || k === 'ArrowUp' || k === 'ArrowRight' || k === 'ArrowLeft' || k === 'Tab') {
     if (k === 'Tab') { app.kbNav = true; return; } // native Tab order; just remember the player is on the keyboard
@@ -984,7 +1125,7 @@ function onKey(e) {
     e.preventDefault();
     const cur = bs.indexOf(document.activeElement);
     const step = (k === 'ArrowDown' || k === 'ArrowRight') ? 1 : -1;
-    const next = !app.kbNav || cur < 0 ? (step > 0 ? 0 : bs.length - 1) : (cur + step + bs.length) % bs.length;
+    const next = (!app.kbNav && !e.target.closest('.se-board__task')) || cur < 0 ? (step > 0 ? 0 : bs.length - 1) : (cur + step + bs.length) % bs.length;
     app.kbNav = true; app.focusIdx = next; bs[next].focus();
     return;
   }
@@ -992,6 +1133,7 @@ function onKey(e) {
     e.preventDefault(); app.focusIdx = navButtons(scope).indexOf(e.target); e.target.click(); return;
   }
   if (/^[1-9]$/.test(k)) {
+    if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
     if (locked() && !$('#terminal') && !$('#overlay') && !$('#ending')) { e.preventDefault(); return; }
     if (app.swapPending) { app.swapPending = false; renderCommands(); }
     const btn = scope.querySelector(`[data-pick="${k}"]`) || (app.mode === 'title' ? [...scope.querySelectorAll('.se-title__box .se-btn')][+k - 1] : null);
@@ -1002,6 +1144,7 @@ function onKey(e) {
     if ($('#overlay')) closeSheet();
     else if ($('#terminal') || app.engine?.state.pending?.cancel) cancelChoice();
     else if (app.verb || app.obj) { app.verb = null; app.obj = null; swapCommands(); }
+    else if (app.task && !app.waiting && homeBoard()) { app.task = null; swapCommands(); }
     e.preventDefault(); anchorSoon();
     return;
   }
@@ -1015,7 +1158,12 @@ function onKey(e) {
     advance(); e.preventDefault(); return;
   }
   if ((k === 's' || k === 'S') && app.mode === 'play' && app.waiting && !$('#overlay')) { skipLines(); return; }
-  if (k === 'l' || k === 'L') { toggleLang(); return; }
+  if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+  if (k === 'l' || k === 'L') { e.preventDefault(); toggleLang(); return; }
+  if ((k === 'h' || k === 'H') && app.mode === 'play' && !$('#terminal') && !$('#ending')) {
+    if (app.overlay === openLog) closeSheet(); else openLog();
+    return;
+  }
   if ((k === 'm' || k === 'M') && !e.metaKey && !e.ctrlKey) { toggleMute(); return; }
   if ((k === 'b' || k === 'B') && app.mode === 'play' && app.engine && boardView(app.sc, app.engine.state)) { $('#overlay') ? closeSheet() : openNotebook('board'); return; }
   if ((k === 'n' || k === 'N') && app.mode === 'play' && app.engine) { $('#overlay') ? closeSheet() : openNotebook(); return; }

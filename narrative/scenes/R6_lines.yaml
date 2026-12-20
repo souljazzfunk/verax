@@ -1,0 +1,41 @@
+# D-032. B = reported recollection, D = invented detail or reconstructed speech.
+# Sources and distinctions in research/02_hongkong.md and 03_moscow.md.
+lines:
+  - {id: R6-TRAY-01, tag: D, speaker: narr, ja: "一晩目。食べ残したサンドイッチの端が、もう反り返っている。", en: "First night. The edges of the sandwich I left on the tray have curled up."}
+  - {id: R6-TRAY-02, tag: D, speaker: narr, ja: "三度、ノック。", en: "Three knocks."}
+  - {id: R6-TRAY-03, tag: D, speaker: narr, ja: "「ルームサービスです。……スノーデン様？」", en: "“Room service. …Mr Snowden?”"}
+  - {id: R6-TRAY-04, tag: D, speaker: ed, ja: "（食事なら、とっくに届いた。今度は何だ）", en: "(They brought my dinner hours ago. What now?)"}
+  - {id: R6-TRAY-05, tag: D, speaker: narr, ja: "二つの枕の継ぎ目に、廊下の明かりが細く差している。ふっと、消えた。", en: "A thread of light between the two pillows goes dark."}
+  - {id: R6-TRAY-06, tag: D, speaker: narr, ja: "ドアの下の光を、靴の影が横切った。", en: "A pair of shoes breaks the light under the door."}
+  - {id: R6-TRAY-07, tag: D, speaker: narr, ja: "「お下げしてもよろしいですか。お部屋にお電話したんですが」", en: "“May I collect your tray? I tried calling your room.”"}
+  - {id: R6-TRAY-08, tag: D, speaker: ed, ja: "（電話。……そうだ。僕が線を抜いた）", en: "(The phone. …Right. I pulled the plug myself.)"}
+  - {id: R6-TRAY-09, tag: D, speaker: narr, ja: "「お盆は外に出しておいてください」。車輪が一つ、鳴きながら遠ざかる。", en: "“Just leave the tray outside, please.” One squeaky wheel recedes down the hall."}
+  - {id: R6-TRAY-10, tag: D, speaker: narr, ja: "息を止める。隣の部屋で、短く電話が鳴った。", en: "I hold my breath. A phone rings briefly next door."}
+  - {id: R6-TRAY-11, tag: D, speaker: narr, ja: "足音が隣に移る。同じ間隔で、三度。今度は別の名前を呼んだ。", en: "Footsteps move one door down. Three knocks, the same rhythm. A different name this time."}
+  - {id: R6-TRAY-12, tag: D, speaker: narr, ja: "皿の下から伝票がのぞいている。1014。SNOWDEN, E。", en: "A slip sticks out from under the plate. 1014. SNOWDEN, E."}
+  - {id: R6-TRAY-13, tag: D, speaker: ed, ja: "（そうだ。自分の名前で泊まってるんだ。……返事をするのに、こんなに時間がかかるとは思わなかった）", en: "(Of course. I checked in under my own name. …Since when did it take me so long to answer to it?)"}
+  - {id: R6-TRAY-14, tag: D, speaker: ed, ja: "（隣の人は、すぐに返事をした）", en: "(The guest next door answered right away.)"}
+  - {id: R6-COLD-01, tag: D, speaker: CH-02, ja: "僕のはブラジルでしか使えないんだけどね。", en: "Mine only works in Brazil, you know."}
+  - {id: R6-COLD-02, tag: D, speaker: narr, ja: "グレンが小瓶を二本、机に移す。空いたところに携帯を寝かせて、扉を閉めた。", en: "Glenn moves two little bottles onto the desk, lays his phone in the gap and shuts the fridge."}
+  - {id: R6-COLD-03, tag: D, speaker: narr, ja: "低い唸りが始まった。二人して、冷蔵庫を見る。", en: "A low buzz starts up. We both turn to the fridge."}
+  - {id: R6-COLD-04, tag: D, speaker: CH-02, ja: "……今のは、冷蔵庫だよな？", en: "…That was the fridge, right?"}
+  - {id: R6-DESK, tag: D, speaker: narr, ja: "グレンが携帯を伏せる。話し始めるたび、僕の目は机の上に戻った。", en: "Glenn turns his phone face down. Each time I start to speak, my eyes drift back to it."}
+  - {id: R6-CNN-01, tag: B, speaker: narr, ja: "CNN。ウルフ・ブリッツァーが、情報を渡したのは誰だと思うか、出演者に尋ねている。", en: "On CNN, Wolf Blitzer asks the panel who they think gave the press the documents."}
+  - {id: R6-CNN-02, tag: D, speaker: narr, ja: "廊下で台車の車輪が鳴いた。音が、ここで止まる。", en: "A trolley wheel squeaks in the hall. It stops right here."}
+  - {id: R6-CNN-03, tag: D, speaker: ed, ja: "（この人たちは僕の名前を知らない。ドアの向こうの人は、知ってる）", en: "(Nobody on that panel knows my name. The person on the other side of this door does.)"}
+  - {id: R6-CNN-04, tag: D, speaker: narr, ja: "音量を一つ下げた。……車輪がまた鳴きだす。今度は、遠くで。", en: "I turn the volume down one notch. …The wheel squeaks again. Farther away this time."}
+  - {id: R6-AIR-01, tag: D, speaker: narr, ja: "車輪が胴体に収まる音。隣のサラが、ようやく背もたれに体を預けた。", en: "The landing gear thumps into place. Beside me, Sarah finally leans back."}
+  - {id: R6-AIR-02, tag: D, speaker: CH-01, ja: "ウィキリークスが助けに来てくれるとは聞いてたけど、忍者をよこすとはね。", en: "I knew WikiLeaks was sending help. Nobody mentioned a ninja."}
+  - {id: R6-AIR-03, tag: D, speaker: narr, ja: "自分の声の大きさに驚いた。一列前の男が、半分だけ振り向いた。", en: "My voice sounds startlingly loud. A man one row ahead turns halfway around."}
+  - {id: R6-AIR-04, tag: D, speaker: narr, ja: "窓に映った男の顔。こちらを見ている。僕が少し頭をずらすと、男も動いた。", en: "His face in the window is looking straight at me. I shift my head a little. So does he."}
+  - {id: R6-AIR-05, tag: D, speaker: ed, ja: "（窓の外を見たいだけなら、僕の頭は、ちょうど邪魔なところにある）", en: "(If all he wants is a look outside, my head is exactly in his way.)"}
+  - {id: R6-AIR-06, tag: D, speaker: narr, ja: "頭上でボタンの音。通路を近づく靴音が、僕のすぐ脇で止まった。", en: "A call button chimes. Footsteps come down the aisle and stop beside me."}
+  - {id: R6-AIR-07, tag: D, speaker: narr, ja: "氷がグラスに落ちる。……前の席に、飲み物が渡った。", en: "Ice rattles into a glass. …A drink for the man in front."}
+  - {id: R6-AIR-08, tag: D, speaker: narr, ja: "座席の画面で、小さな飛行機が地図を横切っている。しばらく見ていても、ほとんど動かない。", en: "A tiny plane crawls across the seatback map. I watch for a while. It barely moves."}
+  - {id: R6-AIR-09, tag: D, speaker: ed, ja: "（あの人も、僕と同じところで降りる）", en: "(He gets off where I do.)"}
+  - {id: R6-AIR-10, tag: D, speaker: narr, ja: "頭上で荷物棚の扉が次々に開く。気づくと、前の席はもう空だ。", en: "Overhead bins pop open one after another. The seat ahead is already empty."}
+  - {id: R6-AIR-11, tag: D, speaker: narr, ja: "窓の下に黒い車。赤いナンバープレート。機体の陰に隠れて、誰が乗ったのか見えなかった。", en: "A black car below the window. Red plates. The wing blocks my view of whoever gets in."}
+  - {id: R6-AIR-12, tag: D, speaker: ed, ja: "（僕を迎えに来た車だと思ってた。……どうして、そう思ったんだろう）", en: "(I thought that car was here for me. …What made me so sure?)"}
+  - {id: R6-SINK, tag: B, speaker: narr, ja: "窓のない部屋。洗面台でシャツを洗い、ノートPCで映画を見る。", en: "A windowless room. We wash shirts in the sink and watch movies on a laptop."}
+  - {id: R6-CAR-01, tag: B, speaker: narr, ja: "車の中で、初めてサラと顔を合わせた。ジーンズにビーチサンダル。", en: "I finally meet Sarah in person in the car. Jeans and flip-flops."}
+  - {id: R6-CAR-02, tag: D, speaker: ed, ja: "（休暇に出かける二人連れ。そう見えればいい。……休暇に出かける二人は、こんなに黙っているものだろうか）", en: "(Just a couple going on holiday. That’s the idea. …Do couples going on holiday sit this quietly?)"}
