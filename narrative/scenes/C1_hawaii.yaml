@@ -121,7 +121,7 @@ scenes:
       grants_evidence: EV_FIVE_EYES_DOC
       lines:
         - {id: C1-03b-020, tag: F, speaker: narr, ja: "英国、カナダ、オーストラリア、ニュージーランド。生の傍受データを共有する、四つの同盟機関。", en: "Britain, Canada, Australia, New Zealand: four partner agencies sharing raw intercepts."}
-        - {id: C1-03b-021, tag: D, speaker: ed, ja: "（この国々の空港は、どれも、この建物の延長だ）", en: "(Every airport in those countries is an extension of this building.)"}
+        - {id: C1-03b-021, tag: D, speaker: ed, ja: "（地図には国境がある。ここに集まる通信には、そんな線はない）", en: "(The map has borders. The traffic coming into this building doesn’t.)"}
     - trigger: THINK [EV_XKS_TRAINING + EV_HEARTBEAT_LOGS]
       produces_inference: I_NETWORK_IS_EVIDENCE
       lines:

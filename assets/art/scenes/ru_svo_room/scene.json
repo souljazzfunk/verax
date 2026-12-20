@@ -1,0 +1,40 @@
+{
+  "id": "ru_svo_room",
+  "title": {
+    "ja": "窓のない部屋",
+    "en": "No window"
+  },
+  "stamp": "SVO · TRANSIT",
+  "focus": [
+    0.5,
+    0.5
+  ],
+  "tzLabel": "MSK",
+  "fx": {
+    "motes": 16,
+    "moteColor": "rgba(255,223,160,",
+    "moteAlpha": 0.34
+  },
+  "grade": "linear-gradient(180deg,rgba(18,29,54,.09),rgba(14,11,33,.23))",
+  "gradeBlend": "multiply",
+  "layers": [
+    {
+      "file": "back.svg",
+      "depth": 0.12
+    },
+    {
+      "file": "desk.svg",
+      "depth": 0.56
+    }
+  ],
+  "version": "0.3.0",
+  "viewBox": [
+    1600,
+    900
+  ],
+  "states": [
+    "laundry",
+    "supper",
+    "books"
+  ]
+}

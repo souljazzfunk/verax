@@ -14,6 +14,64 @@
 */
 (function(){
 const NS='http://www.w3.org/2000/svg';
+// Scenic details share the perspective and parallax of their host SVG layer.
+function dressScene(id, file) {
+  const repeat = (n, draw) => Array.from({length:n}, (_, i) => draw(i)).join('');
+  const line = (d, color, width=2, alpha=1) => '<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" opacity="'+alpha+'"/>';
+  const box = (x,y,w,h,c,a=1) => '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" opacity="'+a+'"/>';
+  const halo = (x,y,w,h,c) => '<svg x="'+(x-w)+'" y="'+(y-h)+'" width="'+2*w+'" height="'+2*h+'"><defs><radialGradient id="light'+x+'_'+y+'"><stop stop-color="'+c+'" stop-opacity=".53"/><stop offset="1" stop-color="'+c+'" stop-opacity="0"/></radialGradient></defs><rect width="100%" height="100%" fill="url(#light'+x+'_'+y+')"/></svg>';
+  const light = '#b7ffed', ink = '#101625', gold = '#ffbf6e';
+  const screen = (x,y,w,h) => '<g transform="translate('+x+' '+y+') scale('+w/300+' '+h/170+')">'+
+    box(0,0,300,170,'#062338')+box(0,0,300,15,'#11627a')+box(6,5,42,4,light)+
+    repeat(15,i=>box(12+(i%3)*8,23+i*9,37+(i*53)%104,3,i%5===0?gold:light,.78))+
+    box(174,21,120,141,'#103d50')+repeat(10,i=>line('M180 '+(30+i*13)+'h108',light,1,.19))+
+    repeat(23,i=>box(181+4.6*i,145-(i*17%39),3,8+i*17%39,light,.64))+
+    line('M180 80l12 -4 7 -21 8 13 9 -27 12 36 11 -14 10 5 14 -22 9 12 12 -4',gold,3)+
+    '<path fill="#bff" opacity=".07" d="M0 0H240L105 170H0Z"/></g>';
+  const mail = (x,y,w,h) => '<g transform="translate('+x+' '+y+') scale('+w/300+' '+h/170+')">'+
+    box(0,0,300,170,'#082238')+box(0,0,300,16,'#137487')+
+    repeat(3,i=>box(8+i*11,5,6,6,i===0?gold:light))+
+    repeat(6,i=>box(9,29+i*19,37+13*(i%3),5,light,.54))+
+    box(83,18,216,152,'#103748')+repeat(5,i=>box(91,27+i*27,197,23,i===1?'#17677a':'#142d3f')+
+      box(99,34+i*27,9,8,i===1?gold:light,.78)+box(117,34+i*27,60+i*21%80,4,light,.87)+box(117,42+i*27,124-i*11,2,light,.55))+'</g>';
+  if(id==='hi_tunnel_ops'){
+    if(file==='back.svg') return repeat(12,i=>line('M'+(i*155-60)+' 0L'+(504+i*54)+' 299',ink,3,.65))+
+      repeat(7,i=>{const y=30+i*41, x=y*5/3;return line('M'+x+' '+y+'H'+(1600-x),ink,3,.65)})+
+      repeat(4,i=>halo(609+153*i,134,134,55,light)+box(570+i*153,130,78,8,'#ecfff1'))+
+      repeat(2,i=>'<g transform="translate('+(i?1600:0)+' 0) scale('+(i?-1:1)+' 1)">'+
+        repeat(6,j=>line('M0 '+(130+j*10)+'L500 '+(318+j*4),j%2?ink:'#677478',6))+
+        repeat(7,j=>box(14+56*j,289+j*7,47,248-j*12,ink)+repeat(9,k=>box(19+56*j,300+j*7+k*15,36,9,'#273039')+box(23+56*j,302+j*7+k*15,5,3,(k+j)%3?light:gold)))+'</g>');
+    if(file==='front.svg') return screen(420,520,300,170)+mail(880,520,300,170)+
+      halo(630,706,390,56,'#30bdce')+repeat(15,i=>box(330+i*24,711,21,6,ink));
+    if(file==='mid.svg') return repeat(3,i=>line('M65 '+(424+i*86)+'H1535','#81bcb9',3,.38));
+  }
+  if(id==='hi_home_night' && file==='mid.svg') return halo(536,332,208,244,'#f99946')+line('M533 514L496 396 548 306',ink,12)+
+    line('M534 510L499 396 551 306',gold,2)+box(500,511,76,9,ink)+
+    '<path d="M522 332l26-38 38-4 35 42Z" fill="#813933"/><path d="M522 332h99l-8 7h-85Z" fill="#ffdd9c"/><path d="M529 339h82l75 180H484Z" fill="#ffb75b" opacity=".14"/>'+
+    halo(576,351,95,50,gold)+box(562,503,62,16,'#79493a')+box(564,505,60,9,'#ffe1a2')+
+    box(914,469,36,51,'#e4c194')+line('M950 477q28 0 0 30','#e4c194',6)+
+    repeat(14,i=>box(1000,132+22*i,420,3,'#65eaff',.3))+
+
+    mail(668,403,196,106)+halo(780,521,155,27,'#47ccda');
+  if(id==='hi_tunnel_breakroom' && file==='mid.svg') return box(77,202,343,255,'#553c32')+box(89,214,319,230,'#936a46')+
+    repeat(6,i=>'<g transform="translate('+(101+98*(i%3))+' '+(224+104*Math.floor(i/3))+') rotate('+(i*7%13-6)+')">'+box(3,5,90,94,ink,.4)+box(0,0,89,94,i===2?'#e3c87d':'#dfded0')+box(6,13,76,8,ink)+box(7,30,30,39,'#64716f')+repeat(7,j=>box(42,30+j*7,35-j%3*4,3,ink,.53))+box(40,1,8,7,'#a32e27')+'</g>')+
+    line('M440 460H1600','#28343e',6,.3)+box(1050,415,520,155,'#7e8682')+
+    repeat(4,i=>box(1054+i*129,422,124,144,'#d3d2bf')+box(1065+i*129,438,44,6,'#444c4e'))+
+    line('M570 180h420l-5 6H570','#acdbff',3,.55)+halo(763,335,350,210,'#4982ca');
+  if(id==='hk_mira_1014' && file==='mid.svg') return line('M166 595V167H425V595','#bb8463',4,.55)+line('M180 598V182H408V598','#544258',3)+
+    box(353,375,29,93,'#927357')+box(326,411,50,10,gold)+box(357,382,21,13,ink)+
+    repeat(8,i=>line('M'+(550+53*i)+' 97l-8 450','#de89a3',4,.14))+
+    halo(990,313,114,260,'#697bed')+screen(789,420,241,127)+
+    box(632,515,38,44,'#d9bd9c')+line('M670 521q27 1 0 25','#d9bd9c',5);
+  if(id==='ru_svo_terminal_f' && file==='back.svg') return halo(954,451,326,178,'#ffca82')+
+    '<path d="M625 480l141-12-63-60h34l116 55 109-4 50-54h14l-14 67-67 13-270 10Z" fill="#495768"/>'+
+    repeat(19,i=>box(686+i*13,478-i*.5,7,4,'#fddda0'))+repeat(32,i=>box(412+i*25,528,5,4,i%4?gold:light));
+  if(id.startsWith('hi_spot_') && file==='mid.svg') return line('M239 156Q735 69 1362 139','#9ddaff',5,.18)+line('M396 135L261 411M429 130L303 387','#dbefff',15,.044)+
+    halo(946,582,281,172,'#137a99')+repeat(70,i=>box(265+(i*389%1065),154+(i*157%249),2+i%6,2,'#cae8ff',.28))+
+    box(740,117,119,5,'#486580')+box(763,130,8,4,gold)+box(810,130,8,4,gold);
+  return '';
+}
+
 class SceneFX{
   constructor(root){
     this.root=root; root.classList.add('sfx');
@@ -62,7 +120,7 @@ class SceneFX{
     for(let i=0;i<im.data.length;i+=4){const v=Math.random()*255; im.data[i]=im.data[i+1]=im.data[i+2]=v; im.data[i+3]=22;} g.putImageData(im,0,0); return c;}
   load(def){
     this.def=def; this.layersEl.innerHTML=''; this.layerEls=[];
-    def.layers.forEach(L=>{const d=document.createElement('div'); d.className='sfx-layer'; d.innerHTML=L.svg; d.dataset.depth=L.depth; this.layersEl.appendChild(d); this.layerEls.push(d);});
+    def.layers.forEach(L=>{const d=document.createElement('div'); d.className='sfx-layer'; d.innerHTML=L.svg.replace('</svg>', () => dressScene(def.id, L.file) + '</svg>'); d.dataset.depth=L.depth; this.layersEl.appendChild(d); this.layerEls.push(d);});
     this.grade.style.background=def.grade||'transparent'; this.grade.style.mixBlendMode=def.gradeBlend||'soft-light';
     this.parts=[]; const f=def.fx||{};
     if(f.rain) for(let i=0;i<f.rain;i++) this.parts.push(this.rainDrop(true));

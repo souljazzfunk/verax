@@ -117,7 +117,7 @@ scenes:
         - {id: C2-03-021, tag: D, speaker: CH-02, ja: "電源を切ってるのに？ 何が問題なんだ？", en: "They're off. What's the problem?"}
         - {id: C2-03-022, tag: D, speaker: CH-01, ja: "電源が切れているかどうかを決めるのは、電話のほうだから。", en: "Because the phone decides whether it's really off."}
       options_ui:
-        note: "Accepted solutions (any): phones in another room / out of the room / powered off and sealed in the fridge. Fridge = option, not history (grade C, D-006)."
+        note: "D-032: minibar fridge or desk. The fridge is a reported suggestion, not proof of efficacy or of actual use."
       effects: [{set: {flag: phones_away}}]
     - trigger: USE laptop (type passphrase)
       requires_choice: true
@@ -186,7 +186,7 @@ scenes:
         - note: "Which agency and exact date need re-check (TL024 grade B). Keep 'investigators'."
     - trigger: TALK greenwald
       lines:
-        - {id: C2-05-040, tag: D, speaker: CH-02, ja: "待つ理由は何だ？ 一日遅れれば、向こうに一日やることになる。", en: "Why wait? Every day we hold it is a day we hand them."}
+        - {id: C2-05-040, tag: D, speaker: CH-02, ja: "名乗るのを明日まで待つ理由は何だ？　一日遅れれば、向こうに一日やることになる。", en: "Why wait another day to give your name? Every day we wait is a day we hand them."}
   goto: C2-06
 
 # ─────────────────────────────────────────────
@@ -231,7 +231,7 @@ scenes:
       lines:
         - {id: C2-07-020, tag: D, speaker: CH-03, ja: "……今、撮る？", en: "…Now?"}
         - {id: C2-07-021, tag: D, speaker: CH-01, ja: "今だ。", en: "Now."}
-        - {id: C2-07-022, tag: Q, source: TL025, speaker: CH-01, ja: "（拙訳）僕の名前は、エド・スノーデン。", en: "My name's Ed Snowden."}
+        - {id: C2-07-022, tag: Q, source: TL025, speaker: CH-01, ja: "僕の名前は、エド・スノーデン。", en: "My name's Ed Snowden."}
     - trigger: EXAMINE camera_preview
       grants_evidence: EV_VIDEO_BACKGROUND
       lines:
@@ -290,5 +290,5 @@ flashbacks:
     - {id: FB-Y-001, tag: F, source: TL002, speaker: narr, ja: "東京の西、横田。契約社員として、NSAの施設で働いていた。", en: "Yokota, west of Tokyo. A contractor at an NSA facility."}
     - {id: FB-Y-002, tag: F, source: TL002, speaker: narr, ja: "中国の大規模監視について、説明資料を作る仕事を任された。", en: "Asked to brief on China's mass surveillance."}
     - {id: FB-Y-003, tag: D, speaker: ed, ja: "（調べれば調べるほど、思った。僕たちに、同じことができないはずがない）", en: "(The deeper the digging, the stronger the thought: there's no way we can't do the same.)"}
-    - {id: FB-Y-004, tag: D, speaker: ed, ja: "（そして、できることは、たいてい、やっている）", en: "(And what we can do, we usually do.)"}
+    - {id: FB-Y-004, tag: D, speaker: ed, ja: "（あのときは、想像するしかなかった。いま、その答えを自分の手で閉じた）", en: "(Back then I could only guess. I just closed the files that gave me my answer.)"}
   grants_evidence_note: "Unlocks motive note for notebook. No evidence ID yet; Mystery Architect may add EV_YOKOTA_BRIEFING."

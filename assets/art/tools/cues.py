@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 SC={
  'pr_01_tunnel':('hi_tunnel_ops',[]),
  'pr_02_break':('hi_tunnel_breakroom',[]),
@@ -12,6 +13,7 @@ SC={
  'h_spot_harbor':('hi_spot_harbor',['usb']),
  'h_spot_airport':('hi_spot_airport',['usb']),
  'h_spot_roof':('hi_spot_roof',['usb']),
+ 'h_spot_other':('hi_car_night',['usb']),
  'h_spot_town':('hi_spot_town',['usb']),
  'p03_car':('hi_kunia_car',[]),
  'p01_breakroom':('hi_tunnel_breakroom',['tv_hearing','badge']),
@@ -37,23 +39,27 @@ SC={
  'c4_01_transfer':('ru_svo_passport',['official']),
  'c4_02_suits':('ru_svo_lounge',['offer']),
  'c4_03_seat':('ru_svo_terminal_f',['press','tv_on']),
- 'c4_04_nowhere':('ru_svo_terminal_f',['tv_on','harrison']),
- 'c4_05_morales':('ru_svo_terminal_f',['tv_on','harrison','night']),
+ 'c4_04_nowhere':('ru_svo_room',[]),
+ 'c4_05_morales':('ru_svo_room',[]),
  'c4_06_meeting':('ru_svo_backroom',[]),
- 'c4_06b_holder':('ru_svo_terminal_f',['tv_on','harrison','night']),
+ 'c4_06b_holder':('ru_svo_room',[]),
  'c4_07_outside':('ru_svo_exit',[]),
 }
 FA={'villain':'fa_offer','buried':'fa_screens','traced':'fa_screens','arrested':'fa_lights','extradited':'fa_lights','endangered':'fa_door'}
-_SCN=json.load(open('/mnt/project-files/snowden-game/narrative/build/scenario.json'))['scenes']
+_SCN=json.load(open(Path(__file__).resolve().parents[3]/'narrative/build/scenario.json'))['scenes']
 for t,a in FA.items():
     for r in ('hi','hk','ru'):
         if f'fa_{t}_{r}' in _SCN: SC[f'fa_{t}_{r}']=(a,[])
 WHEN={'c2_01_room':[{'if':'door_pillows','states':['pillows']}],
       'c2_08_escape':[{'if':'packed','states':['packed']}]}
+for room in ('c4_04_nowhere', 'c4_05_morales', 'c4_06b_holder'):
+    WHEN[room]=[{'if':flag, 'states':[state]} for flag,state in (
+        ('shirt_hung','laundry'), ('receipts','supper'), ('books_here','books'))]
 CMD={}
 def c(keys,**v):
     for k in keys.split(): CMD[k]=v
 # prologue
+c('pr_01_tunnel/look:logs',cutin='ci_dashboard')
 c('pr_01_tunnel/look:calls',cutin='ci_pillar_calls'); c('pr_01_tunnel/look:prism',cutin='ci_pillar_prism'); c('pr_01_tunnel/look:xks',cutin='ci_pillar_xks')
 c('pr_02_break/look:clipping',cutin='ci_newspaper')
 c('p01_breakroom/look:tv',cutin='ci_tv_hearing')
@@ -62,7 +68,7 @@ c('p02_desk/look:monitor',cutin='ci_dashboard'); c('p02_desk/look:heatmap',cutin
 c('h_home/look:article',cutin='ci_paper_poitras'); c('h_home/look:briefing',cutin='ci_slides'); c('h_home/look:news',cutin='ci_tv_news_us')
 c('h_home/look:check_keys',cutin='ci_key_compare'); c('h_home/use:mb4',cutin='ci_cards',add=['cards']); c('h_home/use:mb8',cutin='ci_flight_search')
 c('h_home/use:mb9',cutin='ci_note',add=['note']); c('h_home/use:home_line',cutin='ci_mail_plaintext')
-for s in ('mall','res','beach','lib','univ','hotel','harbor','airport','roof','town'):
+for s in ('mall','res','beach','lib','univ','hotel','harbor','airport','roof','town','other'):
     c(f'h_spot_{s}/use:inbox',cutin='ci_mail_encrypted'); c(f'h_spot_{s}/use:send',add=['sending']); c(f'h_spot_{s}/use:research',cutin='ci_flight_search')
     c(f'h_spot_{s}/move:leave',remove=['sending','usb'])
 c('h_depart/think:lindsay',add=['lindsay'])
@@ -94,8 +100,8 @@ c('c3_07_airport/show:passport',add=['passport','checking'])
 c('c3_07_airport/move:board',add=['cleared'],remove=['checking'])
 c('c4_01_transfer/show:passport',cutin='ci_passport_screen',add=['passport','denied'])
 # Moscow
-c('c4_03_seat/look:tv',cutin='ci_empty_seat'); c('c4_05_morales/look:tv',cutin='ci_airspace')
-c('c4_04_nowhere/look:around',remove=['harrison']); c('c4_04_nowhere/talk:harrison',add=['harrison'])
+c('c4_03_seat/look:tv',cutin='ci_empty_seat'); c('c4_05_morales/look:map',cutin='ci_airspace')
+c('c4_06b_holder/ask:papers',add=['books'])
 c('c4_04_nowhere/talk:trade',art='ru_svo_lounge',add=['refused'])
 CHOICE={'c2_03_rules/use:laptop#1':{'cutin':'ci_red_hood'},'c4_02_suits/talk:answer#2':{'add':['refused'],'remove':['offer']}}
 out={'version':'0.6.0','owner':'07 Art Director',
@@ -103,5 +109,5 @@ out={'version':'0.6.0','owner':'07 Art Director',
  'scenes':{k:{'art':a,'states':s,**({'when':WHEN[k]} if k in WHEN else {})} for k,(a,s) in SC.items()},
  'commands':CMD,'choices':CHOICE}
 out['portraits']={k:k for k in ['greenwald','poitras','macaskill','gellman','harrison','kucherena','tibbo','ho','lindsay','kay','supervisor','neighbor','front_desk','suits','wong','maricel','ravin','dilini','saman']}
-json.dump(out,open('/mnt/project-files/snowden-game/assets/art/cues.json','w'),indent=1,ensure_ascii=False)
+json.dump(out,open(Path(__file__).resolve().parents[1]/'cues.json','w'),indent=1,ensure_ascii=False)
 print(len(SC),len(CMD))

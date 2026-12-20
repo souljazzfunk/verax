@@ -1,0 +1,42 @@
+# D-033. Harrison and Kucherena recollections in research/03_moscow.md.
+# Specific days for household routines and all private conversations are dramatised.
+lines:
+  - {id: SV-01, tag: B, speaker: narr, ja: "乗り継ぎ区域に、二人で使える部屋が見つかった。窓はない。内側からドアを閉められる。", en: "A room for the two of us in transit. No window. We can close the door from the inside."}
+  - {id: SV-02, tag: D, speaker: ed, ja: "（誰にも見られずに靴下を脱げる。こんなにありがたいとは思わなかった）", en: "(I can take my socks off without anybody watching. I never thought I’d be so grateful.)"}
+  - {id: SV-03, tag: D, speaker: narr, ja: "サラはもう洗面台に水を張っている。僕は鞄のファスナーに手をかけた。", en: "Sarah is already filling the sink. I put a hand on the zip of my bag."}
+  - {id: SV-04, tag: D, speaker: ed, ja: "（出られるって言われたら、すぐに立てるように）", en: "(When they say we can go, I want to be on my feet.)"}
+  - {id: SV-05, tag: D, speaker: narr, ja: "シャツを一枚洗い、椅子の背に掛けた。裾から水が落ちる。紙コップで受ける。", en: "I wash a shirt and hang it over the chair. A paper cup catches the drips from the hem."}
+  - {id: SV-06, tag: D, speaker: narr, ja: "二日後。目が覚めた。時計は七時を指している。", en: "Two days later. I wake up. The clock says seven."}
+  - {id: SV-07, tag: D, speaker: ed, ja: "（朝か？　……いや、十九時だ）", en: "(Morning? …No. Nineteen hundred.)"}
+  - {id: SV-08, tag: D, speaker: CH-14, ja: "食べ物を買いに行ける時間、もうあまりないよ。", en: "We haven’t got long left to go and get food."}
+  - {id: SV-09, tag: D, speaker: narr, ja: "鞄の底まで探った。きれいなシャツはもうない。昨日のを着て出る。", en: "I dig right to the bottom of the bag. Nothing clean. I go out in yesterday’s shirt."}
+  - {id: SV-10, tag: D, speaker: narr, ja: "椅子のシャツに袖を通す。脇の縫い目だけ、まだひんやりしている。", en: "I pull on the shirt from the chair. The seams under the arms are still cool."}
+  - {id: SV-11, tag: D, speaker: narr, ja: "バーガーキングの袋を二つ抱えて部屋に戻る。昨日の袋と、どっちが今日のか分からなくなった。", en: "I bring back two Burger King bags. For a moment I can’t tell them from yesterday’s."}
+  - {id: SV-12, tag: D, speaker: CH-14, ja: "レシート、捨てないで。今日が何日か、そこに書いてある。", en: "Keep the receipt. At least it tells us what day it is."}
+  - {id: SV-13, tag: D, speaker: narr, ja: "6月30日。三枚増えたレシートの下に、エクアドルの渡航証が埋もれていた。", en: "June 30. Three more receipts. Underneath them, my Ecuadorian travel document."}
+  - {id: SV-14, tag: D, speaker: narr, ja: "7月1日の夜。折り目を伸ばしても、紙はまた同じところで折れる。", en: "The evening of July 1. I smooth out the paper. It folds itself along the same crease."}
+  - {id: SV-15, tag: D, speaker: narr, ja: "翌朝、サラが、返事の来た国に線を引いている。", en: "Next morning Sarah is crossing countries off a list as the replies come in."}
+  - {id: SV-16, tag: D, speaker: narr, ja: "7月3日。サラに起こされた。テレビに映っているのは、僕が乗っていない飛行機だった。", en: "July 3. Sarah wakes me. On television is a plane I’m not on."}
+  - {id: SV-17, tag: D, speaker: narr, ja: "7月7日。サラが紙袋の裏に、国の名前を三つ書いた。", en: "July 7. Sarah writes three country names on the back of a paper bag."}
+  - {id: SV-18, tag: D, speaker: CH-14, ja: "ベネズエラ、ニカラグア、ボリビア。受け入れる用意があるって。", en: "Venezuela, Nicaragua, Bolivia. They say they’re willing to take you."}
+  - {id: SV-19, tag: D, speaker: narr, ja: "三つの国を、路線図の上で丸く囲む。モスクワからそこまでの線が、一本も引けない。", en: "I circle all three on the route map. I can’t draw a single safe line to them from Moscow."}
+  - {id: SV-20, tag: D, speaker: CH-14, ja: "今夜はもう閉じよう、その地図。映画でも観ない？", en: "Let’s put the map away for tonight. Fancy a film?"}
+  - {id: SV-21, tag: D, speaker: narr, ja: "映画の途中で、ドアの向こうに足音。僕は一時停止を押した。", en: "Halfway through the film, footsteps outside our door. I hit pause."}
+  - {id: SV-22, tag: D, speaker: narr, ja: "足音は通り過ぎた。再生ボタンに指を置いたまま、引き返してくるのを待った。", en: "The footsteps pass. Finger on the play button, I wait for them to double back."}
+  - {id: SV-23, tag: D, speaker: CH-14, ja: "……エド。さっきの人、もう飛行機に乗ってると思うよ。", en: "…Ed. Whoever that was, I think they’re on their plane by now."}
+  - {id: SV-24, tag: D, speaker: narr, ja: "音量を一つ上げた。映画の最後まで、二人とも一度も席を立たなかった。", en: "I turn the sound up a notch. Neither of us moves until the credits roll."}
+  - {id: SV-25, tag: D, speaker: narr, ja: "7月11日。洗面台でシャツを絞っていると、サラがノートPCをこちらに向けた。", en: "July 11. I’m wringing out a shirt in the sink when Sarah turns her laptop towards me."}
+  - {id: SV-26, tag: D, speaker: ed, ja: "（明日、人に会う。襟のあるシャツは、朝までに乾くだろうか）", en: "(I’m seeing people tomorrow. Will the shirt with a collar dry by morning?)"}
+  - {id: SV-27, tag: D, speaker: narr, ja: "7月24日。空港を出るための書類がもう出た、と報じられている。", en: "July 24. The press is reporting that the papers I need to leave the airport have been issued."}
+  - {id: SV-28, tag: D, speaker: narr, ja: "このひと月、毎晩きちんと閉めてきた鞄だ。初めて、持ち手を握って待つ。", en: "I’ve zipped the bag shut every night for a month. For the first time I wait with my hand on the handle."}
+  - {id: SV-29, tag: D, speaker: narr, ja: "椅子からシャツを取り、鞄に押し込む。床の紙コップまで、危うく一緒に詰めるところだった。", en: "I stuff the shirt from the chair into my bag. I nearly pack the paper cup off the floor too."}
+  - {id: SV-30, tag: D, speaker: narr, ja: "ノック。クチェレナが両手に荷物を抱えている。温かいピザの匂いがした。", en: "A knock. Kucherena stands there with both hands full. I smell hot pizza."}
+  - {id: SV-31, tag: D, speaker: CH-01, ja: "……書類は？", en: "…The papers?"}
+  - {id: SV-32, tag: D, speaker: CH-17, ja: "まだです。審査中だそうです。", en: "Not yet. They tell me it’s still under review."}
+  - {id: SV-33, tag: D, speaker: narr, ja: "着替えの下に分厚い本が二冊。封筒はない。", en: "Beneath a change of clothes are two books. No envelope."}
+  - {id: SV-34, tag: D, speaker: ed, ja: "（『罪と罰』。読み終わるまでに、ここを出られるだろうか）", en: "(Crime and Punishment. Will I be out of here before I finish it?)"}
+  - {id: SV-35, tag: D, speaker: ed, ja: "（チェーホフなら、一話の途中で呼ばれても、また最初から読める）", en: "(Chekhov. If they call me halfway through a story, I can always start it again.)"}
+  - {id: SV-36, tag: D, speaker: narr, ja: "7月26日。書類が一通届いたという。今度は、ワシントンからモスクワ宛てだ。", en: "July 26. A letter has arrived. This one went from Washington to Moscow."}
+  - {id: SV-37, tag: D, speaker: narr, ja: "8月1日。ノック。いつもの癖で、ページにレシートを挟む。", en: "August 1. A knock. Out of habit I mark my page with a receipt."}
+  - {id: SV-38, tag: D, speaker: ed, ja: "（結局、『罪と罰』は読み終わらなかった）", en: "(I never did finish Crime and Punishment.)"}
+  - {id: SV-39, tag: D, speaker: ed, ja: "（この短編は、タクシーの中で読み終えよう）", en: "(I’ll finish this story in the taxi.)"}

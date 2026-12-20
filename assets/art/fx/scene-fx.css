@@ -47,3 +47,12 @@
 @keyframes sfxshine{to{transform:translateX(100%)}}
 @media (max-width:700px){.sfx-cutin__card{left:4%;width:92%;top:10%}}
 @media (prefers-reduced-motion: reduce){.sfx-cutin__card{transform:none;opacity:1;animation:none!important}.sfx-cutin__art,.sfx-cutin__shine{animation:none!important}}
+
+/* Warm highlights and cool shadows, with a fine phosphor raster on the scenery only. */
+.sfx-layers { filter: saturate(1.28) contrast(1.07) brightness(1.1); }
+.sfx-stage::after, .sfx-cutin__card::after {
+  content: ""; pointer-events: none; position: absolute; inset: 0;
+  background: repeating-linear-gradient(0deg, #02071924 0 1px, transparent 1px 3px),
+    linear-gradient(135deg, #ffb67324, transparent 44%, #429bde26);
+  mix-blend-mode: overlay;
+}

@@ -98,6 +98,24 @@ export class Engine {
     return this._finish(out);
   }
 
+  // At home the board groups currently available actions. Other scenes use their own menus.
+  homeTasks() {
+    if (this.state.scene !== 'h_home') return null;
+    const tasks = boardView(this.sc, this.state);
+    if (!tasks) return null;
+    const commands = this.commands();
+    if (commands.some(c => c.targets.some(t => t.id === 'depart')))
+      tasks.push({ id: 'departure', status: 'open', label: { ja: '出発の支度', en: 'Prepare to leave' } });
+    for (const task of tasks) {
+      if (task.status !== 'open') continue;
+      task.commands = commands.map(c => ({ ...c, targets: c.targets.filter(t =>
+        [].concat(t.board).includes(task.id) && !(task.id === 'MB1' && t.id.startsWith('spot_') &&
+          !this.state.flags.inf_i_poitras_safe)) })).filter(c => c.targets.length);
+      if (!task.commands.length) task.status = 'locked';
+    }
+    return tasks;
+  }
+
   /** Commands available now: [{verb, label, targets:[{id,label}]}] */
   commands() {
     const st = this.state;
@@ -112,7 +130,7 @@ export class Engine {
       result.push({
         verb: cmd.verb,
         label: cmd.label || this.verbs[cmd.verb] || { ja: cmd.verb, en: cmd.verb },
-        targets: targets.map(t => ({ id: t.id, label: t.label, aliases: t.aliases })),
+        targets: targets.map(t => ({ id: t.id, label: t.label, aliases: t.aliases, board: t.board })),
       });
     }
     // "show/use <item>" targets are generated from the inventory when the
@@ -137,6 +155,14 @@ export class Engine {
     const st = this.state;
     if (st.ending || st.pending) return [];
     const out = [];
+    // Nested prompts form one command. Esc must also restore once flags, notes and time.
+    // Lists contain immutable entries. Share those entries and the last checkpoint.
+    const before = { ...st, flags: { ...st.flags }, visited: { ...st.visited },
+      used: { ...st.used }, firedTriggers: { ...st.firedTriggers } };
+    for (const key of ['items', 'notes', 'causes', 'timeline', 'log']) {
+      if (st[key]) before[key] = st[key].slice();
+    }
+    if (st.pendingHeat) before.pendingHeat = structuredClone(st.pendingHeat);
     const cmd = (this.scene.commands || []).find(c => c.verb === verb && check(c.if, st)
       && ((c.targets || []).some(t => t.id === targetId) || c.fromItems));
     const target = cmd && (cmd.targets || []).find(t => t.id === targetId && check(t.if, st));
@@ -150,14 +176,27 @@ export class Engine {
     } else {
       this._run([{ say: this.sc.meta.defaultResponse }], out);
     }
+    if (st.pending) Object.assign(st.pending, { before, cancel: true });
     return this._finish(out);
+  }
+
+  // These marks belong to the notebook and survive backing out of the travel decision.
+  toggleDestination(index) {
+    const st = this.state;
+    const cards = this.sc.destinationCards;
+    if (!cards?.[index]) return;
+    const marks = new Set(st.excludedPlaces);
+    if (!marks.delete(index) && marks.size < cards.length - 1) marks.add(index);
+    st.excludedPlaces = [...marks];
+    if (st.pending?.before) st.pending.before.excludedPlaces = st.excludedPlaces;
   }
 
   /** Pick option i of an open choice. */
   choose(i) {
     const st = this.state;
     if (!st.pending) return [];
-    const { options, rest, scene } = st.pending;
+    const { options, rest, scene, before } = st.pending;
+    if (st.pending.ui === 'destinations' && st.excludedPlaces?.includes(i)) return [];
     const opt = options[i];
     if (!opt) return [];
     st.pending = null;
@@ -171,6 +210,7 @@ export class Engine {
     if (st.scene === sceneBefore && sceneBefore === scene && !st.ending && !st.pending) {
       this._run(rest, out);
     }
+    if (before && st.pending) Object.assign(st.pending, { before, cancel: true });
     return this._finish(out);
   }
 
@@ -178,7 +218,8 @@ export class Engine {
   cancel() {
     const st = this.state;
     if (!st.pending?.cancel) return null;
-    st.pending = null;
+    if (st.pending.before) this.state = { ...st.pending.before, theories: st.theories };
+    else st.pending = null;
     return this._finish([]);
   }
 
@@ -218,7 +259,7 @@ export class Engine {
     if (scene.checkpoint) this._checkpoint(out);
     const first = !st.visited[sceneId];
     st.visited[sceneId] = (st.visited[sceneId] || 0) + 1;
-    out.push({ type: 'scene', scene: sceneId });
+    out.push({ type: 'scene', scene: sceneId, clock: st.clock });
     (st.timeline ||= []).push({ scene: sceneId, clock: st.clock });
     if (st.timeline.length > 200) st.timeline.shift();
     this._run(first ? (scene.onEnter || []) : (scene.onReturn || scene.onEnter || []), out);
@@ -269,7 +310,13 @@ export class Engine {
       if (st.ending || st.pending) return;
       if (out.length > MAX_STEPS || depth > 50) throw new Error('Runaway script in scene ' + st.scene);
       const a = actions[i];
+      if (a.view) out.push({ type: 'view', id: a.view });
       if (a.say) out.push({ type: 'say', text: a.say, speaker: a.speaker || null });
+      if (a.settleHeat && st.pendingHeat?.[a.settleHeat]) {
+        const pending = st.pendingHeat[a.settleHeat];
+        delete st.pendingHeat[a.settleHeat];
+        this._heat(pending.delta, pending, out);
+      }
       if (a.set) {
         // R3 fail arcs: the choice that set fail_end is where it went wrong; the arc's own choices come later.
         if (a.set.fail_end && !st.failedAt) st.failedAt = { choice: this._ctx || null, scene: st.scene, clock: st.clock, ending: a.set.fail_end };
@@ -300,15 +347,22 @@ export class Engine {
           out.push({ type: 'note', note: rev });
         }
       }
-      if (typeof a.heat === 'number') this._heat(a.heat, a, out);
+      if (typeof a.heat === 'number') {
+        if (a.deferHeat) {
+          // Trace still records the action immediately. Heat follows Ed's later reflection.
+          const pending = st.pendingHeat ||= {};
+          const entry = pending[a.deferHeat] ||= { delta: 0, reason: a.reason || a.cause };
+          entry.delta += a.heat;
+        } else this._heat(a.heat, a, out);
+      }
       if (a.clockTo) {
         // Jump to a wall-clock moment the text names; never backwards.
         const to = Date.parse(a.clockTo);
-        if (to > st.clock) { out.push({ type: 'time', minutes: Math.round((to - st.clock) / 60000) }); st.clock = to; }
+        if (to > st.clock) { out.push({ type: 'time', dayBreak: a.dayBreak, noFade: a.noFade, clock: to, minutes: Math.round((to - st.clock) / 60000) }); st.clock = to; }
       }
       if (typeof a.time === 'number') {
         st.clock += a.time * 60000;
-        out.push({ type: 'time', minutes: a.time });
+        out.push({ type: 'time', clock: st.clock, minutes: a.time });
       }
       if (a.sfx) out.push({ type: 'sfx', id: a.sfx });
       if (a.sting) out.push({ type: 'sting', id: a.sting });
@@ -322,6 +376,7 @@ export class Engine {
         const options = a.choice.filter(o => check(o.if, st));
         st.pending = { options, rest: actions.slice(i + 1), scene: st.scene, prompt: a.prompt || null, ui: a.ui || null,
           status: a.status || null, cancel: !!a.cancel };
+        if (a.travelView) st.pending.travelView = a.travelView;
         out.push({ type: 'choice', prompt: a.prompt || null, ui: a.ui || null });
         return;
       }

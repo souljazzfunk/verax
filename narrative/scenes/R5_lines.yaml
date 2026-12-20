@@ -1,0 +1,15 @@
+# Dramatised dialogue and private thoughts, not recorded quotations.
+lines:
+  - {id: R5-ANSWER, tag: D, speaker: CH-01, ja: "いま僕が名乗れば、明日の一面は僕の顔だ。まだ、みんな電話のことしか知らない。", en: "If I give my name now, my face is tomorrow’s front page. So far, people only know about the phone records."}
+  - {id: R5-PRISM, tag: D, speaker: ed, ja: "（次の記事で、メールや写真のことも明るみに出る。せめてそこまでは、僕の名前で紙面を埋めたくない）", en: "(The next story will bring the emails and photos to light. At least until then, I want my name out of the headlines.)"}
+  - {id: R5-DOOR, tag: D, speaker: narr, ja: "靴を履き、鞄を肩にかけた。ドアの前で足が止まる。", en: "Shoes on, bag over my shoulder. I stop at the door."}
+  - {id: R5-ASK, tag: D, speaker: CH-01, ja: "グレン、今すぐここを出たい。今夜だけでも泊まれる所はないか。", en: "Glenn, I want to get out of here now. Is there anywhere I could stay, even just for tonight?"}
+  - {id: R5-REPLY, tag: D, speaker: CH-02, ja: "弁護士をあたってる。まだ返事がない。次のホテルでも、チェックインには旅券が要るぞ。", en: "I’ve put out a call for a lawyer. No word yet. Another hotel will want your passport too."}
+  - {id: R5-BAG, tag: D, speaker: ed, ja: "（行き先もなく、顔が世界に流れる瞬間を路上で迎えるのか。……着替えは一枚でいい。鞄を一つにして、連絡を待とう）", en: "(Do I want to be on the street with nowhere to go when my face hits the news? One change of clothes. One bag. Ready for the call.)"}
+  - {id: R5-STAY, tag: D, speaker: ed, ja: "（次の宿にも旅券の記録が残る。行き先が決まるまでは、ここで記者たちと連絡を取ろう）", en: "(Another hotel means another passport record. Until I have somewhere to go, I can keep in touch with the reporters here.)"}
+  - {id: R5-READY, tag: D, speaker: ed, ja: "（鞄は昨夜のうちにまとめた。グレンに迎えを頼めば、すぐ動ける）", en: "(Packed last night. Just need Glenn to confirm the ride.)"}
+  - {id: HS-search, tag: D, speaker: ed, ja: "（あの検索欄に、名前を入れる必要はなかった。僕の名前と、調べた相手の名前が一緒に残った）", en: "(I didn’t need to run that search. Now my name is on the same line as the person I looked up.)"}
+  - {id: HS-timing, tag: D, speaker: ed, ja: "（いつ出るかも聞かずに任せてしまった。まだここにいるうちに記事が出たら？）", en: "(I left the timing to them without even asking. What if the story breaks while I’m still here?)"}
+  - {id: HS-early, tag: D, speaker: ed, ja: "（最初の記事に僕の顔が載れば、みんなは僕のことを調べ始める。肝心の文書を読んでくれるだろうか）", en: "(If my face is on the first story, people will look me up. Will they even read the documents?)"}
+  - {id: HS-never, tag: D, speaker: ed, ja: "（最後まで名乗らなければ、隣の席の彼も、ずっと容疑者のままだ）", en: "(If I never come forward, the man at the next desk stays a suspect.)"}
+  - {id: HS-leave, tag: D, speaker: ed, ja: "（急に席を空けた理由を聞かれたら、上司はまず僕の閲覧記録を開くだろう）", en: "(When they ask why I left so abruptly, my boss will probably pull up my access log first.)"}

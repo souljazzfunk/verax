@@ -1,0 +1,16 @@
+# D-037. Reconstructed exchanges, not verbatim testimony.
+lines:
+  - {id: HI8-01, tag: D, speaker: narr, ja: "出口で、いつもの警備員に呼び止められた。「エド。今日はずいぶん早かったな」", en: "The usual guard stops me at the exit. “Ed. That was pretty quick today.”"}
+  - {id: HI8-02, tag: D, speaker: ed, ja: "（早い？　もう六時だ。……いつから見てた？）", en: "(Quick? It’s six already. How long has he been watching me?)"}
+  - {id: HI8-03, tag: D, speaker: narr, ja: "彼の指が、手元のキューブを指した。「さっきまで、ばらばらだったろ？」", en: "He points at the cube in my hand. “That thing was all scrambled a second ago.”"}
+  - {id: HI8-04, tag: D, speaker: narr, ja: "笑って、六つの面を順に見せた。いつもなら、ここで彼に崩してもらう。", en: "I laugh and show him all six faces. This is where I usually let him scramble it again."}
+  - {id: HI8-05, tag: D, speaker: ed, ja: "（「さっき」って、どこから僕の手元が見えたんだろう）", en: "(“A second ago.” Where was he standing when he saw my hands?)"}
+  - {id: HK8-01, tag: D, speaker: narr, ja: "夜中、廊下で鍵束が鳴った。鍵の先で、何度も鍵穴を探る音。枕から耳を離した。", en: "Keys jangle in the hall in the middle of the night. Metal scrapes around a keyhole, over and over. I lift my ear off the pillow."}
+  - {id: HK8-02, tag: D, speaker: ed, ja: "（マリセルは、そこに寝てる。じゃあ、誰が開けようとしてる？）", en: "(Maricel’s asleep right there. Who’s letting themselves in?)"}
+  - {id: HK8-03, tag: D, speaker: narr, ja: "ドアの下の細い光を、影が横切った。", en: "A shadow crosses the strip of light under the door."}
+  - {id: HK8-04, tag: D, speaker: narr, ja: "壁の向こうで戸が閉まった。水を流す音。隣だった。", en: "A door shuts on the other side of the wall. Water runs. Next door."}
+  - {id: HK8-05, tag: D, speaker: narr, ja: "朝、あの子がまたキューブを差し出した。あの笑い声が隣まで聞こえていたら、僕の声も。", en: "In the morning the little girl holds out the cube again. If that laugh carried through the wall, so did my voice."}
+  - {id: HK8-06, tag: D, speaker: narr, ja: "朝、マリセルにパンを渡された。「ありがとう」が、囁き声になった。", en: "In the morning Maricel hands me some bread. My “thank you” comes out in a whisper."}
+  - {id: RU8-01, tag: D, speaker: ed, ja: "（プーチンが出した条件は、米国に損害を与える目的の活動をやめることだ）", en: "(Putin set one condition for staying here. Stop any work aimed at harming the United States.)"}
+  - {id: RU8-02, tag: D, speaker: ed, ja: "（国に害を与えるために告発したわけじゃない。その条件なら、守れる）", en: "(I didn’t come forward to hurt my country. I can live by that condition.)"}
+  - {id: RU8-03, tag: D, speaker: CH-01, ja: "渡航できるまで、ロシアに一時庇護を求めたい。どうか力を貸してください。", en: "Until I can travel, I’d like to seek temporary asylum here in Russia. I need your help."}

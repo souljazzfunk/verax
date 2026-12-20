@@ -30,6 +30,13 @@ const drain = async () => { for (let i = 0; i < 40 && (await state()).waiting; i
 await drain();
 await p.waitForTimeout(500); // input lock after Next (N5)
 
+// Complete the three files to unlock the first grouped command.
+assert.doesNotMatch(await p.innerText('#cmds'), /Yokota|Back to work/);
+await p.evaluate(() => {
+  Object.assign(__se.engine.state.flags, { ev_bulk_phone_records: true, ev_prism_slides: true, ev_xks_training: true, ev_heartbeat_logs: true });
+  __se.play([]);
+});
+assert.match(await p.innerText('#cmds'), /Back to work/);
 // F2 (R2-03): groups (Think/Move) open their list first; nothing runs yet.
 const verbs = await p.$$eval('#cmds [data-pick]', bs => bs.map(b => b.textContent));
 const before = await state();
@@ -214,6 +221,191 @@ assert.equal(await p.evaluate(() => localStorage.getItem('snow-escape:pref:mute'
 await p.click('.se-btn--mute');
 assert.equal(await p.$eval('.se-btn--mute', b => b.getAttribute('aria-pressed')), 'false');
 
+// R5: wait in the break room, then return home through the actual menu.
+await p.reload();
+await p.click('.se-title .se-btn:has-text("New game")');
+await drain();
+await p.evaluate(() => {
+  const e = __se.engine;
+  e._enter('pr_02_break', []);
+  e.state.flags.resolve = true;
+  __se.shownClock = e.state.clock;
+  __se.play([{ type: 'scene', scene: 'pr_02_break' }]);
+});
+await p.waitForTimeout(500);
+await p.locator('#cmds .se-btn--group').filter({ hasText: 'Wait' }).click();
+await p.locator('#cmds [data-pick]').filter({ hasText: 'restless' }).click();
+await p.waitForSelector('#fade.is-on');
+await p.waitForTimeout(900);
+assert.equal(await p.$eval('#fade', el => getComputedStyle(el).opacity), '1');
+await p.waitForFunction(() => __se.waiting);
+assert.match(await p.innerText('#live'), /cold coffee/);
+await drain();
+await p.waitForTimeout(500);
+await p.locator('#cmds .se-btn--group').filter({ hasText: 'Move' }).click();
+await p.locator('#cmds [data-pick]').filter({ hasText: 'Head home' }).click();
+await p.waitForFunction(() => __se.waiting);
+assert.equal((await state()).scene, 'h_home');
+assert.match(await p.innerText('#live'), /tunnel and home/);
+await p.keyboard.press('s');
+await p.waitForTimeout(500);
+assert.equal(await p.locator('#cmds [data-pick]').count(), 1);
+await p.locator('#cmds [data-pick]').filter({ hasText: 'Board' }).click();
+assert.match(await p.evaluate(() => document.activeElement.textContent), /Choose the journalist/);
+await p.keyboard.press('Enter');
+assert.match(await p.innerText('#cmds'), /Greenwald/);
+assert.doesNotMatch(await p.innerText('#cmds'), /leave rules|cables|Check the keys/);
+// The same task survives even when a choice temporarily leaves no commands.
+await p.locator('#cmds .se-obj').filter({ hasText: 'Greenwald' }).click();
+await p.keyboard.press('s');
+await p.waitForTimeout(500);
+assert.equal(await p.evaluate(() => __se.task), 'MB1');
+assert.match(await p.innerText('#cmds'), /Decide/);
+await p.evaluate(() => {
+  const e = __se.engine;
+  Object.assign(e.state.flags, { chose_journalist: true, ev_prism_slides: true, ev_xks_training: true });
+  __se.task = 'MB2';
+  e._enter('h_spot_mall', []);
+  e.state.pending = null;
+  __se.play([{ type: 'scene', scene: 'h_spot_mall' }]);
+});
+await p.waitForTimeout(500);
+await p.locator('#cmds .se-btn--group').filter({ hasText: 'Move' }).click();
+await p.locator('#cmds [data-pick]').filter({ hasText: 'Leave' }).click();
+await p.keyboard.press('s');
+await p.waitForTimeout(500);
+assert.equal((await state()).scene, 'h_home');
+assert.equal(await p.evaluate(() => __se.task), 'MB2');
+assert.match(await p.innerText('#cmds'), /Think/);
+assert.equal(await p.evaluate(() => window.__ART__.cues.commands['p02_desk/look:partners'].cutin), 'ci_partners');
+await p.locator('.se-hud button').filter({ hasText: /^Log$/ }).click();
+assert.equal(await p.innerText('#overlay h2'), 'Log');
+assert.equal(await p.locator('#overlay .se-tabs').count(), 0);
+await p.keyboard.press('l');
+assert.equal(await p.innerText('#overlay h2'), '会話ログ');
+await p.keyboard.press('h');
+assert.equal(await p.locator('#overlay').count(), 0);
+// Completed tasks do not take a number. The second open task is selected directly.
+await p.evaluate(() => Object.assign(__se.engine.state.flags, { clapper_done: true, x5_checked: true, x4_got: true, x6_got: true }));
+await p.keyboard.press('b');
+const tasks = p.locator('.se-board__task button');
+assert.equal(await tasks.first().getAttribute('data-pick'), '1');
+const second = await tasks.nth(1).innerText();
+await p.keyboard.press('2');
+assert.equal(await p.locator('#overlay').count(), 0);
+assert.ok((await p.innerText('#cmds .se-cmds__head')).includes(second.slice(1).trim()));
+await p.setViewportSize({ width: 390, height: 844 });
+await p.locator('#dock button').filter({ hasText: '会話ログ' }).click();
+assert.equal(await p.innerText('#overlay h2'), '会話ログ');
+await p.keyboard.press('Escape');
+await p.evaluate(() => {
+  const e = __se.engine;
+  e.state.flags.inf_i_true_cover = true;
+  __se.play(e.act('use', 'mb7'));
+});
+await p.waitForTimeout(1800);
+await p.keyboard.press('s');
+await p.locator('#cmds [data-pick="1"]').filter({ hasText: 'てんかん' }).waitFor();
+assert.match(await p.innerText('.se-hud__place'), /クニア/);
+await p.keyboard.press('Escape');
+assert.doesNotMatch(await p.innerText('.se-hud__place'), /クニア/);
+await p.evaluate(() => {
+  const e = __se.engine;
+  e._enter('c3_02_laichikok', []);
+  __se.play(e.act('call', 'ownphone'));
+});
+await p.locator('#cmds [data-pick="2"]').filter({ hasText: '発信する' }).waitFor();
+await p.keyboard.press('Escape');
+assert.equal((await state()).scene, 'c3_02_laichikok');
+assert.equal(await p.evaluate(() => __se.engine.state.pending), null);
+// A decision on SU213 must retain its background across languages and dismiss it on Esc.
+await p.evaluate(() => {
+  const e = __se.engine;
+  e._enter('c3_07_airport', []);
+  e.state.flags.boarding = true;
+  __se.play(e.act('move', 'board'));
+});
+await p.keyboard.press('s');
+await p.locator('#cmds [data-pick="2"]').filter({hasText: '眠ったふり'}).waitFor();
+assert.equal(await p.locator('#journey svg').count(), 1);
+await p.keyboard.press('l');
+assert.match(await p.innerText('#cmds'), /Pretend to sleep/);
+assert.equal(await p.locator('#journey svg').count(), 1);
+await p.keyboard.press('Escape');
+assert.equal(await p.locator('#journey').count(), 0);
+assert.equal((await state()).scene, 'c3_07_airport');
+await p.setViewportSize({width: 1280, height: 800});
+await p.evaluate(() => {
+  const e = __se.engine;
+  e._enter('c4_04_nowhere', []);
+  __se.play([{type: 'scene', scene: e.state.scene}]);
+});
+await p.waitForTimeout(2000);
+const laundry = p.locator('#scene [data-state="laundry"]').last();
+await laundry.waitFor({state: 'attached'});
+assert.ok(!await laundry.isVisible());
+await p.evaluate(() => __se.play(__se.engine.act('use','bag')));
+await p.keyboard.press('s');
+await p.locator('#cmds [data-pick="2"]').filter({hasText: 'sink'}).waitFor();
+await p.keyboard.press('l');
+assert.match(await p.innerText('#cmds'), /シャツを洗う/);
+await p.waitForFunction(() => performance.now() > (__se.lockUntil || 0));
+await p.locator('#cmds [data-pick="2"]').filter({hasText: 'シャツを洗う'}).click();
+assert.ok(await p.evaluate(() => __se.engine.state.flags.shirt_hung));
+await p.keyboard.press('s');
+await p.waitForFunction(() => !__se.holding && __se.waiting);
+await p.keyboard.press('s');
+await p.waitForTimeout(900);
+if (process.env.SVO_PREVIEW) await p.screenshot({path: process.env.SVO_PREVIEW});
+await laundry.waitFor({state:'visible', timeout:3000});
+await p.evaluate(() => {
+  const e = __se.engine;
+  e.act('use','food');
+  e._enter('c4_06b_holder', []);
+  e.act('ask','papers');
+  __se.play([{type:'scene', scene:e.state.scene}]);
+});
+await p.waitForTimeout(2200);
+for (const item of ['supper','books']) {
+  const prop = p.locator('#scene [data-state="' + item + '"]').last();
+  await prop.waitFor({state:'visible', timeout:3000});
+  const box = await prop.boundingBox();
+  assert.ok(box.x + box.width < (await p.locator('#cmds').boundingBox()).x);
+  assert.ok(box.y < (await p.locator('#msg').boundingBox()).y);
+}
+if (process.env.SVO_PREVIEW) await p.screenshot({path: process.env.SVO_PREVIEW + '.books.png'});
+// Inspect the board task through the same buttons used by the player.
+await p.evaluate(() => {
+  const e = __se.engine;
+  e._enter('h_home', []);
+  e.state.clock = Date.parse('2013-05-01T20:00:00-10:00');
+  Object.assign(e.state.flags, {clapper_done:true, mb5:true, mb8:false, ev_leak_hunt_speed:false,
+    inf_i_hk_buys_time:true, ev_hk_extradition_law:true, dest_eu:false});
+  __se.shownClock = e.state.clock;
+  __se.prevClock = null;
+  __se.task = 'MB8';
+  __se.play([{type:'scene', scene:'h_home'}]);
+});
+await p.waitForTimeout(550);
+await p.locator('#cmds .se-obj').filter({hasText:'5月13日'}).click({timeout:3000});
+assert.equal(await p.locator('#fade').count(),0);
+await p.keyboard.press('s');
+await p.waitForTimeout(500);
+await p.locator('#cmds .se-obj').filter({hasText:'8枚'}).click({timeout:3000});
+assert.equal(await p.locator('.se-destinations article').count(),8);
+await p.locator('.se-destinations button').first().click();
+await p.keyboard.press('l');
+assert.equal(await p.locator('.se-destinations .is-crossed').count(),1);
+await p.keyboard.press('Escape');
+await p.keyboard.press('s');
+await p.waitForTimeout(500);
+await p.locator('#cmds .se-obj').filter({hasText:'Choose where'}).click({timeout:3000});
+await p.keyboard.press('s');
+assert.equal(await p.locator('#cmds [data-pick="1"]').count(),0);
+await p.locator('#cmds button').filter({hasText:'Review destination'}).click({timeout:3000});
+await p.locator('.se-destinations .is-crossed button').click();
+await p.keyboard.press('Escape');
+assert.equal(await p.locator('#cmds [data-pick="1"]').count(),1);
 assert.deepEqual(errors, []);
 await browser.close();
 console.log('ui-regression: ok');

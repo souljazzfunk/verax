@@ -382,6 +382,7 @@ export const SCENE_SOUND = {
   h_spot_harbor: { ambience: 'comms_harbor' },
   h_spot_airport: { ambience: 'comms_airport' },
   h_spot_roof: { ambience: 'comms_roof' },
+  h_spot_other: { ambience: 'comms_town' },
   h_spot_town: { ambience: 'comms_town' },
   p03_car: { music: 'night_drive', ambience: 'night_car' },
   c2_02_alligator: { music: 'mira_mall' },                 // R3-20: leaving 1014 changes the music

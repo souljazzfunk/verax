@@ -26,13 +26,13 @@ lines:
   - {id: C4-03-030, tag: F, speaker: tv_news, ja: "香港政府によると、米国の要請書にはスノーデン氏のミドルネームが『ジェームズ』と記され、旅券番号もありませんでした。", en: "According to Hong Kong, the US request gave Mr. Snowden's middle name as 'James' and listed no passport number."}
   - {id: C4-03-031, tag: D, speaker: ed, ja: "（ジョセフだ。……その一語の間違いが、扉の隙間だった）", en: "(It's Joseph. …That one wrong word was the gap in the door.)"}
   # C4 — paperless (G12a)
-  - {id: C4-03-040, tag: D, speaker: ed, ja: "（無効な書類で動けば、捕まえる口実を自分から差し出すことになる。乗らない）", en: "(Move on void papers and the arrest is handed to them. Not boarding.)"}
+  - {id: C4-03-040, tag: D, speaker: ed, ja: "（乗り継ぎで一度、突き返された旅券だ。もう一度出したって、答えは変わらない）", en: "(They’ve already turned this passport down once. Showing it again won’t change the answer.)"}
   # C4 — Holder letter (G12c, 07-26)
   - {id: C4-06-020, tag: F, speaker: tv_news, ja: "米司法長官はロシア司法相への書簡で、スノーデン氏に死刑は求めず、拷問もしないと約束しました。米国への直行便にのみ使える旅券を発行するとしています。", en: "In a letter to Russia's justice minister, the US Attorney General promised no death penalty and no torture, and offered a passport valid only for a direct flight to the US."}
-  - {id: C4-06-021, tag: Q, source: "TL045 Holder letter 2013-07-23", speaker: tv_news, ja: "（字幕・拙訳）スノーデン氏は拷問されない。米国では拷問は違法である。", en: "Mr. Snowden will not be tortured. Torture is unlawful in the U.S."}
-  - {id: C4-06-022, tag: D, speaker: ed, ja: "（スパイ活動法の裁判では、公益のためだったと訴えることすらできない。ドレイクのときと同じだ）", en: "(In an Espionage Act trial, not even the public-interest argument is allowed. Same as Drake.)"}
+  - {id: C4-06-021, tag: Q, source: "TL045 Holder letter 2013-07-23", speaker: tv_news, ja: "スノーデン氏は拷問されない。米国では拷問は違法である。", en: "Mr. Snowden will not be tortured. Torture is unlawful in the U.S."}
+  - {id: C4-06-022, tag: D, speaker: ed, ja: "（何のために知らせたのか。それを法廷で聞いてもらえるとは、どこにも書いていない）", en: "(Nothing in that letter says the court will hear why I came forward.)"}
   - {id: C4-06-023, tag: D, speaker: ed, ja: "（檻から出してくれるという。行き先は、別の檻だ）", en: "(They're offering me a way out of the cage. Into another one.)"}
   # LA-027: 06-22 beat
-  - {id: C3-06-050, tag: F, source: TL035, speaker: narr, ja: "6月22日（土）。サラ・ハリソンが、ロンドンから届いた一枚の紙を持ってきた。", en: "Saturday, June 22. Sarah Harrison arrives with a single sheet of paper from London."}
+  - {id: C3-06-050, tag: F, source: TL035, speaker: narr, ja: "6月22日（土）。サラ・ハリソンから連絡。ロンドンから、一枚の書類が届いたという。", en: "Saturday, June 22. Word from Sarah Harrison. A single sheet of paper has arrived from London."}
   # fire alarm: no smoke
   - {id: C2-06-003, tag: D, speaker: narr, ja: "煙の匂いはしない。廊下から、人の声も聞こえない。", en: "No smell of smoke. No voices in the corridor."}

@@ -1,18 +1,116 @@
 {
+ "destinationCards": [
+  {
+   "advantage": {
+    "ja": "1　米国内で記者と会う。利点：移動の危険がない。",
+    "en": "1. Meet the journalists inside the US. Upside: no travel risk."
+   },
+   "risk": {
+    "ja": "欠点：記事が出る前に捕まれば、何も渡せない。契約社員を守る法はない。ドレイクの前例。",
+    "en": "Flaw: caught before the story runs, nothing gets handed over. No law protects a contractor. Drake's precedent."
+   },
+   "clue": "ev_drake_file"
+  },
+  {
+   "advantage": {
+    "ja": "2　英国、カナダ、豪州、NZ。利点：英語が通じる。英国にはガーディアンがある。",
+    "en": "2. Britain, Canada, Australia, NZ. Upside: English. Britain has the Guardian."
+   },
+   "risk": {
+    "ja": "欠点：米国と情報を分け合う同盟国。求められれば、すぐに引き渡す。",
+    "en": "Flaw: allies that share intelligence with the US. Asked, they hand people over at once."
+   },
+   "clue": "ev_five_eyes_doc"
+  },
+  {
+   "advantage": {
+    "ja": "3　欧州の国。利点：報道の自由と、人権の機関。",
+    "en": "3. A European country. Upside: press freedom, human-rights bodies."
+   },
+   "risk": {
+    "ja": "欠点：米国に強く求められて、政治犯の引き渡しを断れるとは思えない。",
+    "en": "Flaw: under hard US pressure, unlikely to refuse handing over a political offender."
+   },
+   "clue": "dest_eu"
+  },
+  {
+   "advantage": {
+    "ja": "4　アイスランド。利点：報道の自由を守る法を整えてきた。考え方が近い国。",
+    "en": "4. Iceland. Upside: laws built to protect a free press. A country that shares the same values."
+   },
+   "risk": {
+    "ja": "欠点：小さな国。世論が動く前に、米国が素早く圧力をかけられる。着く前に止められるおそれもある。",
+    "en": "Flaw: a small country. The US can lean on it fast, before the public has a say. And the trip could be stopped on the way."
+   },
+   "clue": "ev_leak_hunt_speed",
+   "context": {
+    "ja": "（本当は、ここへ行きたい。でも、あのニュースで追う側の速さを思い知った）",
+    "en": "(This is where I’d like to go. But that news story showed me how quickly they can move.)"
+   }
+  },
+  {
+   "advantage": {
+    "ja": "5　中南米かアフリカの国。利点：米国に逆らう政府なら、受け入れるかもしれない。",
+    "en": "5. A country in Latin America or Africa. Upside: a government that defies the US might take me in."
+   },
+   "risk": {
+    "ja": "欠点：米国が昔から好きに動いてきた地域だ。連れ去られる危険がある。",
+    "en": "Flaw: the US has long acted freely in these regions. The risk of being snatched."
+   },
+   "clue": "dest_latam"
+  },
+  {
+   "advantage": {
+    "ja": "6　中国かロシア。利点：米国の手が届かない。",
+    "en": "6. China or Russia. Upside: out of US reach."
+   },
+   "risk": {
+    "ja": "欠点：地図でそこを指しただけで『敵国のスパイ』と呼ばれる。告発そのものが信じてもらえなくなる。",
+    "en": "Flaw: point at them on a map and the words are 'enemy spy'. Nobody would believe the disclosures."
+   },
+   "clue": "dest_cr"
+  },
+  {
+   "advantage": {
+    "ja": "7　中東の国。利点：米国と距離を置く政府もある。",
+    "en": "7. A country in the Middle East. Upside: some governments keep their distance from the US."
+   },
+   "risk": {
+    "ja": "欠点：米軍の基地と、米国と組む政府が多い。人権の守りも弱い。安全に身を寄せる先にならない。",
+    "en": "Flaw: US bases and US-aligned governments everywhere, and weak human-rights protection. No safe place to shelter."
+   },
+   "clue": "dest_me"
+  },
+  {
+   "advantage": {
+    "ja": "8　香港。利点：報道が活発で、ネットに検閲がない。",
+    "en": "8. Hong Kong. Upside: a lively press, an uncensored internet."
+   },
+   "risk": {
+    "ja": "欠点：中国の影響。中国のスパイと見られる危険がある。",
+    "en": "Flaw: China's shadow. The risk of being painted as China's spy."
+   },
+   "clue": "ev_hk_extradition_law",
+   "context": {
+    "ja": "香港は米国と引渡しの取り決めがあるが、審理は香港の裁判所が行う",
+    "en": "HK has a surrender deal with the US, but its own courts hear each case"
+   }
+  }
+ ],
  "meta": {
   "id": "snow-escape",
   "version": "0.1.0",
   "title": {
-   "ja": "ヴェラックス",
-   "en": "Verax"
+   "ja": "VERAX",
+   "en": "VERAX"
   },
   "kicker": {
    "ja": "実話に基づくアドベンチャー",
    "en": "An adventure based on a true story"
   },
   "subtitle": {
-   "ja": "Verax ― 「真実を語る者」　2012年11月〜2013年8月1日",
-   "en": "“Truth-teller”  ·  November 2012 – August 1, 2013"
+   "ja": "真実を語る者",
+   "en": "“Truth-teller”"
   },
   "start": "c3_01_lawyer",
   "startTime": "2013-06-10T06:00:00Z",
@@ -75,11 +173,11 @@
     {
      "id": "MB3",
      "label": {
-      "ja": "記者の信頼を得る",
-      "en": "Earn their trust"
+      "ja": "安全な回線で見本を送り、返事を確かめる",
+      "en": "Send a sample securely and check for a reply"
      },
      "done": "x6_got",
-     "available": "x4_got",
+     "available": "x5_checked",
      "note": {
       "flag": "inf_i_verify_then_send",
       "after": [
@@ -115,7 +213,12 @@
       "ja": "公開の段取りを決める",
       "en": "Agree the publication plan"
      },
-     "done": "mb6",
+     "done": {
+      "all": [
+       "mb6",
+       "gellman_contact"
+      ]
+     },
      "available": "x6_got",
      "note": {
       "flag": "inf_i_publish_after_exit",
@@ -158,8 +261,8 @@
        "MB6"
       ],
       "text": {
-       "ja": "「着いたら知らせる」には、行き先が先に要る",
-       "en": "\"I'll tell you when I land\" needs the destination first"
+       "ja": "航空券の手配がある。行き先を決めてから合流の日程を詰める",
+       "en": "Choose where to meet before fixing dates so they can book flights"
       }
      }
     },
@@ -207,6 +310,36 @@
   }
  },
  "characters": {
+  "tv_obama": {
+   "name": {
+    "ja": "TV：オバマ",
+    "en": "TV: Obama"
+   }
+  },
+  "tv_putin": {
+   "name": {
+    "ja": "TV：プーチン",
+    "en": "TV: Putin"
+   }
+  },
+  "tv_news": {
+   "name": {
+    "ja": "TV：キャスター",
+    "en": "TV: Anchor"
+   }
+  },
+  "tv_clapper": {
+   "name": {
+    "ja": "TV：クラッパー",
+    "en": "TV: Clapper"
+   }
+  },
+  "tv_wyden": {
+   "name": {
+    "ja": "TV：ワイデン",
+    "en": "TV: Wyden"
+   }
+  },
   "ed": {
    "name": {
     "ja": "エド",
@@ -361,14 +494,100 @@
    "checkpoint": true,
    "onEnter": [
     {
-     "if": {
-      "all": [
-       "hs_opsec",
-       "!hss_opsec"
-      ]
-     },
+     "if": "hs_search",
      "then": [
       {
+       "settleHeat": "search",
+       "say": {
+        "ja": "（あの検索欄に、名前を入れる必要はなかった。僕の名前と、調べた相手の名前が一緒に残った）",
+        "en": "(I didn’t need to run that search. Now my name is on the same line as the person I looked up.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hs_search": false
+       }
+      }
+     ]
+    },
+    {
+     "if": "hs_timing",
+     "then": [
+      {
+       "settleHeat": "timing",
+       "say": {
+        "ja": "（いつ出るかも聞かずに任せてしまった。まだここにいるうちに記事が出たら？）",
+        "en": "(I left the timing to them without even asking. What if the story breaks while I’m still here?)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hs_timing": false
+       }
+      }
+     ]
+    },
+    {
+     "if": "hs_early",
+     "then": [
+      {
+       "settleHeat": "early",
+       "say": {
+        "ja": "（最初の記事に僕の顔が載れば、みんなは僕のことを調べ始める。肝心の文書を読んでくれるだろうか）",
+        "en": "(If my face is on the first story, people will look me up. Will they even read the documents?)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hs_early": false
+       }
+      }
+     ]
+    },
+    {
+     "if": "hs_never",
+     "then": [
+      {
+       "settleHeat": "never",
+       "say": {
+        "ja": "（最後まで名乗らなければ、隣の席の彼も、ずっと容疑者のままだ）",
+        "en": "(If I never come forward, the man at the next desk stays a suspect.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hs_never": false
+       }
+      }
+     ]
+    },
+    {
+     "if": "hs_leave",
+     "then": [
+      {
+       "settleHeat": "leave",
+       "say": {
+        "ja": "（急に席を空けた理由を聞かれたら、上司はまず僕の閲覧記録を開くだろう）",
+        "en": "(When they ask why I left so abruptly, my boss will probably pull up my access log first.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hs_leave": false
+       }
+      }
+     ]
+    },
+    {
+     "if": "hs_opsec",
+     "then": [
+      {
+       "settleHeat": "opsec",
        "say": {
         "ja": "（あの夜の手順は、どこか雑だったかもしれない。次からは一つずつ確かめよう）",
         "en": "(That night's routine may have been sloppy somewhere. From now on, check every step.)"
@@ -377,20 +596,16 @@
       },
       {
        "set": {
-        "hss_opsec": true
+        "hs_opsec": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_key",
-       "!hss_key"
-      ]
-     },
+     "if": "hs_key",
      "then": [
       {
+       "settleHeat": "key",
        "say": {
         "ja": "（検索で出た鍵を、確かめずに使ってしまった。本人に確かめるべきだったかもしれない）",
         "en": "(Used a key from a search without checking it. Maybe should have confirmed it with her.)"
@@ -399,20 +614,16 @@
       },
       {
        "set": {
-        "hss_key": true
+        "hs_key": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_spot",
-       "!hss_spot"
-      ]
-     },
+     "if": "hs_spot",
      "then": [
       {
+       "settleHeat": "spot",
        "say": {
         "ja": "（同じ場所に何度も通ったのは、軽率だったかもしれない）",
         "en": "(Going back to the same spot may have been careless.)"
@@ -421,42 +632,16 @@
       },
       {
        "set": {
-        "hss_spot": true
+        "hs_spot": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_home",
-       "!hss_home"
-      ]
-     },
+     "if": "hs_tell",
      "then": [
       {
-       "say": {
-        "ja": "（自宅の回線を使ったのは、たぶん間違いだった。回線そのものが証拠になる）",
-        "en": "(Using the home line was probably a mistake. The connection itself is evidence.)"
-       },
-       "speaker": "ed_inner"
-      },
-      {
-       "set": {
-        "hss_home": true
-       }
-      }
-     ]
-    },
-    {
-     "if": {
-      "all": [
-       "hs_tell",
-       "!hss_tell"
-      ]
-     },
-     "then": [
-      {
+       "settleHeat": "tell",
        "say": {
         "ja": "（話す相手を、間違えたかもしれない。あの一通で、時計が早まった気がする）",
         "en": "(May have picked the wrong person to tell. It feels like that one letter sped up the clock.)"
@@ -465,20 +650,16 @@
       },
       {
        "set": {
-        "hss_tell": true
+        "hs_tell": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_drip",
-       "!hss_drip"
-      ]
-     },
+     "if": "hs_drip",
      "then": [
       {
+       "settleHeat": "drip",
        "say": {
         "ja": "（働きながら小出しにするのは、危うかったかもしれない。記事が出るたびに、候補は絞られていく）",
         "en": "(Leaking bit by bit while still at work may have been risky. Every story narrows the list of suspects.)"
@@ -487,20 +668,16 @@
       },
       {
        "set": {
-        "hss_drip": true
+        "hs_drip": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_ticket",
-       "!hss_ticket"
-      ]
-     },
+     "if": "hs_ticket",
      "then": [
       {
+       "settleHeat": "ticket",
        "say": {
         "ja": "（航空券を早く買いすぎたかもしれない。予約記録は、見る気になれば誰でも見られる）",
         "en": "(Maybe the ticket was bought too early. Anyone who looks can read a booking.)"
@@ -509,20 +686,16 @@
       },
       {
        "set": {
-        "hss_ticket": true
+        "hs_ticket": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_outside",
-       "!hss_outside"
-      ]
-     },
+     "if": "hs_outside",
      "then": [
       {
+       "settleHeat": "outside",
        "say": {
         "ja": "（待つ間に外へ出たのは、本当に必要だっただろうか）",
         "en": "(Was going out while waiting really necessary?)"
@@ -531,20 +704,16 @@
       },
       {
        "set": {
-        "hss_outside": true
+        "hs_outside": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_door",
-       "!hss_door"
-      ]
-     },
+     "if": "hs_door",
      "then": [
       {
+       "settleHeat": "door",
        "say": {
         "ja": "（ドアの隙間を、そのままにしていた。もう少し用心深くてもよかったかもしれない）",
         "en": "(Left the gap under the door as it was. Could have been more careful.)"
@@ -553,20 +722,16 @@
       },
       {
        "set": {
-        "hss_door": true
+        "hs_door": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_sign",
-       "!hss_sign"
-      ]
-     },
+     "if": "hs_sign",
      "then": [
       {
+       "settleHeat": "sign",
        "say": {
         "ja": "（目印選びで、余計な手間をかけた。あれが本番なら、危なかったかもしれない）",
         "en": "(Fumbled the choice of signal. If that had been the real thing, it might have gone badly.)"
@@ -575,20 +740,16 @@
       },
       {
        "set": {
-        "hss_sign": true
+        "hs_sign": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_linger",
-       "!hss_linger"
-      ]
-     },
+     "if": "hs_linger",
      "then": [
       {
+       "settleHeat": "linger",
        "say": {
         "ja": "（あの場所で、迷いすぎたかもしれない。人は、うろつく者を覚えている）",
         "en": "(Dithered too long down there, maybe. People remember someone hanging around.)"
@@ -597,20 +758,16 @@
       },
       {
        "set": {
-        "hss_linger": true
+        "hs_linger": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_rv",
-       "!hss_rv"
-      ]
-     },
+     "if": "hs_rv",
      "then": [
       {
+       "settleHeat": "rv",
        "say": {
         "ja": "（合言葉を外した。準備が足りなかったかもしれない）",
         "en": "(Got the line wrong. Maybe preparation wasn't enough.)"
@@ -619,20 +776,16 @@
       },
       {
        "set": {
-        "hss_rv": true
+        "hs_rv": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_phones",
-       "!hss_phones"
-      ]
-     },
+     "if": "hs_phones",
      "then": [
       {
+       "settleHeat": "phones",
        "say": {
         "ja": "（携帯を部屋に置いたまま話してしまった。もっと用心すべきだったかもしれない）",
         "en": "(Talked with the phones still in the room. Should have been stricter.)"
@@ -641,20 +794,16 @@
       },
       {
        "set": {
-        "hss_phones": true
+        "hs_phones": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_typed",
-       "!hss_typed"
-      ]
-     },
+     "if": "hs_typed",
      "then": [
       {
+       "settleHeat": "typed",
        "say": {
         "ja": "（覆いもせずにパスワードを打った。あれは、たぶん失敗だった）",
         "en": "(Typed the passphrase uncovered. Probably a mistake.)"
@@ -663,20 +812,16 @@
       },
       {
        "set": {
-        "hss_typed": true
+        "hs_typed": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_corridor",
-       "!hss_corridor"
-      ]
-     },
+     "if": "hs_corridor",
      "then": [
       {
+       "settleHeat": "corridor",
        "say": {
         "ja": "（警報で廊下に飛び出したのは、早すぎたかもしれない。確かめてから動くべきだった）",
         "en": "(Rushing into the corridor at the alarm may have been too quick. Should have checked first.)"
@@ -685,20 +830,16 @@
       },
       {
        "set": {
-        "hss_corridor": true
+        "hs_corridor": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_post",
-       "!hss_post"
-      ]
-     },
+     "if": "hs_post",
      "then": [
       {
+       "settleHeat": "post",
        "say": {
         "ja": "（ワシントン・ポストに全部を預けて待ったのは、遠回りだったかもしれない）",
         "en": "(Handing the Washington Post everything and waiting may have cost me time.)"
@@ -707,20 +848,16 @@
       },
       {
        "set": {
-        "hss_post": true
+        "hs_post": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_lobby",
-       "!hss_lobby"
-      ]
-     },
+     "if": "hs_lobby",
      "then": [
       {
+       "settleHeat": "lobby",
        "say": {
         "ja": "（変装もせずにロビーを通った。無謀だったかもしれない）",
         "en": "(Walked through the lobby undisguised. May have been reckless.)"
@@ -729,20 +866,16 @@
       },
       {
        "set": {
-        "hss_lobby": true
+        "hs_lobby": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_bags",
-       "!hss_bags"
-      ]
-     },
+     "if": "hs_bags",
      "then": [
       {
+       "settleHeat": "bags",
        "say": {
         "ja": "（荷物が多すぎたかもしれない。大きな鞄は目に残る）",
         "en": "(Maybe too much baggage. A big bag sticks in people's memory.)"
@@ -751,20 +884,16 @@
       },
       {
        "set": {
-        "hss_bags": true
+        "hs_bags": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_stay",
-       "!hss_stay"
-      ]
-     },
+     "if": "hs_stay",
      "then": [
       {
+       "settleHeat": "stay",
        "say": {
         "ja": "（あのホテルに、長居しすぎたかもしれない）",
         "en": "(Stayed at that hotel too long, maybe.)"
@@ -773,20 +902,16 @@
       },
       {
        "set": {
-        "hss_stay": true
+        "hs_stay": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_left",
-       "!hss_left"
-      ]
-     },
+     "if": "hs_left",
      "then": [
       {
+       "settleHeat": "left",
        "say": {
         "ja": "（ノートPCを、あの部屋に置いてきた。彼に迷惑がかからなければいいが）",
         "en": "(Left the laptop in that flat. Hope it doesn't come back on him.)"
@@ -795,20 +920,16 @@
       },
       {
        "set": {
-        "hss_left": true
+        "hs_left": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_counter",
-       "!hss_counter"
-      ]
-     },
+     "if": "hs_counter",
      "then": [
       {
+       "settleHeat": "counter",
        "say": {
         "ja": "（あのとき、係員に話しかけたのは余計だったかもしれない）",
         "en": "(Speaking to the agent back there may have been one thing too many.)"
@@ -817,7 +938,7 @@
       },
       {
        "set": {
-        "hss_counter": true
+        "hs_counter": false
        }
       }
      ]
@@ -848,12 +969,6 @@
       "en": "No hotels. No friends' places, no journalists' places. You go where nobody would think to look."
      },
      "speaker": "tibbo"
-    },
-    {
-     "say": {
-      "ja": "ティボの事務所の、もう一人の弁護士。ウォンと名乗った（仮名）。",
-      "en": "Another lawyer from Tibbo's office. He gives his name as Wong (a pseudonym)."
-     }
     }
    ],
    "commands": [
@@ -887,6 +1002,12 @@
           "en": "(The most hunted man in the world, hidden by the least protected people in it.)"
          },
          "speaker": "ed_inner"
+        },
+        {
+         "say": {
+          "ja": "ティボの事務所の、もう一人の弁護士。ウォンと名乗った（仮名）。",
+          "en": "Another lawyer from Tibbo's office. He gives his name as Wong (a pseudonym)."
+         }
         },
         {
          "if": "!ev_tibbo_advice",
@@ -930,7 +1051,8 @@
           }
          ]
         }
-       ]
+       ],
+       "once": true
       }
      ]
     },
@@ -951,7 +1073,9 @@
          },
          "speaker": "wong"
         }
-       ]
+       ],
+       "if": "ev_tibbo_advice",
+       "after": "ev_tibbo_advice"
       }
      ]
     },
@@ -970,7 +1094,7 @@
           "ja": "ブーズ・アレン社は、スノーデン氏を解雇したと発表しました。",
           "en": "Booz Allen says it has fired Mr. Snowden."
          },
-         "speaker": "tv"
+         "speaker": "tv_news"
         },
         {
          "say": {
@@ -979,7 +1103,9 @@
          },
          "speaker": "ed_inner"
         }
-       ]
+       ],
+       "if": "ev_tibbo_advice",
+       "after": "ev_tibbo_advice"
       }
      ]
     },
@@ -1004,7 +1130,9 @@
          "goto": "c3_02_laichikok"
         }
        ],
-       "once": true
+       "once": true,
+       "if": "ev_tibbo_advice",
+       "after": "ev_tibbo_advice"
       },
       {
        "id": "night",
@@ -1043,14 +1171,100 @@
    "checkpoint": true,
    "onEnter": [
     {
-     "if": {
-      "all": [
-       "hs_opsec",
-       "!hss_opsec"
-      ]
-     },
+     "if": "hs_search",
      "then": [
       {
+       "settleHeat": "search",
+       "say": {
+        "ja": "（あの検索欄に、名前を入れる必要はなかった。僕の名前と、調べた相手の名前が一緒に残った）",
+        "en": "(I didn’t need to run that search. Now my name is on the same line as the person I looked up.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hs_search": false
+       }
+      }
+     ]
+    },
+    {
+     "if": "hs_timing",
+     "then": [
+      {
+       "settleHeat": "timing",
+       "say": {
+        "ja": "（いつ出るかも聞かずに任せてしまった。まだここにいるうちに記事が出たら？）",
+        "en": "(I left the timing to them without even asking. What if the story breaks while I’m still here?)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hs_timing": false
+       }
+      }
+     ]
+    },
+    {
+     "if": "hs_early",
+     "then": [
+      {
+       "settleHeat": "early",
+       "say": {
+        "ja": "（最初の記事に僕の顔が載れば、みんなは僕のことを調べ始める。肝心の文書を読んでくれるだろうか）",
+        "en": "(If my face is on the first story, people will look me up. Will they even read the documents?)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hs_early": false
+       }
+      }
+     ]
+    },
+    {
+     "if": "hs_never",
+     "then": [
+      {
+       "settleHeat": "never",
+       "say": {
+        "ja": "（最後まで名乗らなければ、隣の席の彼も、ずっと容疑者のままだ）",
+        "en": "(If I never come forward, the man at the next desk stays a suspect.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hs_never": false
+       }
+      }
+     ]
+    },
+    {
+     "if": "hs_leave",
+     "then": [
+      {
+       "settleHeat": "leave",
+       "say": {
+        "ja": "（急に席を空けた理由を聞かれたら、上司はまず僕の閲覧記録を開くだろう）",
+        "en": "(When they ask why I left so abruptly, my boss will probably pull up my access log first.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hs_leave": false
+       }
+      }
+     ]
+    },
+    {
+     "if": "hs_opsec",
+     "then": [
+      {
+       "settleHeat": "opsec",
        "say": {
         "ja": "（あの夜の手順は、どこか雑だったかもしれない。次からは一つずつ確かめよう）",
         "en": "(That night's routine may have been sloppy somewhere. From now on, check every step.)"
@@ -1059,20 +1273,16 @@
       },
       {
        "set": {
-        "hss_opsec": true
+        "hs_opsec": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_key",
-       "!hss_key"
-      ]
-     },
+     "if": "hs_key",
      "then": [
       {
+       "settleHeat": "key",
        "say": {
         "ja": "（検索で出た鍵を、確かめずに使ってしまった。本人に確かめるべきだったかもしれない）",
         "en": "(Used a key from a search without checking it. Maybe should have confirmed it with her.)"
@@ -1081,20 +1291,16 @@
       },
       {
        "set": {
-        "hss_key": true
+        "hs_key": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_spot",
-       "!hss_spot"
-      ]
-     },
+     "if": "hs_spot",
      "then": [
       {
+       "settleHeat": "spot",
        "say": {
         "ja": "（同じ場所に何度も通ったのは、軽率だったかもしれない）",
         "en": "(Going back to the same spot may have been careless.)"
@@ -1103,42 +1309,16 @@
       },
       {
        "set": {
-        "hss_spot": true
+        "hs_spot": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_home",
-       "!hss_home"
-      ]
-     },
+     "if": "hs_tell",
      "then": [
       {
-       "say": {
-        "ja": "（自宅の回線を使ったのは、たぶん間違いだった。回線そのものが証拠になる）",
-        "en": "(Using the home line was probably a mistake. The connection itself is evidence.)"
-       },
-       "speaker": "ed_inner"
-      },
-      {
-       "set": {
-        "hss_home": true
-       }
-      }
-     ]
-    },
-    {
-     "if": {
-      "all": [
-       "hs_tell",
-       "!hss_tell"
-      ]
-     },
-     "then": [
-      {
+       "settleHeat": "tell",
        "say": {
         "ja": "（話す相手を、間違えたかもしれない。あの一通で、時計が早まった気がする）",
         "en": "(May have picked the wrong person to tell. It feels like that one letter sped up the clock.)"
@@ -1147,20 +1327,16 @@
       },
       {
        "set": {
-        "hss_tell": true
+        "hs_tell": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_drip",
-       "!hss_drip"
-      ]
-     },
+     "if": "hs_drip",
      "then": [
       {
+       "settleHeat": "drip",
        "say": {
         "ja": "（働きながら小出しにするのは、危うかったかもしれない。記事が出るたびに、候補は絞られていく）",
         "en": "(Leaking bit by bit while still at work may have been risky. Every story narrows the list of suspects.)"
@@ -1169,20 +1345,16 @@
       },
       {
        "set": {
-        "hss_drip": true
+        "hs_drip": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_ticket",
-       "!hss_ticket"
-      ]
-     },
+     "if": "hs_ticket",
      "then": [
       {
+       "settleHeat": "ticket",
        "say": {
         "ja": "（航空券を早く買いすぎたかもしれない。予約記録は、見る気になれば誰でも見られる）",
         "en": "(Maybe the ticket was bought too early. Anyone who looks can read a booking.)"
@@ -1191,20 +1363,16 @@
       },
       {
        "set": {
-        "hss_ticket": true
+        "hs_ticket": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_outside",
-       "!hss_outside"
-      ]
-     },
+     "if": "hs_outside",
      "then": [
       {
+       "settleHeat": "outside",
        "say": {
         "ja": "（待つ間に外へ出たのは、本当に必要だっただろうか）",
         "en": "(Was going out while waiting really necessary?)"
@@ -1213,20 +1381,16 @@
       },
       {
        "set": {
-        "hss_outside": true
+        "hs_outside": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_door",
-       "!hss_door"
-      ]
-     },
+     "if": "hs_door",
      "then": [
       {
+       "settleHeat": "door",
        "say": {
         "ja": "（ドアの隙間を、そのままにしていた。もう少し用心深くてもよかったかもしれない）",
         "en": "(Left the gap under the door as it was. Could have been more careful.)"
@@ -1235,20 +1399,16 @@
       },
       {
        "set": {
-        "hss_door": true
+        "hs_door": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_sign",
-       "!hss_sign"
-      ]
-     },
+     "if": "hs_sign",
      "then": [
       {
+       "settleHeat": "sign",
        "say": {
         "ja": "（目印選びで、余計な手間をかけた。あれが本番なら、危なかったかもしれない）",
         "en": "(Fumbled the choice of signal. If that had been the real thing, it might have gone badly.)"
@@ -1257,20 +1417,16 @@
       },
       {
        "set": {
-        "hss_sign": true
+        "hs_sign": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_linger",
-       "!hss_linger"
-      ]
-     },
+     "if": "hs_linger",
      "then": [
       {
+       "settleHeat": "linger",
        "say": {
         "ja": "（あの場所で、迷いすぎたかもしれない。人は、うろつく者を覚えている）",
         "en": "(Dithered too long down there, maybe. People remember someone hanging around.)"
@@ -1279,20 +1435,16 @@
       },
       {
        "set": {
-        "hss_linger": true
+        "hs_linger": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_rv",
-       "!hss_rv"
-      ]
-     },
+     "if": "hs_rv",
      "then": [
       {
+       "settleHeat": "rv",
        "say": {
         "ja": "（合言葉を外した。準備が足りなかったかもしれない）",
         "en": "(Got the line wrong. Maybe preparation wasn't enough.)"
@@ -1301,20 +1453,16 @@
       },
       {
        "set": {
-        "hss_rv": true
+        "hs_rv": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_phones",
-       "!hss_phones"
-      ]
-     },
+     "if": "hs_phones",
      "then": [
       {
+       "settleHeat": "phones",
        "say": {
         "ja": "（携帯を部屋に置いたまま話してしまった。もっと用心すべきだったかもしれない）",
         "en": "(Talked with the phones still in the room. Should have been stricter.)"
@@ -1323,20 +1471,16 @@
       },
       {
        "set": {
-        "hss_phones": true
+        "hs_phones": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_typed",
-       "!hss_typed"
-      ]
-     },
+     "if": "hs_typed",
      "then": [
       {
+       "settleHeat": "typed",
        "say": {
         "ja": "（覆いもせずにパスワードを打った。あれは、たぶん失敗だった）",
         "en": "(Typed the passphrase uncovered. Probably a mistake.)"
@@ -1345,20 +1489,16 @@
       },
       {
        "set": {
-        "hss_typed": true
+        "hs_typed": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_corridor",
-       "!hss_corridor"
-      ]
-     },
+     "if": "hs_corridor",
      "then": [
       {
+       "settleHeat": "corridor",
        "say": {
         "ja": "（警報で廊下に飛び出したのは、早すぎたかもしれない。確かめてから動くべきだった）",
         "en": "(Rushing into the corridor at the alarm may have been too quick. Should have checked first.)"
@@ -1367,20 +1507,16 @@
       },
       {
        "set": {
-        "hss_corridor": true
+        "hs_corridor": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_post",
-       "!hss_post"
-      ]
-     },
+     "if": "hs_post",
      "then": [
       {
+       "settleHeat": "post",
        "say": {
         "ja": "（ワシントン・ポストに全部を預けて待ったのは、遠回りだったかもしれない）",
         "en": "(Handing the Washington Post everything and waiting may have cost me time.)"
@@ -1389,20 +1525,16 @@
       },
       {
        "set": {
-        "hss_post": true
+        "hs_post": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_lobby",
-       "!hss_lobby"
-      ]
-     },
+     "if": "hs_lobby",
      "then": [
       {
+       "settleHeat": "lobby",
        "say": {
         "ja": "（変装もせずにロビーを通った。無謀だったかもしれない）",
         "en": "(Walked through the lobby undisguised. May have been reckless.)"
@@ -1411,20 +1543,16 @@
       },
       {
        "set": {
-        "hss_lobby": true
+        "hs_lobby": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_bags",
-       "!hss_bags"
-      ]
-     },
+     "if": "hs_bags",
      "then": [
       {
+       "settleHeat": "bags",
        "say": {
         "ja": "（荷物が多すぎたかもしれない。大きな鞄は目に残る）",
         "en": "(Maybe too much baggage. A big bag sticks in people's memory.)"
@@ -1433,20 +1561,16 @@
       },
       {
        "set": {
-        "hss_bags": true
+        "hs_bags": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_stay",
-       "!hss_stay"
-      ]
-     },
+     "if": "hs_stay",
      "then": [
       {
+       "settleHeat": "stay",
        "say": {
         "ja": "（あのホテルに、長居しすぎたかもしれない）",
         "en": "(Stayed at that hotel too long, maybe.)"
@@ -1455,20 +1579,16 @@
       },
       {
        "set": {
-        "hss_stay": true
+        "hs_stay": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_left",
-       "!hss_left"
-      ]
-     },
+     "if": "hs_left",
      "then": [
       {
+       "settleHeat": "left",
        "say": {
         "ja": "（ノートPCを、あの部屋に置いてきた。彼に迷惑がかからなければいいが）",
         "en": "(Left the laptop in that flat. Hope it doesn't come back on him.)"
@@ -1477,20 +1597,16 @@
       },
       {
        "set": {
-        "hss_left": true
+        "hs_left": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_counter",
-       "!hss_counter"
-      ]
-     },
+     "if": "hs_counter",
      "then": [
       {
+       "settleHeat": "counter",
        "say": {
         "ja": "（あのとき、係員に話しかけたのは余計だったかもしれない）",
         "en": "(Speaking to the agent back there may have been one thing too many.)"
@@ -1499,7 +1615,7 @@
       },
       {
        "set": {
-        "hss_counter": true
+        "hs_counter": false
        }
       }
      ]
@@ -1700,51 +1816,74 @@
        },
        "actions": [
         {
-         "say": {
-          "ja": "路地の角の新聞スタンド。一面に、自分の顔。売り子が、こちらと新聞を見比べた。",
-          "en": "A newsstand at the corner. My face on the front page. The vendor looks from the paper to me."
-         }
-        },
-        {
-         "heat": 20,
-         "reason": {
-          "ja": "潜伏先から外出した",
-          "en": "Went outside from the safe flat"
-         }
-        },
-        {
-         "inc": {
-          "host_exposure": 1
-         }
-        },
-        {
-         "if": {
-          "flag": "host_exposure",
-          "gte": 2
+         "prompt": {
+          "ja": "外の空気を吸いに出る？",
+          "en": "Step out for air?"
          },
-         "then": [
+         "choice": [
           {
-           "say": {
-            "ja": "階段の途中で、隣の部屋の戸が、少しだけ開いた。",
-            "en": "Halfway up the stairs, the neighbour's door opens a crack."
-           }
+           "label": {
+            "ja": "思いとどまる",
+            "en": "Reconsider"
+           },
+           "actions": []
           },
           {
-           "say": {
-            "ja": "すぐに閉まった。",
-            "en": "It shuts at once."
-           }
-          },
-          {
-           "set": {
-            "fail_end": "LOSS_ENDANGERED_HOSTS"
-           }
-          },
-          {
-           "sting": "tension"
-          },
-          {
-           "ending": "CHAPTER_CLEAR"
+           "label": {
+            "ja": "外の空気を吸いに出る",
+            "en": "Step out for air"
+           },
+           "actions": [
+            {
+             "say": {
+              "ja": "路地の角の新聞スタンド。一面に、自分の顔。売り子が、こちらと新聞を見比べた。",
+              "en": "A newsstand at the corner. My face on the front page. The vendor looks from the paper to me."
+             }
+            },
+            {
+             "heat": 20,
+             "reason": {
+              "ja": "潜伏先から外出した",
+              "en": "Went outside from the safe flat"
+             }
+            },
+            {
+             "inc": {
+              "host_exposure": 1
+             }
+            },
+            {
+             "if": {
+              "flag": "host_exposure",
+              "gte": 2
+             },
+             "then": [
+              {
+               "say": {
+                "ja": "階段の途中で、隣の部屋の戸が、少しだけ開いた。",
+                "en": "Halfway up the stairs, the neighbour's door opens a crack."
+               }
+              },
+              {
+               "say": {
+                "ja": "すぐに閉まった。",
+                "en": "It shuts at once."
+               }
+              },
+              {
+               "set": {
+                "fail_end": "LOSS_ENDANGERED_HOSTS"
+               }
+              },
+              {
+               "sting": "tension"
+              },
+              {
+               "ending": "CHAPTER_CLEAR"
+              }
+             ]
+            }
+           ]
           }
          ]
         }
@@ -1763,28 +1902,51 @@
        },
        "actions": [
         {
-         "say": {
-          "ja": "（一度だけ。リンゼイの声を……）",
-          "en": "(Just once. Just to hear Lindsay's voice…)"
+         "prompt": {
+          "ja": "リンゼイの番号を出した。発信する？",
+          "en": "Lindsay’s number is on the screen. Call her?"
          },
-         "speaker": "ed_inner"
-        },
-        {
-         "say": {
-          "ja": "通話が切れる前、回線の向こうで、小さな雑音が一度した。",
-          "en": "Just before the call ended, a small click sounded on the line."
-         }
-        },
-        {
-         "set": {
-          "fail_end": "LOSS_TRACED_PHONE"
-         }
-        },
-        {
-         "sting": "tension"
-        },
-        {
-         "ending": "CHAPTER_CLEAR"
+         "choice": [
+          {
+           "label": {
+            "ja": "携帯をしまう",
+            "en": "Put the phone away"
+           },
+           "actions": []
+          },
+          {
+           "label": {
+            "ja": "発信する",
+            "en": "Place the call"
+           },
+           "actions": [
+            {
+             "say": {
+              "ja": "（一度だけ。リンゼイの声を……）",
+              "en": "(Just once. Just to hear Lindsay's voice…)"
+             },
+             "speaker": "ed_inner"
+            },
+            {
+             "say": {
+              "ja": "通話が切れる前、回線の向こうで、小さな雑音が一度した。",
+              "en": "Just before the call ended, a small click sounded on the line."
+             }
+            },
+            {
+             "set": {
+              "fail_end": "LOSS_TRACED_PHONE"
+             }
+            },
+            {
+             "sting": "tension"
+            },
+            {
+             "ending": "CHAPTER_CLEAR"
+            }
+           ]
+          }
+         ]
         }
        ]
       }
@@ -1796,8 +1958,8 @@
       {
        "id": "i_hosts_at_risk",
        "label": {
-        "ja": "推理：かくまってくれる家族の部屋で、何をしてはいけない？",
-        "en": "Deduce: In your hosts' flat, what must you never do?"
+        "ja": "推理：短い外出や一本の電話でも、何を危険にさらす？",
+        "en": "Deduce: What could even a short walk or a single call jeopardize?"
        },
        "if": {
         "all": [
@@ -1845,14 +2007,14 @@
           },
           {
            "label": {
-            "ja": "自分の不注意は、かくまう家族の人生を奪う",
-            "en": "Your carelessness costs your hosts everything"
+            "ja": "僕の居場所が割れれば、家族の庇護申請まで危うくなる",
+            "en": "If I’m found here, the family’s asylum claim could be at risk"
            },
            "actions": [
             {
              "prompt": {
-              "ja": "『自分の不注意は、かくまう家族の人生を奪う』——そう言える決め手は？",
-              "en": "What proves \"Your carelessness costs your hosts everything\"?"
+              "ja": "『僕の居場所が割れれば、家族の庇護申請まで危うくなる』——そう言える決め手は？",
+              "en": "Which clue supports “If I’m found here, the family’s asylum claim could be at risk”?"
              },
              "cancel": true,
              "choice": [
@@ -1894,8 +2056,8 @@
                  "note": {
                   "id": "I_HOSTS_AT_RISK",
                   "text": {
-                   "ja": "自分の不注意は、かくまう家族の人生を奪う",
-                   "en": "Your carelessness costs your hosts everything"
+                   "ja": "僕の居場所が割れれば、家族の庇護申請まで危うくなる",
+                   "en": "If I’m found here, the family’s asylum claim could be at risk"
                   },
                   "kind": "guess"
                  }
@@ -1947,10 +2109,10 @@
               },
               {
                "label": {
-                "ja": "6/10 朝、ホテルの前に中継車が集まった",
-                "en": "By the morning of 6/10, broadcast vans are outside the hotel"
+                "ja": "香港で戦えば、保釈なしで何年も拘置されうる",
+                "en": "Fighting in HK could mean years in detention without bail"
                },
-               "if": "ev_press_swarm",
+               "if": "ev_tibbo_advice",
                "actions": [
                 {
                  "inc": {
@@ -1968,10 +2130,10 @@
               },
               {
                "label": {
-                "ja": "香港で戦えば、保釈なしで何年も拘置されうる",
-                "en": "Fighting in HK could mean years in detention without bail"
+                "ja": "6/10 朝、ホテルの前に中継車が集まった",
+                "en": "By the morning of 6/10, broadcast vans are outside the hotel"
                },
-               "if": "ev_tibbo_advice",
+               "if": "ev_press_swarm",
                "actions": [
                 {
                  "inc": {
@@ -2028,8 +2190,8 @@
           }
          ],
          "prompt": {
-          "ja": "かくまってくれる家族の部屋で、何をしてはいけない？",
-          "en": "In your hosts' flat, what must you never do?"
+          "ja": "短い外出や一本の電話でも、何を危険にさらす？",
+          "en": "What could even a short walk or a single call jeopardize?"
          },
          "cancel": true
         }
@@ -2081,14 +2243,100 @@
    "checkpoint": true,
    "onEnter": [
     {
-     "if": {
-      "all": [
-       "hs_opsec",
-       "!hss_opsec"
-      ]
-     },
+     "if": "hs_search",
      "then": [
       {
+       "settleHeat": "search",
+       "say": {
+        "ja": "（あの検索欄に、名前を入れる必要はなかった。僕の名前と、調べた相手の名前が一緒に残った）",
+        "en": "(I didn’t need to run that search. Now my name is on the same line as the person I looked up.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hs_search": false
+       }
+      }
+     ]
+    },
+    {
+     "if": "hs_timing",
+     "then": [
+      {
+       "settleHeat": "timing",
+       "say": {
+        "ja": "（いつ出るかも聞かずに任せてしまった。まだここにいるうちに記事が出たら？）",
+        "en": "(I left the timing to them without even asking. What if the story breaks while I’m still here?)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hs_timing": false
+       }
+      }
+     ]
+    },
+    {
+     "if": "hs_early",
+     "then": [
+      {
+       "settleHeat": "early",
+       "say": {
+        "ja": "（最初の記事に僕の顔が載れば、みんなは僕のことを調べ始める。肝心の文書を読んでくれるだろうか）",
+        "en": "(If my face is on the first story, people will look me up. Will they even read the documents?)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hs_early": false
+       }
+      }
+     ]
+    },
+    {
+     "if": "hs_never",
+     "then": [
+      {
+       "settleHeat": "never",
+       "say": {
+        "ja": "（最後まで名乗らなければ、隣の席の彼も、ずっと容疑者のままだ）",
+        "en": "(If I never come forward, the man at the next desk stays a suspect.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hs_never": false
+       }
+      }
+     ]
+    },
+    {
+     "if": "hs_leave",
+     "then": [
+      {
+       "settleHeat": "leave",
+       "say": {
+        "ja": "（急に席を空けた理由を聞かれたら、上司はまず僕の閲覧記録を開くだろう）",
+        "en": "(When they ask why I left so abruptly, my boss will probably pull up my access log first.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hs_leave": false
+       }
+      }
+     ]
+    },
+    {
+     "if": "hs_opsec",
+     "then": [
+      {
+       "settleHeat": "opsec",
        "say": {
         "ja": "（あの夜の手順は、どこか雑だったかもしれない。次からは一つずつ確かめよう）",
         "en": "(That night's routine may have been sloppy somewhere. From now on, check every step.)"
@@ -2097,20 +2345,16 @@
       },
       {
        "set": {
-        "hss_opsec": true
+        "hs_opsec": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_key",
-       "!hss_key"
-      ]
-     },
+     "if": "hs_key",
      "then": [
       {
+       "settleHeat": "key",
        "say": {
         "ja": "（検索で出た鍵を、確かめずに使ってしまった。本人に確かめるべきだったかもしれない）",
         "en": "(Used a key from a search without checking it. Maybe should have confirmed it with her.)"
@@ -2119,20 +2363,16 @@
       },
       {
        "set": {
-        "hss_key": true
+        "hs_key": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_spot",
-       "!hss_spot"
-      ]
-     },
+     "if": "hs_spot",
      "then": [
       {
+       "settleHeat": "spot",
        "say": {
         "ja": "（同じ場所に何度も通ったのは、軽率だったかもしれない）",
         "en": "(Going back to the same spot may have been careless.)"
@@ -2141,42 +2381,16 @@
       },
       {
        "set": {
-        "hss_spot": true
+        "hs_spot": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_home",
-       "!hss_home"
-      ]
-     },
+     "if": "hs_tell",
      "then": [
       {
-       "say": {
-        "ja": "（自宅の回線を使ったのは、たぶん間違いだった。回線そのものが証拠になる）",
-        "en": "(Using the home line was probably a mistake. The connection itself is evidence.)"
-       },
-       "speaker": "ed_inner"
-      },
-      {
-       "set": {
-        "hss_home": true
-       }
-      }
-     ]
-    },
-    {
-     "if": {
-      "all": [
-       "hs_tell",
-       "!hss_tell"
-      ]
-     },
-     "then": [
-      {
+       "settleHeat": "tell",
        "say": {
         "ja": "（話す相手を、間違えたかもしれない。あの一通で、時計が早まった気がする）",
         "en": "(May have picked the wrong person to tell. It feels like that one letter sped up the clock.)"
@@ -2185,20 +2399,16 @@
       },
       {
        "set": {
-        "hss_tell": true
+        "hs_tell": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_drip",
-       "!hss_drip"
-      ]
-     },
+     "if": "hs_drip",
      "then": [
       {
+       "settleHeat": "drip",
        "say": {
         "ja": "（働きながら小出しにするのは、危うかったかもしれない。記事が出るたびに、候補は絞られていく）",
         "en": "(Leaking bit by bit while still at work may have been risky. Every story narrows the list of suspects.)"
@@ -2207,20 +2417,16 @@
       },
       {
        "set": {
-        "hss_drip": true
+        "hs_drip": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_ticket",
-       "!hss_ticket"
-      ]
-     },
+     "if": "hs_ticket",
      "then": [
       {
+       "settleHeat": "ticket",
        "say": {
         "ja": "（航空券を早く買いすぎたかもしれない。予約記録は、見る気になれば誰でも見られる）",
         "en": "(Maybe the ticket was bought too early. Anyone who looks can read a booking.)"
@@ -2229,20 +2435,16 @@
       },
       {
        "set": {
-        "hss_ticket": true
+        "hs_ticket": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_outside",
-       "!hss_outside"
-      ]
-     },
+     "if": "hs_outside",
      "then": [
       {
+       "settleHeat": "outside",
        "say": {
         "ja": "（待つ間に外へ出たのは、本当に必要だっただろうか）",
         "en": "(Was going out while waiting really necessary?)"
@@ -2251,20 +2453,16 @@
       },
       {
        "set": {
-        "hss_outside": true
+        "hs_outside": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_door",
-       "!hss_door"
-      ]
-     },
+     "if": "hs_door",
      "then": [
       {
+       "settleHeat": "door",
        "say": {
         "ja": "（ドアの隙間を、そのままにしていた。もう少し用心深くてもよかったかもしれない）",
         "en": "(Left the gap under the door as it was. Could have been more careful.)"
@@ -2273,20 +2471,16 @@
       },
       {
        "set": {
-        "hss_door": true
+        "hs_door": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_sign",
-       "!hss_sign"
-      ]
-     },
+     "if": "hs_sign",
      "then": [
       {
+       "settleHeat": "sign",
        "say": {
         "ja": "（目印選びで、余計な手間をかけた。あれが本番なら、危なかったかもしれない）",
         "en": "(Fumbled the choice of signal. If that had been the real thing, it might have gone badly.)"
@@ -2295,20 +2489,16 @@
       },
       {
        "set": {
-        "hss_sign": true
+        "hs_sign": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_linger",
-       "!hss_linger"
-      ]
-     },
+     "if": "hs_linger",
      "then": [
       {
+       "settleHeat": "linger",
        "say": {
         "ja": "（あの場所で、迷いすぎたかもしれない。人は、うろつく者を覚えている）",
         "en": "(Dithered too long down there, maybe. People remember someone hanging around.)"
@@ -2317,20 +2507,16 @@
       },
       {
        "set": {
-        "hss_linger": true
+        "hs_linger": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_rv",
-       "!hss_rv"
-      ]
-     },
+     "if": "hs_rv",
      "then": [
       {
+       "settleHeat": "rv",
        "say": {
         "ja": "（合言葉を外した。準備が足りなかったかもしれない）",
         "en": "(Got the line wrong. Maybe preparation wasn't enough.)"
@@ -2339,20 +2525,16 @@
       },
       {
        "set": {
-        "hss_rv": true
+        "hs_rv": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_phones",
-       "!hss_phones"
-      ]
-     },
+     "if": "hs_phones",
      "then": [
       {
+       "settleHeat": "phones",
        "say": {
         "ja": "（携帯を部屋に置いたまま話してしまった。もっと用心すべきだったかもしれない）",
         "en": "(Talked with the phones still in the room. Should have been stricter.)"
@@ -2361,20 +2543,16 @@
       },
       {
        "set": {
-        "hss_phones": true
+        "hs_phones": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_typed",
-       "!hss_typed"
-      ]
-     },
+     "if": "hs_typed",
      "then": [
       {
+       "settleHeat": "typed",
        "say": {
         "ja": "（覆いもせずにパスワードを打った。あれは、たぶん失敗だった）",
         "en": "(Typed the passphrase uncovered. Probably a mistake.)"
@@ -2383,20 +2561,16 @@
       },
       {
        "set": {
-        "hss_typed": true
+        "hs_typed": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_corridor",
-       "!hss_corridor"
-      ]
-     },
+     "if": "hs_corridor",
      "then": [
       {
+       "settleHeat": "corridor",
        "say": {
         "ja": "（警報で廊下に飛び出したのは、早すぎたかもしれない。確かめてから動くべきだった）",
         "en": "(Rushing into the corridor at the alarm may have been too quick. Should have checked first.)"
@@ -2405,20 +2579,16 @@
       },
       {
        "set": {
-        "hss_corridor": true
+        "hs_corridor": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_post",
-       "!hss_post"
-      ]
-     },
+     "if": "hs_post",
      "then": [
       {
+       "settleHeat": "post",
        "say": {
         "ja": "（ワシントン・ポストに全部を預けて待ったのは、遠回りだったかもしれない）",
         "en": "(Handing the Washington Post everything and waiting may have cost me time.)"
@@ -2427,20 +2597,16 @@
       },
       {
        "set": {
-        "hss_post": true
+        "hs_post": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_lobby",
-       "!hss_lobby"
-      ]
-     },
+     "if": "hs_lobby",
      "then": [
       {
+       "settleHeat": "lobby",
        "say": {
         "ja": "（変装もせずにロビーを通った。無謀だったかもしれない）",
         "en": "(Walked through the lobby undisguised. May have been reckless.)"
@@ -2449,20 +2615,16 @@
       },
       {
        "set": {
-        "hss_lobby": true
+        "hs_lobby": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_bags",
-       "!hss_bags"
-      ]
-     },
+     "if": "hs_bags",
      "then": [
       {
+       "settleHeat": "bags",
        "say": {
         "ja": "（荷物が多すぎたかもしれない。大きな鞄は目に残る）",
         "en": "(Maybe too much baggage. A big bag sticks in people's memory.)"
@@ -2471,20 +2633,16 @@
       },
       {
        "set": {
-        "hss_bags": true
+        "hs_bags": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_stay",
-       "!hss_stay"
-      ]
-     },
+     "if": "hs_stay",
      "then": [
       {
+       "settleHeat": "stay",
        "say": {
         "ja": "（あのホテルに、長居しすぎたかもしれない）",
         "en": "(Stayed at that hotel too long, maybe.)"
@@ -2493,20 +2651,16 @@
       },
       {
        "set": {
-        "hss_stay": true
+        "hs_stay": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_left",
-       "!hss_left"
-      ]
-     },
+     "if": "hs_left",
      "then": [
       {
+       "settleHeat": "left",
        "say": {
         "ja": "（ノートPCを、あの部屋に置いてきた。彼に迷惑がかからなければいいが）",
         "en": "(Left the laptop in that flat. Hope it doesn't come back on him.)"
@@ -2515,20 +2669,16 @@
       },
       {
        "set": {
-        "hss_left": true
+        "hs_left": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_counter",
-       "!hss_counter"
-      ]
-     },
+     "if": "hs_counter",
      "then": [
       {
+       "settleHeat": "counter",
        "say": {
         "ja": "（あのとき、係員に話しかけたのは余計だったかもしれない）",
         "en": "(Speaking to the agent back there may have been one thing too many.)"
@@ -2537,7 +2687,7 @@
       },
       {
        "set": {
-        "hss_counter": true
+        "hs_counter": false
        }
       }
      ]
@@ -2581,7 +2731,7 @@
           "ja": "（米国の評論家）香港にいるということは、北京のために働いているということでしょう。",
           "en": "(US pundit) If he's in Hong Kong, he must be working for Beijing."
          },
-         "speaker": "tv"
+         "speaker": "tv_news"
         },
         {
          "say": {
@@ -2621,14 +2771,15 @@
        },
        "actions": [
         {
-         "time": 2880
+         "clockTo": "2013-06-14T20:00:00+08:00",
+         "noFade": true
         },
         {
          "say": {
           "ja": "英国政府は航空各社に、スノーデン氏を英国行きの便に乗せないよう通知しました。",
           "en": "Britain has told airlines not to fly Mr. Snowden to the UK."
          },
-         "speaker": "tv"
+         "speaker": "tv_news"
         },
         {
          "if": "!ev_uk_airline_alert",
@@ -2783,14 +2934,14 @@
           },
           {
            "label": {
-            "ja": "何も持っていなければ、誰の取引材料にもならない",
-            "en": "Carry nothing, and no one can use you"
+            "ja": "持たずに出る。国境で資料をコピーされる危険をなくせる",
+            "en": "Leave the files behind so they cannot be copied at the border"
            },
            "actions": [
             {
              "prompt": {
-              "ja": "『何も持っていなければ、誰の取引材料にもならない』——そう言える決め手は？",
-              "en": "What proves \"Carry nothing, and no one can use you\"?"
+              "ja": "『持たずに出る。国境で資料をコピーされる危険をなくせる』——そう言える決め手は？",
+              "en": "Which clue supports “Leave the files behind so they cannot be copied at the border”?"
              },
              "cancel": true,
              "choice": [
@@ -2832,77 +2983,8 @@
                  "note": {
                   "id": "I_NO_LEVERAGE",
                   "text": {
-                   "ja": "何も持っていなければ、誰の取引材料にもならない",
-                   "en": "Carry nothing, and no one can use you"
-                  },
-                  "kind": "guess"
-                 }
-                },
-                {
-                 "sfx": "crypto_ok"
-                },
-                {
-                 "if": "mis_keep_copy",
-                 "then": [
-                  {
-                   "set": {
-                    "mis_keep_copy": false
-                   }
-                  },
-                  {
-                   "note": {
-                    "id": "MIS_i_no_leverage",
-                    "text": {
-                     "ja": "（訂正）さっきの考えは違った",
-                     "en": "(Revised) The earlier idea was wrong"
-                    },
-                    "kind": "guess"
-                   }
-                  }
-                 ]
-                }
-               ]
-              },
-              {
-               "label": {
-                "ja": "米国の評論家：香港にいるなら北京のために働いているはずだ",
-                "en": "US pundits: if he is in Hong Kong, he must work for Beijing"
-               },
-               "if": "ev_spy_narrative",
-               "actions": [
-                {
-                 "say": {
-                  "ja": "（持っていれば、『スパイ』になる。向こうが言いたい通りの男に）",
-                  "en": "(Carry anything, and I become the 'spy'. Exactly the man they want me to be.)"
-                 },
-                 "speaker": "ed_inner"
-                },
-                {
-                 "set": {
-                  "inf_i_no_leverage": true
-                 }
-                },
-                {
-                 "if": {
-                  "not": {
-                   "flag": "miss_i_no_leverage",
-                   "gt": 0
-                  }
-                 },
-                 "then": [
-                  {
-                   "set": {
-                    "credit_i_no_leverage": true
-                   }
-                  }
-                 ]
-                },
-                {
-                 "note": {
-                  "id": "I_NO_LEVERAGE",
-                  "text": {
-                   "ja": "何も持っていなければ、誰の取引材料にもならない",
-                   "en": "Carry nothing, and no one can use you"
+                   "ja": "持たずに出る。国境で資料をコピーされる危険をなくせる",
+                   "en": "Leave the files behind so they cannot be copied at the border"
                   },
                   "kind": "guess"
                  }
@@ -2938,6 +3020,27 @@
                 "en": "The hosts are asylum seekers; one police visit could end their claim"
                },
                "if": "ev_helpers_status",
+               "actions": [
+                {
+                 "inc": {
+                  "miss_i_no_leverage": 1
+                 }
+                },
+                {
+                 "say": {
+                  "ja": "それだけでは言い切れない。",
+                  "en": "That alone doesn't prove it."
+                 },
+                 "speaker": "ed_inner"
+                }
+               ]
+              },
+              {
+               "label": {
+                "ja": "香港で戦えば、保釈なしで何年も拘置されうる",
+                "en": "Fighting in HK could mean years in detention without bail"
+               },
+               "if": "ev_tibbo_advice",
                "actions": [
                 {
                  "inc": {
@@ -3011,8 +3114,8 @@
       {
        "id": "i_exit_window",
        "label": {
-        "ja": "推理：香港で戦うか、出るか？",
-        "en": "Deduce: Fight in Hong Kong, or leave?"
+        "ja": "推理：香港で裁判を選べば、自由に動けるか？",
+        "en": "Deduce: Would I be free to move while fighting the case in Hong Kong?"
        },
        "if": {
         "all": [
@@ -3037,8 +3140,8 @@
          "choice": [
           {
            "label": {
-            "ja": "香港の裁判で戦えば勝てる",
-            "en": "Fight it in the HK courts and win"
+            "ja": "審理が続く限り、香港で自由に暮らせる",
+            "en": "I can live freely in Hong Kong throughout the hearings"
            },
            "actions": [
             {
@@ -3055,8 +3158,8 @@
              "note": {
               "id": "MIS_i_exit_window",
               "text": {
-               "ja": "香港の裁判で戦えば勝てる",
-               "en": "Fight it in the HK courts and win"
+               "ja": "審理が続く限り、香港で自由に暮らせる",
+               "en": "I can live freely in Hong Kong throughout the hearings"
               },
               "kind": "guess"
              }
@@ -3072,14 +3175,14 @@
           },
           {
            "label": {
-            "ja": "出る。書類が受理される前の、数日の窓しかない",
-            "en": "Leave. There's only a window of days before the papers are accepted"
+            "ja": "何年も拘置されかねない。出られるうちに出よう",
+            "en": "I could spend years in custody. Leave while I still can"
            },
            "actions": [
             {
              "prompt": {
-              "ja": "『出る。書類が受理される前の、数日の窓しかない』——そう言える決め手は？",
-              "en": "What proves \"Leave. There's only a window of days before the papers are accepted\"?"
+              "ja": "『何年も拘置されかねない。出られるうちに出よう』——そう言える決め手は？",
+              "en": "Which clue supports “I could spend years in custody. Leave while I still can”?"
              },
              "cancel": true,
              "choice": [
@@ -3121,8 +3224,8 @@
                  "note": {
                   "id": "I_EXIT_WINDOW",
                   "text": {
-                   "ja": "出る。書類が受理される前の、数日の窓しかない",
-                   "en": "Leave. There's only a window of days before the papers are accepted"
+                   "ja": "何年も拘置されかねない。出られるうちに出よう",
+                   "en": "I could spend years in custody. Leave while I still can"
                   },
                   "kind": "guess"
                  }
@@ -3169,205 +3272,6 @@
                    }
                   }
                  ]
-                }
-               ]
-              },
-              {
-               "label": {
-                "ja": "米国が香港に仮拘束を要請。香港は「説明」を求めた",
-                "en": "The US asked HK to detain me; HK asked for clarification"
-               },
-               "if": "ev_provisional_arrest",
-               "actions": [
-                {
-                 "say": {
-                  "ja": "（香港は、壁じゃない。扉が閉まるまでの、時間だ）",
-                  "en": "(Hong Kong isn't a wall. It's the time before a door closes.)"
-                 },
-                 "speaker": "ed_inner"
-                },
-                {
-                 "set": {
-                  "inf_i_exit_window": true
-                 }
-                },
-                {
-                 "if": {
-                  "not": {
-                   "flag": "miss_i_exit_window",
-                   "gt": 0
-                  }
-                 },
-                 "then": [
-                  {
-                   "set": {
-                    "credit_i_exit_window": true
-                   }
-                  }
-                 ]
-                },
-                {
-                 "note": {
-                  "id": "I_EXIT_WINDOW",
-                  "text": {
-                   "ja": "出る。書類が受理される前の、数日の窓しかない",
-                   "en": "Leave. There's only a window of days before the papers are accepted"
-                  },
-                  "kind": "guess"
-                 }
-                },
-                {
-                 "sfx": "crypto_ok"
-                },
-                {
-                 "if": "mis_china",
-                 "then": [
-                  {
-                   "set": {
-                    "mis_china": false
-                   }
-                  },
-                  {
-                   "note": {
-                    "id": "MIS_i_exit_window",
-                    "text": {
-                     "ja": "（訂正）さっきの考えは違った",
-                     "en": "(Revised) The earlier idea was wrong"
-                    },
-                    "kind": "guess"
-                   }
-                  }
-                 ]
-                },
-                {
-                 "if": "mis_fight_hk",
-                 "then": [
-                  {
-                   "set": {
-                    "mis_fight_hk": false
-                   }
-                  },
-                  {
-                   "note": {
-                    "id": "MIS_i_exit_window",
-                    "text": {
-                     "ja": "（訂正）さっきの考えは違った",
-                     "en": "(Revised) The earlier idea was wrong"
-                    },
-                    "kind": "guess"
-                   }
-                  }
-                 ]
-                }
-               ]
-              },
-              {
-               "label": {
-                "ja": "「政府は出国を止めない」という伝言。出所は不明",
-                "en": "\"The government won't stop you leaving.\" Source unclear"
-               },
-               "if": "ev_intermediary_message",
-               "actions": [
-                {
-                 "say": {
-                  "ja": "（香港は、壁じゃない。扉が閉まるまでの、時間だ）",
-                  "en": "(Hong Kong isn't a wall. It's the time before a door closes.)"
-                 },
-                 "speaker": "ed_inner"
-                },
-                {
-                 "set": {
-                  "inf_i_exit_window": true
-                 }
-                },
-                {
-                 "if": {
-                  "not": {
-                   "flag": "miss_i_exit_window",
-                   "gt": 0
-                  }
-                 },
-                 "then": [
-                  {
-                   "set": {
-                    "credit_i_exit_window": true
-                   }
-                  }
-                 ]
-                },
-                {
-                 "note": {
-                  "id": "I_EXIT_WINDOW",
-                  "text": {
-                   "ja": "出る。書類が受理される前の、数日の窓しかない",
-                   "en": "Leave. There's only a window of days before the papers are accepted"
-                  },
-                  "kind": "guess"
-                 }
-                },
-                {
-                 "sfx": "crypto_ok"
-                },
-                {
-                 "if": "mis_china",
-                 "then": [
-                  {
-                   "set": {
-                    "mis_china": false
-                   }
-                  },
-                  {
-                   "note": {
-                    "id": "MIS_i_exit_window",
-                    "text": {
-                     "ja": "（訂正）さっきの考えは違った",
-                     "en": "(Revised) The earlier idea was wrong"
-                    },
-                    "kind": "guess"
-                   }
-                  }
-                 ]
-                },
-                {
-                 "if": "mis_fight_hk",
-                 "then": [
-                  {
-                   "set": {
-                    "mis_fight_hk": false
-                   }
-                  },
-                  {
-                   "note": {
-                    "id": "MIS_i_exit_window",
-                    "text": {
-                     "ja": "（訂正）さっきの考えは違った",
-                     "en": "(Revised) The earlier idea was wrong"
-                    },
-                    "kind": "guess"
-                   }
-                  }
-                 ]
-                }
-               ]
-              },
-              {
-               "label": {
-                "ja": "米国の評論家：香港にいるなら北京のために働いているはずだ",
-                "en": "US pundits: if he is in Hong Kong, he must work for Beijing"
-               },
-               "if": "ev_spy_narrative",
-               "actions": [
-                {
-                 "inc": {
-                  "miss_i_exit_window": 1
-                 }
-                },
-                {
-                 "say": {
-                  "ja": "それだけでは言い切れない。",
-                  "en": "That alone doesn't prove it."
-                 },
-                 "speaker": "ed_inner"
                 }
                ]
               },
@@ -3391,6 +3295,27 @@
                  "speaker": "ed_inner"
                 }
                ]
+              },
+              {
+               "label": {
+                "ja": "米国の評論家：香港にいるなら北京のために働いているはずだ",
+                "en": "US pundits: if he is in Hong Kong, he must work for Beijing"
+               },
+               "if": "ev_spy_narrative",
+               "actions": [
+                {
+                 "inc": {
+                  "miss_i_exit_window": 1
+                 }
+                },
+                {
+                 "say": {
+                  "ja": "それだけでは言い切れない。",
+                  "en": "That alone doesn't prove it."
+                 },
+                 "speaker": "ed_inner"
+                }
+               ]
               }
              ]
             }
@@ -3398,8 +3323,8 @@
           },
           {
            "label": {
-            "ja": "北京に保護を頼めば、米国は手を出せない",
-            "en": "Ask Beijing; Washington can't touch you then"
+            "ja": "北京に頼めば、保釈は保証される",
+            "en": "Beijing can guarantee my release on bail"
            },
            "actions": [
             {
@@ -3416,8 +3341,8 @@
              "note": {
               "id": "MIS_i_exit_window",
               "text": {
-               "ja": "北京に保護を頼めば、米国は手を出せない",
-               "en": "Ask Beijing; Washington can't touch you then"
+               "ja": "北京に頼めば、保釈は保証される",
+               "en": "Beijing can guarantee my release on bail"
               },
               "kind": "guess"
              }
@@ -3433,8 +3358,8 @@
           }
          ],
          "prompt": {
-          "ja": "香港で戦うか、出るか？",
-          "en": "Fight in Hong Kong, or leave?"
+          "ja": "香港で裁判を選べば、自由に動けるか？",
+          "en": "Would I be free to move while fighting the case in Hong Kong?"
          },
          "cancel": true
         }
@@ -3523,8 +3448,8 @@
          "then": [
           {
            "say": {
-            "ja": "（さっき、こう考えた。「香港の裁判で戦えば勝てる」）",
-            "en": "(Earlier you decided: \"Fight it in the HK courts and win\")"
+            "ja": "（さっき、こう考えた。「審理が続く限り、香港で自由に暮らせる」）",
+            "en": "(Earlier you decided: \"I can live freely in Hong Kong throughout the hearings\")"
            },
            "speaker": "ed_inner"
           }
@@ -3540,8 +3465,8 @@
          "then": [
           {
            "say": {
-            "ja": "（さっき、こう考えた。「北京に保護を頼めば、米国は手を出せない」）",
-            "en": "(Earlier you decided: \"Ask Beijing; Washington can't touch you then\")"
+            "ja": "（さっき、こう考えた。「北京に頼めば、保釈は保証される」）",
+            "en": "(Earlier you decided: \"Beijing can guarantee my release on bail\")"
            },
            "speaker": "ed_inner"
           }
@@ -3605,8 +3530,8 @@
           },
           {
            "label": {
-            "ja": "書類が整う前に、出る方法を探す",
-            "en": "Find a way out before the paperwork is accepted"
+            "ja": "今のうちに香港を出る方法を探す",
+            "en": "Find a way out of Hong Kong while I can"
            },
            "actions": [
             {
@@ -3659,8 +3584,8 @@
       {
        "id": "wait_go_decide",
        "label": {
-        "ja": "6月17日まで待つ",
-        "en": "Wait until June 17"
+        "ja": "知らせを待つ",
+        "en": "Wait for news"
        },
        "actions": [
         {
@@ -3668,9 +3593,10 @@
         },
         {
          "say": {
-          "ja": "―― 2013年6月17日 ――",
-          "en": "— June 17, 2013 —"
-         }
+          "ja": "（何度も時計を見る。針は進むのに、僕はまだここにいる）",
+          "en": "(I keep checking the time. The hands move. I’m still here.)"
+         },
+         "speaker": "ed_inner"
         }
        ],
        "if": {
@@ -3721,14 +3647,100 @@
    "checkpoint": true,
    "onEnter": [
     {
-     "if": {
-      "all": [
-       "hs_opsec",
-       "!hss_opsec"
-      ]
-     },
+     "if": "hs_search",
      "then": [
       {
+       "settleHeat": "search",
+       "say": {
+        "ja": "（あの検索欄に、名前を入れる必要はなかった。僕の名前と、調べた相手の名前が一緒に残った）",
+        "en": "(I didn’t need to run that search. Now my name is on the same line as the person I looked up.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hs_search": false
+       }
+      }
+     ]
+    },
+    {
+     "if": "hs_timing",
+     "then": [
+      {
+       "settleHeat": "timing",
+       "say": {
+        "ja": "（いつ出るかも聞かずに任せてしまった。まだここにいるうちに記事が出たら？）",
+        "en": "(I left the timing to them without even asking. What if the story breaks while I’m still here?)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hs_timing": false
+       }
+      }
+     ]
+    },
+    {
+     "if": "hs_early",
+     "then": [
+      {
+       "settleHeat": "early",
+       "say": {
+        "ja": "（最初の記事に僕の顔が載れば、みんなは僕のことを調べ始める。肝心の文書を読んでくれるだろうか）",
+        "en": "(If my face is on the first story, people will look me up. Will they even read the documents?)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hs_early": false
+       }
+      }
+     ]
+    },
+    {
+     "if": "hs_never",
+     "then": [
+      {
+       "settleHeat": "never",
+       "say": {
+        "ja": "（最後まで名乗らなければ、隣の席の彼も、ずっと容疑者のままだ）",
+        "en": "(If I never come forward, the man at the next desk stays a suspect.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hs_never": false
+       }
+      }
+     ]
+    },
+    {
+     "if": "hs_leave",
+     "then": [
+      {
+       "settleHeat": "leave",
+       "say": {
+        "ja": "（急に席を空けた理由を聞かれたら、上司はまず僕の閲覧記録を開くだろう）",
+        "en": "(When they ask why I left so abruptly, my boss will probably pull up my access log first.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hs_leave": false
+       }
+      }
+     ]
+    },
+    {
+     "if": "hs_opsec",
+     "then": [
+      {
+       "settleHeat": "opsec",
        "say": {
         "ja": "（あの夜の手順は、どこか雑だったかもしれない。次からは一つずつ確かめよう）",
         "en": "(That night's routine may have been sloppy somewhere. From now on, check every step.)"
@@ -3737,20 +3749,16 @@
       },
       {
        "set": {
-        "hss_opsec": true
+        "hs_opsec": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_key",
-       "!hss_key"
-      ]
-     },
+     "if": "hs_key",
      "then": [
       {
+       "settleHeat": "key",
        "say": {
         "ja": "（検索で出た鍵を、確かめずに使ってしまった。本人に確かめるべきだったかもしれない）",
         "en": "(Used a key from a search without checking it. Maybe should have confirmed it with her.)"
@@ -3759,20 +3767,16 @@
       },
       {
        "set": {
-        "hss_key": true
+        "hs_key": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_spot",
-       "!hss_spot"
-      ]
-     },
+     "if": "hs_spot",
      "then": [
       {
+       "settleHeat": "spot",
        "say": {
         "ja": "（同じ場所に何度も通ったのは、軽率だったかもしれない）",
         "en": "(Going back to the same spot may have been careless.)"
@@ -3781,42 +3785,16 @@
       },
       {
        "set": {
-        "hss_spot": true
+        "hs_spot": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_home",
-       "!hss_home"
-      ]
-     },
+     "if": "hs_tell",
      "then": [
       {
-       "say": {
-        "ja": "（自宅の回線を使ったのは、たぶん間違いだった。回線そのものが証拠になる）",
-        "en": "(Using the home line was probably a mistake. The connection itself is evidence.)"
-       },
-       "speaker": "ed_inner"
-      },
-      {
-       "set": {
-        "hss_home": true
-       }
-      }
-     ]
-    },
-    {
-     "if": {
-      "all": [
-       "hs_tell",
-       "!hss_tell"
-      ]
-     },
-     "then": [
-      {
+       "settleHeat": "tell",
        "say": {
         "ja": "（話す相手を、間違えたかもしれない。あの一通で、時計が早まった気がする）",
         "en": "(May have picked the wrong person to tell. It feels like that one letter sped up the clock.)"
@@ -3825,20 +3803,16 @@
       },
       {
        "set": {
-        "hss_tell": true
+        "hs_tell": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_drip",
-       "!hss_drip"
-      ]
-     },
+     "if": "hs_drip",
      "then": [
       {
+       "settleHeat": "drip",
        "say": {
         "ja": "（働きながら小出しにするのは、危うかったかもしれない。記事が出るたびに、候補は絞られていく）",
         "en": "(Leaking bit by bit while still at work may have been risky. Every story narrows the list of suspects.)"
@@ -3847,20 +3821,16 @@
       },
       {
        "set": {
-        "hss_drip": true
+        "hs_drip": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_ticket",
-       "!hss_ticket"
-      ]
-     },
+     "if": "hs_ticket",
      "then": [
       {
+       "settleHeat": "ticket",
        "say": {
         "ja": "（航空券を早く買いすぎたかもしれない。予約記録は、見る気になれば誰でも見られる）",
         "en": "(Maybe the ticket was bought too early. Anyone who looks can read a booking.)"
@@ -3869,20 +3839,16 @@
       },
       {
        "set": {
-        "hss_ticket": true
+        "hs_ticket": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_outside",
-       "!hss_outside"
-      ]
-     },
+     "if": "hs_outside",
      "then": [
       {
+       "settleHeat": "outside",
        "say": {
         "ja": "（待つ間に外へ出たのは、本当に必要だっただろうか）",
         "en": "(Was going out while waiting really necessary?)"
@@ -3891,20 +3857,16 @@
       },
       {
        "set": {
-        "hss_outside": true
+        "hs_outside": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_door",
-       "!hss_door"
-      ]
-     },
+     "if": "hs_door",
      "then": [
       {
+       "settleHeat": "door",
        "say": {
         "ja": "（ドアの隙間を、そのままにしていた。もう少し用心深くてもよかったかもしれない）",
         "en": "(Left the gap under the door as it was. Could have been more careful.)"
@@ -3913,20 +3875,16 @@
       },
       {
        "set": {
-        "hss_door": true
+        "hs_door": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_sign",
-       "!hss_sign"
-      ]
-     },
+     "if": "hs_sign",
      "then": [
       {
+       "settleHeat": "sign",
        "say": {
         "ja": "（目印選びで、余計な手間をかけた。あれが本番なら、危なかったかもしれない）",
         "en": "(Fumbled the choice of signal. If that had been the real thing, it might have gone badly.)"
@@ -3935,20 +3893,16 @@
       },
       {
        "set": {
-        "hss_sign": true
+        "hs_sign": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_linger",
-       "!hss_linger"
-      ]
-     },
+     "if": "hs_linger",
      "then": [
       {
+       "settleHeat": "linger",
        "say": {
         "ja": "（あの場所で、迷いすぎたかもしれない。人は、うろつく者を覚えている）",
         "en": "(Dithered too long down there, maybe. People remember someone hanging around.)"
@@ -3957,20 +3911,16 @@
       },
       {
        "set": {
-        "hss_linger": true
+        "hs_linger": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_rv",
-       "!hss_rv"
-      ]
-     },
+     "if": "hs_rv",
      "then": [
       {
+       "settleHeat": "rv",
        "say": {
         "ja": "（合言葉を外した。準備が足りなかったかもしれない）",
         "en": "(Got the line wrong. Maybe preparation wasn't enough.)"
@@ -3979,20 +3929,16 @@
       },
       {
        "set": {
-        "hss_rv": true
+        "hs_rv": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_phones",
-       "!hss_phones"
-      ]
-     },
+     "if": "hs_phones",
      "then": [
       {
+       "settleHeat": "phones",
        "say": {
         "ja": "（携帯を部屋に置いたまま話してしまった。もっと用心すべきだったかもしれない）",
         "en": "(Talked with the phones still in the room. Should have been stricter.)"
@@ -4001,20 +3947,16 @@
       },
       {
        "set": {
-        "hss_phones": true
+        "hs_phones": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_typed",
-       "!hss_typed"
-      ]
-     },
+     "if": "hs_typed",
      "then": [
       {
+       "settleHeat": "typed",
        "say": {
         "ja": "（覆いもせずにパスワードを打った。あれは、たぶん失敗だった）",
         "en": "(Typed the passphrase uncovered. Probably a mistake.)"
@@ -4023,20 +3965,16 @@
       },
       {
        "set": {
-        "hss_typed": true
+        "hs_typed": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_corridor",
-       "!hss_corridor"
-      ]
-     },
+     "if": "hs_corridor",
      "then": [
       {
+       "settleHeat": "corridor",
        "say": {
         "ja": "（警報で廊下に飛び出したのは、早すぎたかもしれない。確かめてから動くべきだった）",
         "en": "(Rushing into the corridor at the alarm may have been too quick. Should have checked first.)"
@@ -4045,20 +3983,16 @@
       },
       {
        "set": {
-        "hss_corridor": true
+        "hs_corridor": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_post",
-       "!hss_post"
-      ]
-     },
+     "if": "hs_post",
      "then": [
       {
+       "settleHeat": "post",
        "say": {
         "ja": "（ワシントン・ポストに全部を預けて待ったのは、遠回りだったかもしれない）",
         "en": "(Handing the Washington Post everything and waiting may have cost me time.)"
@@ -4067,20 +4001,16 @@
       },
       {
        "set": {
-        "hss_post": true
+        "hs_post": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_lobby",
-       "!hss_lobby"
-      ]
-     },
+     "if": "hs_lobby",
      "then": [
       {
+       "settleHeat": "lobby",
        "say": {
         "ja": "（変装もせずにロビーを通った。無謀だったかもしれない）",
         "en": "(Walked through the lobby undisguised. May have been reckless.)"
@@ -4089,20 +4019,16 @@
       },
       {
        "set": {
-        "hss_lobby": true
+        "hs_lobby": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_bags",
-       "!hss_bags"
-      ]
-     },
+     "if": "hs_bags",
      "then": [
       {
+       "settleHeat": "bags",
        "say": {
         "ja": "（荷物が多すぎたかもしれない。大きな鞄は目に残る）",
         "en": "(Maybe too much baggage. A big bag sticks in people's memory.)"
@@ -4111,20 +4037,16 @@
       },
       {
        "set": {
-        "hss_bags": true
+        "hs_bags": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_stay",
-       "!hss_stay"
-      ]
-     },
+     "if": "hs_stay",
      "then": [
       {
+       "settleHeat": "stay",
        "say": {
         "ja": "（あのホテルに、長居しすぎたかもしれない）",
         "en": "(Stayed at that hotel too long, maybe.)"
@@ -4133,20 +4055,16 @@
       },
       {
        "set": {
-        "hss_stay": true
+        "hs_stay": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_left",
-       "!hss_left"
-      ]
-     },
+     "if": "hs_left",
      "then": [
       {
+       "settleHeat": "left",
        "say": {
         "ja": "（ノートPCを、あの部屋に置いてきた。彼に迷惑がかからなければいいが）",
         "en": "(Left the laptop in that flat. Hope it doesn't come back on him.)"
@@ -4155,20 +4073,16 @@
       },
       {
        "set": {
-        "hss_left": true
+        "hs_left": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_counter",
-       "!hss_counter"
-      ]
-     },
+     "if": "hs_counter",
      "then": [
       {
+       "settleHeat": "counter",
        "say": {
         "ja": "（あのとき、係員に話しかけたのは余計だったかもしれない）",
         "en": "(Speaking to the agent back there may have been one thing too many.)"
@@ -4177,7 +4091,7 @@
       },
       {
        "set": {
-        "hss_counter": true
+        "hs_counter": false
        }
       }
      ]
@@ -4262,6 +4176,11 @@
           "en": "(It doesn't need to be a signal anymore.)"
          },
          "speaker": "ed_inner"
+        },
+        {
+         "set": {
+          "played_cube": true
+         }
         }
        ],
        "once": true
@@ -4300,45 +4219,68 @@
        },
        "actions": [
         {
-         "heat": 20,
-         "reason": {
-          "ja": "潜伏先から外出した",
-          "en": "Went outside from the safe flat"
-         }
-        },
-        {
-         "inc": {
-          "host_exposure": 1
-         }
-        },
-        {
-         "if": {
-          "flag": "host_exposure",
-          "gte": 2
+         "prompt": {
+          "ja": "外の空気を吸いに出る？",
+          "en": "Step out for air?"
          },
-         "then": [
+         "choice": [
           {
-           "say": {
-            "ja": "戻る途中、向かいの店の人が、こちらの顔を長く見ていた。",
-            "en": "On the way back, the shopkeeper opposite stared at my face for a long moment."
-           }
+           "label": {
+            "ja": "思いとどまる",
+            "en": "Reconsider"
+           },
+           "actions": []
           },
           {
-           "say": {
-            "ja": "ふだんは、挨拶もしない人だ。",
-            "en": "Normally that shopkeeper doesn't even nod."
-           }
-          },
-          {
-           "set": {
-            "fail_end": "LOSS_ENDANGERED_HOSTS"
-           }
-          },
-          {
-           "sting": "tension"
-          },
-          {
-           "ending": "CHAPTER_CLEAR"
+           "label": {
+            "ja": "外の空気を吸いに出る",
+            "en": "Step out for air"
+           },
+           "actions": [
+            {
+             "heat": 20,
+             "reason": {
+              "ja": "潜伏先から外出した",
+              "en": "Went outside from the safe flat"
+             }
+            },
+            {
+             "inc": {
+              "host_exposure": 1
+             }
+            },
+            {
+             "if": {
+              "flag": "host_exposure",
+              "gte": 2
+             },
+             "then": [
+              {
+               "say": {
+                "ja": "戻る途中、向かいの店の人が、こちらの顔を長く見ていた。",
+                "en": "On the way back, the shopkeeper opposite stared at my face for a long moment."
+               }
+              },
+              {
+               "say": {
+                "ja": "ふだんは、挨拶もしない人だ。",
+                "en": "Normally that shopkeeper doesn't even nod."
+               }
+              },
+              {
+               "set": {
+                "fail_end": "LOSS_ENDANGERED_HOSTS"
+               }
+              },
+              {
+               "sting": "tension"
+              },
+              {
+               "ending": "CHAPTER_CLEAR"
+              }
+             ]
+            }
+           ]
           }
          ]
         }
@@ -4360,6 +4302,56 @@
         "en": "Let a few days pass"
        },
        "actions": [
+        {
+         "sfx": "footsteps"
+        },
+        {
+         "say": {
+          "ja": "夜中、廊下で鍵束が鳴った。鍵の先で、何度も鍵穴を探る音。枕から耳を離した。",
+          "en": "Keys jangle in the hall in the middle of the night. Metal scrapes around a keyhole, over and over. I lift my ear off the pillow."
+         }
+        },
+        {
+         "say": {
+          "ja": "（マリセルは、そこに寝てる。じゃあ、誰が開けようとしてる？）",
+          "en": "(Maricel’s asleep right there. Who’s letting themselves in?)"
+         },
+         "speaker": "ed_inner"
+        },
+        {
+         "say": {
+          "ja": "ドアの下の細い光を、影が横切った。",
+          "en": "A shadow crosses the strip of light under the door."
+         }
+        },
+        {
+         "pause": 1200
+        },
+        {
+         "say": {
+          "ja": "壁の向こうで戸が閉まった。水を流す音。隣だった。",
+          "en": "A door shuts on the other side of the wall. Water runs. Next door."
+         }
+        },
+        {
+         "if": "played_cube",
+         "then": [
+          {
+           "say": {
+            "ja": "朝、あの子がまたキューブを差し出した。あの笑い声が隣まで聞こえていたら、僕の声も。",
+            "en": "In the morning the little girl holds out the cube again. If that laugh carried through the wall, so did my voice."
+           }
+          }
+         ],
+         "else": [
+          {
+           "say": {
+            "ja": "朝、マリセルにパンを渡された。「ありがとう」が、囁き声になった。",
+            "en": "In the morning Maricel hands me some bread. My “thank you” comes out in a whisper."
+           }
+          }
+         ]
+        },
         {
          "goto": "c3_05_paperwork"
         }
@@ -4386,14 +4378,100 @@
    "checkpoint": true,
    "onEnter": [
     {
-     "if": {
-      "all": [
-       "hs_opsec",
-       "!hss_opsec"
-      ]
-     },
+     "if": "hs_search",
      "then": [
       {
+       "settleHeat": "search",
+       "say": {
+        "ja": "（あの検索欄に、名前を入れる必要はなかった。僕の名前と、調べた相手の名前が一緒に残った）",
+        "en": "(I didn’t need to run that search. Now my name is on the same line as the person I looked up.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hs_search": false
+       }
+      }
+     ]
+    },
+    {
+     "if": "hs_timing",
+     "then": [
+      {
+       "settleHeat": "timing",
+       "say": {
+        "ja": "（いつ出るかも聞かずに任せてしまった。まだここにいるうちに記事が出たら？）",
+        "en": "(I left the timing to them without even asking. What if the story breaks while I’m still here?)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hs_timing": false
+       }
+      }
+     ]
+    },
+    {
+     "if": "hs_early",
+     "then": [
+      {
+       "settleHeat": "early",
+       "say": {
+        "ja": "（最初の記事に僕の顔が載れば、みんなは僕のことを調べ始める。肝心の文書を読んでくれるだろうか）",
+        "en": "(If my face is on the first story, people will look me up. Will they even read the documents?)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hs_early": false
+       }
+      }
+     ]
+    },
+    {
+     "if": "hs_never",
+     "then": [
+      {
+       "settleHeat": "never",
+       "say": {
+        "ja": "（最後まで名乗らなければ、隣の席の彼も、ずっと容疑者のままだ）",
+        "en": "(If I never come forward, the man at the next desk stays a suspect.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hs_never": false
+       }
+      }
+     ]
+    },
+    {
+     "if": "hs_leave",
+     "then": [
+      {
+       "settleHeat": "leave",
+       "say": {
+        "ja": "（急に席を空けた理由を聞かれたら、上司はまず僕の閲覧記録を開くだろう）",
+        "en": "(When they ask why I left so abruptly, my boss will probably pull up my access log first.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hs_leave": false
+       }
+      }
+     ]
+    },
+    {
+     "if": "hs_opsec",
+     "then": [
+      {
+       "settleHeat": "opsec",
        "say": {
         "ja": "（あの夜の手順は、どこか雑だったかもしれない。次からは一つずつ確かめよう）",
         "en": "(That night's routine may have been sloppy somewhere. From now on, check every step.)"
@@ -4402,20 +4480,16 @@
       },
       {
        "set": {
-        "hss_opsec": true
+        "hs_opsec": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_key",
-       "!hss_key"
-      ]
-     },
+     "if": "hs_key",
      "then": [
       {
+       "settleHeat": "key",
        "say": {
         "ja": "（検索で出た鍵を、確かめずに使ってしまった。本人に確かめるべきだったかもしれない）",
         "en": "(Used a key from a search without checking it. Maybe should have confirmed it with her.)"
@@ -4424,20 +4498,16 @@
       },
       {
        "set": {
-        "hss_key": true
+        "hs_key": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_spot",
-       "!hss_spot"
-      ]
-     },
+     "if": "hs_spot",
      "then": [
       {
+       "settleHeat": "spot",
        "say": {
         "ja": "（同じ場所に何度も通ったのは、軽率だったかもしれない）",
         "en": "(Going back to the same spot may have been careless.)"
@@ -4446,42 +4516,16 @@
       },
       {
        "set": {
-        "hss_spot": true
+        "hs_spot": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_home",
-       "!hss_home"
-      ]
-     },
+     "if": "hs_tell",
      "then": [
       {
-       "say": {
-        "ja": "（自宅の回線を使ったのは、たぶん間違いだった。回線そのものが証拠になる）",
-        "en": "(Using the home line was probably a mistake. The connection itself is evidence.)"
-       },
-       "speaker": "ed_inner"
-      },
-      {
-       "set": {
-        "hss_home": true
-       }
-      }
-     ]
-    },
-    {
-     "if": {
-      "all": [
-       "hs_tell",
-       "!hss_tell"
-      ]
-     },
-     "then": [
-      {
+       "settleHeat": "tell",
        "say": {
         "ja": "（話す相手を、間違えたかもしれない。あの一通で、時計が早まった気がする）",
         "en": "(May have picked the wrong person to tell. It feels like that one letter sped up the clock.)"
@@ -4490,20 +4534,16 @@
       },
       {
        "set": {
-        "hss_tell": true
+        "hs_tell": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_drip",
-       "!hss_drip"
-      ]
-     },
+     "if": "hs_drip",
      "then": [
       {
+       "settleHeat": "drip",
        "say": {
         "ja": "（働きながら小出しにするのは、危うかったかもしれない。記事が出るたびに、候補は絞られていく）",
         "en": "(Leaking bit by bit while still at work may have been risky. Every story narrows the list of suspects.)"
@@ -4512,20 +4552,16 @@
       },
       {
        "set": {
-        "hss_drip": true
+        "hs_drip": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_ticket",
-       "!hss_ticket"
-      ]
-     },
+     "if": "hs_ticket",
      "then": [
       {
+       "settleHeat": "ticket",
        "say": {
         "ja": "（航空券を早く買いすぎたかもしれない。予約記録は、見る気になれば誰でも見られる）",
         "en": "(Maybe the ticket was bought too early. Anyone who looks can read a booking.)"
@@ -4534,20 +4570,16 @@
       },
       {
        "set": {
-        "hss_ticket": true
+        "hs_ticket": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_outside",
-       "!hss_outside"
-      ]
-     },
+     "if": "hs_outside",
      "then": [
       {
+       "settleHeat": "outside",
        "say": {
         "ja": "（待つ間に外へ出たのは、本当に必要だっただろうか）",
         "en": "(Was going out while waiting really necessary?)"
@@ -4556,20 +4588,16 @@
       },
       {
        "set": {
-        "hss_outside": true
+        "hs_outside": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_door",
-       "!hss_door"
-      ]
-     },
+     "if": "hs_door",
      "then": [
       {
+       "settleHeat": "door",
        "say": {
         "ja": "（ドアの隙間を、そのままにしていた。もう少し用心深くてもよかったかもしれない）",
         "en": "(Left the gap under the door as it was. Could have been more careful.)"
@@ -4578,20 +4606,16 @@
       },
       {
        "set": {
-        "hss_door": true
+        "hs_door": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_sign",
-       "!hss_sign"
-      ]
-     },
+     "if": "hs_sign",
      "then": [
       {
+       "settleHeat": "sign",
        "say": {
         "ja": "（目印選びで、余計な手間をかけた。あれが本番なら、危なかったかもしれない）",
         "en": "(Fumbled the choice of signal. If that had been the real thing, it might have gone badly.)"
@@ -4600,20 +4624,16 @@
       },
       {
        "set": {
-        "hss_sign": true
+        "hs_sign": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_linger",
-       "!hss_linger"
-      ]
-     },
+     "if": "hs_linger",
      "then": [
       {
+       "settleHeat": "linger",
        "say": {
         "ja": "（あの場所で、迷いすぎたかもしれない。人は、うろつく者を覚えている）",
         "en": "(Dithered too long down there, maybe. People remember someone hanging around.)"
@@ -4622,20 +4642,16 @@
       },
       {
        "set": {
-        "hss_linger": true
+        "hs_linger": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_rv",
-       "!hss_rv"
-      ]
-     },
+     "if": "hs_rv",
      "then": [
       {
+       "settleHeat": "rv",
        "say": {
         "ja": "（合言葉を外した。準備が足りなかったかもしれない）",
         "en": "(Got the line wrong. Maybe preparation wasn't enough.)"
@@ -4644,20 +4660,16 @@
       },
       {
        "set": {
-        "hss_rv": true
+        "hs_rv": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_phones",
-       "!hss_phones"
-      ]
-     },
+     "if": "hs_phones",
      "then": [
       {
+       "settleHeat": "phones",
        "say": {
         "ja": "（携帯を部屋に置いたまま話してしまった。もっと用心すべきだったかもしれない）",
         "en": "(Talked with the phones still in the room. Should have been stricter.)"
@@ -4666,20 +4678,16 @@
       },
       {
        "set": {
-        "hss_phones": true
+        "hs_phones": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_typed",
-       "!hss_typed"
-      ]
-     },
+     "if": "hs_typed",
      "then": [
       {
+       "settleHeat": "typed",
        "say": {
         "ja": "（覆いもせずにパスワードを打った。あれは、たぶん失敗だった）",
         "en": "(Typed the passphrase uncovered. Probably a mistake.)"
@@ -4688,20 +4696,16 @@
       },
       {
        "set": {
-        "hss_typed": true
+        "hs_typed": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_corridor",
-       "!hss_corridor"
-      ]
-     },
+     "if": "hs_corridor",
      "then": [
       {
+       "settleHeat": "corridor",
        "say": {
         "ja": "（警報で廊下に飛び出したのは、早すぎたかもしれない。確かめてから動くべきだった）",
         "en": "(Rushing into the corridor at the alarm may have been too quick. Should have checked first.)"
@@ -4710,20 +4714,16 @@
       },
       {
        "set": {
-        "hss_corridor": true
+        "hs_corridor": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_post",
-       "!hss_post"
-      ]
-     },
+     "if": "hs_post",
      "then": [
       {
+       "settleHeat": "post",
        "say": {
         "ja": "（ワシントン・ポストに全部を預けて待ったのは、遠回りだったかもしれない）",
         "en": "(Handing the Washington Post everything and waiting may have cost me time.)"
@@ -4732,20 +4732,16 @@
       },
       {
        "set": {
-        "hss_post": true
+        "hs_post": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_lobby",
-       "!hss_lobby"
-      ]
-     },
+     "if": "hs_lobby",
      "then": [
       {
+       "settleHeat": "lobby",
        "say": {
         "ja": "（変装もせずにロビーを通った。無謀だったかもしれない）",
         "en": "(Walked through the lobby undisguised. May have been reckless.)"
@@ -4754,20 +4750,16 @@
       },
       {
        "set": {
-        "hss_lobby": true
+        "hs_lobby": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_bags",
-       "!hss_bags"
-      ]
-     },
+     "if": "hs_bags",
      "then": [
       {
+       "settleHeat": "bags",
        "say": {
         "ja": "（荷物が多すぎたかもしれない。大きな鞄は目に残る）",
         "en": "(Maybe too much baggage. A big bag sticks in people's memory.)"
@@ -4776,20 +4768,16 @@
       },
       {
        "set": {
-        "hss_bags": true
+        "hs_bags": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_stay",
-       "!hss_stay"
-      ]
-     },
+     "if": "hs_stay",
      "then": [
       {
+       "settleHeat": "stay",
        "say": {
         "ja": "（あのホテルに、長居しすぎたかもしれない）",
         "en": "(Stayed at that hotel too long, maybe.)"
@@ -4798,20 +4786,16 @@
       },
       {
        "set": {
-        "hss_stay": true
+        "hs_stay": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_left",
-       "!hss_left"
-      ]
-     },
+     "if": "hs_left",
      "then": [
       {
+       "settleHeat": "left",
        "say": {
         "ja": "（ノートPCを、あの部屋に置いてきた。彼に迷惑がかからなければいいが）",
         "en": "(Left the laptop in that flat. Hope it doesn't come back on him.)"
@@ -4820,20 +4804,16 @@
       },
       {
        "set": {
-        "hss_left": true
+        "hs_left": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_counter",
-       "!hss_counter"
-      ]
-     },
+     "if": "hs_counter",
      "then": [
       {
+       "settleHeat": "counter",
        "say": {
         "ja": "（あのとき、係員に話しかけたのは余計だったかもしれない）",
         "en": "(Speaking to the agent back there may have been one thing too many.)"
@@ -4842,7 +4822,7 @@
       },
       {
        "set": {
-        "hss_counter": true
+        "hs_counter": false
        }
       }
      ]
@@ -4902,7 +4882,7 @@
           "ja": "米司法長官が、香港の律政司長に電話をかけたと伝えられています。",
           "en": "The US Attorney General has reportedly phoned Hong Kong's Secretary for Justice."
          },
-         "speaker": "tv"
+         "speaker": "tv_news"
         },
         {
          "say": {
@@ -4928,14 +4908,14 @@
           "ja": "アイスランドの実業家が、スノーデン氏のためにプライベートジェットを用意したと発表しました。",
           "en": "An Icelandic businessman says a private jet is ready for Mr. Snowden."
          },
-         "speaker": "tv"
+         "speaker": "tv_news"
         },
         {
          "say": {
           "ja": "アイスランド政府は、庇護の申請は国内でしか受け付けないとしています。",
           "en": "Iceland's government says asylum can only be requested on Icelandic soil."
          },
-         "speaker": "tv"
+         "speaker": "tv_news"
         },
         {
          "say": {
@@ -5037,8 +5017,8 @@
       {
        "id": "harrison",
        "label": {
-        "ja": "サラ・ハリソン",
-        "en": "Sarah Harrison"
+        "ja": "サラ・ハリソンからの連絡",
+        "en": "Message from Sarah Harrison"
        },
        "actions": [
         {
@@ -5072,8 +5052,8 @@
       {
        "id": "i_exit_window",
        "label": {
-        "ja": "推理：香港で戦うか、出るか？",
-        "en": "Deduce: Fight in Hong Kong, or leave?"
+        "ja": "推理：香港で裁判を選べば、自由に動けるか？",
+        "en": "Deduce: Would I be free to move while fighting the case in Hong Kong?"
        },
        "if": {
         "all": [
@@ -5093,8 +5073,8 @@
          "choice": [
           {
            "label": {
-            "ja": "香港の裁判で戦えば勝てる",
-            "en": "Fight it in the HK courts and win"
+            "ja": "審理が続く限り、香港で自由に暮らせる",
+            "en": "I can live freely in Hong Kong throughout the hearings"
            },
            "actions": [
             {
@@ -5111,8 +5091,8 @@
              "note": {
               "id": "MIS_i_exit_window",
               "text": {
-               "ja": "香港の裁判で戦えば勝てる",
-               "en": "Fight it in the HK courts and win"
+               "ja": "審理が続く限り、香港で自由に暮らせる",
+               "en": "I can live freely in Hong Kong throughout the hearings"
               },
               "kind": "guess"
              }
@@ -5128,14 +5108,14 @@
           },
           {
            "label": {
-            "ja": "出る。書類が受理される前の、数日の窓しかない",
-            "en": "Leave. There's only a window of days before the papers are accepted"
+            "ja": "何年も拘置されかねない。出られるうちに出よう",
+            "en": "I could spend years in custody. Leave while I still can"
            },
            "actions": [
             {
              "prompt": {
-              "ja": "『出る。書類が受理される前の、数日の窓しかない』——そう言える決め手は？",
-              "en": "What proves \"Leave. There's only a window of days before the papers are accepted\"?"
+              "ja": "『何年も拘置されかねない。出られるうちに出よう』——そう言える決め手は？",
+              "en": "Which clue supports “I could spend years in custody. Leave while I still can”?"
              },
              "cancel": true,
              "choice": [
@@ -5148,8 +5128,8 @@
                "actions": [
                 {
                  "say": {
-                  "ja": "（書類が直される前。旅券がまだ生きているうち。窓は、数日しか開いていない）",
-                  "en": "(Before the papers are fixed. While the passport still works. The window is open for days, not weeks.)"
+                  "ja": "（返事がない。明日も旅券が使えるとは限らない。動けるうちに出よう）",
+                  "en": "(No word. My passport might not work tomorrow. I should leave while I can.)"
                  },
                  "speaker": "ed_inner"
                 },
@@ -5177,8 +5157,8 @@
                  "note": {
                   "id": "I_EXIT_WINDOW",
                   "text": {
-                   "ja": "出る。書類が受理される前の、数日の窓しかない",
-                   "en": "Leave. There's only a window of days before the papers are accepted"
+                   "ja": "何年も拘置されかねない。出られるうちに出よう",
+                   "en": "I could spend years in custody. Leave while I still can"
                   },
                   "kind": "guess"
                  }
@@ -5225,205 +5205,6 @@
                    }
                   }
                  ]
-                }
-               ]
-              },
-              {
-               "label": {
-                "ja": "米国が香港に仮拘束を要請。香港は「説明」を求めた",
-                "en": "The US asked HK to detain me; HK asked for clarification"
-               },
-               "if": "ev_provisional_arrest",
-               "actions": [
-                {
-                 "say": {
-                  "ja": "（書類が直される前。旅券がまだ生きているうち。窓は、数日しか開いていない）",
-                  "en": "(Before the papers are fixed. While the passport still works. The window is open for days, not weeks.)"
-                 },
-                 "speaker": "ed_inner"
-                },
-                {
-                 "set": {
-                  "inf_i_exit_window": true
-                 }
-                },
-                {
-                 "if": {
-                  "not": {
-                   "flag": "miss_i_exit_window",
-                   "gt": 0
-                  }
-                 },
-                 "then": [
-                  {
-                   "set": {
-                    "credit_i_exit_window": true
-                   }
-                  }
-                 ]
-                },
-                {
-                 "note": {
-                  "id": "I_EXIT_WINDOW",
-                  "text": {
-                   "ja": "出る。書類が受理される前の、数日の窓しかない",
-                   "en": "Leave. There's only a window of days before the papers are accepted"
-                  },
-                  "kind": "guess"
-                 }
-                },
-                {
-                 "sfx": "crypto_ok"
-                },
-                {
-                 "if": "mis_china",
-                 "then": [
-                  {
-                   "set": {
-                    "mis_china": false
-                   }
-                  },
-                  {
-                   "note": {
-                    "id": "MIS_i_exit_window",
-                    "text": {
-                     "ja": "（訂正）さっきの考えは違った",
-                     "en": "(Revised) The earlier idea was wrong"
-                    },
-                    "kind": "guess"
-                   }
-                  }
-                 ]
-                },
-                {
-                 "if": "mis_fight_hk",
-                 "then": [
-                  {
-                   "set": {
-                    "mis_fight_hk": false
-                   }
-                  },
-                  {
-                   "note": {
-                    "id": "MIS_i_exit_window",
-                    "text": {
-                     "ja": "（訂正）さっきの考えは違った",
-                     "en": "(Revised) The earlier idea was wrong"
-                    },
-                    "kind": "guess"
-                   }
-                  }
-                 ]
-                }
-               ]
-              },
-              {
-               "label": {
-                "ja": "「政府は出国を止めない」という伝言。出所は不明",
-                "en": "\"The government won't stop you leaving.\" Source unclear"
-               },
-               "if": "ev_intermediary_message",
-               "actions": [
-                {
-                 "say": {
-                  "ja": "（書類が直される前。旅券がまだ生きているうち。窓は、数日しか開いていない）",
-                  "en": "(Before the papers are fixed. While the passport still works. The window is open for days, not weeks.)"
-                 },
-                 "speaker": "ed_inner"
-                },
-                {
-                 "set": {
-                  "inf_i_exit_window": true
-                 }
-                },
-                {
-                 "if": {
-                  "not": {
-                   "flag": "miss_i_exit_window",
-                   "gt": 0
-                  }
-                 },
-                 "then": [
-                  {
-                   "set": {
-                    "credit_i_exit_window": true
-                   }
-                  }
-                 ]
-                },
-                {
-                 "note": {
-                  "id": "I_EXIT_WINDOW",
-                  "text": {
-                   "ja": "出る。書類が受理される前の、数日の窓しかない",
-                   "en": "Leave. There's only a window of days before the papers are accepted"
-                  },
-                  "kind": "guess"
-                 }
-                },
-                {
-                 "sfx": "crypto_ok"
-                },
-                {
-                 "if": "mis_china",
-                 "then": [
-                  {
-                   "set": {
-                    "mis_china": false
-                   }
-                  },
-                  {
-                   "note": {
-                    "id": "MIS_i_exit_window",
-                    "text": {
-                     "ja": "（訂正）さっきの考えは違った",
-                     "en": "(Revised) The earlier idea was wrong"
-                    },
-                    "kind": "guess"
-                   }
-                  }
-                 ]
-                },
-                {
-                 "if": "mis_fight_hk",
-                 "then": [
-                  {
-                   "set": {
-                    "mis_fight_hk": false
-                   }
-                  },
-                  {
-                   "note": {
-                    "id": "MIS_i_exit_window",
-                    "text": {
-                     "ja": "（訂正）さっきの考えは違った",
-                     "en": "(Revised) The earlier idea was wrong"
-                    },
-                    "kind": "guess"
-                   }
-                  }
-                 ]
-                }
-               ]
-              },
-              {
-               "label": {
-                "ja": "米国の評論家：香港にいるなら北京のために働いているはずだ",
-                "en": "US pundits: if he is in Hong Kong, he must work for Beijing"
-               },
-               "if": "ev_spy_narrative",
-               "actions": [
-                {
-                 "inc": {
-                  "miss_i_exit_window": 1
-                 }
-                },
-                {
-                 "say": {
-                  "ja": "それだけでは言い切れない。",
-                  "en": "That alone doesn't prove it."
-                 },
-                 "speaker": "ed_inner"
                 }
                ]
               },
@@ -5447,6 +5228,27 @@
                  "speaker": "ed_inner"
                 }
                ]
+              },
+              {
+               "label": {
+                "ja": "米国の評論家：香港にいるなら北京のために働いているはずだ",
+                "en": "US pundits: if he is in Hong Kong, he must work for Beijing"
+               },
+               "if": "ev_spy_narrative",
+               "actions": [
+                {
+                 "inc": {
+                  "miss_i_exit_window": 1
+                 }
+                },
+                {
+                 "say": {
+                  "ja": "それだけでは言い切れない。",
+                  "en": "That alone doesn't prove it."
+                 },
+                 "speaker": "ed_inner"
+                }
+               ]
               }
              ]
             }
@@ -5454,8 +5256,8 @@
           },
           {
            "label": {
-            "ja": "北京に保護を頼めば、米国は手を出せない",
-            "en": "Ask Beijing; Washington can't touch you then"
+            "ja": "北京に頼めば、保釈は保証される",
+            "en": "Beijing can guarantee my release on bail"
            },
            "actions": [
             {
@@ -5472,8 +5274,8 @@
              "note": {
               "id": "MIS_i_exit_window",
               "text": {
-               "ja": "北京に保護を頼めば、米国は手を出せない",
-               "en": "Ask Beijing; Washington can't touch you then"
+               "ja": "北京に頼めば、保釈は保証される",
+               "en": "Beijing can guarantee my release on bail"
               },
               "kind": "guess"
              }
@@ -5489,8 +5291,8 @@
           }
          ],
          "prompt": {
-          "ja": "香港で戦うか、出るか？",
-          "en": "Fight in Hong Kong, or leave?"
+          "ja": "香港で裁判を選べば、自由に動けるか？",
+          "en": "Would I be free to move while fighting the case in Hong Kong?"
          },
          "cancel": true
         }
@@ -5523,8 +5325,8 @@
        "actions": [
         {
          "say": {
-          "ja": "米国が書類を直してくるのは時間の問題だ。最後の晩は、空港へ出やすい場所にいてもらう。",
-          "en": "It's only a matter of time before the US fixes its paperwork. Your last night should be somewhere close to the airport road."
+          "ja": "香港側がいつ動くか、こちらに知らせてくれる保証はない。今のうちに空港へ出やすい場所に移っておこう。",
+          "en": "We can’t count on advance notice if Hong Kong acts. Let’s get you somewhere closer to the airport while we can."
          },
          "speaker": "tibbo"
         },
@@ -5578,8 +5380,8 @@
       {
        "id": "wait_move",
        "label": {
-        "ja": "6月21日まで待つ",
-        "en": "Wait until June 21"
+        "ja": "書類の行方を気にしながら過ごす",
+        "en": "Wait for word on the paperwork"
        },
        "actions": [
         {
@@ -5587,9 +5389,10 @@
         },
         {
          "say": {
-          "ja": "―― 2013年6月21日 ――",
-          "en": "— June 21, 2013 —"
-         }
+          "ja": "（今日も電話が鳴るたび、顔を上げてしまう）",
+          "en": "(Another day looking up every time a phone rings.)"
+         },
+         "speaker": "ed_inner"
         }
        ],
        "if": {
@@ -5644,14 +5447,100 @@
    "checkpoint": true,
    "onEnter": [
     {
-     "if": {
-      "all": [
-       "hs_opsec",
-       "!hss_opsec"
-      ]
-     },
+     "if": "hs_search",
      "then": [
       {
+       "settleHeat": "search",
+       "say": {
+        "ja": "（あの検索欄に、名前を入れる必要はなかった。僕の名前と、調べた相手の名前が一緒に残った）",
+        "en": "(I didn’t need to run that search. Now my name is on the same line as the person I looked up.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hs_search": false
+       }
+      }
+     ]
+    },
+    {
+     "if": "hs_timing",
+     "then": [
+      {
+       "settleHeat": "timing",
+       "say": {
+        "ja": "（いつ出るかも聞かずに任せてしまった。まだここにいるうちに記事が出たら？）",
+        "en": "(I left the timing to them without even asking. What if the story breaks while I’m still here?)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hs_timing": false
+       }
+      }
+     ]
+    },
+    {
+     "if": "hs_early",
+     "then": [
+      {
+       "settleHeat": "early",
+       "say": {
+        "ja": "（最初の記事に僕の顔が載れば、みんなは僕のことを調べ始める。肝心の文書を読んでくれるだろうか）",
+        "en": "(If my face is on the first story, people will look me up. Will they even read the documents?)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hs_early": false
+       }
+      }
+     ]
+    },
+    {
+     "if": "hs_never",
+     "then": [
+      {
+       "settleHeat": "never",
+       "say": {
+        "ja": "（最後まで名乗らなければ、隣の席の彼も、ずっと容疑者のままだ）",
+        "en": "(If I never come forward, the man at the next desk stays a suspect.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hs_never": false
+       }
+      }
+     ]
+    },
+    {
+     "if": "hs_leave",
+     "then": [
+      {
+       "settleHeat": "leave",
+       "say": {
+        "ja": "（急に席を空けた理由を聞かれたら、上司はまず僕の閲覧記録を開くだろう）",
+        "en": "(When they ask why I left so abruptly, my boss will probably pull up my access log first.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hs_leave": false
+       }
+      }
+     ]
+    },
+    {
+     "if": "hs_opsec",
+     "then": [
+      {
+       "settleHeat": "opsec",
        "say": {
         "ja": "（あの夜の手順は、どこか雑だったかもしれない。次からは一つずつ確かめよう）",
         "en": "(That night's routine may have been sloppy somewhere. From now on, check every step.)"
@@ -5660,20 +5549,16 @@
       },
       {
        "set": {
-        "hss_opsec": true
+        "hs_opsec": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_key",
-       "!hss_key"
-      ]
-     },
+     "if": "hs_key",
      "then": [
       {
+       "settleHeat": "key",
        "say": {
         "ja": "（検索で出た鍵を、確かめずに使ってしまった。本人に確かめるべきだったかもしれない）",
         "en": "(Used a key from a search without checking it. Maybe should have confirmed it with her.)"
@@ -5682,20 +5567,16 @@
       },
       {
        "set": {
-        "hss_key": true
+        "hs_key": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_spot",
-       "!hss_spot"
-      ]
-     },
+     "if": "hs_spot",
      "then": [
       {
+       "settleHeat": "spot",
        "say": {
         "ja": "（同じ場所に何度も通ったのは、軽率だったかもしれない）",
         "en": "(Going back to the same spot may have been careless.)"
@@ -5704,42 +5585,16 @@
       },
       {
        "set": {
-        "hss_spot": true
+        "hs_spot": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_home",
-       "!hss_home"
-      ]
-     },
+     "if": "hs_tell",
      "then": [
       {
-       "say": {
-        "ja": "（自宅の回線を使ったのは、たぶん間違いだった。回線そのものが証拠になる）",
-        "en": "(Using the home line was probably a mistake. The connection itself is evidence.)"
-       },
-       "speaker": "ed_inner"
-      },
-      {
-       "set": {
-        "hss_home": true
-       }
-      }
-     ]
-    },
-    {
-     "if": {
-      "all": [
-       "hs_tell",
-       "!hss_tell"
-      ]
-     },
-     "then": [
-      {
+       "settleHeat": "tell",
        "say": {
         "ja": "（話す相手を、間違えたかもしれない。あの一通で、時計が早まった気がする）",
         "en": "(May have picked the wrong person to tell. It feels like that one letter sped up the clock.)"
@@ -5748,20 +5603,16 @@
       },
       {
        "set": {
-        "hss_tell": true
+        "hs_tell": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_drip",
-       "!hss_drip"
-      ]
-     },
+     "if": "hs_drip",
      "then": [
       {
+       "settleHeat": "drip",
        "say": {
         "ja": "（働きながら小出しにするのは、危うかったかもしれない。記事が出るたびに、候補は絞られていく）",
         "en": "(Leaking bit by bit while still at work may have been risky. Every story narrows the list of suspects.)"
@@ -5770,20 +5621,16 @@
       },
       {
        "set": {
-        "hss_drip": true
+        "hs_drip": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_ticket",
-       "!hss_ticket"
-      ]
-     },
+     "if": "hs_ticket",
      "then": [
       {
+       "settleHeat": "ticket",
        "say": {
         "ja": "（航空券を早く買いすぎたかもしれない。予約記録は、見る気になれば誰でも見られる）",
         "en": "(Maybe the ticket was bought too early. Anyone who looks can read a booking.)"
@@ -5792,20 +5639,16 @@
       },
       {
        "set": {
-        "hss_ticket": true
+        "hs_ticket": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_outside",
-       "!hss_outside"
-      ]
-     },
+     "if": "hs_outside",
      "then": [
       {
+       "settleHeat": "outside",
        "say": {
         "ja": "（待つ間に外へ出たのは、本当に必要だっただろうか）",
         "en": "(Was going out while waiting really necessary?)"
@@ -5814,20 +5657,16 @@
       },
       {
        "set": {
-        "hss_outside": true
+        "hs_outside": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_door",
-       "!hss_door"
-      ]
-     },
+     "if": "hs_door",
      "then": [
       {
+       "settleHeat": "door",
        "say": {
         "ja": "（ドアの隙間を、そのままにしていた。もう少し用心深くてもよかったかもしれない）",
         "en": "(Left the gap under the door as it was. Could have been more careful.)"
@@ -5836,20 +5675,16 @@
       },
       {
        "set": {
-        "hss_door": true
+        "hs_door": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_sign",
-       "!hss_sign"
-      ]
-     },
+     "if": "hs_sign",
      "then": [
       {
+       "settleHeat": "sign",
        "say": {
         "ja": "（目印選びで、余計な手間をかけた。あれが本番なら、危なかったかもしれない）",
         "en": "(Fumbled the choice of signal. If that had been the real thing, it might have gone badly.)"
@@ -5858,20 +5693,16 @@
       },
       {
        "set": {
-        "hss_sign": true
+        "hs_sign": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_linger",
-       "!hss_linger"
-      ]
-     },
+     "if": "hs_linger",
      "then": [
       {
+       "settleHeat": "linger",
        "say": {
         "ja": "（あの場所で、迷いすぎたかもしれない。人は、うろつく者を覚えている）",
         "en": "(Dithered too long down there, maybe. People remember someone hanging around.)"
@@ -5880,20 +5711,16 @@
       },
       {
        "set": {
-        "hss_linger": true
+        "hs_linger": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_rv",
-       "!hss_rv"
-      ]
-     },
+     "if": "hs_rv",
      "then": [
       {
+       "settleHeat": "rv",
        "say": {
         "ja": "（合言葉を外した。準備が足りなかったかもしれない）",
         "en": "(Got the line wrong. Maybe preparation wasn't enough.)"
@@ -5902,20 +5729,16 @@
       },
       {
        "set": {
-        "hss_rv": true
+        "hs_rv": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_phones",
-       "!hss_phones"
-      ]
-     },
+     "if": "hs_phones",
      "then": [
       {
+       "settleHeat": "phones",
        "say": {
         "ja": "（携帯を部屋に置いたまま話してしまった。もっと用心すべきだったかもしれない）",
         "en": "(Talked with the phones still in the room. Should have been stricter.)"
@@ -5924,20 +5747,16 @@
       },
       {
        "set": {
-        "hss_phones": true
+        "hs_phones": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_typed",
-       "!hss_typed"
-      ]
-     },
+     "if": "hs_typed",
      "then": [
       {
+       "settleHeat": "typed",
        "say": {
         "ja": "（覆いもせずにパスワードを打った。あれは、たぶん失敗だった）",
         "en": "(Typed the passphrase uncovered. Probably a mistake.)"
@@ -5946,20 +5765,16 @@
       },
       {
        "set": {
-        "hss_typed": true
+        "hs_typed": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_corridor",
-       "!hss_corridor"
-      ]
-     },
+     "if": "hs_corridor",
      "then": [
       {
+       "settleHeat": "corridor",
        "say": {
         "ja": "（警報で廊下に飛び出したのは、早すぎたかもしれない。確かめてから動くべきだった）",
         "en": "(Rushing into the corridor at the alarm may have been too quick. Should have checked first.)"
@@ -5968,20 +5783,16 @@
       },
       {
        "set": {
-        "hss_corridor": true
+        "hs_corridor": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_post",
-       "!hss_post"
-      ]
-     },
+     "if": "hs_post",
      "then": [
       {
+       "settleHeat": "post",
        "say": {
         "ja": "（ワシントン・ポストに全部を預けて待ったのは、遠回りだったかもしれない）",
         "en": "(Handing the Washington Post everything and waiting may have cost me time.)"
@@ -5990,20 +5801,16 @@
       },
       {
        "set": {
-        "hss_post": true
+        "hs_post": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_lobby",
-       "!hss_lobby"
-      ]
-     },
+     "if": "hs_lobby",
      "then": [
       {
+       "settleHeat": "lobby",
        "say": {
         "ja": "（変装もせずにロビーを通った。無謀だったかもしれない）",
         "en": "(Walked through the lobby undisguised. May have been reckless.)"
@@ -6012,20 +5819,16 @@
       },
       {
        "set": {
-        "hss_lobby": true
+        "hs_lobby": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_bags",
-       "!hss_bags"
-      ]
-     },
+     "if": "hs_bags",
      "then": [
       {
+       "settleHeat": "bags",
        "say": {
         "ja": "（荷物が多すぎたかもしれない。大きな鞄は目に残る）",
         "en": "(Maybe too much baggage. A big bag sticks in people's memory.)"
@@ -6034,20 +5837,16 @@
       },
       {
        "set": {
-        "hss_bags": true
+        "hs_bags": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_stay",
-       "!hss_stay"
-      ]
-     },
+     "if": "hs_stay",
      "then": [
       {
+       "settleHeat": "stay",
        "say": {
         "ja": "（あのホテルに、長居しすぎたかもしれない）",
         "en": "(Stayed at that hotel too long, maybe.)"
@@ -6056,20 +5855,16 @@
       },
       {
        "set": {
-        "hss_stay": true
+        "hs_stay": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_left",
-       "!hss_left"
-      ]
-     },
+     "if": "hs_left",
      "then": [
       {
+       "settleHeat": "left",
        "say": {
         "ja": "（ノートPCを、あの部屋に置いてきた。彼に迷惑がかからなければいいが）",
         "en": "(Left the laptop in that flat. Hope it doesn't come back on him.)"
@@ -6078,20 +5873,16 @@
       },
       {
        "set": {
-        "hss_left": true
+        "hs_left": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_counter",
-       "!hss_counter"
-      ]
-     },
+     "if": "hs_counter",
      "then": [
       {
+       "settleHeat": "counter",
        "say": {
         "ja": "（あのとき、係員に話しかけたのは余計だったかもしれない）",
         "en": "(Speaking to the agent back there may have been one thing too many.)"
@@ -6100,7 +5891,7 @@
       },
       {
        "set": {
-        "hss_counter": true
+        "hs_counter": false
        }
       }
      ]
@@ -6201,7 +5992,7 @@
           "ja": "米国で、スノーデン氏の訴追内容が公開されました。スパイ活動法違反など三つの罪です。",
           "en": "US prosecutors have unsealed charges against Mr. Snowden: three counts, including under the Espionage Act."
          },
-         "speaker": "tv"
+         "speaker": "tv_news"
         },
         {
          "say": {
@@ -6215,7 +6006,7 @@
           "ja": "米国が香港政府に、身柄の仮拘束を要請したと報じられています。",
           "en": "The US has reportedly asked Hong Kong to provisionally arrest him."
          },
-         "speaker": "tv"
+         "speaker": "tv_news"
         },
         {
          "if": "!ev_provisional_arrest",
@@ -6249,14 +6040,20 @@
       {
        "id": "harrison",
        "label": {
-        "ja": "ハリソン（6/22）",
-        "en": "Harrison (June 22)"
+        "ja": "ハリソンからの連絡（6/22）",
+        "en": "Message from Harrison (June 22)"
        },
        "actions": [
         {
          "say": {
-          "ja": "6月22日（土）。サラ・ハリソンが、ロンドンから届いた一枚の紙を持ってきた。",
-          "en": "Saturday, June 22. Sarah Harrison arrives with a single sheet of paper from London."
+          "ja": "6月22日（土）。サラ・ハリソンから連絡。ロンドンから、一枚の書類が届いたという。",
+          "en": "Saturday, June 22. Word from Sarah Harrison. A single sheet of paper has arrived from London."
+         }
+        },
+        {
+         "say": {
+          "ja": "旅程案も届いた。香港からモスクワへ。そこからハバナへ、さらにキトへ。後半の便に乗れる保証はない。",
+          "en": "An itinerary, too. Hong Kong to Moscow, then Havana and Quito. No guarantee I can make those onward flights."
          }
         },
         {
@@ -6292,8 +6089,8 @@
            "note": {
             "id": "EV_HARRISON_ROUTE",
             "text": {
-             "ja": "モスクワ→ハバナ→キト。米国の同盟国の土も空も踏まない",
-             "en": "Moscow → Havana → Quito, never touching an ally's soil or sky"
+             "ja": "ハリソンの旅程案。香港からモスクワへ、その先はハバナ経由でキトを目指す",
+             "en": "Harrison’s proposed itinerary runs from Hong Kong to Moscow, then via Havana toward Quito"
             },
             "kind": "fact",
             "confidence": "confirmed"
@@ -6371,7 +6168,7 @@
             {
              "prompt": {
               "ja": "『旅券は空の上で消えうる。二枚目の書類が要る』——そう言える決め手は？",
-              "en": "What proves \"A passport can vanish mid-air; you need a second document\"?"
+              "en": "Which clue supports “A passport can vanish mid-air; you need a second document”?"
              },
              "cancel": true,
              "choice": [
@@ -6396,10 +6193,15 @@
                 },
                 {
                  "if": {
-                  "not": {
-                   "flag": "miss_i_second_document",
-                   "gt": 0
-                  }
+                  "all": [
+                   {
+                    "not": {
+                     "flag": "miss_i_second_document",
+                     "gt": 0
+                    }
+                   },
+                   "ev_laissez_passer"
+                  ]
                  },
                  "then": [
                   {
@@ -6467,8 +6269,8 @@
               },
               {
                "label": {
-                "ja": "モスクワ→ハバナ→キト。米国の同盟国の土も空も踏まない",
-                "en": "Moscow → Havana → Quito, never touching an ally's soil or sky"
+                "ja": "ハリソンの旅程案。香港からモスクワへ、その先はハバナ経由でキトを目指す",
+                "en": "Harrison’s proposed itinerary runs from Hong Kong to Moscow, then via Havana toward Quito"
                },
                "if": "ev_harrison_route",
                "actions": [
@@ -6509,21 +6311,15 @@
       {
        "id": "i_airspace",
        "label": {
-        "ja": "推理：どの経路が安全か？",
-        "en": "Deduce: Which route is safe?"
+        "ja": "推理：西欧での乗り継ぎを避けて、中南米へ向かうには？",
+        "en": "Deduce: How could I reach Latin America without changing planes in Western Europe?"
        },
        "if": {
         "all": [
          {
           "all": [
            "ev_five_eyes_doc",
-           {
-            "any": [
-             "ev_harrison_route",
-             "ev_route_map",
-             "ev_uk_airline_alert"
-            ]
-           },
+           "ev_harrison_route",
            "!inf_i_airspace"
           ]
          },
@@ -6575,28 +6371,28 @@
           },
           {
            "label": {
-            "ja": "米国の同盟国の空を一度でも通れば終わり",
-            "en": "One pass through allied airspace ends it"
+            "ja": "モスクワへ。そこからハバナ経由で中南米を目指せる",
+            "en": "Moscow. From there I can try to reach Latin America via Havana"
            },
            "actions": [
             {
              "prompt": {
-              "ja": "『米国の同盟国の空を一度でも通れば終わり』——そう言える決め手は？",
-              "en": "What proves \"One pass through allied airspace ends it\"?"
+              "ja": "『モスクワへ。そこからハバナ経由で中南米を目指せる』——そう言える決め手は？",
+              "en": "Which clue supports “Moscow. From there I can try to reach Latin America via Havana”?"
              },
              "cancel": true,
              "choice": [
               {
                "label": {
-                "ja": "英・加・豪・NZは生の傍受データをNSAと共有している",
-                "en": "UK, Canada, Australia and NZ share raw intercepts with the NSA"
+                "ja": "ハリソンの旅程案。香港からモスクワへ、その先はハバナ経由でキトを目指す",
+                "en": "Harrison’s proposed itinerary runs from Hong Kong to Moscow, then via Havana toward Quito"
                },
-               "if": "ev_five_eyes_doc",
+               "if": "ev_harrison_route",
                "actions": [
                 {
                  "say": {
-                  "ja": "（同盟国の空を一度でも通れば、終わりだ）",
-                  "en": "(Cross an ally's airspace even once, and it's over.)"
+                  "ja": "（モスクワで乗り継ぐ。ハバナまでの空が開いているうちに）",
+                  "en": "(Change in Moscow. While the way to Havana is still open.)"
                  },
                  "speaker": "ed_inner"
                 },
@@ -6624,186 +6420,8 @@
                  "note": {
                   "id": "I_AIRSPACE",
                   "text": {
-                   "ja": "米国の同盟国の空を一度でも通れば終わり",
-                   "en": "One pass through allied airspace ends it"
-                  },
-                  "kind": "guess"
-                 }
-                },
-                {
-                 "sfx": "crypto_ok"
-                },
-                {
-                 "if": "mis_fast_route",
-                 "then": [
-                  {
-                   "set": {
-                    "mis_fast_route": false
-                   }
-                  },
-                  {
-                   "note": {
-                    "id": "MIS_i_airspace",
-                    "text": {
-                     "ja": "（訂正）さっきの考えは違った",
-                     "en": "(Revised) The earlier idea was wrong"
-                    },
-                    "kind": "guess"
-                   }
-                  }
-                 ]
-                },
-                {
-                 "if": "mis_iceland_jet",
-                 "then": [
-                  {
-                   "set": {
-                    "mis_iceland_jet": false
-                   }
-                  },
-                  {
-                   "note": {
-                    "id": "MIS_i_airspace",
-                    "text": {
-                     "ja": "（訂正）さっきの考えは違った",
-                     "en": "(Revised) The earlier idea was wrong"
-                    },
-                    "kind": "guess"
-                   }
-                  }
-                 ]
-                }
-               ]
-              },
-              {
-               "label": {
-                "ja": "英国は航空会社に、彼を英国へ運ばないよう通知した",
-                "en": "Britain told airlines not to fly him to the UK"
-               },
-               "if": "ev_uk_airline_alert",
-               "actions": [
-                {
-                 "say": {
-                  "ja": "（同盟国の空を一度でも通れば、終わりだ）",
-                  "en": "(Cross an ally's airspace even once, and it's over.)"
-                 },
-                 "speaker": "ed_inner"
-                },
-                {
-                 "set": {
-                  "inf_i_airspace": true
-                 }
-                },
-                {
-                 "if": {
-                  "not": {
-                   "flag": "miss_i_airspace",
-                   "gt": 0
-                  }
-                 },
-                 "then": [
-                  {
-                   "set": {
-                    "credit_i_airspace": true
-                   }
-                  }
-                 ]
-                },
-                {
-                 "note": {
-                  "id": "I_AIRSPACE",
-                  "text": {
-                   "ja": "米国の同盟国の空を一度でも通れば終わり",
-                   "en": "One pass through allied airspace ends it"
-                  },
-                  "kind": "guess"
-                 }
-                },
-                {
-                 "sfx": "crypto_ok"
-                },
-                {
-                 "if": "mis_fast_route",
-                 "then": [
-                  {
-                   "set": {
-                    "mis_fast_route": false
-                   }
-                  },
-                  {
-                   "note": {
-                    "id": "MIS_i_airspace",
-                    "text": {
-                     "ja": "（訂正）さっきの考えは違った",
-                     "en": "(Revised) The earlier idea was wrong"
-                    },
-                    "kind": "guess"
-                   }
-                  }
-                 ]
-                },
-                {
-                 "if": "mis_iceland_jet",
-                 "then": [
-                  {
-                   "set": {
-                    "mis_iceland_jet": false
-                   }
-                  },
-                  {
-                   "note": {
-                    "id": "MIS_i_airspace",
-                    "text": {
-                     "ja": "（訂正）さっきの考えは違った",
-                     "en": "(Revised) The earlier idea was wrong"
-                    },
-                    "kind": "guess"
-                   }
-                  }
-                 ]
-                }
-               ]
-              },
-              {
-               "label": {
-                "ja": "モスクワから中南米への線は、どれも同盟国の空を横切る",
-                "en": "Every line from Moscow to Latin America crosses an ally's sky"
-               },
-               "if": "ev_route_map",
-               "actions": [
-                {
-                 "say": {
-                  "ja": "（同盟国の空を一度でも通れば、終わりだ）",
-                  "en": "(Cross an ally's airspace even once, and it's over.)"
-                 },
-                 "speaker": "ed_inner"
-                },
-                {
-                 "set": {
-                  "inf_i_airspace": true
-                 }
-                },
-                {
-                 "if": {
-                  "not": {
-                   "flag": "miss_i_airspace",
-                   "gt": 0
-                  }
-                 },
-                 "then": [
-                  {
-                   "set": {
-                    "credit_i_airspace": true
-                   }
-                  }
-                 ]
-                },
-                {
-                 "note": {
-                  "id": "I_AIRSPACE",
-                  "text": {
-                   "ja": "米国の同盟国の空を一度でも通れば終わり",
-                   "en": "One pass through allied airspace ends it"
+                   "ja": "モスクワへ。そこからハバナ経由で中南米を目指せる",
+                   "en": "Moscow. From there I can try to reach Latin America via Havana"
                   },
                   "kind": "guess"
                  }
@@ -6880,8 +6498,8 @@
                  "then": [
                   {
                    "say": {
-                    "ja": "どの国が情報を共有しているか",
-                    "en": "Which countries share intelligence?"
+                    "ja": "ハリソンの旅程案で、ハバナの一つ前はどこだ？",
+                    "en": "Which city comes before Havana in Harrison’s proposal?"
                    },
                    "speaker": "ed_inner"
                   }
@@ -6916,8 +6534,44 @@
                  "then": [
                   {
                    "say": {
-                    "ja": "どの国が情報を共有しているか",
-                    "en": "Which countries share intelligence?"
+                    "ja": "ハリソンの旅程案で、ハバナの一つ前はどこだ？",
+                    "en": "Which city comes before Havana in Harrison’s proposal?"
+                   },
+                   "speaker": "ed_inner"
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "label": {
+                "ja": "英・加・豪・NZは生の傍受データをNSAと共有している",
+                "en": "UK, Canada, Australia and NZ share raw intercepts with the NSA"
+               },
+               "if": "ev_five_eyes_doc",
+               "actions": [
+                {
+                 "inc": {
+                  "miss_i_airspace": 1
+                 }
+                },
+                {
+                 "say": {
+                  "ja": "それだけでは言い切れない。",
+                  "en": "That alone doesn't prove it."
+                 },
+                 "speaker": "ed_inner"
+                },
+                {
+                 "if": {
+                  "flag": "miss_i_airspace",
+                  "gte": 2
+                 },
+                 "then": [
+                  {
+                   "say": {
+                    "ja": "ハリソンの旅程案で、ハバナの一つ前はどこだ？",
+                    "en": "Which city comes before Havana in Harrison’s proposal?"
                    },
                    "speaker": "ed_inner"
                   }
@@ -6966,8 +6620,8 @@
           }
          ],
          "prompt": {
-          "ja": "どの経路が安全か？",
-          "en": "Which route is safe?"
+          "ja": "西欧での乗り継ぎを避けて、中南米へ向かうには？",
+          "en": "How could I reach Latin America without changing planes in Western Europe?"
          },
          "cancel": true
         }
@@ -6977,13 +6631,7 @@
          {
           "all": [
            "ev_five_eyes_doc",
-           {
-            "any": [
-             "ev_harrison_route",
-             "ev_route_map",
-             "ev_uk_airline_alert"
-            ]
-           },
+           "ev_harrison_route",
            "!inf_i_airspace"
           ]
          },
@@ -7059,14 +6707,14 @@
           },
           {
            "label": {
-            "ja": "何も持っていなければ、誰の取引材料にもならない",
-            "en": "Carry nothing, and no one can use you"
+            "ja": "持たずに出る。国境で資料をコピーされる危険をなくせる",
+            "en": "Leave the files behind so they cannot be copied at the border"
            },
            "actions": [
             {
              "prompt": {
-              "ja": "『何も持っていなければ、誰の取引材料にもならない』——そう言える決め手は？",
-              "en": "What proves \"Carry nothing, and no one can use you\"?"
+              "ja": "『持たずに出る。国境で資料をコピーされる危険をなくせる』——そう言える決め手は？",
+              "en": "Which clue supports “Leave the files behind so they cannot be copied at the border”?"
              },
              "cancel": true,
              "choice": [
@@ -7108,77 +6756,8 @@
                  "note": {
                   "id": "I_NO_LEVERAGE",
                   "text": {
-                   "ja": "何も持っていなければ、誰の取引材料にもならない",
-                   "en": "Carry nothing, and no one can use you"
-                  },
-                  "kind": "guess"
-                 }
-                },
-                {
-                 "sfx": "crypto_ok"
-                },
-                {
-                 "if": "mis_keep_copy",
-                 "then": [
-                  {
-                   "set": {
-                    "mis_keep_copy": false
-                   }
-                  },
-                  {
-                   "note": {
-                    "id": "MIS_i_no_leverage",
-                    "text": {
-                     "ja": "（訂正）さっきの考えは違った",
-                     "en": "(Revised) The earlier idea was wrong"
-                    },
-                    "kind": "guess"
-                   }
-                  }
-                 ]
-                }
-               ]
-              },
-              {
-               "label": {
-                "ja": "米国の評論家：香港にいるなら北京のために働いているはずだ",
-                "en": "US pundits: if he is in Hong Kong, he must work for Beijing"
-               },
-               "if": "ev_spy_narrative",
-               "actions": [
-                {
-                 "say": {
-                  "ja": "（持っていれば、『スパイ』になる。向こうが言いたい通りの男に）",
-                  "en": "(Carry anything, and I become the 'spy'. Exactly the man they want me to be.)"
-                 },
-                 "speaker": "ed_inner"
-                },
-                {
-                 "set": {
-                  "inf_i_no_leverage": true
-                 }
-                },
-                {
-                 "if": {
-                  "not": {
-                   "flag": "miss_i_no_leverage",
-                   "gt": 0
-                  }
-                 },
-                 "then": [
-                  {
-                   "set": {
-                    "credit_i_no_leverage": true
-                   }
-                  }
-                 ]
-                },
-                {
-                 "note": {
-                  "id": "I_NO_LEVERAGE",
-                  "text": {
-                   "ja": "何も持っていなければ、誰の取引材料にもならない",
-                   "en": "Carry nothing, and no one can use you"
+                   "ja": "持たずに出る。国境で資料をコピーされる危険をなくせる",
+                   "en": "Leave the files behind so they cannot be copied at the border"
                   },
                   "kind": "guess"
                  }
@@ -7214,6 +6793,27 @@
                 "en": "The hosts are asylum seekers; one police visit could end their claim"
                },
                "if": "ev_helpers_status",
+               "actions": [
+                {
+                 "inc": {
+                  "miss_i_no_leverage": 1
+                 }
+                },
+                {
+                 "say": {
+                  "ja": "それだけでは言い切れない。",
+                  "en": "That alone doesn't prove it."
+                 },
+                 "speaker": "ed_inner"
+                }
+               ]
+              },
+              {
+               "label": {
+                "ja": "香港で戦えば、保釈なしで何年も拘置されうる",
+                "en": "Fighting in HK could mean years in detention without bail"
+               },
+               "if": "ev_tibbo_advice",
                "actions": [
                 {
                  "inc": {
@@ -7484,7 +7084,8 @@
              },
              "set": {
               "hs_left": true
-             }
+             },
+             "deferHeat": "left"
             },
             {
              "inc": {
@@ -7717,8 +7318,8 @@
           },
           {
            "label": {
-            "ja": "モスクワ→ハバナ→キト。遠回りだが、同盟国を通らない",
-            "en": "Moscow → Havana → Quito. Long, but no US allies"
+            "ja": "モスクワへ飛び、ハバナ経由でキトを目指す",
+            "en": "Fly to Moscow, then try to reach Quito via Havana"
            },
            "actions": [
             {
@@ -7779,6 +7380,19 @@
          }
         },
         {
+         "say": {
+          "ja": "車の中で、初めてサラと顔を合わせた。ジーンズにビーチサンダル。",
+          "en": "I finally meet Sarah in person in the car. Jeans and flip-flops."
+         }
+        },
+        {
+         "say": {
+          "ja": "（休暇に出かける二人連れ。そう見えればいい。……休暇に出かける二人は、こんなに黙っているものだろうか）",
+          "en": "(Just a couple going on holiday. That’s the idea. …Do couples going on holiday sit this quietly?)"
+         },
+         "speaker": "ed_inner"
+        },
+        {
          "goto": "c3_07_airport"
         }
        ],
@@ -7821,8 +7435,8 @@
       {
        "id": "wait_airport",
        "label": {
-        "ja": "6月23日まで待つ",
-        "en": "Wait until June 23"
+        "ja": "出発まで息をひそめる",
+        "en": "Keep quiet until departure"
        },
        "actions": [
         {
@@ -7830,9 +7444,10 @@
         },
         {
          "say": {
-          "ja": "―― 2013年6月23日 ――",
-          "en": "— June 23, 2013 —"
-         }
+          "ja": "（ろくに眠れなかった。荷物は昨夜のままだ）",
+          "en": "(Barely slept. My bag is still where I left it last night.)"
+         },
+         "speaker": "ed_inner"
         }
        ],
        "if": {
@@ -7887,14 +7502,100 @@
    "checkpoint": true,
    "onEnter": [
     {
-     "if": {
-      "all": [
-       "hs_opsec",
-       "!hss_opsec"
-      ]
-     },
+     "if": "hs_search",
      "then": [
       {
+       "settleHeat": "search",
+       "say": {
+        "ja": "（あの検索欄に、名前を入れる必要はなかった。僕の名前と、調べた相手の名前が一緒に残った）",
+        "en": "(I didn’t need to run that search. Now my name is on the same line as the person I looked up.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hs_search": false
+       }
+      }
+     ]
+    },
+    {
+     "if": "hs_timing",
+     "then": [
+      {
+       "settleHeat": "timing",
+       "say": {
+        "ja": "（いつ出るかも聞かずに任せてしまった。まだここにいるうちに記事が出たら？）",
+        "en": "(I left the timing to them without even asking. What if the story breaks while I’m still here?)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hs_timing": false
+       }
+      }
+     ]
+    },
+    {
+     "if": "hs_early",
+     "then": [
+      {
+       "settleHeat": "early",
+       "say": {
+        "ja": "（最初の記事に僕の顔が載れば、みんなは僕のことを調べ始める。肝心の文書を読んでくれるだろうか）",
+        "en": "(If my face is on the first story, people will look me up. Will they even read the documents?)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hs_early": false
+       }
+      }
+     ]
+    },
+    {
+     "if": "hs_never",
+     "then": [
+      {
+       "settleHeat": "never",
+       "say": {
+        "ja": "（最後まで名乗らなければ、隣の席の彼も、ずっと容疑者のままだ）",
+        "en": "(If I never come forward, the man at the next desk stays a suspect.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hs_never": false
+       }
+      }
+     ]
+    },
+    {
+     "if": "hs_leave",
+     "then": [
+      {
+       "settleHeat": "leave",
+       "say": {
+        "ja": "（急に席を空けた理由を聞かれたら、上司はまず僕の閲覧記録を開くだろう）",
+        "en": "(When they ask why I left so abruptly, my boss will probably pull up my access log first.)"
+       },
+       "speaker": "ed_inner"
+      },
+      {
+       "set": {
+        "hs_leave": false
+       }
+      }
+     ]
+    },
+    {
+     "if": "hs_opsec",
+     "then": [
+      {
+       "settleHeat": "opsec",
        "say": {
         "ja": "（あの夜の手順は、どこか雑だったかもしれない。次からは一つずつ確かめよう）",
         "en": "(That night's routine may have been sloppy somewhere. From now on, check every step.)"
@@ -7903,20 +7604,16 @@
       },
       {
        "set": {
-        "hss_opsec": true
+        "hs_opsec": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_key",
-       "!hss_key"
-      ]
-     },
+     "if": "hs_key",
      "then": [
       {
+       "settleHeat": "key",
        "say": {
         "ja": "（検索で出た鍵を、確かめずに使ってしまった。本人に確かめるべきだったかもしれない）",
         "en": "(Used a key from a search without checking it. Maybe should have confirmed it with her.)"
@@ -7925,20 +7622,16 @@
       },
       {
        "set": {
-        "hss_key": true
+        "hs_key": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_spot",
-       "!hss_spot"
-      ]
-     },
+     "if": "hs_spot",
      "then": [
       {
+       "settleHeat": "spot",
        "say": {
         "ja": "（同じ場所に何度も通ったのは、軽率だったかもしれない）",
         "en": "(Going back to the same spot may have been careless.)"
@@ -7947,42 +7640,16 @@
       },
       {
        "set": {
-        "hss_spot": true
+        "hs_spot": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_home",
-       "!hss_home"
-      ]
-     },
+     "if": "hs_tell",
      "then": [
       {
-       "say": {
-        "ja": "（自宅の回線を使ったのは、たぶん間違いだった。回線そのものが証拠になる）",
-        "en": "(Using the home line was probably a mistake. The connection itself is evidence.)"
-       },
-       "speaker": "ed_inner"
-      },
-      {
-       "set": {
-        "hss_home": true
-       }
-      }
-     ]
-    },
-    {
-     "if": {
-      "all": [
-       "hs_tell",
-       "!hss_tell"
-      ]
-     },
-     "then": [
-      {
+       "settleHeat": "tell",
        "say": {
         "ja": "（話す相手を、間違えたかもしれない。あの一通で、時計が早まった気がする）",
         "en": "(May have picked the wrong person to tell. It feels like that one letter sped up the clock.)"
@@ -7991,20 +7658,16 @@
       },
       {
        "set": {
-        "hss_tell": true
+        "hs_tell": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_drip",
-       "!hss_drip"
-      ]
-     },
+     "if": "hs_drip",
      "then": [
       {
+       "settleHeat": "drip",
        "say": {
         "ja": "（働きながら小出しにするのは、危うかったかもしれない。記事が出るたびに、候補は絞られていく）",
         "en": "(Leaking bit by bit while still at work may have been risky. Every story narrows the list of suspects.)"
@@ -8013,20 +7676,16 @@
       },
       {
        "set": {
-        "hss_drip": true
+        "hs_drip": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_ticket",
-       "!hss_ticket"
-      ]
-     },
+     "if": "hs_ticket",
      "then": [
       {
+       "settleHeat": "ticket",
        "say": {
         "ja": "（航空券を早く買いすぎたかもしれない。予約記録は、見る気になれば誰でも見られる）",
         "en": "(Maybe the ticket was bought too early. Anyone who looks can read a booking.)"
@@ -8035,20 +7694,16 @@
       },
       {
        "set": {
-        "hss_ticket": true
+        "hs_ticket": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_outside",
-       "!hss_outside"
-      ]
-     },
+     "if": "hs_outside",
      "then": [
       {
+       "settleHeat": "outside",
        "say": {
         "ja": "（待つ間に外へ出たのは、本当に必要だっただろうか）",
         "en": "(Was going out while waiting really necessary?)"
@@ -8057,20 +7712,16 @@
       },
       {
        "set": {
-        "hss_outside": true
+        "hs_outside": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_door",
-       "!hss_door"
-      ]
-     },
+     "if": "hs_door",
      "then": [
       {
+       "settleHeat": "door",
        "say": {
         "ja": "（ドアの隙間を、そのままにしていた。もう少し用心深くてもよかったかもしれない）",
         "en": "(Left the gap under the door as it was. Could have been more careful.)"
@@ -8079,20 +7730,16 @@
       },
       {
        "set": {
-        "hss_door": true
+        "hs_door": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_sign",
-       "!hss_sign"
-      ]
-     },
+     "if": "hs_sign",
      "then": [
       {
+       "settleHeat": "sign",
        "say": {
         "ja": "（目印選びで、余計な手間をかけた。あれが本番なら、危なかったかもしれない）",
         "en": "(Fumbled the choice of signal. If that had been the real thing, it might have gone badly.)"
@@ -8101,20 +7748,16 @@
       },
       {
        "set": {
-        "hss_sign": true
+        "hs_sign": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_linger",
-       "!hss_linger"
-      ]
-     },
+     "if": "hs_linger",
      "then": [
       {
+       "settleHeat": "linger",
        "say": {
         "ja": "（あの場所で、迷いすぎたかもしれない。人は、うろつく者を覚えている）",
         "en": "(Dithered too long down there, maybe. People remember someone hanging around.)"
@@ -8123,20 +7766,16 @@
       },
       {
        "set": {
-        "hss_linger": true
+        "hs_linger": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_rv",
-       "!hss_rv"
-      ]
-     },
+     "if": "hs_rv",
      "then": [
       {
+       "settleHeat": "rv",
        "say": {
         "ja": "（合言葉を外した。準備が足りなかったかもしれない）",
         "en": "(Got the line wrong. Maybe preparation wasn't enough.)"
@@ -8145,20 +7784,16 @@
       },
       {
        "set": {
-        "hss_rv": true
+        "hs_rv": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_phones",
-       "!hss_phones"
-      ]
-     },
+     "if": "hs_phones",
      "then": [
       {
+       "settleHeat": "phones",
        "say": {
         "ja": "（携帯を部屋に置いたまま話してしまった。もっと用心すべきだったかもしれない）",
         "en": "(Talked with the phones still in the room. Should have been stricter.)"
@@ -8167,20 +7802,16 @@
       },
       {
        "set": {
-        "hss_phones": true
+        "hs_phones": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_typed",
-       "!hss_typed"
-      ]
-     },
+     "if": "hs_typed",
      "then": [
       {
+       "settleHeat": "typed",
        "say": {
         "ja": "（覆いもせずにパスワードを打った。あれは、たぶん失敗だった）",
         "en": "(Typed the passphrase uncovered. Probably a mistake.)"
@@ -8189,20 +7820,16 @@
       },
       {
        "set": {
-        "hss_typed": true
+        "hs_typed": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_corridor",
-       "!hss_corridor"
-      ]
-     },
+     "if": "hs_corridor",
      "then": [
       {
+       "settleHeat": "corridor",
        "say": {
         "ja": "（警報で廊下に飛び出したのは、早すぎたかもしれない。確かめてから動くべきだった）",
         "en": "(Rushing into the corridor at the alarm may have been too quick. Should have checked first.)"
@@ -8211,20 +7838,16 @@
       },
       {
        "set": {
-        "hss_corridor": true
+        "hs_corridor": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_post",
-       "!hss_post"
-      ]
-     },
+     "if": "hs_post",
      "then": [
       {
+       "settleHeat": "post",
        "say": {
         "ja": "（ワシントン・ポストに全部を預けて待ったのは、遠回りだったかもしれない）",
         "en": "(Handing the Washington Post everything and waiting may have cost me time.)"
@@ -8233,20 +7856,16 @@
       },
       {
        "set": {
-        "hss_post": true
+        "hs_post": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_lobby",
-       "!hss_lobby"
-      ]
-     },
+     "if": "hs_lobby",
      "then": [
       {
+       "settleHeat": "lobby",
        "say": {
         "ja": "（変装もせずにロビーを通った。無謀だったかもしれない）",
         "en": "(Walked through the lobby undisguised. May have been reckless.)"
@@ -8255,20 +7874,16 @@
       },
       {
        "set": {
-        "hss_lobby": true
+        "hs_lobby": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_bags",
-       "!hss_bags"
-      ]
-     },
+     "if": "hs_bags",
      "then": [
       {
+       "settleHeat": "bags",
        "say": {
         "ja": "（荷物が多すぎたかもしれない。大きな鞄は目に残る）",
         "en": "(Maybe too much baggage. A big bag sticks in people's memory.)"
@@ -8277,20 +7892,16 @@
       },
       {
        "set": {
-        "hss_bags": true
+        "hs_bags": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_stay",
-       "!hss_stay"
-      ]
-     },
+     "if": "hs_stay",
      "then": [
       {
+       "settleHeat": "stay",
        "say": {
         "ja": "（あのホテルに、長居しすぎたかもしれない）",
         "en": "(Stayed at that hotel too long, maybe.)"
@@ -8299,20 +7910,16 @@
       },
       {
        "set": {
-        "hss_stay": true
+        "hs_stay": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_left",
-       "!hss_left"
-      ]
-     },
+     "if": "hs_left",
      "then": [
       {
+       "settleHeat": "left",
        "say": {
         "ja": "（ノートPCを、あの部屋に置いてきた。彼に迷惑がかからなければいいが）",
         "en": "(Left the laptop in that flat. Hope it doesn't come back on him.)"
@@ -8321,20 +7928,16 @@
       },
       {
        "set": {
-        "hss_left": true
+        "hs_left": false
        }
       }
      ]
     },
     {
-     "if": {
-      "all": [
-       "hs_counter",
-       "!hss_counter"
-      ]
-     },
+     "if": "hs_counter",
      "then": [
       {
+       "settleHeat": "counter",
        "say": {
         "ja": "（あのとき、係員に話しかけたのは余計だったかもしれない）",
         "en": "(Speaking to the agent back there may have been one thing too many.)"
@@ -8343,7 +7946,7 @@
       },
       {
        "set": {
-        "hss_counter": true
+        "hs_counter": false
        }
       }
      ]
@@ -8366,8 +7969,8 @@
     },
     {
      "say": {
-      "ja": "（米国の書類は、まだ香港で受理されていない。旅券は、まだ生きている。……はずだ）",
-      "en": "(The US papers haven't been accepted in Hong Kong yet. My passport is still alive. …It should be.)"
+      "ja": "（香港が米国の要請にどう答えたか、僕には分からない。旅券はまだ使える。……そのはずだ）",
+      "en": "(I don’t know how Hong Kong answered the US request. My passport should still work. …It should.)"
      },
      "speaker": "ed_inner"
     }
@@ -8549,7 +8152,8 @@
                          },
                          "set": {
                           "hs_counter": true
-                         }
+                         },
+                         "deferHeat": "counter"
                         },
                         {
                          "say": {
@@ -8629,7 +8233,8 @@
                      },
                      "set": {
                       "hs_counter": true
-                     }
+                     },
+                     "deferHeat": "counter"
                     },
                     {
                      "say": {
@@ -8699,7 +8304,8 @@
                          },
                          "set": {
                           "hs_counter": true
-                         }
+                         },
+                         "deferHeat": "counter"
                         },
                         {
                          "say": {
@@ -8814,7 +8420,8 @@
                  },
                  "set": {
                   "hs_counter": true
-                 }
+                 },
+                 "deferHeat": "counter"
                 },
                 {
                  "say": {
@@ -8909,7 +8516,8 @@
                          },
                          "set": {
                           "hs_counter": true
-                         }
+                         },
+                         "deferHeat": "counter"
                         },
                         {
                          "say": {
@@ -8989,7 +8597,8 @@
                      },
                      "set": {
                       "hs_counter": true
-                     }
+                     },
+                     "deferHeat": "counter"
                     },
                     {
                      "say": {
@@ -9059,7 +8668,8 @@
                          },
                          "set": {
                           "hs_counter": true
-                         }
+                         },
+                         "deferHeat": "counter"
                         },
                         {
                          "say": {
@@ -9329,7 +8939,8 @@
                          },
                          "set": {
                           "hs_counter": true
-                         }
+                         },
+                         "deferHeat": "counter"
                         },
                         {
                          "say": {
@@ -9409,7 +9020,8 @@
                      },
                      "set": {
                       "hs_counter": true
-                     }
+                     },
+                     "deferHeat": "counter"
                     },
                     {
                      "say": {
@@ -9479,7 +9091,8 @@
                          },
                          "set": {
                           "hs_counter": true
-                         }
+                         },
+                         "deferHeat": "counter"
                         },
                         {
                          "say": {
@@ -9594,7 +9207,8 @@
                  },
                  "set": {
                   "hs_counter": true
-                 }
+                 },
+                 "deferHeat": "counter"
                 },
                 {
                  "say": {
@@ -9689,7 +9303,8 @@
                          },
                          "set": {
                           "hs_counter": true
-                         }
+                         },
+                         "deferHeat": "counter"
                         },
                         {
                          "say": {
@@ -9769,7 +9384,8 @@
                      },
                      "set": {
                       "hs_counter": true
-                     }
+                     },
+                     "deferHeat": "counter"
                     },
                     {
                      "say": {
@@ -9839,7 +9455,8 @@
                          },
                          "set": {
                           "hs_counter": true
-                         }
+                         },
+                         "deferHeat": "counter"
                         },
                         {
                          "say": {
@@ -10109,7 +9726,8 @@
                          },
                          "set": {
                           "hs_counter": true
-                         }
+                         },
+                         "deferHeat": "counter"
                         },
                         {
                          "say": {
@@ -10189,7 +9807,8 @@
                      },
                      "set": {
                       "hs_counter": true
-                     }
+                     },
+                     "deferHeat": "counter"
                     },
                     {
                      "say": {
@@ -10259,7 +9878,8 @@
                          },
                          "set": {
                           "hs_counter": true
-                         }
+                         },
+                         "deferHeat": "counter"
                         },
                         {
                          "say": {
@@ -10374,7 +9994,8 @@
                  },
                  "set": {
                   "hs_counter": true
-                 }
+                 },
+                 "deferHeat": "counter"
                 },
                 {
                  "say": {
@@ -10469,7 +10090,8 @@
                          },
                          "set": {
                           "hs_counter": true
-                         }
+                         },
+                         "deferHeat": "counter"
                         },
                         {
                          "say": {
@@ -10549,7 +10171,8 @@
                      },
                      "set": {
                       "hs_counter": true
-                     }
+                     },
+                     "deferHeat": "counter"
                     },
                     {
                      "say": {
@@ -10619,7 +10242,8 @@
                          },
                          "set": {
                           "hs_counter": true
-                         }
+                         },
+                         "deferHeat": "counter"
                         },
                         {
                          "say": {
@@ -10803,6 +10427,109 @@
        },
        "actions": [
         {
+         "sfx": "plane"
+        },
+        {
+         "view": "cruise"
+        },
+        {
+         "say": {
+          "ja": "車輪が胴体に収まる音。隣のサラが、ようやく背もたれに体を預けた。",
+          "en": "The landing gear thumps into place. Beside me, Sarah finally leans back."
+         }
+        },
+        {
+         "say": {
+          "ja": "ウィキリークスが助けに来てくれるとは聞いてたけど、忍者をよこすとはね。",
+          "en": "I knew WikiLeaks was sending help. Nobody mentioned a ninja."
+         },
+         "speaker": "ed"
+        },
+        {
+         "say": {
+          "ja": "自分の声の大きさに驚いた。一列前の男が、半分だけ振り向いた。",
+          "en": "My voice sounds startlingly loud. A man one row ahead turns halfway around."
+         }
+        },
+        {
+         "pause": 800
+        },
+        {
+         "prompt": {
+          "ja": "男がまだ、こちらを向いている。",
+          "en": "He’s still turned my way."
+         },
+         "travelView": "cruise",
+         "choice": [
+          {
+           "label": {
+            "ja": "窓の反射に目を凝らす",
+            "en": "Watch his reflection in the window"
+           },
+           "actions": [
+            {
+             "say": {
+              "ja": "窓に映った男の顔。こちらを見ている。僕が少し頭をずらすと、男も動いた。",
+              "en": "His face in the window is looking straight at me. I shift my head a little. So does he."
+             }
+            },
+            {
+             "say": {
+              "ja": "（窓の外を見たいだけなら、僕の頭は、ちょうど邪魔なところにある）",
+              "en": "(If all he wants is a look outside, my head is exactly in his way.)"
+             },
+             "speaker": "ed_inner"
+            }
+           ]
+          },
+          {
+           "label": {
+            "ja": "眠ったふりをする",
+            "en": "Pretend to sleep"
+           },
+           "actions": [
+            {
+             "sfx": "footsteps"
+            },
+            {
+             "say": {
+              "ja": "頭上でボタンの音。通路を近づく靴音が、僕のすぐ脇で止まった。",
+              "en": "A call button chimes. Footsteps come down the aisle and stop beside me."
+             }
+            },
+            {
+             "pause": 950
+            },
+            {
+             "sfx": "ice"
+            },
+            {
+             "say": {
+              "ja": "氷がグラスに落ちる。……前の席に、飲み物が渡った。",
+              "en": "Ice rattles into a glass. …A drink for the man in front."
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "say": {
+          "ja": "座席の画面で、小さな飛行機が地図を横切っている。しばらく見ていても、ほとんど動かない。",
+          "en": "A tiny plane crawls across the seatback map. I watch for a while. It barely moves."
+         }
+        },
+        {
+         "say": {
+          "ja": "（あの人も、僕と同じところで降りる）",
+          "en": "(He gets off where I do.)"
+         },
+         "speaker": "ed_inner"
+        },
+        {
+         "pause": 850
+        },
+        {
          "say": {
           "ja": "6月23日午後4時すぎ、香港政府は声明を出した。彼は『合法的で通常の経路で』出国した、と。",
           "en": "Just after 4 p.m. on June 23, the Hong Kong government said he had left 'through a lawful and normal channel'."
@@ -10810,14 +10537,9 @@
          "speaker": "record"
         },
         {
-         "say": {
-          "ja": "（機内で、窓の外の雲を見ていた。手には、何もない）",
-          "en": "(On the plane, watched the clouds out the window. Nothing in my hands.)"
-         },
-         "speaker": "ed_inner"
-        },
-        {
-         "sfx": "plane"
+         "set": {
+          "flew_su213": true
+         }
         },
         {
          "ending": "CHAPTER_CLEAR"
@@ -10839,21 +10561,44 @@
        },
        "actions": [
         {
-         "say": {
-          "ja": "朝のニュースは、昨日と同じ話題だった。ただ、言い回しが一語だけ変わっている。",
-          "en": "The morning news ran the same story as yesterday. Just one word in the wording had changed."
-         }
-        },
-        {
-         "set": {
-          "fail_end": "LOSS_EXTRADITED_LATE"
-         }
-        },
-        {
-         "sting": "tension"
-        },
-        {
-         "ending": "CHAPTER_CLEAR"
+         "prompt": {
+          "ja": "もう一日、様子を見る？",
+          "en": "Wait one more day?"
+         },
+         "choice": [
+          {
+           "label": {
+            "ja": "思いとどまる",
+            "en": "Reconsider"
+           },
+           "actions": []
+          },
+          {
+           "label": {
+            "ja": "もう一日、様子を見る",
+            "en": "Wait one more day"
+           },
+           "actions": [
+            {
+             "say": {
+              "ja": "朝のニュースは、昨日と同じ話題だった。ただ、言い回しが一語だけ変わっている。",
+              "en": "The morning news ran the same story as yesterday. Just one word in the wording had changed."
+             }
+            },
+            {
+             "set": {
+              "fail_end": "LOSS_EXTRADITED_LATE"
+             }
+            },
+            {
+             "sting": "tension"
+            },
+            {
+             "ending": "CHAPTER_CLEAR"
+            }
+           ]
+          }
+         ]
         }
        ],
        "if": "!boarding",

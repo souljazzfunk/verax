@@ -119,10 +119,10 @@ evidence:
     grade: A
     supports: []
   - id: EV_LINDSAY_NOTE
-    title: {ja: "リンジーへの書き置き", en: "Note to Lindsay"}
+    title: {ja: "リンゼイへの書き置き（白紙のカード）", en: "Note to Lindsay"}
     kind: obj
     chapter: C1
-    available_from: 2013-05-20
+    available_from: 2013-05-19   # D-038: blank card before the decision, not the completed note
     where: "Kitchen counter"
     player_sees: "A blank card and a pen. Whatever you write, she will be asked about."
     fact: TL015
@@ -418,7 +418,7 @@ evidence:
     chapter: C3
     available_from: 2013-06-22
     where: "Sarah Harrison"
-    player_sees: "Moscow, then Havana, then Caracas or Quito. Never touching a US ally's soil or sky."
+    player_sees: "Proposed itinerary via Moscow and Havana toward Quito. Onward flights are uncertain."
     fact: "WikiLeaks: 'a circuitous but safe route to asylum in Ecuador' (A); exact onward leg after Havana not public (C)"
     grade: A
     supports: [T08]
