@@ -7,9 +7,14 @@ const store = (() => {
   catch { const m = new Map(); return { getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, v), removeItem: k => m.delete(k) }; }
 })();
 
+// False when the browser refuses the write (storage full); the game goes on without the save.
+function put(key, value) {
+  try { store.setItem(PREFIX + key, value); return true; } catch { return false; }
+}
+
 export function writeSlot(slot, state, meta) {
   const rec = { savedAt: Date.now(), meta, state };
-  store.setItem(PREFIX + 'slot:' + slot, JSON.stringify(rec));
+  return put('slot:' + slot, JSON.stringify(rec));
 }
 
 export function readSlot(slot) {
@@ -28,7 +33,7 @@ export function latestSlot() {
 export function getPref(key, fallback) {
   return store.getItem(PREFIX + 'pref:' + key) ?? fallback;
 }
-export function setPref(key, value) { store.setItem(PREFIX + 'pref:' + key, value); }
+export function setPref(key, value) { return put('pref:' + key, value); }
 
 // Save codes. SE2 scrambles the JSON so the code doesn't read as story
 // text (blind-02 N16). It is not encryption; it only hides spoilers.
