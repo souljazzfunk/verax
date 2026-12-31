@@ -35,7 +35,7 @@ inferences:
     text: {ja: "同僚たちだ。僕から名乗れば、彼らへの疑いを晴らせる", en: "My colleagues. Coming forward could clear their names"}
     all_of: [EV_HEADLINES, EV_COLLEAGUE_SUSPICION]
   - id: I_HOTEL_BURNED
-    text: {ja: "顔が出た以上、このホテルは罠だ", en: "With your face public, this hotel is a trap"}
+    text: {ja: "顔が出た以上、このホテルは罠だ", en: "With my face public, this hotel is a trap"}
     any_of: [EV_VIDEO_BACKGROUND, EV_PRESS_SWARM]
   - id: I_HOSTS_AT_RISK
     text: {ja: "僕の居場所が割れれば、家族の庇護申請まで危うくなる", en: "If I’m found here, the family’s asylum claim could be at risk"}
@@ -48,7 +48,7 @@ inferences:
     text: {ja: "持たずに出る。国境で資料をコピーされる危険をなくせる", en: "Leave the files behind so they cannot be copied at the border"}
     all_of: [EV_SPY_NARRATIVE, EV_CARRY_RISK]   # LA-010
   - id: I_SECOND_DOCUMENT
-    text: {ja: "旅券は空の上で消えうる。二枚目の書類が要る", en: "A passport can vanish mid-air; you need a second document"}
+    text: {ja: "旅券は空の上で消えうる。二枚目の書類が要る", en: "A passport can vanish mid-air; I need a second document"}
     all_of: [EV_LAISSEZ_PASSER, EV_PASSPORT_WARNING]
   - id: I_AIRSPACE
     text: {ja: "モスクワへ。そこからハバナ経由で中南米を目指せる", en: "Moscow. From there I can try to reach Latin America via Havana"}

@@ -14,7 +14,7 @@ lines:
   - {id: SV-11, tag: D, speaker: narr, ja: "バーガーキングの袋を二つ抱えて部屋に戻る。昨日の袋と、どっちが今日のか分からなくなった。", en: "I bring back two Burger King bags. For a moment I can’t tell them from yesterday’s."}
   - {id: SV-12, tag: D, speaker: CH-14, ja: "レシート、捨てないで。今日が何日か、そこに書いてある。", en: "Keep the receipt. At least it tells us what day it is."}
   - {id: SV-13, tag: D, speaker: narr, ja: "6月30日。三枚増えたレシートの下に、エクアドルの渡航証が埋もれていた。", en: "June 30. Three more receipts. Underneath them, my Ecuadorian travel document."}
-  - {id: SV-14, tag: D, speaker: narr, ja: "7月1日の夜。折り目を伸ばしても、紙はまた同じところで折れる。", en: "The evening of July 1. I smooth out the paper. It folds itself along the same crease."}
+  - {id: SV-14, tag: D, speaker: narr, ja: "7月1日の夜。エクアドルの渡航証をまた開いた。親指で折り目を伸ばす。もうこれを見せて乗れる飛行機はない。", en: "July 1, evening. I unfold my Ecuadorian travel document again and press the crease flat with my thumb. I can’t board a plane with it anymore."}
   - {id: SV-15, tag: D, speaker: narr, ja: "翌朝、サラが、返事の来た国に線を引いている。", en: "Next morning Sarah is crossing countries off a list as the replies come in."}
   - {id: SV-16, tag: D, speaker: narr, ja: "7月3日。サラに起こされた。テレビに映っているのは、僕が乗っていない飛行機だった。", en: "July 3. Sarah wakes me. On television is a plane I’m not on."}
   - {id: SV-17, tag: D, speaker: narr, ja: "7月7日。サラが紙袋の裏に、国の名前を三つ書いた。", en: "July 7. Sarah writes three country names on the back of a paper bag."}
@@ -40,3 +40,7 @@ lines:
   - {id: SV-37, tag: D, speaker: narr, ja: "8月1日。ノック。いつもの癖で、ページにレシートを挟む。", en: "August 1. A knock. Out of habit I mark my page with a receipt."}
   - {id: SV-38, tag: D, speaker: ed, ja: "（結局、『罪と罰』は読み終わらなかった）", en: "(I never did finish Crime and Punishment.)"}
   - {id: SV-39, tag: D, speaker: ed, ja: "（この短編は、タクシーの中で読み終えよう）", en: "(I’ll finish this story in the taxi.)"}
+  - {id: SV-40, tag: D, speaker: narr, ja: "ドアを開ける。クチェレナが封筒から書類を出して、こちらに差し出した。", en: "I open the door. Kucherena takes a document out of an envelope and hands it to me."}
+  - {id: SV-41, tag: D, speaker: CH-17, ja: "ええ、今日です。もう空港を出られますよ。", en: "Yes, today. You can leave the airport now."}
+  - {id: SV-42, tag: D, speaker: CH-01, ja: "……今日？", en: "…Today?"}
+  - {id: SV-43, tag: D, speaker: narr, ja: "本を鞄にしまう。サラがドアを押さえて待っている。鞄を肩にかけ、二人で出口へ向かう。", en: "I pack the book. Sarah is holding the door for me. I shoulder my bag and we walk to the exit together."}

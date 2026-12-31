@@ -119,7 +119,7 @@ scenes:
       prompt: {ja: "どの端末で？", en: "Which machine?"}
       options:
         - {key: work, ok: false, ja: "職場の端末", en: "The work terminal", feedback: {ja: "職場の端末は、ログそのものだ。", en: "The work terminal is the log."}}
-        - {key: laptop_os, ok: false, ja: "普段使いのノートPC", en: "Your everyday laptop", feedback: {ja: "普段の自分と、この一通が同じ箱に入る。", en: "Your everyday life and this message, in the same box."}}
+        - {key: laptop_os, ok: false, ja: "普段使いのノートPC", en: "My everyday laptop", feedback: {ja: "普段の自分と、この一通が同じ箱に入る。", en: "My everyday life and this message, in the same box."}}
         - {key: live_os, ok: true, ja: "記憶を残さないOSで起動", en: "Boot a system that forgets everything", feedback: {ja: "電源を切れば、何も残らない。", en: "Power off, and nothing remains."}}
     network:
       prompt: {ja: "どこから接続する？", en: "Connect from where?"}
@@ -130,8 +130,8 @@ scenes:
     route:
       prompt: {ja: "通信の経路は？", en: "Route?"}
       options:
-        - {key: direct, ok: false, ja: "そのまま接続", en: "Connect directly", feedback: {ja: "接続元が、相手側から丸見えになる。", en: "Anyone on the other end sees where you came from."}}
-        - {key: anon, ok: true, ja: "匿名化ネットワークを通す", en: "Through an anonymity network", feedback: {ja: "接続元は、いくつもの中継の向こうに隠れる。", en: "Your origin hides behind several relays."}}
+        - {key: direct, ok: false, ja: "そのまま接続", en: "Connect directly", feedback: {ja: "接続元が、相手側から丸見えになる。", en: "Anyone on the other end sees where I connected from."}}
+        - {key: anon, ok: true, ja: "匿名化ネットワークを通す", en: "Through an anonymity network", feedback: {ja: "接続元は、いくつもの中継の向こうに隠れる。", en: "My connection passes through several relays."}}
     key:
       prompt: {ja: "相手の鍵は？", en: "Her key?"}
       options:

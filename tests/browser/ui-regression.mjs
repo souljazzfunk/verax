@@ -22,10 +22,38 @@ await p.reload();
   await p.click('#overlay .se-btn:has-text("Clear old-version saves")'); await p.waitForTimeout(200);
   assert.equal(await p.evaluate(() => localStorage.getItem('snow-escape:slot:1')), null);
   await p.keyboard.press('Escape'); await p.waitForTimeout(200); }
+// A readable save code whose scene no longer exists is refused and leaves the current screen usable.
+const loadBadCode = async () => {
+  const code = await p.evaluate(() => 'SE1.' + btoa(JSON.stringify({ scenarioId: __se.sc.meta.id, scene: 'no_such_scene' })));
+  await p.fill('#overlay textarea', code);
+  await p.click('#overlay textarea + .se-btn');
+  await p.waitForFunction(() => /could not be read/.test(document.querySelector('#toasts')?.textContent));
+};
+await p.click('.se-title .se-btn:has-text("Load")');
+await loadBadCode();
+assert.equal(await p.evaluate(() => __se.mode), 'title', 'a refused save code keeps the title mode');
+await p.keyboard.press('Escape'); await p.waitForTimeout(200);
+await p.keyboard.press('1'); // number keys still work on the title
+await p.waitForFunction(() => __se.engine?.state.scene === __se.sc.meta.start, null, { timeout: 3000 });
+{ const before = await p.evaluate(() => JSON.stringify(__se.engine.state));
+  await p.click('.se-hud .se-btn:has-text("Menu")');
+  await p.click('#overlay .se-btn:has-text("Load")');
+  await loadBadCode();
+  assert.equal(await p.evaluate(() => JSON.stringify(__se.engine.state)), before, 'a refused save code keeps the game in progress');
+  await p.keyboard.press('Escape'); await p.waitForTimeout(200); }
+// A damaged slot of the current build is refused the same way.
+await p.evaluate(() => localStorage.setItem('snow-escape:slot:1', JSON.stringify({ savedAt: Date.now(),
+  meta: { location: { ja: 'x', en: 'x' }, clock: 0, tz: 'UTC', heat: 0, build: __se.build }, state: {} })));
+await p.reload();
+await p.click('.se-title .se-btn:has-text("Continue")');
+await p.waitForFunction(() => /could not be read/.test(document.querySelector('#toasts')?.textContent), null, { timeout: 3000 });
+assert.equal(await p.evaluate(() => __se.mode), 'title', 'a damaged slot keeps the title mode');
+await p.evaluate(() => localStorage.clear());
+await p.reload();
 await p.click('.se-title .se-btn:has-text("New game")');
 // The last menu button is always a group (Think/Move) that opens a list (R2-03 object-first menu).
 const lastPick = async () => String((await p.$$('#cmds .se-cmds__list > [data-pick]')).length);
-const state = () => p.evaluate(() => ({ scene: __se.engine.state.scene, waiting: __se.waiting, verb: __se.verb, clock: __se.engine.state.clock }));
+const state = () => p.evaluate(() => ({ scene: __se.engine.state.scene, waiting: __se.waiting, verb: __se.verb, stall: __se.engine.state.flags.stall, clock: __se.engine.state.clock }));
 const drain = async () => { for (let i = 0; i < 40 && (await state()).waiting; i++) { await p.keyboard.press('Enter'); await p.keyboard.press('Enter'); } };
 await drain();
 await p.waitForTimeout(500); // input lock after Next (N5)
@@ -325,6 +353,7 @@ await p.evaluate(() => {
   e.state.flags.boarding = true;
   __se.play(e.act('move', 'board'));
 });
+await p.waitForFunction(() => __se.waiting && !__se.holding);
 await p.keyboard.press('s');
 await p.locator('#cmds [data-pick="2"]').filter({hasText: '眠ったふり'}).waitFor();
 assert.equal(await p.locator('#journey svg').count(), 1);
@@ -344,6 +373,22 @@ await p.waitForTimeout(2000);
 const laundry = p.locator('#scene [data-state="laundry"]').last();
 await laundry.waitFor({state: 'attached'});
 assert.ok(!await laundry.isVisible());
+// Considering a phone offer never moves Ed out of the transit room.
+for (const back of ['button', 'escape']) {
+  const before = await state();
+  await p.locator('#cmds button').filter({hasText: 'Offer Russia something'}).click();
+  await p.locator('#cmds button').filter({hasText: 'Reconsider'}).waitFor();
+  await p.waitForFunction(() => performance.now() > (__se.lockUntil || 0));
+  if (back === 'escape') await p.keyboard.press('Escape');
+  else await p.locator('#cmds button').filter({hasText: 'Reconsider'}).click();
+  await p.locator('#cmds button').filter({hasText: 'Open my bag'}).waitFor();
+  assert.equal(await laundry.count(), 1);
+  const after = await state();
+  assert.equal(after.scene, before.scene);
+  assert.equal(after.clock, before.clock);
+  assert.equal(after.stall, before.stall);
+}
+
 await p.evaluate(() => __se.play(__se.engine.act('use','bag')));
 await p.keyboard.press('s');
 await p.locator('#cmds [data-pick="2"]').filter({hasText: 'sink'}).waitFor();
@@ -406,6 +451,48 @@ await p.locator('#cmds button').filter({hasText:'Review destination'}).click({ti
 await p.locator('.se-destinations .is-crossed button').click();
 await p.keyboard.press('Escape');
 assert.equal(await p.locator('#cmds [data-pick="1"]').count(),1);
+
+// Closing a sheet or switching language never loses the open choice or the ending behind it.
+const check = async (name, fn) => { try { await fn(); } catch (e) { failures.push(name + ': ' + e.message.split('\n')[0]); } };
+const failures = [];
+const freshGame = async () => {
+  await p.evaluate(() => localStorage.clear()); await p.goto(page_url + '?lang=en');
+  await p.click('.se-title .se-btn:has-text("New game")'); await drain(); await p.waitForTimeout(500);
+};
+const options = () => p.$$eval('#cmds [data-pick]', bs => bs.map(b => b.textContent.replace(/^\d/, '')));
+const press = async (...keys) => { for (const k of keys) { await p.keyboard.press(k); await p.waitForTimeout(250); } };
+await freshGame();
+await p.evaluate(() => { const st = __se.engine.state, prompt = { ja: 'どちら？', en: 'Which?' };
+  st.pending = { options: [{ label: { ja: '甲', en: 'Opt A' }, actions: [] }, { label: { ja: '乙', en: 'Opt B' }, actions: [] }], rest: [], scene: st.scene, prompt };
+  __se.play([{ type: 'choice', prompt }]); });
+await check('choice after notebook, close, language', async () => { await press('n', 'Escape', 'l'); assert.deepEqual(await options(), ['甲', '乙']); });
+await check('choice after log, close, language', async () => { await press('h', 'h', 'l'); assert.deepEqual(await options(), ['Opt A', 'Opt B']); });
+await check('choice after language inside the notebook', async () => { await press('n', 'l');
+  assert.ok(await p.$('#overlay'), 'notebook stays open'); await press('Escape'); assert.deepEqual(await options(), ['甲', '乙']); });
+
+await freshGame();
+await p.evaluate(() => { const e = __se.engine, id = Object.keys(__se.sc.endings).find(k => __se.sc.endings[k].type === 'escaped');
+  e.state.pending = { options: [{ label: { ja: '終', en: 'End' }, actions: [{ ending: id }] }], rest: [], scene: e.state.scene };
+  __se.play(e.choose(0)); });
+await p.waitForSelector('#ending');
+const endingShown = async () => { await p.waitForSelector('#ending', { timeout: 1500 }); assert.equal(await p.locator('#ending').count(), 1); };
+await check('ending after closing Load', async () => { await p.click('#ending .se-btn:has-text("Load")'); await press('Escape'); await endingShown(); });
+await check('ending follows the language after Credits', async () => { await p.click('#ending .se-epi__credits .se-btn', { timeout: 1500 }); await press('Escape', 'l');
+  await endingShown(); assert.match(await p.innerText('#ending'), /タイトルへ/); await press('l'); });
+await check('Continue after an ending', async () => { await p.goto(page_url + '?lang=en'); await p.click('.se-title .se-btn:has-text("Continue")'); await endingShown(); });
+
+// A full browser storage never stops the story, and a save that failed is not reported as saved.
+await freshGame();
+await p.evaluate(() => { Storage.prototype.setItem = () => { throw new DOMException('full', 'QuotaExceededError'); }; });
+await check('story goes on when storage is full', async () => {
+  await p.evaluate(() => { try { __se.play([{ type: 'checkpoint' }, { type: 'say', text: { ja: '続き', en: 'Still going' } }]); } catch { /* seen below */ } });
+  await p.waitForTimeout(300); assert.match(await p.innerText('#live'), /Still going/);
+  assert.match(await p.innerText('#toasts'), /Could not save/); await drain(); await p.waitForTimeout(500); });
+await check('failed manual save says so', async () => { await p.evaluate(() => document.querySelector('#toasts').replaceChildren());
+  await p.click('.se-hud .se-btn:has-text("Menu")'); await p.click('#overlay .se-btn:text-is("Save")'); await p.click('#overlay .se-slot');
+  await p.waitForTimeout(200); const t = await p.innerText('#toasts'); assert.match(t, /Could not save/); assert.doesNotMatch(t, /^Saved/m); await press('Escape'); });
+await check('language switches when storage is full', async () => { await press('l'); assert.equal(await p.evaluate(() => document.documentElement.lang), 'ja'); });
+assert.deepEqual(failures, []);
 assert.deepEqual(errors, []);
 await browser.close();
 console.log('ui-regression: ok');

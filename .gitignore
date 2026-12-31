@@ -1,1 +1,8 @@
 node_modules/
+
+# Local production instructions and source briefs
+/AGENTS.md
+/production/brief/blind_playtester.md
+/production/brief/original_request.txt
+/production/brief/project_instructions.txt
+/local-preview/

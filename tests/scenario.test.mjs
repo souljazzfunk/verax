@@ -73,7 +73,9 @@ test('The early network deduction uses logs, while the March map leads to partne
   const map = desk.act('look', 'partners');
   assert.doesNotMatch(JSON.stringify(map), /空港|airport/i);
   assert.equal(desk.state.flags.ev_five_eyes_doc, true);
-  assert.equal(partners(), false);
+  desk.state.flags.inf_r_lie = true;
+  assert.equal(partners(), true);
+  assert.ok(!desk.act('look', 'partners').some(a => a.type === 'note'));
 });
 
 // R2 (2026-12-17): scene fields the UI reads.
@@ -236,6 +238,10 @@ test('Flight narration has a distinct view for departure, night and Kowloon', ()
   const e = at('h_airport');
   e.state.flags.cleared = true;
   const events = e.act('move','board');
+  assert.deepEqual(events.slice(0, 4), [{type:'fade', dir:'out', ms:1200}, {type:'pause', ms:2000}, {type:'view', id:'takeoff'}, {type:'fade', dir:'in', ms:1200}]);
+  const taxi = events.findIndex(x => x.type === 'view' && x.id === 'kowloon');
+  assert.deepEqual(events.slice(taxi - 2, taxi), [{type:'fade', dir:'out', ms:1200}, {type:'pause', ms:2000}]);
+  assert.equal(events[taxi + 1].dir, 'in');
   assert.deepEqual(events.filter(x => x.type === 'view').map(x => x.id), ['takeoff','night','kowloon']);
 });
 
@@ -364,6 +370,7 @@ test('SU213 keeps its window until the declaration, both after loading and after
     e.state.flags.boarding = true;
     const start = structuredClone(e.state);
     const flight = e.act('move', 'board');
+    assert.deepEqual(flight.slice(0, 4), [{type:'fade', dir:'out', ms:1200}, {type:'pause', ms:2000}, {type:'view', id:'cruise'}, {type:'fade', dir:'in', ms:1200}]);
     assert.equal(flight.find(a => a.type === 'view')?.id, 'cruise');
     const loaded = new Engine(SC, JSON.parse(JSON.stringify(e.state)));
     assert.equal(loaded.state.pending.travelView, 'cruise');
@@ -373,6 +380,7 @@ test('SU213 keeps its window until the declaration, both after loading and after
     assert.equal(events.some(a => a.id === 'ice'), i === 1);
     const statement = events.findIndex(a => a.text?.ja.includes('香港政府'));
     assert.ok(statement > 0 && statement < events.findIndex(a => a.type === 'scene'));
+    assert.deepEqual(events.slice(statement + 1, statement + 3), [{type:'fade', dir:'out', ms:1200}, {type:'pause', ms:2000}]);
     assert.equal(loaded.state.scene, 'c4_01_transfer');
     assert.ok(!loaded.state.flags.ev_passport_revoked);
   }
@@ -418,4 +426,39 @@ test('Sham Shui Po remembers the cube only if Ed played with the child', () => {
     }
     assert.equal(e.state.scene, 'c3_05_paperwork');
   }
+});
+
+test('Mira arrival chat is consumed independently of the Post reply and survives reload', () => {
+  const e = at('c2_01_room');
+  const has = (engine, verb, id) => engine.commands().some(c => c.verb === verb && c.targets.some(t => t.id === id));
+  Object.assign(e.state.flags, {mira_days: 3});
+  e.act('use', 'laptop');
+  assert.ok(e.state.flags.ev_post_72h_refusal);
+  assert.equal(has(e, 'use', 'laptop'), false);
+  Object.assign(e.state.flags, {mira_days: 12, invite_done: true});
+  e.state.clock = Date.parse('2013-06-02T20:00:00+08:00');
+  assert.equal(has(e, 'wait', 'wait_alligator'), false);
+  e.act('use', 'laptop');
+  const loaded = new Engine(SC, JSON.parse(JSON.stringify(e.state)));
+  assert.equal(has(loaded, 'use', 'laptop'), false);
+  assert.ok(has(loaded, 'wait', 'wait_alligator'));
+  loaded.act('wait', 'wait_alligator');
+  const morning = loaded.state.clock;
+  loaded.act('use', 'laptop');
+  assert.equal(loaded.state.clock, morning);
+  assert.equal(has(loaded, 'wait', 'wait_alligator'), false);
+  assert.ok(has(loaded, 'move', 'alligator'));
+});
+
+test('Destination research stays available after reading Greenwald or composing a message', () => {
+  const e = at('h_home');
+  Object.assign(e.state.flags, {booted: true, clapper_done: true, x6_ready: true, did_send: true});
+  e._enter('h_spot_roof', []);
+  const canResearch = () => e.commands().some(c => c.targets.some(t => t.id === 'research'));
+  assert.ok(canResearch());
+  e.act('use', 'inbox');
+  assert.ok(e.state.flags.x6_got);
+  assert.ok(canResearch());
+  e.act('use', 'research');
+  assert.equal(canResearch(), false);
 });

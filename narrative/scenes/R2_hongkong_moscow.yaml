@@ -57,7 +57,7 @@ lines:
   - {id: R2R-020, tag: D, speaker: CH-02, ja: "名乗れば、君が記事の主役になる。向こうは君の人格を攻撃してくる。それでもか？", en: "Come forward and you become the story. They'll go after your character. Still?"}
   - {id: R2R-021, tag: B, source: TL019, speaker: CH-01, ja: "僕が隠れている限り、向こうが締め上げるのは君たちだ。情報源を出せ、と。", en: "As long as I'm hidden, it's you they squeeze. 'Give up your source.'"}
   - {id: R2R-022, tag: D, speaker: CH-02, ja: "……俺たちは、口を割らないぞ。", en: "…We won't talk."}
-  - {id: R2R-023, tag: D, speaker: CH-01, ja: "分かってる。だから、言わせたくないんだ。", en: "I know. That's why I don't want them to have to try."}
+  - {id: R2R-023, tag: D, speaker: CH-01, ja: "分かってる。だからって、君たちが僕をかばって取り調べに耐えることはない。", en: "I know. That's why I don't want them to have to try."}
   - {id: R2R-030, tag: D, speaker: tv_news, ja: "政府関係者は『情報源を突き止め、責任を問う』と述べました。", en: "Officials say they will 'find the source and hold them accountable.'"}
   - {id: R2R-031, tag: D, speaker: ed, ja: "（いずれ、向こうが僕の名前を出す。そのとき、どんな男として紹介される？）", en: "(Sooner or later they'll release my name. And introduce me as what kind of man?)"}
   - {id: R2R-040, tag: D, speaker: narr, ja: "眠れなかった。カーテンの縁が、白んでいく。", en: "No sleep. The edges of the curtains turn grey, then white."}

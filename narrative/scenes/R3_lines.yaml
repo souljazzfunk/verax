@@ -69,7 +69,6 @@ lines:
   - {id: R3C-010, tag: D, speaker: narr, ja: "機内。眠れないまま、窓の外の暗さを見ていた。", en: "On the plane. No sleep; only the dark outside the window."}
   - {id: R3C-011, tag: D, speaker: narr, ja: "香港。空港から、タクシーで九龍へ。", en: "Hong Kong. A taxi from the airport into Kowloon."}
   # ===== R3-23: cause before Heat =====
-  - {id: R3N-002, tag: D, speaker: narr, ja: "携帯に、職場からの着信が三件。どれにも出ていない。", en: "Three missed calls from work on the phone. None answered."}
   - {id: R3N-001, tag: A, speaker: narr, ja: "ラジオのニュース。米国が告訴状を公開した。罪状はスパイ活動法違反。香港に、身柄の拘束を求めているという。", en: "News on the radio: the US has unsealed its complaint. Charges under the Espionage Act. It's asking Hong Kong to detain him."}
   # ===== R3-24: entry cracks for the new destination losses =====
   - {id: FC-LOSS_EXTRADITED_EUROPE-1, tag: D, speaker: narr, ja: "着いた二日後、ホテルのフロントが、旅券をもう一度見せてほしいと言った。", en: "Two days after landing, the hotel desk asked to see the passport again."}

@@ -41,6 +41,25 @@ export function createState(scenario) {
   };
 }
 
+/** Throws unless a saved state fits this scenario. Call it before replacing the game in progress. */
+export function assertLoadable(scenario, state) {
+  const need = (ok, what) => { if (!ok) throw new Error('bad save: ' + what); };
+  const isObj = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
+  const isScene = (id) => Object.hasOwn(scenario.scenes, id);
+  need(isObj(state), 'state');
+  need(isScene(state.scene), 'scene');
+  for (const k of ['flags', 'visited', 'used', 'firedTriggers']) need(isObj(state[k]), k);
+  for (const k of ['items', 'notes', 'timeline', 'log']) need(Array.isArray(state[k]), k);
+  for (const k of ['clock', 'heat']) need(Number.isFinite(state[k]), k);
+  need(state.items.every(id => Object.hasOwn(scenario.items || {}, id)), 'item');
+  need(state.timeline.every(e => isScene(e?.scene)), 'timeline scene');
+  need([...state.notes, ...state.log].every(e => e?.text), 'text');
+  need(!state.ending || Object.hasOwn(scenario.endings, state.ending), 'ending');
+  const p = state.pending;
+  need(!p || (Array.isArray(p.options) && Array.isArray(p.rest) && isScene(p.scene)), 'pending choice');
+  if (state.checkpoint) assertLoadable(scenario, state.checkpoint);
+}
+
 // ---------- conditions ----------
 
 export function check(cond, state) {
@@ -127,10 +146,13 @@ export class Engine {
       const targets = (cmd.targets || []).filter(t =>
         check(t.if, st) && !(t.once && st.used[this._tkey(cmd, t)]));
       if (targets.length === 0) continue;
-      result.push({
+      const choices = targets.map(t => ({ id: t.id, label: t.label, aliases: t.aliases, board: t.board }));
+      const group = result.find(r => r.verb === cmd.verb);
+      if (group) group.targets.push(...choices);
+      else result.push({
         verb: cmd.verb,
         label: cmd.label || this.verbs[cmd.verb] || { ja: cmd.verb, en: cmd.verb },
-        targets: targets.map(t => ({ id: t.id, label: t.label, aliases: t.aliases, board: t.board })),
+        targets: choices,
       });
     }
     // "show/use <item>" targets are generated from the inventory when the

@@ -1,6 +1,6 @@
 // Verax (formerly Snow Escape) UI controller. Renders engine output; never edits game state itself.
 import { showTravelView } from './travel.js';
-import { Engine, createState, check, boardView } from './engine.js';
+import { Engine, createState, assertLoadable, check, boardView } from './engine.js';
 import { LANGS, UI, t, ui } from './i18n.js';
 import { interpret } from './parser.js';
 import * as save from './save.js';
@@ -102,11 +102,23 @@ function toggleLang() {
   document.documentElement.lang = app.lang;
   document.title = L(app.sc.meta.title);
   if (app.mode === 'title') { showTitle(); return; }
+  const sheet = $('#overlay') && app.overlay;
   renderGame();
   // Re-show a line only while it is still waiting; re-showing a finished line would mark it unread
   // and leave an open choice behind a Next button (Laiken 12/16: language switch mid-choice).
   if (app.current && app.waiting) showSay(app.current, true);
-  if (app.overlay) app.overlay();
+  else panelView()?.();
+  if (sheet) sheet();
+}
+
+// What the player must answer behind any open sheet: the ending card or an open choice.
+// Returns a function that draws it again, or null while lines still play or the normal menu is up.
+function panelView() {
+  const st = app.engine?.state;
+  if (app.mode !== 'play' || !st || app.waiting || app.holding || app.queue.length) return null;
+  if (st.ending) return () => showEnding(st.ending, true);
+  if (st.pending) return () => renderChoice(st.pending);
+  return null;
 }
 
 // ---------------- game ----------------
@@ -376,7 +388,7 @@ function pump() {
         toast(`${U('new_note')}: ${L(e.note.text)}`); Sound.sfx('note_add'); break;
       case 'heat': showHeat(e); break;
       case 'time': app.shownClock = e.clock ?? app.engine.state.clock; if (app.batch) app.batch.time = true; refreshHud(); Sound.clock(app.shownClock); break;
-      case 'checkpoint': autosave(); toast(U('checkpoint')); Sound.sfx('checkpoint'); break;
+      case 'checkpoint': if (autosave()) toast(U('checkpoint')); Sound.sfx('checkpoint'); break;
       case 'sfx': Sound.sfx(e.id); break;
       case 'sting': Sound.sting(e.id); break;
       case 'bgm': Sound.scene({ music: e.id ?? 'none' }); break;
@@ -449,6 +461,14 @@ function advance() {
 
 // Fast-forward to the next decision or menu (playtest 12/16 #11). Stops at any choice.
 function skipLines() {
+  // The final departure is continuous, with no menu between the knock and the credits.
+  if (app.engine.state.scene === 'c4_07_outside') {
+    if (app.holding) return;
+    if (app.typingFull) app.typingFull();
+    advance();
+    if (app.typingFull) app.typingFull();
+    return;
+  }
   if (app.holdTimer) { clearTimeout(app.holdTimer); app.holdTimer = null; app.holding = false; pump(); }
   for (let i = 0; i < 300 && app.waiting && app.mode === 'play' && !$('#ending'); i++) {
     if (app.typingFull) app.typingFull();
@@ -744,8 +764,9 @@ function cancelChoice() {
 function closeSheet() {
   const review = $('.se-destinations');
   $('#overlay')?.remove();
-  app.overlay = null;
+  app.overlay = panelView();
   setDimmed(!!$('#terminal'));
+  if (app.engine?.state.ending && !$('#ending')) app.overlay?.(); // Load was opened from the ending and closed again
   if (review && app.engine.state.pending?.ui === 'destinations') renderChoice(app.engine.state.pending);
   anchorSoon();
 }
@@ -767,12 +788,14 @@ function swapCommands() {
 
 // ---------------- endings ----------------
 
-function showEnding(id) {
+function showEnding(id, again = false) {
   const end = app.sc.endings[id];
   const type = end.type || 'neutral';
   const lost = type === 'captured' || type === 'failed';
-  Sound.ending(lost ? 'captured' : type === 'escaped' ? 'escaped' : 'neutral');
-  if (type !== 'captured') save.writeSlot('auto', app.engine.state, slotMeta());
+  if (!again) {
+    Sound.ending(lost ? 'captured' : type === 'escaped' ? 'escaped' : 'neutral');
+    if (type !== 'captured') save.writeSlot('auto', app.engine.state, slotMeta());
+  }
   clearToasts();
   const draw = () => {
     $('#ending')?.remove();
@@ -860,20 +883,25 @@ function slotMeta() {
 }
 
 function autosave() {
-  if (app.engine && !app.engine.state.ending) save.writeSlot('auto', app.engine.state, slotMeta());
+  if (!app.engine || app.engine.state.ending) return true;
+  const ok = save.writeSlot('auto', app.engine.state, slotMeta());
+  if (!ok) toast(U('save_failed'), 'danger');
+  return ok;
 }
 
 function loadSlot(slot) {
   const rec = save.readSlot(slot);
   if (!rec) return;
-  loadState(rec.state);
+  try { loadState(rec.state); } catch { toast(U('load_bad'), 'danger'); }
 }
 
 function loadState(state) {
+  assertLoadable(app.sc, state); // refuse before touching the current game
   app.engine = new Engine(app.sc, state);
   closeOverlay();
   $('#ending')?.remove();
   startPlay([]);
+  if (state.ending) { showEnding(state.ending, true); return; }
   if (state.pending?.rest.some(a => a.view === 'home')) setOffice(true);
   if (state.pending?.travelView) showTravelView(state.pending.travelView);
   if (state.pending) renderChoice({ prompt: state.pending.prompt, ui: state.pending.ui });
@@ -935,7 +963,7 @@ function openMenu(tab = 'main') {
     }
     if (tab === 'save' && inGame) {
       parts.push(h('div', { class: 'se-list' }, ['1', '2', '3'].map(s =>
-        h('button', { class: 'se-btn se-slot', onclick: () => { save.writeSlot(s, app.engine.state, slotMeta()); toast(U('saved'), 'ok'); draw(); } }, slotLabel(s)))));
+        h('button', { class: 'se-btn se-slot', onclick: () => { const ok = save.writeSlot(s, app.engine.state, slotMeta()); toast(U(ok ? 'saved' : 'save_failed'), ok ? 'ok' : 'danger'); draw(); } }, slotLabel(s)))));
       const code = save.encodeSave(app.engine.state);
       const ta = h('textarea', { class: 'se-textarea se-code', readonly: true, rows: 2, onclick: (e) => e.target.select() }, code);
       // One tap copies. Inside a sandboxed frame the Clipboard API can be refused, so fall back to a selection copy.
@@ -973,6 +1001,7 @@ function openCredits() {
       c.sa ? ` (${U('share_alike')})` : ''))),
     h('p', {}, L(CREDIT_NOTES.sa)), h('p', {}, L(CREDIT_NOTES.original)), h('p', {}, L(CREDIT_NOTES.maps)),
   ]);
+  app.overlay = openCredits;
 }
 
 function openLog() {
@@ -1113,6 +1142,7 @@ document.addEventListener('focusout', anchorSoon);
 function onKey(e) {
   if (e.target.matches?.('input, textarea')) { if (e.key === 'Escape') e.target.blur(); return; }
   const k = e.key;
+  if (e.repeat && k.toLowerCase() === 's' && app.engine?.state.scene === 'c4_07_outside') return;
   if (app.holding) {
     e.preventDefault();
     if (k === 's' || k === 'S') skipLines();

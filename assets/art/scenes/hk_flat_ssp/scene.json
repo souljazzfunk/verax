@@ -18,9 +18,7 @@
   "grade": "linear-gradient(180deg,rgba(255,200,150,.12),rgba(30,15,10,.45))",
   "gradeBlend": "multiply",
   "states": [
-    "child",
     "cube",
-    "family",
     "papers",
     "rain",
     "tv_on"

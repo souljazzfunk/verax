@@ -51,6 +51,8 @@ export const UI = {
   import_save:      { ja: 'セーブデータを読み込む', en: 'Import save' },
   import_prompt:    { ja: 'セーブコードを貼り付けてください', en: 'Paste a save code' },
   import_bad:       { ja: 'セーブコードを読み込めませんでした', en: 'That save code could not be read' },
+  save_failed:      { ja: 'セーブできませんでした（ブラウザの保存容量が不足しています）', en: 'Could not save (browser storage is full)' },
+  load_bad:         { ja: 'セーブデータを読み込めませんでした', en: 'That save could not be read' },
   copied:           { ja: 'コピーしました', en: 'Copied' },
   close:            { ja: '閉じる', en: 'Close' },
   back:             { ja: '戻る', en: 'Back' },

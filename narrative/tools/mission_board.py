@@ -23,7 +23,7 @@ BOARD = {
     {'id': 'MB5', 'label': T('職場の外へ持ち出す', 'Get it out of the building'), 'done': 'mb5', 'available': AFTER_C},
     {'id': 'MB6', 'label': T('公開の段取りを決める', 'Agree the publication plan'), 'done': {'all': ['mb6', 'gellman_contact']}, 'available': 'x6_got',
      'note': {'flag': 'inf_i_publish_after_exit',
-              'text': T('最初の記事は、国を出てから', 'The first story runs after you have left the country')}},
+              'text': T('最初の記事は、国を出てから', 'The first story runs after I leave the country')}},
     {'id': 'MB7', 'label': T('休職を申請する', 'Request leave'), 'done': 'mb7', 'available': AFTER_C,
      'note': {'flag': 'inf_i_carry_before_leave', 'after': ['MB5'],
               'text': T('休職中は閲覧が止まり、記録が見直される', 'On leave, access stops and the logs get reviewed')}},

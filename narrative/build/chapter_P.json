@@ -224,7 +224,7 @@
       "flag": "inf_i_publish_after_exit",
       "text": {
        "ja": "最初の記事は、国を出てから",
-       "en": "The first story runs after you have left the country"
+       "en": "The first story runs after I leave the country"
       }
      }
     },
@@ -1287,7 +1287,7 @@
           {
            "label": {
             "ja": "何も入れない。手を離す",
-            "en": "Nothing. Take your hands off the keyboard"
+            "en": "Nothing. I take my hands off the keyboard"
            },
            "actions": [
             {
@@ -2290,7 +2290,7 @@
           {
            "label": {
             "ja": "誰も止めない。だから、自分が記者に渡す",
-            "en": "Nobody will. So you take it to journalists"
+            "en": "Nobody will. So I’ll take it to the journalists"
            },
            "actions": [
             {

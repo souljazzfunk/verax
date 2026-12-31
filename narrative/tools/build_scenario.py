@@ -167,9 +167,9 @@ from deduction_builder import Deductions
 DED_PENDING = {'I_LET_JOURNALISTS_JUDGE': {'id': 'I_LET_JOURNALISTS_JUDGE',
   'question': T('渡した資料の、何を世に出すか。誰が決める？', 'Of what is handed over, what goes public? Who decides?'),
   'conclusions': [
-    {'text': T('自分で決めて、全部ネットに出す。隠すほうが不誠実だ', 'You decide, and put it all online. Holding back is dishonest'), 'mis': 'mis_dump_ok', 'echo': {'gate': 'G1c_SELECTION', 'option': 'H1c_PUBLISH_MYSELF'}},
-    {'text': T('自分だけで決めれば、守るべき人まで晒す。判断は記者に任せる', 'Decide alone and you expose people who need protecting. Let the journalists judge'), 'correct': True},
-    {'text': T('読めたものは全部渡す。多いほど証拠になる', 'Hand over everything you could read. More is more proof'), 'mis': 'mis_more_is_proof', 'echo': {'gate': 'G1c_SELECTION', 'option': 'H1c_ALL'}}],
+    {'text': T('自分で決めて、全部ネットに出す。隠すほうが不誠実だ', 'I’ll decide and put it all online. Holding back is dishonest'), 'mis': 'mis_dump_ok', 'echo': {'gate': 'G1c_SELECTION', 'option': 'H1c_PUBLISH_MYSELF'}},
+    {'text': T('自分だけで決めれば、守るべき人まで晒す。判断は記者に任せる', 'If I decide alone, I could expose people who need protecting. Let the journalists judge'), 'correct': True},
+    {'text': T('読めたものは全部渡す。多いほど証拠になる', 'Hand over everything I could read. More is more proof'), 'mis': 'mis_more_is_proof', 'echo': {'gate': 'G1c_SELECTION', 'option': 'H1c_ALL'}}],
   'grounds': {'accept': ['EV_CABLEGATE_LESSON'], 'distractors': ['EV_PRISM_SLIDES', 'EV_DRAKE_FILE']}}}
 DED = None  # built once say() and the tables exist; see think_target
 def think_target(i, extra_lines=(), label=None):
@@ -230,6 +230,12 @@ HNL, HKG, MOW = 'Pacific/Honolulu', 'Asia/Hong_Kong', 'Europe/Moscow'
 scenes = {}
 def add(pair): scenes[pair[0]] = pair[1]
 FADE = {'fade': 'out', 'ms': 1200}   # R3-06/14/27: engine fades to black; the next scene fades in
+
+FLIGHT_BLACKOUT = [FADE, {'pause': 2000}]
+
+def board_flight(view):
+    return [*FLIGHT_BLACKOUT, {'view': view}, {'fade': 'in'}, {'sfx': 'plane'}]
+
 PAUSE = {'pause': 1500}
 
 # R3-24 (D-016): no instant game over. A wrong decision shows a crack (beat 1, per decision), then enters the
@@ -312,7 +318,7 @@ add(scene('pr_01_tunnel', ('クニア地下施設', 'Kunia "Tunnel"'), ('2012年
         {'label': T('引っ越しの準備をしている', "They're getting ready to move house"), 'actions': S('R2P-017') + [{'set': {'meta_retry': True}}]}]}], **{'if': '!ev_bulk_phone_records'}),
      tgt('prism', 'ファイル2：PRISMのスライド', 'File 2: the PRISM slides', S('R2P-020', 'R2P-021', 'R2P-022') + EVG('EV_PRISM_SLIDES'), **{'if': '!ev_prism_slides'}),
      tgt('xks', 'ファイル3：分析官の検索画面', "File 3: the analysts' search screen", S('R2P-030', 'R2P-031', 'R2P-032') + [{'prompt': T('検索欄に、何を入れる？', 'What to type into the search box?'), 'choice': [
-        {'label': T('何も入れない。手を離す', 'Nothing. Take your hands off the keyboard'), 'actions': S('R2P-034') + [safe(2, '検索をしなかった', 'Did not run the search')]},
+        {'label': T('何も入れない。手を離す', 'Nothing. I take my hands off the keyboard'), 'actions': S('R2P-034') + [safe(2, '検索をしなかった', 'Did not run the search')]},
         {'label': T('昔の恋人のアドレス', "An ex's email address"), 'actions': S('R2P-035') + [trace(8, '私的な検索を記録に残した', 'Left a personal search in the logs', 'search')]},
         {'label': T('有名な記者のアドレス', "A well-known journalist's address"), 'actions': S('R2P-036') + [trace(5, '記者を検索した', 'Searched a journalist', 'search')]}]}] + S('R2P-033') + EVG('EV_XKS_TRAINING', 'EV_LOVEINT'), **{'if': '!ev_xks_training'})),
    cmd('look', tgt('logs', '自分が作った仕組みで閲覧記録を確かめる', 'Check the access log in the system I built',
@@ -329,7 +335,7 @@ add(scene('pr_02_break', ('クニア地下施設', 'Kunia "Tunnel"'), ('休憩�
    cmd('think', tgt('who', '誰が、これを止める？', 'Who stops this?', S('R2P-060') + [{'prompt': T('誰が止める？', 'Who stops it?'), 'choice': [
         {'label': T('議会の情報委員会', 'The congressional intelligence committees'), 'actions': S('R2P-061')},
         {'label': T('裁判所', 'The courts'), 'actions': S('R2P-062')},
-        {'label': T('誰も止めない。だから、自分が記者に渡す', 'Nobody will. So you take it to journalists'), 'actions': S('R2P-063', 'R2P-064') + [{'set': {'resolve': True}}]}]}], **{'if': {'all': ['ev_drake_file', '!resolve']}}),
+        {'label': T('誰も止めない。だから、自分が記者に渡す', 'Nobody will. So I’ll take it to the journalists'), 'actions': S('R2P-063', 'R2P-064') + [{'set': {'resolve': True}}]}]}], **{'if': {'all': ['ev_drake_file', '!resolve']}}),
      tgt('wait_go', '悶々と数日を過ごす', 'Spend a few restless days', [{'clockTo': '2012-12-01T19:30:00-10:00'}, say('（今日も同じ席で、冷めたコーヒーを飲んでいる。今夜こそ、最初の一通を書こう）', '(Same chair, same cold coffee. Tonight I’ll write that first message.)', 'ed_inner')], **{'if': {'all': ['resolve', {'time': {'lt': '2012-12-01T10:00:00Z'}}]}}),
    ), cmd('move', tgt('go', '家に帰る', 'Head home', [FADE, jump('h_home')], **{'if': {'all': ['resolve', {'time': {'gte': '2012-12-01T10:00:00Z'}}]}})),
   ], art='hi_kunia_dusk', music='facility', ambience='office_hum'))
@@ -380,7 +386,7 @@ COMMS = {  # notebook page "communications log" (R3-12 §5): one line per messag
  'x7_out': ('段取りを送った', 'Sent the plan'),
  'x7_in': ('5/15　ポイトラス：了解。ゲルマンからも連絡', "May 15: Poitras: confirmed. Gellman also wrote"),
  'x8_out': ('ゲルマンに返信した（ヴェラックス）', 'Replied to Gellman (as Verax)'),
- 'x8_in': ('5/16　ゲルマン：話を続けよう', "May 16: Gellman: let's keep talking"),
+ 'x8_in': ('5/16　ゲルマン：概要の受領を確認', "May 16: Gellman acknowledged my outline"),
 }
 def comms(key):
     ja, en = COMMS[key]
@@ -436,14 +442,14 @@ def send_menu():
     return [
      {'if': '!x1_sent', 'then': S('R2X-010', 'R2X-011') + [{'prompt': T('最初の一通', 'The first message'), 'choice': [
         {'label': T('暗号化の設定だけを頼む', 'Ask only that he set up encryption'), 'actions': S('R2X-012') + [{'set': {'x1_sent': True}}, safe(2, '要件を書かずに暗号化を頼んだ', 'Asked for encryption without saying why')]},
-        {'label': T('見たものを、そのまま書いて送る', 'Write out what you have seen and send it'), 'actions': S('C1-01-050') + [{'prompt': T('平文のまま送る？', 'Send it unencrypted?'), 'choice': [
+        {'label': T('見たものを、そのまま書いて送る', 'Write out what I have seen and send it'), 'actions': S('C1-01-050') + [{'prompt': T('平文のまま送る？', 'Send it unencrypted?'), 'choice': [
             {'label': T('送る', 'Send'), 'actions': S('C1-01-051') + [trace(20, '暗号化なしで記者に用件を書いた', 'Wrote the details to a reporter without encryption'), *FAIL('LOSS_TRACED', 'FC-LOSS_TRACED-2', HNL)]},
             {'label': T('やめる', 'Cancel'), 'actions': []}]}]}]}],
      'else': [{'if': {'all': ['x1_got', '!x2_sent']}, 'then': S('R2X-020') + [{'set': {'x2_sent': True}}],
      'else': [{'if': {'all': ['x2_got', '!x3_sent']}, 'then': [{'if': 'inf_i_poitras_safe', 'then': S('R2X-030') + [{'set': {'x3_sent': True}}],
                                                                     'else': [say('（グリーンウォルドを待つか、別の誰かか。家で考えてからにしよう）', '(Wait for Greenwald, or someone else? Think it through at home first.)', 'ed_inner')]}],
      'else': [{'if': {'all': ['x3_got', '!x4_sent']}, 'then': S('R2X-040') + [{'prompt': T('送信の前に', 'Before sending'), 'choice': [
-            {'label': T('返事用に、自分の公開鍵を添える', 'Attach your own public key for her reply'), 'actions': [{'set': {'x4_sent': True}}]},
+            {'label': T('返事用に、自分の公開鍵を添える', 'Attach my own public key for her reply'), 'actions': [{'set': {'x4_sent': True}}]},
             {'label': T('そのまま送る', 'Just send it'), 'actions': S('R2X-041') + [{'set': {'x4_sent': True, 'x4b_sent': True, 'x4_nokey': True}}]}]}],
      'else': [{'if': {'all': ['x4_got', '!x5_sent']}, 'then': [{'if': '!x5_checked', 'then': [
          {'if': '!inf_i_verify_then_send', 'then': [
@@ -462,23 +468,23 @@ def send_menu():
                                                                     'else': [say('（段取りを決めるのは、渡すものを持ち出し、行き先を決めてから。今月のニュースの意味も、先に考えておきたい）', "(The plan comes after the material's out of the building and I know where I'm going. And I should think through what this month's news means first.)", 'ed_inner')]}],
      'else': [{'if': {'all': ['x7_got', '!x8_sent']}, 'then': [
          say('（彼には〈ヴェラックス〉と名乗る。ラテン語で、真実を語る者）', '(I sign it as Verax. Latin for truthful.)', 'ed_inner'),
-         say('（送信）確認に時間がかかる件、了解しました。掲載までの手順をもう少し詳しく教えてください。――ヴェラックス', '(Sent) I understand verification takes time. Could you walk me through what happens before publication? — Verax', 'ed'),
+         say('（送信）ローラからご紹介いただきました。私が見たのは、通信会社の記録と、ネット上の通信を収集する計画の内部資料です。取材をお願いしたい。まず、この概要が届いたか知らせてください。――ヴェラックス', '(Sent) Laura put me in touch. I’ve seen internal documents about the collection of phone records and online communications. I’d like you to investigate. Please let me know this outline reached you. — Verax', 'ed'),
          {'set': {'x8_sent': True}}],
      'else': [say('（今、送るべきものはない）', '(Nothing to send right now.)', 'ed_inner')]}]}]}]}]}]}]}]
 
 def plan_choices():
     return E('G1d_PLAN') + [{'prompt': T('最初の記事は、いつ？', 'When does the first story run?'), 'choice': [
-        {'label': T('自分が国を出て、記者と会ってから', 'After you have left the country and met them'), 'actions': S('R2T-061') + [{'set': {'plan_when': 'after_meet'}}, safe(3, '公開を出国後にした', 'Set publication for after leaving')]},
-        {'label': T('出国の前。世論を先に味方につける', 'Before you leave: get the public on side first'), 'actions': [{'if': 'warn_suspect', 'then': [*FAIL('LOSS_HAWAII_SUSPECT', 'FC-LOSS_HAWAII_SUSPECT-1', HNL)], 'else': S('R2T-062', 'R2T-063') + [{'set': {'warn_suspect': True}}, {'heat': 5, 'reason': T('上司が様子をうかがった', 'The supervisor sounded me out')}]}]},
+        {'label': T('自分が国を出て、記者と会ってから', 'After I leave the country and meet the journalists'), 'actions': S('R2T-061') + [{'set': {'plan_when': 'after_meet'}}, safe(3, '公開を出国後にした', 'Set publication for after leaving')]},
+        {'label': T('出国の前。世論を先に味方につける', 'Before I leave, while I can still get the public on my side'), 'actions': [{'if': 'warn_suspect', 'then': [*FAIL('LOSS_HAWAII_SUSPECT', 'FC-LOSS_HAWAII_SUSPECT-1', HNL)], 'else': S('R2T-062', 'R2T-063') + [{'set': {'warn_suspect': True}}, {'heat': 5, 'reason': T('上司が様子をうかがった', 'The supervisor sounded me out')}]}]},
         {'label': T('記者に任せる', 'Leave it to the journalists'), 'actions': S('R2T-064') + [{'set': {'plan_when': 'open'}}, {'heat': 10, 'reason': T('公開の時期を自分で決めなかった', 'Left the timing of publication to others'), 'set': {'hs_timing': True}}]}]},
-      {'if': {'flag': 'plan_when'}, 'then': [{'prompt': T('名前は、いつ明かす？', 'When does my name come out?'), 'choice': [
-        {'label': T('記事がそろってから、自分で決める', 'Later, once the stories are out, and you decide'), 'actions': [{'set': {'plan_identity': 'later'}}]},
-        {'label': T('最初の記事と同時に', 'With the first story'), 'actions': [{'set': {'plan_identity': 'early'}}, {'heat': 5, 'reason': T('名乗る時期を急いだ', 'Planned to name yourself too early'), 'set': {'hs_early': True}}]},
+      {'if': {'flag': 'plan_when'}, 'then': [{'prompt': T('名前は、いつ明かす？', 'When should I reveal my name?'), 'choice': [
+        {'label': T('記事がそろってから、自分で決める', 'Once the stories are out, I’ll decide when to come forward'), 'actions': [{'set': {'plan_identity': 'later'}}]},
+        {'label': T('最初の記事と同時に', 'With the first story'), 'actions': [{'set': {'plan_identity': 'early'}}, {'heat': 5, 'reason': T('名乗る時期を急いだ', 'Planned to reveal my name too early'), 'set': {'hs_early': True}}]},
         {'label': T('最後まで出さない', 'Never'), 'actions': [{'set': {'plan_identity': 'never'}}, {'heat': 5, 'reason': T('同僚に疑いが向く段取りにした', 'Planned in a way that leaves colleagues under suspicion'), 'set': {'hs_never': True}}]}]},
         {'set': {'x7_sent': True}},
         {'if': {'flag': 'plan_when', 'eq': 'after_meet'}, 'then': [{'note': {'id': 'PS_PLAN', 'kind': 'fact', 'text': T('段取り（時期）：記事は、出国して記者と会ってから。到着後、二人の渡航に一週間の余裕をみて連絡する', 'Plan (timing): stories run after I leave and meet them; write on arrival, a week before their flight')}}],
          'else': [{'note': {'id': 'PS_PLAN', 'kind': 'fact', 'text': T('段取り（時期）：記者に任せた。いつ出るかは分からない', 'Plan (timing): left to the journalists. No one knows when the first story runs')}}]},
-        {'if': {'flag': 'plan_identity', 'eq': 'later'}, 'then': [{'note': {'id': 'PS_PLAN_ID', 'kind': 'fact', 'text': T('段取り（名前）：記事がそろってから、自分で決める', 'Plan (name): decide yourself, once the stories are out')}}]},
+        {'if': {'flag': 'plan_identity', 'eq': 'later'}, 'then': [{'note': {'id': 'PS_PLAN_ID', 'kind': 'fact', 'text': T('段取り（名前）：記事がそろってから、自分で決める', 'Plan (name): I’ll decide when to come forward once the stories are out')}}]},
         {'if': {'flag': 'plan_identity', 'eq': 'early'}, 'then': [{'note': {'id': 'PS_PLAN_ID', 'kind': 'fact', 'text': T('段取り（名前）：最初の記事と同時に出す', 'Plan (name): with the first story')}}]},
         {'if': {'flag': 'plan_identity', 'eq': 'never'}, 'then': [{'note': {'id': 'PS_PLAN_ID', 'kind': 'fact', 'text': T('段取り（名前）：最後まで出さない', 'Plan (name): never')}}]}]}]
 
@@ -503,7 +509,7 @@ CARDS = S('C1-04-001', 'C1-04-002', 'C1-04-010', 'C1-04-011', 'C1-04-003') + [
         {'label': T('ここで破る', 'Tear it up here'), 'actions': [{'inc': {'disclosure': 5}}] + S('C1-04-033')}]},
      {'prompt': T('公開の判断は誰がする？', 'Who decides what gets published?'), 'choice': [
         {'label': T('記者に任せる', 'The journalists'), 'actions': [{'inc': {'disclosure': 10}}]},
-        {'label': T('自分で全部ネットに出す', 'Dump it all online yourself'), 'actions': [*FAIL('BAD_DUMP', 'FC-BAD_DUMP-1', HNL)]}]},
+        {'label': T('自分で全部ネットに出す', 'Dump it all online myself'), 'actions': [*FAIL('BAD_DUMP', 'FC-BAD_DUMP-1', HNL)]}]},
      ] + S('C1-04-020')
 
 after_c = 'clapper_done'
@@ -533,7 +539,7 @@ add(scene('h_home', ('ワイパフの自宅', 'Home, Waipahu'), ('2012年12月�
      tgt('depart', '出発の夜へ', 'To the night of departure', [jump('h_depart')], **{'if': {'all': ['mb4', 'mb5', 'mb6', 'mb7', 'mb8', 'mb9', 'gellman_contact']}})),
    cmd('use',
      tgt('home_line', '家の回線で送れないか考える', 'Consider using my home connection', [say('（……いや、やめておく。回線の契約者は、僕だ）', '(…No. The account holder on this line is me.)', 'ed_inner')], once=True, **{'if': '!' + after_c}),
-     task('mb_ogc', '法務部門に一度だけ問う（任意）', 'Ask the legal office once (optional)', [{'clockTo': '2013-04-05T10:00:00-10:00'}, {'set': {'ogc_asked': True}}] + S('R2T-030') + [{'if': 'mb5', 'then': S('R2T-032') + [{'heat': 10, 'reason': T('持ち出しの後に注目を集めた', 'Drew attention after carrying material out')}], 'else': S('R2T-031') + [{'inc': {'disclosure': 3}}]}, {'prompt': T('返事を読んで、どうする？', 'Having read the reply, what now?'), 'choice': [{'label': T('内部で訴え続ける。上司にも、監察にも書く', 'Keep pushing inside: write to your managers and the inspector general'), 'actions': [*FAIL('LOSS_BURIED', 'FC-LOSS_BURIED-1', HNL)]}, {'label': T('記者との準備を続ける', 'Carry on preparing with the journalists'), 'actions': []}]}], once=True, **{'if': {'all': [after_c, '!ogc_skip']}}),
+     task('mb_ogc', '法務部門に一度だけ問う（任意）', 'Ask the legal office once (optional)', [{'clockTo': '2013-04-05T10:00:00-10:00'}, {'set': {'ogc_asked': True}}] + S('R2T-030') + [{'if': 'mb5', 'then': S('R2T-032') + [{'heat': 10, 'reason': T('持ち出しの後に注目を集めた', 'Drew attention after carrying material out')}], 'else': S('R2T-031') + [{'inc': {'disclosure': 3}}]}, {'prompt': T('返事を読んで、どうする？', 'Having read the reply, what now?'), 'choice': [{'label': T('内部で訴え続ける。上司にも、監察にも書く', 'Keep pushing inside: write to my managers and the inspector general'), 'actions': [*FAIL('LOSS_BURIED', 'FC-LOSS_BURIED-1', HNL)]}, {'label': T('記者との準備を続ける', 'Carry on preparing with the journalists'), 'actions': []}]}], once=True, **{'if': {'all': [after_c, '!ogc_skip']}}),
      task('mb4', '渡すものを絞る（カード）', 'Decide what to hand over (cards)', E('G1c_SELECTION') + CARDS + [{'set': {'mb4': True}}], **{'if': {'all': [after_c, '!mb4']}}),
      task('mb5', '職場の外へ持ち出す', 'Get it out of the building', [{'if': '!mb4', 'then': S('R2T-042'),
         'else': [{'if': 'mb7', 'then': [{'if': 'warn_audit', 'then': [*FAIL('LOSS_HAWAII_AUDIT', 'FC-LOSS_HAWAII_AUDIT-1', HNL)], 'else': S('R2T-045', 'R2T-046') + [{'set': {'warn_audit': True}}]}],
@@ -607,13 +613,13 @@ for k, (ja, en, line, wave) in SPOTS.items():
       [cmd('use',
          tgt('inbox', '受信箱', 'Inbox', [{'set': {'did_inbox': True}}] + inbox(), **{'if': '!did_inbox'}),
          tgt('send', '新規メッセージ', 'New message', [{'set': {'did_send': True}}] + send_menu(), **{'if': '!did_send'}),
-         tgt('research', '行き先の下調べ（送信の代わりに）', 'Destination research (instead of sending)', [{'set': {'did_send': True}},
+         tgt('research', '行き先の下調べ', 'Research destinations', [
             *S('R3D-094'), {'set': {'dest_eu': True}}, {'note': {'id': 'DEST_EU', 'kind': 'fact', 'text': T(L['R3D-094']['ja'], L['R3D-094']['en'])}},
             *S('R3D-095'), {'set': {'dest_latam': True}}, {'note': {'id': 'DEST_LATAM', 'kind': 'fact', 'text': T(L['R3D-095']['ja'], L['R3D-095']['en'])}},
             *S('R3D-096'), {'set': {'dest_cr': True}}, {'note': {'id': 'DEST_CR', 'kind': 'fact', 'text': T(L['R3D-096']['ja'], L['R3D-096']['en'])}},
             *S('R3D-097'), {'set': {'dest_me': True}}, {'note': {'id': 'DEST_ME', 'kind': 'fact', 'text': T(L['R3D-097']['ja'], L['R3D-097']['en'])}},
             *S('R3D-098', 'C1-07-035'), *EVG('EV_HK_EXTRADITION_LAW'),
-            safe(2, '自宅以外の回線で調べた', 'Researched away from the home line')], **{'if': {'all': [after_c, '!did_send', '!dest_cr']}})),
+            safe(2, '自宅以外の回線で調べた', 'Researched away from the home line')], **{'if': {'all': [after_c, '!dest_cr']}})),
        cmd('move', tgt('leave', '離れる', 'Leave', leave_spot())),
       ], music='opsec', ambience='hawaii_night', keep_clock=True))
 
@@ -621,18 +627,18 @@ for k, (ja, en, line, wave) in SPOTS.items():
 add(scene('p01_breakroom', ('クニア地下施設', 'Kunia "Tunnel"'), ('休憩室　2013年3月12日', 'Break room — Mar 12, 2013'), HNL, '2013-03-12T07:40:00-10:00',
   S('R2C-001', 'P-01-002'),
   [cmd('look',
-     tgt('tv', 'テレビ', 'TV', S('P-01-010', 'R4N-006', 'P-01-011', 'P-01-012', 'P-01-013', 'P-01-014', 'P-01-015') + EVG('EV_CLAPPER_TESTIMONY') + [{'time': 4}], {'ja': ['中継', '公聴会'], 'en': ['hearing', 'television']})),
+     tgt('tv', 'テレビ', 'TV', S('P-01-010', 'R4N-006', 'P-01-011', 'P-01-012', 'P-01-013', 'P-01-014', 'P-01-015') + EVG('EV_CLAPPER_TESTIMONY') + [{'time': 4}], {'ja': ['中継', '公聴会'], 'en': ['hearing', 'television']}, **{'if': '!ev_clapper_testimony'})),
    cmd('talk',
      tgt('kay', 'ケイ', 'Kay', [{'if': 'talked_kay', 'then': [{'if': 'raised_kay', 'then': S('P-01-045') + [trace(3, '休憩室で答弁の話を蒸し返した', 'Brought up the testimony again in the break room')], 'else': S('P-01-040', 'P-01-041', 'P-01-042') + [{'set': {'raised_kay': True}}]}], 'else': S('P-01-030', 'P-01-031', 'P-01-032') + [{'set': {'talked_kay': True}}]}], {'ja': ['同僚', 'ナカムラ'], 'en': ['coworker', 'nakamura']})),
-   cmd('move', tgt('desk', '自席へ', 'To your desk', [{'if': 'ev_clapper_testimony', 'then': [jump('p02_desk')], 'else': S('P-01-060')}])),
+   cmd('move', tgt('desk', '自席へ', 'To my desk', [{'if': 'ev_clapper_testimony', 'then': [jump('p02_desk')], 'else': S('P-01-060')}])),
   ], art='hi_kunia_dusk', music='facility', ambience='office_hum'))
 
 add(scene('p02_desk', ('クニア地下施設', 'Kunia "Tunnel"'), ('作業フロア　3月12日', 'Operations floor — Mar 12'), HNL, '2013-03-12T13:00:00-10:00',
   S('P-02-001', 'P-02-002'),
-  [cmd('look', tgt('monitor', 'モニター（閲覧の記録）', 'Monitors (the access logs)', S('P-02-010', 'P-02-011') + EVG('EV_HEARTBEAT_LOGS'), {'ja': ['画面'], 'en': ['screen']}, once=True),
+  [cmd('look', tgt('monitor', 'モニター（閲覧の記録）', 'Monitors (the access logs)', S('P-02-010', 'P-02-011') + EVG('EV_HEARTBEAT_LOGS'), {'ja': ['画面'], 'en': ['screen']}),
      tgt('heatmap', '集計ツールの世界地図', "The tally tool's world map", S('R2C-010', 'R2C-011', 'R2C-012', 'R2C-013') + EVG('EV_BOUNDLESS_INFORMANT') + [
-        say('（これだけの通信を、局だけで集めているのか。ほかに誰が見ている？）', '(Is the NSA collecting all this on its own? Who else sees it?)', 'ed_inner')], once=True),
-     tgt('partners', '同盟機関のページ', 'Partners page', S('C1-03b-020', 'C1-03b-021') + EVG('EV_FIVE_EYES_DOC'), once=True, **{'if': 'ev_boundless_informant'})),
+        say('（これだけの通信を、局だけで集めているのか。ほかに誰が見ている？）', '(Is the NSA collecting all this on its own? Who else sees it?)', 'ed_inner')]),
+     tgt('partners', '同盟機関のページ', 'Partners page', S('C1-03b-020', 'C1-03b-021') + EVG('EV_FIVE_EYES_DOC'), **{'if': 'ev_boundless_informant'})),
    cmd('think',
      think_target('R_LIE', ('P-02-030', 'P-02-031', 'P-02-032', 'P-02-033')),
      tgt('hunch', '何かが噛み合わない', "Something doesn't fit", S('P-02-020'), **{'if': '!inf_r_lie'}),
@@ -653,18 +659,18 @@ add(scene('h_depart', ('ワイパフの自宅', 'Home, Waipahu'), ('2013年5月1
 
 add(scene('h_airport', ('ホノルル国際空港', 'Honolulu Intl. Airport'), ('2013年5月20日', 'May 20, 2013'), HNL, '2013-05-20T09:00:00-10:00',
   S('R2D-020', 'R2D-021') + [{'bgm': None}],
-  [cmd('show', tgt('passport', '旅券を出す', 'Hand over your passport', S('R2D-022') + [{'set': {'cleared': True}}, {'sting': 'relief'}], once=True)),
-   cmd('move', tgt('board', '香港行きに搭乗', 'Board for Hong Kong', [FADE, {'sfx': 'plane'}, {'view': 'takeoff'}] + S('R2D-030', 'R2D-031', 'C1-08-090') +
-         [{'view': 'night'}] + S('R3C-010') + [FADE, {'view': 'kowloon'}] + S('R3C-011') + [jump('c2_01_room')], **{'if': 'cleared'})),
+  [cmd('show', tgt('passport', '旅券を出す', 'Hand over my passport', S('R2D-022', 'R2D-023') + [{'set': {'cleared': True}}, {'sting': 'relief'}], once=True)),
+   cmd('move', tgt('board', '香港行きに搭乗', 'Board for Hong Kong', board_flight('takeoff') + S('R2D-030', 'R2D-031') +
+         [{'view': 'night'}] + S('R3C-010') + [*FLIGHT_BLACKOUT, {'view': 'kowloon'}, {'fade': 'in'}] + S('R3C-011') + [jump('c2_01_room')], **{'if': 'cleared'})),
   ], music='hawaii', ambience='airport'))
 
 # =========================== CHAPTER 2 (R2): HONG KONG WAIT, INTERVIEWS, REVEAL, ESCAPE ===========================
 # 5/21–6/2 wait (R2-06): secure the room, the Post's 72h demand (G1b), invite the journalists and set the protocol yourself.
 SIGN_STEP = {'prompt': T('目印に何を持つ？', 'What to hold as the signal?'), 'choice': [
-   {'label': T('新聞を脇に挟む', 'A newspaper under your arm'), 'actions': S('C2-01-081') + [{'if': '!sign_paper', 'then': [{'set': {'sign_paper': True}}, trace(3, 'ありふれた目印を考えた', 'Considered a signal anyone might carry', 'sign')]}]},
-   {'label': T('名札を胸につける', 'A name badge on your chest'), 'actions': S('C2-01-082') + [{'if': '!sign_badge', 'then': [{'set': {'sign_badge': True}}, trace(8, '名乗る目印を考えた', 'Considered a signal that names you', 'sign')]}]},
-   {'label': T('赤いバラを胸に挿す', 'A red rose in your lapel'), 'actions': S('C2-01-083') + [{'if': '!sign_rose', 'then': [{'set': {'sign_rose': True}}, trace(5, '目立つ目印を考えた', 'Considered a showy signal', 'sign')]}]},
-   {'label': T('揃っていないルービックキューブを持つ', 'A scrambled Rubik\'s Cube in your hand'), 'actions': S('C2-01-084') + [{'set': {'sign_chosen': True}}, safe(2, '目立たず確かな目印を選んだ', 'Picked a signal that is clear but innocent')]}]}
+   {'label': T('新聞を脇に挟む', 'A newspaper under my arm'), 'actions': S('C2-01-081') + [{'if': '!sign_paper', 'then': [{'set': {'sign_paper': True}}, trace(3, 'ありふれた目印を考えた', 'Considered a signal anyone might carry', 'sign')]}]},
+   {'label': T('名札を胸につける', 'A name badge on my chest'), 'actions': S('C2-01-082') + [{'if': '!sign_badge', 'then': [{'set': {'sign_badge': True}}, trace(8, '名乗る目印を考えた', 'Considered a signal that names you', 'sign')]}]},
+   {'label': T('赤いバラを胸に挿す', 'A red rose in my lapel'), 'actions': S('C2-01-083') + [{'if': '!sign_rose', 'then': [{'set': {'sign_rose': True}}, trace(5, '目立つ目印を考えた', 'Considered a showy signal', 'sign')]}]},
+   {'label': T('揃っていないルービックキューブを持つ', 'A scrambled Rubik\'s Cube in my hand'), 'actions': S('C2-01-084') + [{'set': {'sign_chosen': True}}, safe(2, '目立たず確かな目印を選んだ', 'Picked a signal that is clear but innocent')]}]}
 
 def step(flag, prompt, opts):
     """one part of the meeting plan; a wrong pick costs trace once and leaves the part open"""
@@ -721,14 +727,14 @@ add(scene('c2_01_room', ('ミラ・ホテル 1014号室', 'The Mira, Room 1014')
    cmd('use',
      tgt('phone', 'ホテルの電話のコードを抜く', "Unplug the hotel phone", S('C2-01-020') + [{'set': {'phone_unplugged': True}}, safe(2, '部屋の電話の線を抜いた', 'Unplugged the room phone')], once=True),
      tgt('laptop', 'ノートPC（暗号チャット）', 'Laptop (encrypted chat)', [{'if': {'all': [{'flag': 'mira_days', 'gte': 3}, '!ev_post_72h_refusal']}, 'then': S('C2-01-070', 'C1-06-011', 'C1-06-012', 'C1-06-013') + EVG('EV_POST_72H_REFUSAL'),
-        'else': [{'if': {'flag': 'mira_days', 'gte': 12}, 'then': S('C2-01-060', 'C2-01-061'), 'else': [say('新着なし。', 'No new messages.')]}]}]),
+        'else': [{'if': {'flag': 'mira_days', 'gte': 12}, 'then': S('C2-01-060', 'C2-01-061') + [{'set': {'arrival_chat_read': True}}]}]}], **{'if': {'any': [{'all': [{'flag': 'mira_days', 'gte': 3}, '!ev_post_72h_refusal']}, {'all': [{'flag': 'mira_days', 'gte': 12}, '!arrival_chat_read']}]}}),
      tgt('invite', '記者を香港に呼ぶ（会う段取り）', 'Invite the journalists (the meeting plan)', INVITE, **{'if': {'all': ['post_decided', '!invite_done']}})),
    cmd('move', tgt('outside', '外へ出る', 'Go outside', S('C2-01-040') + [trace(5, '待機中に外出した', 'Went out while waiting', 'outside'), {'time': 60}], once=True),
-     tgt('alligator', 'ワニの置物の前へ（6/3 朝）', 'To the alligator (June 3 morning)', [{'time': 1}, jump('c2_02_alligator')], **{'if': {'all': ['invite_done', {'flag': 'mira_days', 'gte': 12}]}})),
+     tgt('alligator', 'ワニの置物の前へ（6/3 朝）', 'To the alligator (June 3 morning)', [{'time': 1}, jump('c2_02_alligator')], **{'if': {'all': ['invite_done', 'arrival_chat_read', {'flag': 'mira_days', 'gte': 12}]}})),
    cmd('think', tgt('wait', '部屋にこもり、連絡を待つ', 'Stay in the room and wait for word', S('C2-01-050') + TRAY + [{'time': 60 * 24 * 3}, {'set': {'mira_days': 3}},
        say('三日が過ぎた。ノートPCの画面が、小さく光った。', 'Three days later. The laptop screen blinks: something new.')], **{'if': {'flag': 'mira_days', 'lt': 3}}),
      tgt('home', 'リンゼイのこと', 'About Lindsay', S('R2W-050', 'R2W-051'), once=True),
-     tgt('wait2', '記者が来るまでの日々をやり過ごす', 'Pass the days until the journalists arrive', [{'if': 'post_gave_all', 'then': [{'time': 60 * 24 * 7}], 'else': [{'time': 60 * 24 * 9}]}, {'set': {'mira_days': 12}}, *S('R3N-002'), pursuit(5, '休職のまま連絡が途絶えた', 'Leave ran on with no word from me'),
+     tgt('wait2', '記者が来るまでの日々をやり過ごす', 'Pass the days until the journalists arrive', [{'if': 'post_gave_all', 'then': [{'time': 60 * 24 * 7}], 'else': [{'time': 60 * 24 * 9}]}, {'set': {'mira_days': 12}},
        say('日付だけが進んでいく。六月二日の夜、ノートPCに新しい暗号文が届いた。', 'Only the date moves. On the night of June 2, a new encrypted message reaches the laptop.')], **{'if': {'all': ['invite_done', {'flag': 'mira_days', 'lt': 12}]}}),
      tgt('wait_x', '記者が来るまでの日々をやり過ごす', 'Pass the days until the journalists arrive', S('R2W-060'), **{'if': {'all': ['post_decided', '!invite_done']}}),
      think_target('I_PUBLISH_ON_TIME'),
@@ -765,7 +771,7 @@ add(scene('c2_03_rules', ('ミラ・ホテル 1014号室', 'The Mira, Room 1014'
         {'label': T('机の上に置いたままでいい', 'Leave them on the desk'), 'actions': S('R6-DESK') + [trace(12, '記者の携帯を部屋に置いたまま話した', "Talked with the journalists' phones in the room", 'phones')]}]}], once=True)),
    cmd('use', tgt('laptop', 'ノートPC（パスワード入力）', 'Laptop (enter passphrase)', E('G5b_PASSWORD') + [{'prompt': T('パスワードを打つ', 'Enter the passphrase'), 'ui': 'terminal', 'choice': [
         {'label': T('そのまま打つ', 'Just type'), 'actions': [trace(12, '人のいる部屋で覆わずにパスワードを入力した', 'Typed a passphrase uncovered with others in the room', 'typed')]},
-        {'label': T('赤い布を頭とノートPCにかぶせる', 'Pull a red cloth over your head and the laptop'), 'actions': S('C2-03-030', 'C2-03-031', 'C2-03-032') + [{'set': {'hood_used': True}}, safe(3, '赤い布で入力を隠した', 'Hid the typing under a red cloth')]}]}])),
+        {'label': T('赤い布を頭とノートPCにかぶせる', 'Pull a red cloth over my head and the laptop'), 'actions': S('C2-03-030', 'C2-03-031', 'C2-03-032') + [{'set': {'hood_used': True}}, safe(3, '赤い布で入力を隠した', 'Hid the typing under a red cloth')]}]}])),
    cmd('think', think_target('I_PHONES_ARE_MICS'), think_target('I_ROOM_IS_WATCHED'),
      tgt('next', '取材を始める', 'Begin the interviews', [jump('c2_04_interview')], **{'if': {'any': ['phones_away', 'hood_used']}})),
   ], art='hk_mira_1014', music='hk_hotel', ambience='hotel_room'))
@@ -777,7 +783,7 @@ add(scene('c2_04_interview', ('ミラ・ホテル 1014号室', 'The Mira, Room 1
      tgt('who', '取材1：あなたは誰か', 'Session 1: who are you?', S('R2I-010', 'R2I-011', 'R2I-012') + [{'prompt': T('「契約社員が、なぜそこまで見られる？」', '"Why could a contractor see that much?"'), 'choice': [
         {'label': T('「システム管理者だった。誰が何を見たかまで見える仕事だ」', '"I was a systems administrator. The job lets you see who looked at what."'), 'actions': S('R2I-013') + [{'set': {'s1_done': True}}]},
         {'label': T('「言えない。資料を見れば分かる」', '"I can\'t say. The documents speak for themselves."'), 'actions': S('R2I-014')},
-        {'label': T('「もっと上の立場だった、と話を大きくする」', 'Make your position sound bigger than it was'), 'actions': S('R2I-015') + [{'inc': {'disclosure': -3}}]}]}], **{'if': '!s1_done'}),
+        {'label': T('「もっと上の立場だった、と話を大きくする」', 'Make my position sound bigger than it was'), 'actions': S('R2I-015') + [{'inc': {'disclosure': -3}}]}]}], **{'if': '!s1_done'}),
      tgt('why', '取材2：なぜ今か', 'Session 2: why now?', S('R2I-020') + [{'prompt': T('「なぜ今なんだ。なぜ君が？」', '"Why now? Why you?"'), 'choice': [
         {'label': T('「長官が議会で『いいえ』と答えた。中の誰も正さなかった。なら、外で決めてもらう」', '"The director told Congress \'No.\' Nobody inside corrected it. So the public has to decide."'), 'actions': S('R2I-021', 'R2I-022', 'R2I-023') + [{'set': {'s2_done': True}}, {'inc': {'disclosure': 5}}]},
         {'label': T('「NSAに思い知らせたい」', '"I want to teach the NSA a lesson."'), 'actions': S('R2I-024')},
@@ -812,7 +818,7 @@ add(scene('c2_05_story', ('ミラ・ホテル 1014号室', 'The Mira, Room 1014'
 add(scene('c2_05b_prism', ('ミラ・ホテル 1014号室', 'The Mira, Room 1014'), ('6月7日（香港時間）', 'June 7, Hong Kong time'), HKG, '2013-06-07T08:00:00+08:00',
   S('R2N-020') + [{'if': {'flag': 'plan_identity', 'eq': 'early'}, 'then': S('R2N-030')}],
   [cmd('look', tgt('tv', 'テレビ', 'TV', S('C2-05-010') + [{'if': 'plan_lead', 'then': S('R2N-021'), 'else': S('R2N-022')}] + [{'time': 30}], once=True)),
-   cmd('use', tgt('laptop', 'ノートPC（ハワイの知らせ）', 'Laptop (news from home)', S('C2-05-030', 'C2-05-031') + [{'if': '!ev_nsa_police_visit', 'then': [pursuit(5, '捜査員がハワイの家を訪ねた', 'Investigators came to the house in Hawaii')]}] + EVG('EV_NSA_POLICE_VISIT'), once=True, **{'if': '!ev_nsa_police_visit'})),
+   cmd('use', tgt('laptop', 'ノートPC（ハワイの知らせ）', 'Laptop (news from home)', S('C2-05-029', 'C2-05-030', 'C2-05-031') + [{'if': '!ev_nsa_police_visit', 'then': [pursuit(5, '捜査員がハワイの家を訪ねた', 'Investigators came to the house in Hawaii')]}] + EVG('EV_NSA_POLICE_VISIT'), once=True, **{'if': '!ev_nsa_police_visit'})),
    cmd('think', plan_holds),
    cmd('move', tgt('next', '午後の取材へ', 'To the afternoon session', S('R2N-031') + [jump('c2_06_alarm')])),
   ], art='hk_mira_1014', music='hk_hotel', ambience='hotel_room'))
@@ -839,7 +845,7 @@ add(scene('c2_07_reveal', ('ミラ・ホテル 1014号室', 'The Mira, Room 1014
    cmd('talk',
      tgt('greenwald', 'グリーンウォルドに相談する', 'Talk it over with Greenwald', S('R2R-020', 'R2R-021', 'R2R-022', 'R2R-023') + [{'set': {'rv_gg': True}}], once=True, **{'if': '!revealed'}),
      tgt('poitras', 'ポイトラス（カメラの前へ）', 'Poitras (in front of the camera)', [{'bgm': None}] + S('R2R-050', 'C2-07-020') + E('G6_REVEAL') + [{'prompt': T('カメラの前で、名乗るか', 'Give my name on camera?'), 'choice': [
-        {'label': T('名乗る', 'Give your name'), 'actions': S('C2-07-021', 'C2-07-022') + [
+        {'label': T('名乗る', 'Give my name'), 'actions': S('C2-07-021', 'C2-07-022') + [
             say('29歳です。ハワイで、ブーズ・アレン・ハミルトンの社員として、NSAのコンピューター基盤を担当していました。', 'I’m 29. I worked on NSA infrastructure in Hawaii as an analyst for Booz Allen Hamilton.', 'ed'),
             say('その仕事で、何が見えたんですか。', 'What could you see from that position?', 'greenwald'),
             say('管理者の仕事をしていると、いろんな部署の仕事が見えてくるんです。最初は、何かおかしいと思っても、ひとつひとつは説明がつく。', 'As an administrator you see across departments. At first, when something bothers you, you can explain each case away.', 'ed'),
@@ -877,7 +883,7 @@ add(scene('c2_08_escape', ('ミラ・ホテル 1014号室', 'The Mira, Room 1014
      tgt('pack', '荷物をまとめる', 'Pack', [{'prompt': T('何を持っていく？', 'What to take?'), 'choice': [
         {'label': T('ノートPCと記憶カード、着替え一枚', 'Laptop, memory cards, one change of clothes'), 'actions': S('R2E-015') + [{'set': {'packed': True}}, safe(2, '荷物を最小限にした', 'Packed light')] + tick(3)},
         {'label': T('全部持っていく', 'Everything'), 'actions': S('R2E-016') + [{'set': {'packed': True}}, {'heat': 5, 'reason': T('大荷物でホテルを出た', 'Left the hotel with heavy luggage'), 'set': {'hs_bags': True}}] + tick(6)}]}], **{'if': '!packed'}),
-     tgt('disguise', '見た目を少し変える', 'Change your look a little', S('R2E-020') + [{'set': {'disguised': True}}] + tick(5), once=True),
+     tgt('disguise', '見た目を少し変える', 'Change my appearance a little', S('R2E-020') + [{'set': {'disguised': True}}] + tick(5), once=True),
      tgt('tidy', '部屋に何も残さない', 'Leave nothing in the room', S('R2E-025') + [{'set': {'tidied': True}}] + tick(3), once=True),
      tgt('checkout', 'チェックアウトする', 'Check out', [{'prompt': T('どうやって？', 'How?'), 'choice': [
         {'label': T('ロビーに降り、フロントで普通に', 'Go down and do it at the front desk'), 'actions': tick(3) + lobby_pass() + S('R2E-036') + [{'set': {'checked': True, 'via_lobby': True}}]},
@@ -910,7 +916,7 @@ add(scene('c3_02_laichikok', ('ライチーコック', 'Lai Chi Kok'), ('6月10�
      tgt('paper', 'ディルニの新聞', "Dilini's newspaper", S('C3-02-050', 'C3-02-051', 'C3-02-052'), once=True)),
    cmd('ask', tgt('status', 'ラヴィンに：書類のこと', 'Ravin: your papers', S('C3-02-020', 'C3-02-021') + EVG('EV_HELPERS_STATUS'))),
    cmd('move', tgt('outside', '外の空気を吸いに出る', 'Step out for air', S('C3-02-040') + [{'heat': 20, 'reason': T('潜伏先から外出した', 'Went outside from the safe flat')}, {'inc': {'host_exposure': 1}}, {'if': {'flag': 'host_exposure', 'gte': 2}, 'then': [*FAIL('LOSS_ENDANGERED_HOSTS', 'FC-LOSS_ENDANGERED_HOSTS-1', HKG)]}])),
-   cmd('call', tgt('ownphone', '自分の携帯でリンゼイに電話', 'Call Lindsay on your own phone', [{'prompt': T('リンゼイの番号を出した。発信する？', 'Lindsay’s number is on the screen. Call her?'), 'choice': [
+   cmd('call', tgt('ownphone', '自分の携帯でリンゼイに電話', 'Call Lindsay on my own phone', [{'prompt': T('リンゼイの番号を出した。発信する？', 'Lindsay’s number is on the screen. Call her?'), 'choice': [
        {'label': T('携帯をしまう', 'Put the phone away'), 'actions': []},
        {'label': T('発信する', 'Place the call'), 'actions': S('C3-02-045') + [*FAIL('LOSS_TRACED_PHONE', 'FC-LOSS_TRACED_PHONE-1', HKG)]}]}])),
    cmd('think', think_target('I_HOSTS_AT_RISK', ('C3-02-030',)),
@@ -925,10 +931,10 @@ add(scene('c3_03_fight', ('ライチーコック', 'Lai Chi Kok'), ('6月12日�
   [],
   [cmd('look', tgt('paper', '新聞（6/12）', 'Newspaper (6/12)', S('C3-03-010', 'C3-03-011')),
      tgt('pundit', 'テレビの評論', 'TV commentary', S('C3-03-015', 'C3-03-016') + EVG('EV_SPY_NARRATIVE')),
-     tgt('news', 'ニュース（6/14〜15）', 'News (6/14–15)', [{'clockTo': '2013-06-14T20:00:00+08:00', 'noFade': True}] + S('C3-03-020') + EVG('EV_UK_AIRLINE_ALERT'))),
+     tgt('news', 'ニュース（6/14〜15）', 'News (6/14–15)', [{'clockTo': '2013-06-14T20:00:00+08:00', 'noFade': True}] + S('C3-03-020') + EVG('EV_UK_AIRLINE_ALERT'), **{'if': '!ev_uk_airline_alert'})),
    cmd('ask', tgt('court', 'ティボに：裁判で戦ったら？', 'Tibbo: what if I fight in court?', S('C3-03-030', 'C3-03-031')),
-     tgt('carry', '夜、弁護士と話す：持ち物のこと', 'Night talk with the lawyers: what you carry', S('C3-03-050', 'C3-03-051') + EVG('EV_CARRY_RISK'))),
-   cmd('think', think_target('I_NO_LEVERAGE', ('C3-06-030',)), think_target('I_EXIT_WINDOW', ('C3-03-040',)), tgt('decide', '決める', 'Decide', E('G8_HK_STRATEGY') + [c3_gate], **{'if': 'ev_tibbo_advice'})),
+     tgt('carry', '夜、弁護士と話す：持ち物のこと', 'Night talk with the lawyers: what I’m carrying', S('C3-03-050', 'C3-03-051') + EVG('EV_CARRY_RISK'))),
+   cmd('think', think_target('I_NO_LEVERAGE', ('C3-06-030',)), think_target('I_EXIT_WINDOW', ('C3-03-040',))), cmd('decide', tgt('decide', '決める', 'Decide', E('G8_HK_STRATEGY') + [c3_gate], **{'if': 'ev_tibbo_advice'})),
   ], music='hk_city', ambience='hk_flat'))
 
 add(scene('c3_04_shamshuipo', ('深水埗', 'Sham Shui Po'), ('6月17日ごろ', 'Around June 17'), HKG, '2013-06-17T01:00:00+08:00',
@@ -947,10 +953,10 @@ add(scene('c3_05_paperwork', ('深水埗', 'Sham Shui Po'), ('6月19日〜20日'
   S('R4N-003', 'C3-05-050') + [{'set': {'met_harrison': True}}],
   [cmd('ask', tgt('request', 'ティボに：米国の要請書', "Tibbo: the US request", S('C3-05-013'))),
    cmd('look', tgt('news', 'ニュース（6/19）', 'News (6/19)', S('C3-05-020', 'C3-05-021')),
-     tgt('iceland', 'ニュース（6/20）', 'News (6/20)', [{'clockTo': '2013-06-20T10:00:00+08:00'}] + S('C3-05-070', 'C3-05-071', 'C3-05-072') + EVG('EV_ICELAND_JET'))),
+     tgt('iceland', 'ニュース（6/20）', 'News (6/20)', [{'clockTo': '2013-06-20T10:00:00+08:00'}] + S('C3-05-070', 'C3-05-071', 'C3-05-072') + EVG('EV_ICELAND_JET'), **{'if': '!ev_iceland_jet'})),
    cmd('talk', tgt('ho', 'ホー議員', 'Albert Ho', S('C3-05-030')),
-     tgt('intermediary', '仲介者の伝言（6/20 夕方）', "The intermediary's message (June 20 evening)", [{'clockTo': '2013-06-20T18:00:00+08:00'}] + S('C3-05-040', 'C3-05-041') + EVG('EV_INTERMEDIARY_MESSAGE')),
-     tgt('harrison', 'サラ・ハリソンからの連絡', 'Message from Sarah Harrison', S('C3-05-051', 'C3-05-052') + [{'set': {'talked_harrison': True}}], after='met_harrison', **{'if': 'met_harrison'})),
+     tgt('intermediary', '仲介者の伝言（6/20 夕方）', "The intermediary's message (June 20 evening)", [{'clockTo': '2013-06-20T18:00:00+08:00'}] + S('C3-05-040', 'C3-05-041') + EVG('EV_INTERMEDIARY_MESSAGE'), **{'if': '!ev_intermediary_message'}),
+     tgt('harrison', 'サラ・ハリソンからの連絡', 'Message from Sarah Harrison', S('C3-05-051', 'C3-05-052') + [{'set': {'talked_harrison': True}}], after='met_harrison', **{'if': {'all': ['met_harrison', '!talked_harrison']}})),
    cmd('think', think_target('I_EXIT_WINDOW', ('C3-05-060',)),
      tgt('move', '6月21日へ', 'On to June 21', S('R2K-030', 'R2K-031') + [jump('c3_06_thirty')], **{'if': {'all': ['talked_harrison', 'ev_intermediary_message']}})),
   ], music='hk_city', ambience='hk_flat'))
@@ -972,7 +978,7 @@ DISPOSE = S('R2Z-001', 'R2Z-002') + E('G10_DOCUMENTS') + [
      {'label': T('そのまま持っていく', 'Take it as it is'), 'actions': KEEP_DOCS},
      {'label': T('この部屋に置いていく', 'Leave it in this flat'), 'actions': S('R2Z-005') + [{'heat': 15, 'reason': T('ノートPCを潜伏先に残した', 'Left the laptop at the safe flat'), 'set': {'hs_left': True}}, {'inc': {'host_exposure': 1}}]}]},
   {'prompt': T('誰が、いつ済ませる？', 'Who does it, and when?'), 'choice': [
-     {'label': T('自分で、今夜のうちに', 'You, tonight'), 'actions': []},
+     {'label': T('自分で、今夜のうちに', 'I will, tonight'), 'actions': []},
      {'label': T('部屋の主に頼む', 'Ask the man who owns the flat'), 'actions': S('R2Z-006') + [{'inc': {'disclosure': -5}}, pursuit(10, '他人を巻き込んだ', 'Pulled someone else in')]},
      {'label': T('弁護士に預ける', 'Give it to the lawyers'), 'actions': S('R2Z-006') + [{'inc': {'disclosure': -5}}, pursuit(10, '他人を巻き込んだ', 'Pulled someone else in')]}]},
   {'if': '!carrying_documents', 'then': S('C3-06-020', 'R2Z-010') + [{'set': {'handover_all': True, 'carry_nothing': True}}]},
@@ -983,7 +989,7 @@ add(scene('c3_06_thirty', ('ケネディタウン', 'Kennedy Town'), ('6月21日
    cmd('look', tgt('news', 'ニュース（6/22 朝）', 'News (June 22 morning)', [{'time': 60 * 12}] + S('C3-06-010', 'C3-06-011', 'C3-03-021') + EVG('EV_PROVISIONAL_ARREST'), once=True)),
    cmd('talk', tgt('harrison', 'ハリソンからの連絡（6/22）', 'Message from Harrison (June 22)', S('C3-06-050') + [say('旅程案も届いた。香港からモスクワへ。そこからハバナへ、さらにキトへ。後半の便に乗れる保証はない。', 'An itinerary, too. Hong Kong to Moscow, then Havana and Quito. No guarantee I can make those onward flights.')] + EVG('EV_LAISSEZ_PASSER', 'EV_HARRISON_ROUTE'), once=True, **{'if': 'ev_provisional_arrest'})),
    cmd('think', think_target('I_SECOND_DOCUMENT', ('C3-06-006',)), think_target('I_AIRSPACE', ('C3-06-007',)), think_target('I_NO_LEVERAGE', ('C3-06-030',))),
-   cmd('use', tgt('laptop', '持ち物を処分する（6/22 夜）', 'Deal with what you carry (June 22, night)', DISPOSE, **{'if': {'all': ['!docs_decided', 'ev_provisional_arrest']}}),
+   cmd('use', tgt('laptop', '持ち物を処分する（6/22 夜）', 'Deal with what I’m carrying (June 22, night)', DISPOSE, **{'if': {'all': ['!docs_decided', 'ev_provisional_arrest']}}),
      tgt('map', '経路のメモ', 'Route sketch', E('G11_EXIT_ROUTE') + [route_gate], **{'if': {'all': ['!route_ok', 'ev_harrison_route']}})),
    cmd('move', tgt('airport', '夜明け前、空港へ', 'Before dawn: to the airport', S('C3-06-040', 'R2A-001', 'R6-CAR-01', 'R6-CAR-02') + [jump('c3_07_airport')], **{'if': {'all': ['route_ok', 'docs_decided']}})),
   ], music='hk_city', ambience='hk_flat'))
@@ -991,7 +997,7 @@ add(scene('c3_06_thirty', ('ケネディタウン', 'Kennedy Town'), ('6月21日
 # The counter (R2-14, spec §7). Same layout in Hong Kong and Moscow; only the outcome differs.
 def counter_show(ok_lines, other_lines, only_lines, leave_lines):
     return {'prompt': T('何を出す？', 'What to hand over?'), 'ui': 'counter', 'choice': [
-        {'label': T('米国の旅券', 'Your US passport'), 'actions': ok_lines},
+        {'label': T('米国の旅券', 'My US passport'), 'actions': ok_lines},
         {'label': T('旅券と、エクアドルの渡航証', 'The passport and the Ecuadorian safe-conduct'), 'actions': other_lines},
         {'label': T('渡航証だけ', 'Only the safe-conduct'), 'actions': only_lines},
         {'label': T('列を離れる', 'Step out of the line'), 'actions': leave_lines}]}
@@ -1010,14 +1016,14 @@ HKG_BEATS = beats(['R2A-020', 'R2A-022', 'R2A-023'],
     S('R2A-025') + [*FAIL('LOSS_EXTRADITED', 'FC-LOSS_EXTRADITED-2', HKG)],
     S('C3-07-011') + [{'set': {'boarding': True}}, {'sting': 'relief'}] + S('R2A-030'))
 # Keep the flight on the window view until the transfer scene actually starts.
-SU213 = [{'sfx': 'plane'}, {'view': 'cruise'}, *S('R6-AIR-01', 'R6-AIR-02', 'R6-AIR-03'),
+SU213 = board_flight('cruise') + [ *S('R6-AIR-01', 'R6-AIR-02', 'R6-AIR-03'),
     {'pause': 800},
     {'prompt': T('男がまだ、こちらを向いている。', 'He’s still turned my way.'), 'travelView': 'cruise', 'choice': [
         {'label': T('窓の反射に目を凝らす', 'Watch his reflection in the window'), 'actions': S('R6-AIR-04', 'R6-AIR-05')},
         {'label': T('眠ったふりをする', 'Pretend to sleep'), 'actions': [
             {'sfx': 'footsteps'}, *S('R6-AIR-06'), {'pause': 950}, {'sfx': 'ice'}, *S('R6-AIR-07')]}]},
     *S('R6-AIR-08', 'R6-AIR-09'), {'pause': 850}, *S('C3-07-090'),
-    {'set': {'flew_su213': True}}, jump('c4_01_transfer')]
+    {'set': {'flew_su213': True}}, *FLIGHT_BLACKOUT, jump('c4_01_transfer')]
 
 add(scene('c3_07_airport', ('香港国際空港', 'Hong Kong Intl. Airport'), ('6月23日（日）　小雨', 'Sun, June 23 — light rain'), HKG, '2013-06-23T09:50:00+08:00',
   [{'bgm': None}] + S('C3-07-001', 'C3-07-002', 'R2A-002'),
@@ -1051,12 +1057,12 @@ add(scene('c4_02_suits', ('シェレメチェボ空港', 'Sheremetyevo Airport')
   [cmd('think', think_target('I_NO_LEVERAGE', ('C3-06-030',))),
    cmd('talk', tgt('answer', '答える', 'Answer', E('G11b_LOUNGE') + [{'prompt': T('申し出にどう答える？', 'How to answer the offer?'), 'choice': [
      {'label': T('申し出を受ける', 'Accept the offer'), 'actions': [*FAIL('LOSS_COMPROMISED', 'FC-LOSS_COMPROMISED-2', MOW)]},
-     {'label': T('資料を持っているふりをして交渉する', 'Bluff that you still hold the files'), 'actions': [
+     {'label': T('資料を持っているふりをして交渉する', 'Bluff that I still hold the files'), 'actions': [
        say('資料ならあります。ここを出してくれたら、渡します。', 'I have files. Get me out of here and I’ll hand them over.', 'ed'),
        say('では一枚だけ、今ここで。表紙で結構です。', 'Show me one now, then. Just the cover will do.', 'suits'),
        say('沈黙。男は手帳に「保護と引き換えに資料の提供を申し出る」と書き、席を立った。', 'Silence. He writes “Offered files in exchange for protection” and stands up.'),
        *FAIL('LOSS_COMPROMISED', 'FC-LOSS_COMPROMISED-3', MOW)]},
-     {'label': T('何も持っていない、と告げて断る', 'Refuse: you carry nothing to give'), 'actions': S('C4-02-010', 'C4-02-011', 'C4-02-012') + [{'sting': 'decision'}] + S('R2M-050', 'R2M-051') + [{'set': {'refused': True}}]}]}], **{'if': '!refused'})),
+     {'label': T('何も持っていない、と告げて断る', 'Tell them I have nothing to offer'), 'actions': S('C4-02-010', 'C4-02-011', 'C4-02-012') + [{'sting': 'decision'}] + S('R2M-050', 'R2M-051') + [{'set': {'refused': True}}]}]}], **{'if': '!refused'})),
    cmd('move', tgt('next', '翌日、ハバナ行きの搭乗時刻', 'Next day: the Havana flight boards', [jump('c4_03_seat')], **{'if': 'refused'})),
   ], art='ru_svo_terminal_f', music='transit', ambience='airport'))
 
@@ -1154,11 +1160,11 @@ add(scene('c4_06b_holder', ('シェレメチェボ空港', 'Sheremetyevo Airport
    cmd('think', think_target('I_NO_FAIR_TRIAL', ('C4-06-022', 'C4-06-023')),
      tgt('decide', '書簡に答える', 'Answer the letter', E('G12c_HOLDER') + [{'prompt': T('司法長官の書簡：死刑も拷問もない。米国直行の片道旅券', "The Attorney General's letter: no death penalty, no torture, a one-way passport home"), 'choice': [
         {'label': T('受け入れて帰国する', 'Accept and fly home'), 'actions': [*FAIL('LOSS_ARRESTED_HOLDER', 'FC-LOSS_ARRESTED_HOLDER-1', MOW)]},
-        {'label': T('断り、庇護の決定を待つ', 'Decline; wait for the asylum decision'), 'actions': [moscow('08-01', 14), {'sfx': 'knock'}, {'pause': 800}] + sv(37) + [jump('c4_07_outside')]}]}], **{'if': 'ev_holder_letter'})),
+        {'label': T('断り、庇護の決定を待つ', 'Decline; wait for the asylum decision'), 'actions': [moscow('08-01', 14), {'sfx': 'knock'}, {'pause': 800}] + sv(37, 40) + S('C4-07-001') + sv(42, 41, 43) + [jump('c4_07_outside')]}]}], **{'if': 'ev_holder_letter'})),
   ], art='ru_svo_room', music='transit', ambience='airport'))
 
 add(scene('c4_07_outside', ('シェレメチェボ空港', 'Sheremetyevo Airport'), ('8月1日（木）午後', 'Thu, Aug 1, afternoon'), MOW, '2013-08-01T14:30:00+04:00',
-  S('C4-07-001') + [{'if': 'reading', 'then': [{'if': 'novel', 'then': sv(38), 'else': sv(39)}]}] + S('C4-07-002', 'C4-07-003', 'C4-07-003b', 'C4-07-004') + [FADE, PAUSE, {'if': {'all': ['handover_all', 'revealed', {'flag': 'disclosure', 'gte': 10}, {'flag': 'trace', 'lt': 40}]}, 'then': [{'ending': 'END_TRUE'}], 'else': [{'ending': 'END_PUB'}]}],
+  [{'if': 'reading', 'then': [{'if': 'novel', 'then': sv(38), 'else': sv(39)}]}] + S('C4-07-002') + [{'view': 'summerTaxi'}] + S('C4-07-003', 'C4-07-003b', 'C4-07-004') + [FADE, PAUSE, {'if': {'all': ['handover_all', 'revealed', {'flag': 'disclosure', 'gte': 10}, {'flag': 'trace', 'lt': 40}]}, 'then': [{'ending': 'END_TRUE'}], 'else': [{'ending': 'END_PUB'}]}],
   [], art='ru_svo_terminal_f', music='ending_escape', ambience='airport'))
 
 # Hub tasks jump the calendar: stamp the new date so the player sees time pass (blind-02 N8).

@@ -117,7 +117,7 @@ lines:
   - {id: R2T-062, tag: D, speaker: narr, ja: "上司が、席の前で足を止めた。「最近、何か変わったことは？」", en: "The supervisor stops by the desk. 'Anything new with you lately?'"}
   - {id: R2T-063, tag: D, speaker: ed, ja: "（まだ国内にいるうちに記事を出させるのは、やめたほうがいい）", en: "(Letting the stories run while I'm still in the country: better not.)"}
   - {id: R2T-070, tag: F, speaker: narr, ja: "ポイトラスを通じて、ワシントン・ポストのバートン・ゲルマンが加わる。彼には〈ヴェラックス〉と名乗る。『真実を語る者』という意味だ。", en: "Through Poitras, Barton Gellman of the Washington Post comes on board. To him, signing as Verax: the truth-teller."}
-  - {id: R2T-071, tag: D, speaker: CH-05, ja: "（返信）受け取った。ヴェラックス、話を続けよう。", en: "(Reply) Received. Let's keep talking, Verax."}
+  - {id: R2T-071, tag: D, speaker: CH-05, ja: "（返信）ヴェラックス、概要は届いた。特にネット上の通信の件を詳しく知りたい。次は、その根拠になっている資料を読ませてほしい。", en: "(Reply) I got your outline, Verax. I’m particularly interested in the online communications. I’d like to see the documents behind that."}
   - {id: R2T-080, tag: D, speaker: narr, ja: "休職の申請書。理由の欄が、まだ空いている。", en: "The leave request form. The reason field is still blank."}
   - {id: R2T-090, tag: D, speaker: narr, ja: "出発の前の晩。リンゼイの寝息。机に、書きかけのメモ。", en: "The night before leaving. Lindsay breathing softly in her sleep. A half-written note on the desk."}
   - {id: R2T-091, tag: D, speaker: ed, ja: "（早すぎる。今それを置けば、彼女は僕が出る前に気づく）", en: "(Too early. Leave it now, and she'll notice before I'm gone.)"}
@@ -130,9 +130,10 @@ lines:
   - {id: R2D-003, tag: D, speaker: ed, ja: "（この家で過ごした時間を、全部置いていく）", en: "(Everything I had in this house stays behind.)"}
   - {id: R2D-004, tag: D, speaker: ed, ja: "（連れて行けば、彼女も追われる。話せば、彼女は嘘をつかされる。何も知らないことだけが、彼女を守る）", en: "(Take her, and she's hunted too. Tell her, and she'll be made to lie. Only not knowing protects her.)"}
   - {id: R2D-010, tag: D, speaker: narr, ja: "朝。荷物は小さな鞄一つ。ドアを閉める音が、思ったより大きい。", en: "Morning. One small bag. The door closes louder than expected."}
-  - {id: R2D-020, tag: D, speaker: narr, ja: "ホノルル国際空港。保安検査の列。前の人が靴を脱ぐ。", en: "Honolulu International Airport. The security line. The person ahead takes off their shoes."}
+  - {id: R2D-020, tag: D, speaker: narr, ja: "ホノルル国際空港。航空会社のカウンターで「ご旅行先は？」と聞かれる。「香港です」。旅券の表紙に親指の跡がついている。", en: "Honolulu International Airport. At the airline counter the agent asks my destination. “Hong Kong.” There’s a thumbprint on my passport cover."}
   - {id: R2D-021, tag: D, speaker: ed, ja: "（ここで呼び止められたら、全部終わりだ）", en: "(If they stop me here, it's all over.)"}
-  - {id: R2D-022, tag: D, speaker: narr, ja: "係員が旅券を見て、顔を上げ、また旅券を見る。……そして、返した。", en: "The officer looks at the passport, up at me, at the passport again. …And hands it back."}
+  - {id: R2D-022, tag: D, speaker: narr, ja: "係員が旅券を見て、顔を上げ、また旅券を見る。プリンターが動いた。旅券と一緒に、香港行きの搭乗券が戻ってきた。", en: "The agent looks at my passport, up at me, then down again. The printer starts. My passport comes back with a boarding pass for Hong Kong."}
+  - {id: R2D-023, tag: D, speaker: narr, ja: "保安検査場で搭乗券と旅券を見せる。向こうでは前の客が靴をトレーに置いている。自分の番を終え、靴ひもを結び直して搭乗口へ向かった。", en: "At security I show my boarding pass and passport. Up ahead a passenger sets his shoes in a bin. Once I’m through, I tie my laces again and walk to the gate."}
   - {id: R2D-030, tag: D, speaker: narr, ja: "離陸。窓の外で、オアフ島が小さくなっていく。", en: "Takeoff. Outside the window, Oahu grows smaller."}
   - {id: R2D-031, tag: D, speaker: ed, ja: "（もう、戻れない）", en: "(There's no going back now.)"}
   # canon v0.4.2 clues (Director 2026-12-17)

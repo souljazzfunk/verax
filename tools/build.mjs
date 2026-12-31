@@ -56,6 +56,7 @@ const entry = `${existsSync(soundPath) ? `import { Sound } from ${JSON.stringify
 import ${JSON.stringify(join(ROOT, 'src/js/main.js'))};`;
 
 const out = await build({
+  loader: { '.svg':'text' },
   stdin: { contents: entry, resolveDir: ROOT, loader: 'js' },
   bundle: true, format: 'esm', minify: true, write: false, target: 'es2020',
   logLevel: 'warning',

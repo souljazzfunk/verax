@@ -18,11 +18,8 @@
   "grade": "linear-gradient(180deg,rgba(190,220,170,.18),rgba(20,30,20,.4))",
   "gradeBlend": "multiply",
   "states": [
-    "child",
     "cube",
     "day",
-    "family",
-    "harrison",
     "map",
     "papers",
     "tv_on"

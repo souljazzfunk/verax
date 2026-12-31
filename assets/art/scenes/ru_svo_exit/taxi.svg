@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="roadSky" x2="0" y2="1"><stop stop-color="#729bb0"/><stop offset="1" stop-color="#e4dbac"/></linearGradient>
+    <pattern id="flats" width="42" height="32" patternUnits="userSpaceOnUse"><rect width="42" height="32" fill="#b1ad9a"/><rect x="11" y="8" width="18" height="12" fill="#718184"/></pattern>
+  </defs>
+  <rect width="1600" height="900" fill="url(#roadSky)"/>
+  <path d="M0 448l217-38 186 24 181-49 202 26 164-25 242 26 231-52 177 19v155H0z" fill="#859582"/>
+  <path d="M685 497V331h257v166zm303 0V360h183v137zm271 0V306h222v191z" fill="url(#flats)"/>
+  <path d="M0 495l240-35 126 11 136-24 203 25 147-20 158 17 220-30 178 14 192-24v113H0z" fill="#657e60"/>
+  <path d="M0 513h1600v157H0z" fill="#bbb57b"/>
+  <g fill="#e3dec9"><path d="M362 569l13-383 17-8-2 391zm120-8l-13-365 14-5 21 370z"/><path d="M382 317l70-96-61 122z"/></g>
+  <g fill="#55694e"><path d="M367 446h15l-16 8zm7-148h12l-13 6zm106 83h12l-11 7z"/><path d="M184 188l30-75 109-62 167 26 71 59-31 91-97 26-80-13-99 14z"/></g>
+  <path d="M183 188l30-76 111-64 164 29 69 55-106-15-98 32-64-4z" fill="#859659"/>
+  <path d="M0 609l1600-48v32L0 654z" fill="#82897a"/>
+  <path d="M0 659l1600-61v99L0 774z" fill="#a2a69a"/>
+  <path d="M0 0h1600v37L180 88 110 703l1490-65v262H0z" fill="#38434a"/>
+  <path d="M98 718l1502-72v14L96 738z" fill="#94988a"/>
+  <path d="M0 812l1600-99v187H0z" fill="#4e5452"/>
+  <!-- The front seat and recessed door handle frame the view from the back seat. -->
+  <path d="M0 293q93-16 123 32l35 117q8 35-24 48l-105 20L0 501z" fill="#64655e"/>
+  <path d="M48 503l10 53m51-63 9 52" stroke="#707b79" stroke-width="10"/>
+  <path d="M0 557q105-45 149 7l70 150 54 186H0z" fill="#555650"/>
+  <path d="M534 778l184-12-6 45-180 12z" fill="#313b3e"/>
+  <path d="M549 785l152-10-6 13-139 11z" fill="#9ba39c"/>
+</svg>

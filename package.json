@@ -7,7 +7,8 @@
     "validate": "node tools/validate.mjs",
     "build": "node tools/build.mjs",
     "serve": "python3 -m http.server 8765",
-    "test:ui": "node tests/browser/ui-regression.mjs"
+    "test:ui": "node tests/browser/ui-regression.mjs",
+    "postbuild": "node tools/preview/build.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.24.0",

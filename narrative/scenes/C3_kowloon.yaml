@@ -241,7 +241,7 @@ scenes:
   timer: {deadline: "2013-06-23T10:55+08:00"}
   on_enter:
     - {id: C3-07-001, tag: F, source: TL036, speaker: narr, ja: "曇り空、ときどき雨。アエロフロートのカウンター。", en: "Overcast, showers. The Aeroflot counter."}
-    - {id: C3-07-002, tag: D, speaker: CH-14, ja: "搭乗券はここ。私から離れないで。", en: "Boarding pass. Stay next to me."}
+    - {id: C3-07-002, tag: D, speaker: CH-14, ja: "ここでチェックインよ。旅券を出して。私も隣にいるから。", en: "We check in here. Have your passport ready. I’ll stay with you."}
   interactions:
     - trigger: USE passport ON counter
       lines:

@@ -1,3 +1,4 @@
+import summerTaxi from '../../assets/art/scenes/ru_svo_exit/taxi.svg';
 // Full-frame interludes. Keep the HUD's final destination hidden until the room appears.
 const repeat = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join('');
 
@@ -58,6 +59,9 @@ export function showTravelView(id) {
   const el = document.createElement('div');
   el.id = 'journey';
   el.setAttribute('aria-hidden', 'true');
-  el.innerHTML = `<svg width="100%" height="100%" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">${id === 'kowloon' ? kowloon() : windowView(id === 'night', id === 'cruise')}</svg>`;
+  if (id === 'summerTaxi') {
+    el.className = 'summer-taxi';
+    el.innerHTML = summerTaxi;
+  } else el.innerHTML = `<svg width="100%" height="100%" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">${id === 'kowloon' ? kowloon() : windowView(id === 'night', id === 'cruise')}</svg>`;
   document.getElementById('scene').append(el);
 }

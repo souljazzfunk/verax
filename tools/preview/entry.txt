@@ -1,0 +1,41 @@
+// Only appended to the local preview bundle.
+const picker = document.createElement('aside');
+picker.id = 'preview-picker';
+const search = document.createElement('input');
+search.placeholder = '場面・人物・行動を検索';
+search.setAttribute('aria-label', search.placeholder);
+const select = document.createElement('select');
+select.setAttribute('aria-label', '確認する場面');
+const launch = document.createElement('button');
+launch.textContent = 'ここからプレイ';
+const points = window.__PREVIEW_POINTS__;
+function filterPoints() {
+  select.replaceChildren();
+  points.forEach((p, i) => {
+    if ((p.title + p.scene).toLowerCase().includes(search.value.trim().toLowerCase())) select.add(new Option(p.title, i));
+  });
+  launch.disabled = !select.length;
+}
+filterPoints();
+search.oninput = filterPoints;
+launch.onclick = () => {
+  const url = new URL(location.href);
+  url.searchParams.set('point', select.value);
+  if (url.href === location.href) location.reload();
+  else location.assign(url.href);
+};
+picker.onkeydown = e => { e.stopPropagation(); if(e.key === 'Enter' && e.target === search && !launch.disabled) launch.click(); };
+picker.append(search, select, launch);
+document.body.append(picker);
+const point = new URL(location.href).searchParams.get('point');
+if (point !== null && points[point]) {
+  select.value = point;
+  const p = points[point];
+  const engine = new Engine(app.sc, createState(app.sc));
+  let events = engine.start();
+  for (const args of p.path) events = args.length === 1 ? engine.choose(...args) : engine.act(...args);
+  if (engine.state.scene !== p.scene) throw new Error('場面の再現に失敗しました');
+  app.engine = engine;
+  const entry = events.findIndex(e => e.type === 'scene' && e.scene === p.scene);
+  startPlay(p.entry && entry >= 0 ? events.slice(entry) : [{type:'scene', scene:p.scene, clock:engine.state.clock}]);
+}
