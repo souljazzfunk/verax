@@ -6,7 +6,9 @@ A bilingual (日本語 / English) command-select adventure game, inspired by 198
 
 ## Play
 
-Open `dist/index.html` in a browser. It is a single self-contained file.
+Play online / ブラウザで遊ぶ: **https://verax-game.netlify.app**
+
+Or open `dist/index.html` in a browser. It is a single self-contained file.
 
 ## Build
 
