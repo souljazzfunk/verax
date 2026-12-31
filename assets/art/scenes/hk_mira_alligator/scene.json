@@ -19,8 +19,7 @@
   "gradeBlend": "soft-light",
   "states": [
     "cleaner",
-    "cube",
-    "journalists"
+    "cube"
   ],
   "layers": [
     {

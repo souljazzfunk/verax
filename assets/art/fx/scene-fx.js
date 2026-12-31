@@ -61,7 +61,7 @@ function dressScene(id, file) {
   if(id==='hk_mira_1014' && file==='mid.svg') return line('M166 595V167H425V595','#bb8463',4,.55)+line('M180 598V182H408V598','#544258',3)+
     box(353,375,29,93,'#927357')+box(326,411,50,10,gold)+box(357,382,21,13,ink)+
     repeat(8,i=>line('M'+(550+53*i)+' 97l-8 450','#de89a3',4,.14))+
-    halo(990,313,114,260,'#697bed')+screen(789,420,241,127)+
+    halo(990,313,114,260,'#697bed')+screen(782,412,216,132)+
     box(632,515,38,44,'#d9bd9c')+line('M670 521q27 1 0 25','#d9bd9c',5);
   if(id==='ru_svo_terminal_f' && file==='back.svg') return halo(954,451,326,178,'#ffca82')+
     '<path d="M625 480l141-12-63-60h34l116 55 109-4 50-54h14l-14 67-67 13-270 10Z" fill="#495768"/>'+

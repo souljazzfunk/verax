@@ -105,7 +105,7 @@ scenes:
   source: [TL019]
   on_enter:
     - {id: C2-03-001, tag: D, speaker: CH-03, ja: "……撮ってもいい？", en: "…Can I film?"}
-    - {id: C2-03-002, tag: D, speaker: CH-01, ja: "いいよ。その前に、少しだけ。", en: "Sure. First, a few things."}
+    - {id: C2-03-002, tag: D, speaker: CH-01, ja: "もちろん、回していいよ。まず、いくつか気をつけてほしいことがある。", en: "Sure. First, a few things."}
   interactions:
     - trigger: LOOK journalists
       grants_evidence: EV_MINIBAR
@@ -181,6 +181,7 @@ scenes:
     - trigger: USE laptop (news from home)   # TL024, B
       grants_evidence: EV_NSA_POLICE_VISIT
       lines:
+        - {id: C2-05-029, tag: D, speaker: narr, ja: "リンゼイのメールを読む。普段とは違う方法で、ここでも受け取れるようにしてある。そのやり方は僕の胸にしまっておく。", en: "I read Lindsay’s email. I have my own way of getting her messages here, different from the one I use back home. I’ll keep that part to myself."}
         - {id: C2-05-030, tag: B, source: TL024, speaker: narr, ja: "ハワイの家に、捜査員が来たらしい。リンゼイは何も知らない。知らないまま、質問に答えている。", en: "Investigators have reportedly come to the house in Hawaii. Lindsay knows nothing. She's answering their questions anyway."}
         - {id: C2-05-031, tag: D, speaker: ed, ja: "（何も話さなかったことが、今、彼女を守っている。それでも、胸がつぶれる）", en: "(Telling her nothing is what protects her now. It still crushes me.)"}
         - note: "Which agency and exact date need re-check (TL024 grade B). Keep 'investigators'."

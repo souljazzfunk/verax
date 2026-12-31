@@ -19,7 +19,6 @@
   "gradeBlend": "multiply",
   "states": [
     "cube",
-    "family",
     "papers",
     "rain",
     "tv_on"

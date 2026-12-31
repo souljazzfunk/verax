@@ -129,21 +129,18 @@
   "c2_03_rules": {
    "art": "hk_mira_1014",
    "states": [
-    "journalists",
     "pillows"
    ]
   },
   "c2_04_interview": {
    "art": "hk_mira_1014",
    "states": [
-    "journalists",
     "pillows"
    ]
   },
   "c2_05_story": {
    "art": "hk_mira_1014",
    "states": [
-    "journalists",
     "pillows",
     "tv_on"
    ]
@@ -151,7 +148,6 @@
   "c2_05b_prism": {
    "art": "hk_mira_1014",
    "states": [
-    "journalists",
     "pillows",
     "tv_on"
    ]
@@ -159,7 +155,6 @@
   "c2_06_alarm": {
    "art": "hk_mira_1014",
    "states": [
-    "journalists",
     "pillows",
     "alarm"
    ]
@@ -167,7 +162,6 @@
   "c2_07_reveal": {
    "art": "hk_mira_1014",
    "states": [
-    "journalists",
     "pillows",
     "camera"
    ]
@@ -194,15 +188,13 @@
   "c3_02_laichikok": {
    "art": "hk_flat_lck",
    "states": [
-    "rain",
-    "family"
+    "rain"
    ]
   },
   "c3_03_fight": {
    "art": "hk_flat_lck",
    "states": [
     "rain",
-    "family",
     "tv_on",
     "papers"
    ]
@@ -210,9 +202,7 @@
   "c3_04_shamshuipo": {
    "art": "hk_flat_ssp",
    "states": [
-    "rain",
-    "family",
-    "child"
+    "rain"
    ]
   },
   "c3_05_paperwork": {
@@ -632,11 +622,6 @@
     "usb"
    ]
   },
-  "h_depart/think:lindsay": {
-   "add": [
-    "lindsay"
-   ]
-  },
   "h_airport/move:board": {
    "cutin": "ci_departures"
   },
@@ -778,10 +763,7 @@
    "cutin": "ci_hk_food"
   },
   "c3_06_thirty/talk:harrison": {
-   "cutin": "ci_safe_conduct",
-   "add": [
-    "harrison"
-   ]
+   "cutin": "ci_safe_conduct"
   },
   "c3_06_thirty/use:map": {
    "cutin": "ci_route_map",
@@ -830,12 +812,6 @@
   "c4_06b_holder/ask:papers": {
    "add": [
     "books"
-   ]
-  },
-  "c4_04_nowhere/talk:trade": {
-   "art": "ru_svo_lounge",
-   "add": [
-    "refused"
    ]
   }
  },

@@ -224,7 +224,7 @@
       "flag": "inf_i_publish_after_exit",
       "text": {
        "ja": "最初の記事は、国を出てから",
-       "en": "The first story runs after you have left the country"
+       "en": "The first story runs after I leave the country"
       }
      }
     },
@@ -1020,7 +1020,7 @@
           {
            "label": {
             "ja": "米国の旅券",
-            "en": "Your US passport"
+            "en": "My US passport"
            },
            "actions": [
             {
@@ -4203,7 +4203,7 @@
        "id": "i_no_leverage",
        "label": {
         "ja": "推理：資料を持って出るべきか？",
-        "en": "Deduce: Should you carry the files with you?"
+        "en": "Deduce: Should I carry the files with me?"
        },
        "if": {
         "all": [
@@ -4421,7 +4421,7 @@
          ],
          "prompt": {
           "ja": "資料を持って出るべきか？",
-          "en": "Should you carry the files with you?"
+          "en": "Should I carry the files with me?"
          },
          "cancel": true
         }
@@ -4485,7 +4485,7 @@
           {
            "label": {
             "ja": "資料を持っているふりをして交渉する",
-            "en": "Bluff that you still hold the files"
+            "en": "Bluff that I still hold the files"
            },
            "actions": [
             {
@@ -4530,7 +4530,7 @@
           {
            "label": {
             "ja": "何も持っていない、と告げて断る",
-            "en": "Refuse: you carry nothing to give"
+            "en": "Tell them I have nothing to offer"
            },
            "actions": [
             {
@@ -5410,7 +5410,7 @@
               {
                "say": {
                 "ja": "（さっき、こう考えた。「何としても乗る。ここに残るほうが危ない」）",
-                "en": "(Earlier you decided: \"Board somehow. Staying is worse\")"
+                "en": "(Earlier I thought: \"Board somehow. Staying is worse\")"
                },
                "speaker": "ed_inner"
               }
@@ -6171,8 +6171,8 @@
         },
         {
          "say": {
-          "ja": "7月1日の夜。折り目を伸ばしても、紙はまた同じところで折れる。",
-          "en": "The evening of July 1. I smooth out the paper. It folds itself along the same crease."
+          "ja": "7月1日の夜。エクアドルの渡航証をまた開いた。親指で折り目を伸ばす。もうこれを見せて乗れる飛行機はない。",
+          "en": "July 1, evening. I unfold my Ecuadorian travel document again and press the crease flat with my thumb. I can’t board a plane with it anymore."
          }
         }
        ],
@@ -8259,7 +8259,7 @@
           {
            "say": {
             "ja": "（さっき、こう考えた。「友好国の大統領機なら、誰も止められない」）",
-            "en": "(Earlier you decided: \"A friendly president's jet can't be stopped\")"
+            "en": "(Earlier I thought: \"A friendly president's jet can't be stopped\")"
            },
            "speaker": "ed_inner"
           }
@@ -8276,7 +8276,7 @@
           {
            "say": {
             "ja": "（さっき、こう考えた。「ロシアの出発許可さえあれば、どの国の上空も通れる」）",
-            "en": "(Earlier you decided: \"Russian clearance for takeoff lets the plane cross any airspace\")"
+            "en": "(Earlier I thought: \"Russian clearance for takeoff lets the plane cross any airspace\")"
            },
            "speaker": "ed_inner"
           }
@@ -9393,7 +9393,7 @@
           {
            "say": {
             "ja": "（さっき、こう考えた。「死刑も拷問もないなら、戻って法廷で訴えればいい」）",
-            "en": "(Earlier you decided: \"No death penalty, no torture — go back and argue in court\")"
+            "en": "(Earlier I thought: \"No death penalty, no torture — go back and argue in court\")"
            },
            "speaker": "ed_inner"
           }
@@ -9450,6 +9450,38 @@
              "say": {
               "ja": "8月1日。ノック。いつもの癖で、ページにレシートを挟む。",
               "en": "August 1. A knock. Out of habit I mark my page with a receipt."
+             }
+            },
+            {
+             "say": {
+              "ja": "ドアを開ける。クチェレナが封筒から書類を出して、こちらに差し出した。",
+              "en": "I open the door. Kucherena takes a document out of an envelope and hands it to me."
+             }
+            },
+            {
+             "say": {
+              "ja": "一年間の一時庇護。書類が、手の中にある。",
+              "en": "One year of temporary asylum. The paper is in hand."
+             }
+            },
+            {
+             "say": {
+              "ja": "……今日？",
+              "en": "…Today?"
+             },
+             "speaker": "ed"
+            },
+            {
+             "say": {
+              "ja": "ええ、今日です。もう空港を出られますよ。",
+              "en": "Yes, today. You can leave the airport now."
+             },
+             "speaker": "kucherena"
+            },
+            {
+             "say": {
+              "ja": "本を鞄にしまう。サラがドアを押さえて待っている。鞄を肩にかけ、二人で出口へ向かう。",
+              "en": "I pack the book. Sarah is holding the door for me. I shoulder my bag and we walk to the exit together."
              }
             },
             {
@@ -9945,12 +9977,6 @@
      ]
     },
     {
-     "say": {
-      "ja": "一年間の一時庇護。書類が、手の中にある。",
-      "en": "One year of temporary asylum. The paper is in hand."
-     }
-    },
-    {
      "if": "reading",
      "then": [
       {
@@ -9981,6 +10007,9 @@
       "ja": "三十九日ぶりに、自動ドアが開く。サラ・ハリソンと、タクシーに乗る。",
       "en": "For the first time in thirty-nine days, the automatic doors open. Into a taxi with Sarah Harrison."
      }
+    },
+    {
+     "view": "summerTaxi"
     },
     {
      "say": {

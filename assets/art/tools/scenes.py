@@ -49,9 +49,9 @@ mid=S(f'''<defs>{lg(p+'wall',[(0,'#1C2338',1),(1,'#111626',1)])}{rg(p+'lampg',[(
 <path d="M770 400 L1010 400 L1020 556 L760 556Z" fill="#0C0E14"/><path d="M781 411 L999 411 L1008 545 L772 545Z" fill="#2FA7B6"/>
 {''.join(f'<rect x="796" y="{424+k*15}" width="{R.randint(60,180)}" height="5" fill="#E8FCFF" opacity=".85"/>' for k in range(7))}
 <rect x="740" y="554" width="300" height="9" fill="#8A97A8"/>
-<path d="M1050 478 L1180 478 L1186 556 L1044 556Z" fill="#0C0E14"/><path d="M1058 486 L1172 486 L1176 548 L1053 548Z" fill="#3BB37A" opacity=".8"/>
-<path d="M600 506 L700 506 L705 556 L595 556Z" fill="#0C0E14"/><path d="M606 512 L694 512 L698 550 L602 550Z" fill="#6A5BD8" opacity=".7"/>
-<path d="M1000 563 C1060 650 940 720 1020 900" stroke="#C9A227" stroke-width="4" fill="none"/><path d="M1150 563 C1170 680 1250 720 1210 900" stroke="#0A0A0A" stroke-width="5" fill="none"/>
+
+
+<path d="M1000 563 C1060 650 940 720 1020 900" stroke="#C9A227" stroke-width="4" fill="none"/>
 <ellipse cx="1240" cy="552" rx="64" ry="9" fill="#C9CCD2"/><circle cx="1225" cy="546" r="13" fill="#E8E4D8"/><rect x="1258" y="538" width="28" height="11" fill="#7A3A2A"/>''',p)
 front=S(f'''<defs>{lg(p+'hood',[(0,'#FF4A50',1),(1,'#9A1E24',1)])}</defs>
 <path d="M440 900 L490 560 Q560 500 630 560 L690 900Z" fill="url(#{p}hood)"/><path d="M490 560 Q560 500 630 560 L615 600 Q560 552 505 600Z" fill="#5A0E12" opacity=".7"/>

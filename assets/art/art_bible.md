@@ -107,3 +107,7 @@ assets/art/
 - **0.4.1 (2026-12-16 JST)**: playtest fixes: no figure overlaps or leaves a TV frame (TV pictures are clipped; Mira TV on a wall mount); car interior redrawn as an unmistakable driver-seat view; c1_05_decide gets the Waipahu home art.
 - **0.4.0 (2026-12-16 JST)**: Laiken allowed portraits of the real people involved (13:44 JST), replacing the old "no likeness" rule for them. 9 stylized portraits (Greenwald, Poitras, MacAskill, Gellman, Harrison, Kucherena, Tibbo, Albert Ho, Lindsay Mills) appear as a card while they speak. Rules kept: stylized, not photo-realistic, public appearance only, dignified (no caricature mockery), Lindsay never sexualized; the hero's face is still never drawn; composite and pseudonymous characters stay non-identifying and get no portrait. Map coastlines simplified (build -165 KB).
 - **0.3.1 (2026-12-16 JST)**: playtest fixes. Maps (Five Eyes, route sketch, Morales airspace) rebuilt from Natural Earth public-domain coastlines. Five distinct newspaper close-ups replace the shared ci_newspaper. New scene hi_oahu_day (open-air café by day) for "Oahu, May 16" so it no longer reuses the Waipahu home. Assets only; engine needs just a rebuild.
+
+### 人物画の参照資料
+
+リンゼイ・ミルズ、グレン・グリーンウォルド、ローラ・ポイトラスの外見の参考には、映画『Citizenfour』の[授賞式写真と人物説明（ABC News）](https://abcnews.com/Entertainment/oscars-2015-edward-snowdens-girlfriend-makes-appearance/story?id=29154983)と[作品のプレス資料](https://docimpacthi5.org/files/citizenfour.pdf#page=36)を使用。ゲーム用の衣服、照明、構図は別に設計し、写真は同梱しない。

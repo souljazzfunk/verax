@@ -224,7 +224,7 @@
       "flag": "inf_i_publish_after_exit",
       "text": {
        "ja": "最初の記事は、国を出てから",
-       "en": "The first story runs after you have left the country"
+       "en": "The first story runs after I leave the country"
       }
      }
     },
@@ -1651,7 +1651,7 @@
       {
        "say": {
         "ja": "（さっき、こう考えた。「少しの外出なら、気づかれない」）",
-        "en": "(Earlier you decided: \"A short walk won't be noticed\")"
+        "en": "(Earlier I thought: \"A short walk won't be noticed\")"
        },
        "speaker": "ed_inner"
       }
@@ -1668,7 +1668,7 @@
       {
        "say": {
         "ja": "（さっき、こう考えた。「自分の携帯なら、弁護士と直接話しても大丈夫」）",
-        "en": "(Earlier you decided: \"Your own phone is fine for calling the lawyers\")"
+        "en": "(Earlier I thought: \"My own phone is fine for calling the lawyers\")"
        },
        "speaker": "ed_inner"
       }
@@ -1898,7 +1898,7 @@
        "id": "ownphone",
        "label": {
         "ja": "自分の携帯でリンゼイに電話",
-        "en": "Call Lindsay on your own phone"
+        "en": "Call Lindsay on my own phone"
        },
        "actions": [
         {
@@ -2156,7 +2156,7 @@
           {
            "label": {
             "ja": "自分の携帯なら、弁護士と直接話しても大丈夫",
-            "en": "Your own phone is fine for calling the lawyers"
+            "en": "My own phone is fine for calling the lawyers"
            },
            "actions": [
             {
@@ -2174,7 +2174,7 @@
               "id": "MIS_i_hosts_at_risk",
               "text": {
                "ja": "自分の携帯なら、弁護士と直接話しても大丈夫",
-               "en": "Your own phone is fine for calling the lawyers"
+               "en": "My own phone is fine for calling the lawyers"
               },
               "kind": "guess"
              }
@@ -2802,7 +2802,9 @@
           }
          ]
         }
-       ]
+       ],
+       "if": "!ev_uk_airline_alert",
+       "after": "!ev_uk_airline_alert"
       }
      ]
     },
@@ -2836,7 +2838,7 @@
        "id": "carry",
        "label": {
         "ja": "夜、弁護士と話す：持ち物のこと",
-        "en": "Night talk with the lawyers: what you carry"
+        "en": "Night talk with the lawyers: what I’m carrying"
        },
        "actions": [
         {
@@ -2885,7 +2887,7 @@
        "id": "i_no_leverage",
        "label": {
         "ja": "推理：資料を持って出るべきか？",
-        "en": "Deduce: Should you carry the files with you?"
+        "en": "Deduce: Should I carry the files with me?"
        },
        "if": {
         "all": [
@@ -3098,7 +3100,7 @@
          ],
          "prompt": {
           "ja": "資料を持って出るべきか？",
-          "en": "Should you carry the files with you?"
+          "en": "Should I carry the files with me?"
          },
          "cancel": true
         }
@@ -3386,49 +3388,6 @@
      ]
     },
     {
-     "verb": "move",
-     "targets": [
-      {
-       "id": "go_decide",
-       "label": {
-        "ja": "深水埗へ",
-        "en": "To: Sham Shui Po"
-       },
-       "actions": [
-        {
-         "goto": "c3_04_shamshuipo"
-        }
-       ],
-       "if": {
-        "all": [
-         {
-          "flag": "go_decide",
-          "eq": "c3_04_shamshuipo"
-         },
-         {
-          "time": {
-           "gte": "2013-06-16T16:00:00Z"
-          }
-         }
-        ]
-       },
-       "after": {
-        "all": [
-         {
-          "flag": "go_decide",
-          "eq": "c3_04_shamshuipo"
-         },
-         {
-          "time": {
-           "gte": "2013-06-16T16:00:00Z"
-          }
-         }
-        ]
-       }
-      }
-     ]
-    },
-    {
      "verb": "decide",
      "targets": [
       {
@@ -3449,7 +3408,7 @@
           {
            "say": {
             "ja": "（さっき、こう考えた。「審理が続く限り、香港で自由に暮らせる」）",
-            "en": "(Earlier you decided: \"I can live freely in Hong Kong throughout the hearings\")"
+            "en": "(Earlier I thought: \"I can live freely in Hong Kong throughout the hearings\")"
            },
            "speaker": "ed_inner"
           }
@@ -3466,7 +3425,7 @@
           {
            "say": {
             "ja": "（さっき、こう考えた。「北京に頼めば、保釈は保証される」）",
-            "en": "(Earlier you decided: \"Beijing can guarantee my release on bail\")"
+            "en": "(Earlier I thought: \"Beijing can guarantee my release on bail\")"
            },
            "speaker": "ed_inner"
           }
@@ -3554,9 +3513,7 @@
              "speaker": "ed_inner"
             },
             {
-             "set": {
-              "go_decide": "c3_04_shamshuipo"
-             }
+             "goto": "c3_04_shamshuipo"
             }
            ]
           }
@@ -3573,56 +3530,6 @@
         "all": [
          "ev_tibbo_advice",
          "inf_i_exit_window"
-        ]
-       }
-      }
-     ]
-    },
-    {
-     "verb": "wait",
-     "targets": [
-      {
-       "id": "wait_go_decide",
-       "label": {
-        "ja": "知らせを待つ",
-        "en": "Wait for news"
-       },
-       "actions": [
-        {
-         "clockTo": "2013-06-16T17:00:00Z"
-        },
-        {
-         "say": {
-          "ja": "（何度も時計を見る。針は進むのに、僕はまだここにいる）",
-          "en": "(I keep checking the time. The hands move. I’m still here.)"
-         },
-         "speaker": "ed_inner"
-        }
-       ],
-       "if": {
-        "all": [
-         {
-          "flag": "go_decide",
-          "eq": "c3_04_shamshuipo"
-         },
-         {
-          "time": {
-           "lt": "2013-06-16T16:00:00Z"
-          }
-         }
-        ]
-       },
-       "after": {
-        "all": [
-         {
-          "flag": "go_decide",
-          "eq": "c3_04_shamshuipo"
-         },
-         {
-          "time": {
-           "lt": "2013-06-16T16:00:00Z"
-          }
-         }
         ]
        }
       }
@@ -4945,7 +4852,9 @@
           }
          ]
         }
-       ]
+       ],
+       "if": "!ev_iceland_jet",
+       "after": "!ev_iceland_jet"
       }
      ]
     },
@@ -5012,7 +4921,9 @@
           }
          ]
         }
-       ]
+       ],
+       "if": "!ev_intermediary_message",
+       "after": "!ev_intermediary_message"
       },
       {
        "id": "harrison",
@@ -5042,7 +4953,12 @@
         }
        ],
        "after": "met_harrison",
-       "if": "met_harrison"
+       "if": {
+        "all": [
+         "met_harrison",
+         "!talked_harrison"
+        ]
+       }
       }
      ]
     },
@@ -6112,7 +6028,7 @@
        "id": "i_second_document",
        "label": {
         "ja": "推理：旅券だけで飛べるか？",
-        "en": "Deduce: Can you fly on the passport alone?"
+        "en": "Deduce: Can I fly on the passport alone?"
        },
        "if": {
         "all": [
@@ -6162,13 +6078,13 @@
           {
            "label": {
             "ja": "旅券は空の上で消えうる。二枚目の書類が要る",
-            "en": "A passport can vanish mid-air; you need a second document"
+            "en": "A passport can vanish mid-air; I need a second document"
            },
            "actions": [
             {
              "prompt": {
               "ja": "『旅券は空の上で消えうる。二枚目の書類が要る』——そう言える決め手は？",
-              "en": "Which clue supports “A passport can vanish mid-air; you need a second document”?"
+              "en": "Which clue supports “A passport can vanish mid-air; I need a second document”?"
              },
              "cancel": true,
              "choice": [
@@ -6216,7 +6132,7 @@
                   "id": "I_SECOND_DOCUMENT",
                   "text": {
                    "ja": "旅券は空の上で消えうる。二枚目の書類が要る",
-                   "en": "A passport can vanish mid-air; you need a second document"
+                   "en": "A passport can vanish mid-air; I need a second document"
                   },
                   "kind": "guess"
                  }
@@ -6295,7 +6211,7 @@
          ],
          "prompt": {
           "ja": "旅券だけで飛べるか？",
-          "en": "Can you fly on the passport alone?"
+          "en": "Can I fly on the passport alone?"
          },
          "cancel": true
         }
@@ -6648,7 +6564,7 @@
        "id": "i_no_leverage",
        "label": {
         "ja": "推理：資料を持って出るべきか？",
-        "en": "Deduce: Should you carry the files with you?"
+        "en": "Deduce: Should I carry the files with me?"
        },
        "if": {
         "all": [
@@ -6871,7 +6787,7 @@
          ],
          "prompt": {
           "ja": "資料を持って出るべきか？",
-          "en": "Should you carry the files with you?"
+          "en": "Should I carry the files with me?"
          },
          "cancel": true
         }
@@ -6903,7 +6819,7 @@
        "id": "laptop",
        "label": {
         "ja": "持ち物を処分する（6/22 夜）",
-        "en": "Deal with what you carry (June 22, night)"
+        "en": "Deal with what I’m carrying (June 22, night)"
        },
        "actions": [
         {
@@ -6930,7 +6846,7 @@
           {
            "say": {
             "ja": "（さっき、こう考えた。「保険として持つ。いざという時の交渉材料になる」）",
-            "en": "(Earlier you decided: \"Keep a copy as insurance, for bargaining\")"
+            "en": "(Earlier I thought: \"Keep a copy as insurance, for bargaining\")"
            },
            "speaker": "ed_inner"
           }
@@ -6947,7 +6863,7 @@
           {
            "say": {
             "ja": "（さっき、こう考えた。「暗号化して持てば、誰にも読まれない」）",
-            "en": "(Earlier you decided: \"Encrypted, no one can read them\")"
+            "en": "(Earlier I thought: \"Encrypted, no one can read them\")"
            },
            "speaker": "ed_inner"
           }
@@ -7105,7 +7021,7 @@
           {
            "label": {
             "ja": "自分で、今夜のうちに",
-            "en": "You, tonight"
+            "en": "I will, tonight"
            },
            "actions": []
           },
@@ -7237,7 +7153,7 @@
           {
            "say": {
             "ja": "（さっき、こう考えた。「一番速い、中東・欧州の乗り継ぎ」）",
-            "en": "(Earlier you decided: \"The fastest: Gulf or European hubs\")"
+            "en": "(Earlier I thought: \"The fastest: Gulf or European hubs\")"
            },
            "speaker": "ed_inner"
           }
@@ -7254,7 +7170,7 @@
           {
            "say": {
             "ja": "（さっき、こう考えた。「アイスランドのジェットなら、どの空も通れる」）",
-            "en": "(Earlier you decided: \"Iceland's jet can cross any sky\")"
+            "en": "(Earlier I thought: \"Iceland's jet can cross any sky\")"
            },
            "speaker": "ed_inner"
           }
@@ -7962,8 +7878,8 @@
     },
     {
      "say": {
-      "ja": "搭乗券はここ。私から離れないで。",
-      "en": "Boarding pass. Stay next to me."
+      "ja": "ここでチェックインよ。旅券を出して。私も隣にいるから。",
+      "en": "We check in here. Have your passport ready. I’ll stay with you."
      },
      "speaker": "harrison"
     },
@@ -8025,7 +7941,7 @@
           {
            "label": {
             "ja": "米国の旅券",
-            "en": "Your US passport"
+            "en": "My US passport"
            },
            "actions": [
             {
@@ -10427,10 +10343,20 @@
        },
        "actions": [
         {
-         "sfx": "plane"
+         "fade": "out",
+         "ms": 1200
+        },
+        {
+         "pause": 2000
         },
         {
          "view": "cruise"
+        },
+        {
+         "fade": "in"
+        },
+        {
+         "sfx": "plane"
         },
         {
          "say": {
@@ -10540,6 +10466,13 @@
          "set": {
           "flew_su213": true
          }
+        },
+        {
+         "fade": "out",
+         "ms": 1200
+        },
+        {
+         "pause": 2000
         },
         {
          "ending": "CHAPTER_CLEAR"

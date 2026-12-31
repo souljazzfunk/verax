@@ -224,7 +224,7 @@
       "flag": "inf_i_publish_after_exit",
       "text": {
        "ja": "最初の記事は、国を出てから",
-       "en": "The first story runs after you have left the country"
+       "en": "The first story runs after I leave the country"
       }
      }
     },
@@ -2698,7 +2698,7 @@
           {
            "label": {
             "ja": "内部で訴え続ける。上司にも、監察にも書く",
-            "en": "Keep pushing inside: write to your managers and the inspector general"
+            "en": "Keep pushing inside: write to my managers and the inspector general"
            },
            "actions": [
             {
@@ -3104,7 +3104,7 @@
           {
            "label": {
             "ja": "自分で全部ネットに出す",
-            "en": "Dump it all online yourself"
+            "en": "Dump it all online myself"
            },
            "actions": [
             {
@@ -3459,7 +3459,7 @@
           {
            "say": {
             "ja": "（さっき、こう考えた。「ロンドン。ガーディアンの本社がある」）",
-            "en": "(Earlier you decided: \"London. The Guardian is there\")"
+            "en": "(Earlier I thought: \"London. The Guardian is there\")"
            },
            "speaker": "ed_inner"
           }
@@ -3476,7 +3476,7 @@
           {
            "say": {
             "ja": "（さっき、こう考えた。「アイスランド。報道の自由で知られている」）",
-            "en": "(Earlier you decided: \"Iceland. Famous for press freedom\")"
+            "en": "(Earlier I thought: \"Iceland. Famous for press freedom\")"
            },
            "speaker": "ed_inner"
           }
@@ -3493,7 +3493,7 @@
           {
            "say": {
             "ja": "（さっき、こう考えた。「記者に決めてもらう。彼らの来やすい場所がいい」）",
-            "en": "(Earlier you decided: \"Let the journalists choose somewhere easy for them\")"
+            "en": "(Earlier I thought: \"Let the journalists choose somewhere easy for them\")"
            },
            "speaker": "ed_inner"
           }
@@ -3778,7 +3778,7 @@
           {
            "say": {
             "ja": "（さっき、こう考えた。「先に申請する。休みの間に時間をかけて持ち出せばいい」）",
-            "en": "(Earlier you decided: \"First. Then use the time off to finish carrying\")"
+            "en": "(Earlier I thought: \"First. Then use the time off to finish carrying\")"
            },
            "speaker": "ed_inner"
           }
@@ -3795,7 +3795,7 @@
           {
            "say": {
             "ja": "（さっき、こう考えた。「いつでもいい。休職中でも夜なら出入りできる」）",
-            "en": "(Earlier you decided: \"Any time. You can still get in at night on leave\")"
+            "en": "(Earlier I thought: \"Any time. I can still get in at night on leave\")"
            },
            "speaker": "ed_inner"
           }
@@ -3812,7 +3812,7 @@
           {
            "say": {
             "ja": "（さっき、こう考えた。「短い休暇。すぐ戻ると思わせる」）",
-            "en": "(Earlier you decided: \"A short vacation. They'll expect you back\")"
+            "en": "(Earlier I thought: \"A short vacation. They'll expect me back\")"
            },
            "speaker": "ed_inner"
           }
@@ -3829,7 +3829,7 @@
           {
            "say": {
             "ja": "（さっき、こう考えた。「理由はいらない。辞めてしまえば追われない」）",
-            "en": "(Earlier you decided: \"No reason. Quit and no one follows\")"
+            "en": "(Earlier I thought: \"No reason. Quit and no one follows\")"
            },
            "speaker": "ed_inner"
           }
@@ -4077,7 +4077,7 @@
             {
              "say": {
               "ja": "（さっき、こう考えた。「すべて話す。彼女には知る権利がある」）",
-              "en": "(Earlier you decided: \"Everything. She deserves to know\")"
+              "en": "(Earlier I thought: \"Everything. She deserves to know\")"
              },
              "speaker": "ed_inner"
             }
@@ -4094,7 +4094,7 @@
             {
              "say": {
               "ja": "（さっき、こう考えた。「一緒に連れて行けば、守れる」）",
-              "en": "(Earlier you decided: \"Take her along and you can protect her\")"
+              "en": "(Earlier I thought: \"If I take her along, I can protect her\")"
              },
              "speaker": "ed_inner"
             }
@@ -4855,7 +4855,7 @@
        "id": "i_crypto_required",
        "label": {
         "ja": "推理：暗号化しない相手に送ると、何が起きる？",
-        "en": "Deduce: What happens if you send to someone who won't encrypt?"
+        "en": "Deduce: What happens if I send to someone who won't encrypt?"
        },
        "if": {
         "all": [
@@ -5103,7 +5103,7 @@
           {
            "label": {
             "ja": "偽名を使えば、中身を読まれても自分とは結びつかない",
-            "en": "A pseudonym keeps it from being tied to you"
+            "en": "A pseudonym keeps it from being tied to me"
            },
            "actions": [
             {
@@ -5121,7 +5121,7 @@
               "id": "MIS_i_crypto_required",
               "text": {
                "ja": "偽名を使えば、中身を読まれても自分とは結びつかない",
-               "en": "A pseudonym keeps it from being tied to you"
+               "en": "A pseudonym keeps it from being tied to me"
               },
               "kind": "guess"
              }
@@ -5138,7 +5138,7 @@
          ],
          "prompt": {
           "ja": "暗号化しない相手に送ると、何が起きる？",
-          "en": "What happens if you send to someone who won't encrypt?"
+          "en": "What happens if I send to someone who won't encrypt?"
          },
          "cancel": true
         }
@@ -5549,7 +5549,7 @@
           {
            "label": {
             "ja": "自分で決めて、全部ネットに出す。隠すほうが不誠実だ",
-            "en": "You decide, and put it all online. Holding back is dishonest"
+            "en": "I’ll decide and put it all online. Holding back is dishonest"
            },
            "actions": [
             {
@@ -5567,7 +5567,7 @@
               "id": "MIS_i_let_journalists_judge",
               "text": {
                "ja": "自分で決めて、全部ネットに出す。隠すほうが不誠実だ",
-               "en": "You decide, and put it all online. Holding back is dishonest"
+               "en": "I’ll decide and put it all online. Holding back is dishonest"
               },
               "kind": "guess"
              }
@@ -5584,13 +5584,13 @@
           {
            "label": {
             "ja": "自分だけで決めれば、守るべき人まで晒す。判断は記者に任せる",
-            "en": "Decide alone and you expose people who need protecting. Let the journalists judge"
+            "en": "If I decide alone, I could expose people who need protecting. Let the journalists judge"
            },
            "actions": [
             {
              "prompt": {
               "ja": "『自分だけで決めれば、守るべき人まで晒す。判断は記者に任せる』——そう言える決め手は？",
-              "en": "Which clue supports “Decide alone and you expose people who need protecting. Let the journalists judge”?"
+              "en": "Which clue supports “If I decide alone, I could expose people who need protecting. Let the journalists judge”?"
              },
              "cancel": true,
              "choice": [
@@ -5668,7 +5668,7 @@
                   "id": "I_LET_JOURNALISTS_JUDGE",
                   "text": {
                    "ja": "自分だけで決めれば、守るべき人まで晒す。判断は記者に任せる",
-                   "en": "Decide alone and you expose people who need protecting. Let the journalists judge"
+                   "en": "If I decide alone, I could expose people who need protecting. Let the journalists judge"
                   },
                   "kind": "guess"
                  }
@@ -5725,7 +5725,7 @@
           {
            "label": {
             "ja": "読めたものは全部渡す。多いほど証拠になる",
-            "en": "Hand over everything you could read. More is more proof"
+            "en": "Hand over everything I could read. More is more proof"
            },
            "actions": [
             {
@@ -5743,7 +5743,7 @@
               "id": "MIS_i_let_journalists_judge",
               "text": {
                "ja": "読めたものは全部渡す。多いほど証拠になる",
-               "en": "Hand over everything you could read. More is more proof"
+               "en": "Hand over everything I could read. More is more proof"
               },
               "kind": "guess"
              }
@@ -6105,7 +6105,7 @@
        "id": "i_verify_then_send",
        "label": {
         "ja": "推理：ポイトラスから暗号の返事が来た。資料を送ってよいか？",
-        "en": "Deduce: Poitras replied, encrypted. Can you send material now?"
+        "en": "Deduce: Poitras replied, encrypted. Can I send material now?"
        },
        "if": {
         "all": [
@@ -6351,7 +6351,7 @@
           {
            "label": {
             "ja": "仲介者が鍵をくれたのだから、もう確かめることはない",
-            "en": "The intermediary gave you the key; nothing left to check"
+            "en": "The intermediary gave me the key; nothing left to check"
            },
            "actions": [
             {
@@ -6369,7 +6369,7 @@
               "id": "MIS_i_verify_then_send",
               "text": {
                "ja": "仲介者が鍵をくれたのだから、もう確かめることはない",
-               "en": "The intermediary gave you the key; nothing left to check"
+               "en": "The intermediary gave me the key; nothing left to check"
               },
               "kind": "guess"
              }
@@ -6386,7 +6386,7 @@
          ],
          "prompt": {
           "ja": "ポイトラスから暗号の返事が来た。資料を送ってよいか？",
-          "en": "Poitras replied, encrypted. Can you send material now?"
+          "en": "Poitras replied, encrypted. Can I send material now?"
          },
          "cancel": true
         }
@@ -6491,7 +6491,7 @@
           {
            "label": {
             "ja": "正式な手続きなら、法に守られて是正される",
-            "en": "The proper process protects you and fixes it"
+            "en": "The proper process protects me and fixes it"
            },
            "actions": [
             {
@@ -6509,7 +6509,7 @@
               "id": "MIS_i_internal_futile",
               "text": {
                "ja": "正式な手続きなら、法に守られて是正される",
-               "en": "The proper process protects you and fixes it"
+               "en": "The proper process protects me and fixes it"
               },
               "kind": "guess"
              }
@@ -6711,7 +6711,7 @@
        "id": "i_carry_before_leave",
        "label": {
         "ja": "推理：休職の申請は、いつ出す？",
-        "en": "Deduce: When do you request leave?"
+        "en": "Deduce: When do I request leave?"
        },
        "if": {
         "all": [
@@ -6927,7 +6927,7 @@
           {
            "label": {
             "ja": "いつでもいい。休職中でも夜なら出入りできる",
-            "en": "Any time. You can still get in at night on leave"
+            "en": "Any time. I can still get in at night on leave"
            },
            "actions": [
             {
@@ -6945,7 +6945,7 @@
               "id": "MIS_i_carry_before_leave",
               "text": {
                "ja": "いつでもいい。休職中でも夜なら出入りできる",
-               "en": "Any time. You can still get in at night on leave"
+               "en": "Any time. I can still get in at night on leave"
               },
               "kind": "guess"
              }
@@ -6962,7 +6962,7 @@
          ],
          "prompt": {
           "ja": "休職の申請は、いつ出す？",
-          "en": "When do you request leave?"
+          "en": "When do I request leave?"
          },
          "cancel": true
         }
@@ -7023,7 +7023,7 @@
           {
            "label": {
             "ja": "出国前に。世論が味方につけば手は出せない",
-            "en": "Before you leave. With the public behind you, they can't touch you"
+            "en": "Before I leave. With the public behind me, they can't touch me"
            },
            "actions": [
             {
@@ -7041,7 +7041,7 @@
               "id": "MIS_i_publish_after_exit",
               "text": {
                "ja": "出国前に。世論が味方につけば手は出せない",
-               "en": "Before you leave. With the public behind you, they can't touch you"
+               "en": "Before I leave. With the public behind me, they can't touch me"
               },
               "kind": "guess"
              }
@@ -7058,13 +7058,13 @@
           {
            "label": {
             "ja": "国を出てから。記事が出れば、閲覧記録から数日で絞り込まれる",
-            "en": "After you're gone. Once a story runs, the logs point to you within days"
+            "en": "After I leave. Once a story runs, the logs point to me within days"
            },
            "actions": [
             {
              "prompt": {
               "ja": "『国を出てから。記事が出れば、閲覧記録から数日で絞り込まれる』——そう言える決め手は？",
-              "en": "Which clue supports “After you're gone. Once a story runs, the logs point to you within days”?"
+              "en": "Which clue supports “After I leave. Once a story runs, the logs point to me within days”?"
              },
              "cancel": true,
              "choice": [
@@ -7142,7 +7142,7 @@
                   "id": "I_PUBLISH_AFTER_EXIT",
                   "text": {
                    "ja": "国を出てから。記事が出れば、閲覧記録から数日で絞り込まれる",
-                   "en": "After you're gone. Once a story runs, the logs point to you within days"
+                   "en": "After I leave. Once a story runs, the logs point to me within days"
                   },
                   "kind": "guess"
                  }
@@ -7584,7 +7584,7 @@
        "id": "i_where_first",
        "label": {
         "ja": "推理：記者と合流の日程を詰める。行き先はいつ決める？",
-        "en": "Deduce: Do you pick your destination before or after agreeing the plan with the journalists?"
+        "en": "Deduce: Do I pick my destination before or after agreeing the plan with the journalists?"
        },
        "if": {
         "all": [
@@ -7849,7 +7849,7 @@
          ],
          "prompt": {
           "ja": "記者と合流の日程を詰める。行き先はいつ決める？",
-          "en": "Do you pick your destination before or after agreeing the plan with the journalists?"
+          "en": "Do I pick my destination before or after agreeing the plan with the journalists?"
          },
          "cancel": true
         }
@@ -7876,7 +7876,7 @@
        "id": "i_true_cover",
        "label": {
         "ja": "推理：休む理由は、何にすべきか？",
-        "en": "Deduce: What reason should you give for leaving?"
+        "en": "Deduce: What reason should I give for leaving?"
        },
        "if": {
         "all": [
@@ -7900,7 +7900,7 @@
           {
            "label": {
             "ja": "短い休暇。すぐ戻ると思わせる",
-            "en": "A short vacation. They'll expect you back"
+            "en": "A short vacation. They'll expect me back"
            },
            "actions": [
             {
@@ -7918,7 +7918,7 @@
               "id": "MIS_i_true_cover",
               "text": {
                "ja": "短い休暇。すぐ戻ると思わせる",
-               "en": "A short vacation. They'll expect you back"
+               "en": "A short vacation. They'll expect me back"
               },
               "kind": "guess"
              }
@@ -8111,7 +8111,7 @@
          ],
          "prompt": {
           "ja": "休む理由は、何にすべきか？",
-          "en": "What reason should you give for leaving?"
+          "en": "What reason should I give for leaving?"
          },
          "cancel": true
         }
@@ -8138,7 +8138,7 @@
        "id": "i_ignorance_protects",
        "label": {
         "ja": "推理：リンゼイに何を伝えるべきか？",
-        "en": "Deduce: What should you tell Lindsay?"
+        "en": "Deduce: What should I tell Lindsay?"
        },
        "if": {
         "all": [
@@ -8318,7 +8318,7 @@
           {
            "label": {
             "ja": "一緒に連れて行けば、守れる",
-            "en": "Take her along and you can protect her"
+            "en": "If I take her along, I can protect her"
            },
            "actions": [
             {
@@ -8336,7 +8336,7 @@
               "id": "MIS_i_ignorance_protects",
               "text": {
                "ja": "一緒に連れて行けば、守れる",
-               "en": "Take her along and you can protect her"
+               "en": "If I take her along, I can protect her"
               },
               "kind": "guess"
              }
@@ -8353,7 +8353,7 @@
          ],
          "prompt": {
           "ja": "リンゼイに何を伝えるべきか？",
-          "en": "What should you tell Lindsay?"
+          "en": "What should I tell Lindsay?"
          },
          "cancel": true
         }
@@ -10402,7 +10402,7 @@
             {
              "label": {
               "ja": "普段使いのノートPC",
-              "en": "Your everyday laptop"
+              "en": "My everyday laptop"
              },
              "actions": [
               {
@@ -10467,7 +10467,7 @@
                   {
                    "say": {
                     "ja": "接続元が、相手側から丸見えになる。",
-                    "en": "Anyone on the other end sees where you came from."
+                    "en": "Anyone on the other end sees where I connected from."
                    },
                    "speaker": "ed_inner"
                   },
@@ -10510,7 +10510,7 @@
                   {
                    "say": {
                     "ja": "接続元は、いくつもの中継の向こうに隠れる。",
-                    "en": "Your origin hides behind several relays."
+                    "en": "My connection passes through several relays."
                    },
                    "speaker": "ed_inner"
                   },
@@ -10542,13 +10542,13 @@
         {
          "label": {
           "ja": "普段使いのノートPC",
-          "en": "Your everyday laptop"
+          "en": "My everyday laptop"
          },
          "actions": [
           {
            "say": {
             "ja": "普段の自分と、この一通が同じ箱に入る。",
-            "en": "Your everyday life and this message, in the same box."
+            "en": "My everyday life and this message, in the same box."
            },
            "speaker": "ed_inner"
           },
@@ -10601,7 +10601,7 @@
             {
              "label": {
               "ja": "普段使いのノートPC",
-              "en": "Your everyday laptop"
+              "en": "My everyday laptop"
              },
              "actions": [
               {
@@ -10666,7 +10666,7 @@
                   {
                    "say": {
                     "ja": "接続元が、相手側から丸見えになる。",
-                    "en": "Anyone on the other end sees where you came from."
+                    "en": "Anyone on the other end sees where I connected from."
                    },
                    "speaker": "ed_inner"
                   },
@@ -10709,7 +10709,7 @@
                   {
                    "say": {
                     "ja": "接続元は、いくつもの中継の向こうに隠れる。",
-                    "en": "Your origin hides behind several relays."
+                    "en": "My connection passes through several relays."
                    },
                    "speaker": "ed_inner"
                   },
@@ -10774,7 +10774,7 @@
               {
                "say": {
                 "ja": "接続元が、相手側から丸見えになる。",
-                "en": "Anyone on the other end sees where you came from."
+                "en": "Anyone on the other end sees where I connected from."
                },
                "speaker": "ed_inner"
               },
@@ -10817,7 +10817,7 @@
               {
                "say": {
                 "ja": "接続元は、いくつもの中継の向こうに隠れる。",
-                "en": "Your origin hides behind several relays."
+                "en": "My connection passes through several relays."
                },
                "speaker": "ed_inner"
               },
@@ -11376,8 +11376,8 @@
                        "then": [
                         {
                          "say": {
-                          "ja": "（返信）受け取った。ヴェラックス、話を続けよう。",
-                          "en": "(Reply) Received. Let's keep talking, Verax."
+                          "ja": "（返信）ヴェラックス、概要は届いた。特にネット上の通信の件を詳しく知りたい。次は、その根拠になっている資料を読ませてほしい。",
+                          "en": "(Reply) I got your outline, Verax. I’m particularly interested in the online communications. I’d like to see the documents behind that."
                          },
                          "speaker": "gellman"
                         },
@@ -11414,8 +11414,8 @@
                           "id": "COMMS_x8_in",
                           "kind": "fact",
                           "text": {
-                           "ja": "通信の記録｜5/16　ゲルマン：話を続けよう",
-                           "en": "Comms log | May 16: Gellman: let's keep talking"
+                           "ja": "通信の記録｜5/16　ゲルマン：概要の受領を確認",
+                           "en": "Comms log | May 16: Gellman acknowledged my outline"
                           }
                          }
                         }
@@ -11510,7 +11510,7 @@
             {
              "label": {
               "ja": "見たものを、そのまま書いて送る",
-              "en": "Write out what you have seen and send it"
+              "en": "Write out what I have seen and send it"
              },
              "actions": [
               {
@@ -11668,7 +11668,7 @@
                   {
                    "label": {
                     "ja": "返事用に、自分の公開鍵を添える",
-                    "en": "Attach your own public key for her reply"
+                    "en": "Attach my own public key for her reply"
                    },
                    "actions": [
                     {
@@ -12032,7 +12032,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「正式な手続きなら、法に守られて是正される」）",
-                        "en": "(Earlier you decided: \"The proper process protects you and fixes it\")"
+                        "en": "(Earlier I thought: \"The proper process protects me and fixes it\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -12049,7 +12049,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「上層部は知らないのだから、知らせれば止まる」）",
-                        "en": "(Earlier you decided: \"The top doesn't know; tell them and it stops\")"
+                        "en": "(Earlier I thought: \"The top doesn't know; tell them and it stops\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -12066,7 +12066,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「大手のメールなら中身までは読まれない」）",
-                        "en": "(Earlier you decided: \"A big provider keeps the content private\")"
+                        "en": "(Earlier I thought: \"A big provider keeps the content private\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -12083,7 +12083,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「偽名を使えば、中身を読まれても自分とは結びつかない」）",
-                        "en": "(Earlier you decided: \"A pseudonym keeps it from being tied to you\")"
+                        "en": "(Earlier I thought: \"A pseudonym keeps it from being tied to me\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -12100,7 +12100,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「グリーンウォルド。設定してくれるまで待てばいい」）",
-                        "en": "(Earlier you decided: \"Greenwald. Just wait until he sets it up\")"
+                        "en": "(Earlier I thought: \"Greenwald. Just wait until he sets it up\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -12117,7 +12117,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「暗号で返事が来た以上、相手は本人だ」）",
-                        "en": "(Earlier you decided: \"An encrypted reply means it's really her\")"
+                        "en": "(Earlier I thought: \"An encrypted reply means it's really her\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -12134,7 +12134,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「仲介者が鍵をくれたのだから、もう確かめることはない」）",
-                        "en": "(Earlier you decided: \"The intermediary gave you the key; nothing left to check\")"
+                        "en": "(Earlier I thought: \"The intermediary gave me the key; nothing left to check\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -12237,7 +12237,7 @@
                         {
                          "say": {
                           "ja": "（さっき、こう考えた。「出国前に。世論が味方につけば手は出せない」）",
-                          "en": "(Earlier you decided: \"Before you leave. With the public behind you, they can't touch you\")"
+                          "en": "(Earlier I thought: \"Before I leave. With the public behind me, they can't touch me\")"
                          },
                          "speaker": "ed_inner"
                         }
@@ -12254,7 +12254,7 @@
                         {
                          "say": {
                           "ja": "（さっき、こう考えた。「記者に任せる。時期を決めるのは彼らの仕事だ」）",
-                          "en": "(Earlier you decided: \"Leave it to the journalists. Timing is their job\")"
+                          "en": "(Earlier I thought: \"Leave it to the journalists. Timing is their job\")"
                          },
                          "speaker": "ed_inner"
                         }
@@ -12269,7 +12269,7 @@
                         {
                          "label": {
                           "ja": "自分が国を出て、記者と会ってから",
-                          "en": "After you have left the country and met them"
+                          "en": "After I leave the country and meet the journalists"
                          },
                          "actions": [
                           {
@@ -12296,7 +12296,7 @@
                         {
                          "label": {
                           "ja": "出国の前。世論を先に味方につける",
-                          "en": "Before you leave: get the public on side first"
+                          "en": "Before I leave, while I can still get the public on my side"
                          },
                          "actions": [
                           {
@@ -12397,13 +12397,13 @@
                         {
                          "prompt": {
                           "ja": "名前は、いつ明かす？",
-                          "en": "When does my name come out?"
+                          "en": "When should I reveal my name?"
                          },
                          "choice": [
                           {
                            "label": {
                             "ja": "記事がそろってから、自分で決める",
-                            "en": "Later, once the stories are out, and you decide"
+                            "en": "Once the stories are out, I’ll decide when to come forward"
                            },
                            "actions": [
                             {
@@ -12428,7 +12428,7 @@
                              "heat": 5,
                              "reason": {
                               "ja": "名乗る時期を急いだ",
-                              "en": "Planned to name yourself too early"
+                              "en": "Planned to reveal my name too early"
                              },
                              "set": {
                               "hs_early": true
@@ -12510,7 +12510,7 @@
                             "kind": "fact",
                             "text": {
                              "ja": "段取り（名前）：記事がそろってから、自分で決める",
-                             "en": "Plan (name): decide yourself, once the stories are out"
+                             "en": "Plan (name): I’ll decide when to come forward once the stories are out"
                             }
                            }
                           }
@@ -12584,8 +12584,8 @@
                       },
                       {
                        "say": {
-                        "ja": "（送信）確認に時間がかかる件、了解しました。掲載までの手順をもう少し詳しく教えてください。――ヴェラックス",
-                        "en": "(Sent) I understand verification takes time. Could you walk me through what happens before publication? — Verax"
+                        "ja": "（送信）ローラからご紹介いただきました。私が見たのは、通信会社の記録と、ネット上の通信を収集する計画の内部資料です。取材をお願いしたい。まず、この概要が届いたか知らせてください。――ヴェラックス",
+                        "en": "(Sent) Laura put me in touch. I’ve seen internal documents about the collection of phone records and online communications. I’d like you to investigate. Please let me know this outline reached you. — Verax"
                        },
                        "speaker": "ed"
                       },
@@ -12624,15 +12624,10 @@
       {
        "id": "research",
        "label": {
-        "ja": "行き先の下調べ（送信の代わりに）",
-        "en": "Destination research (instead of sending)"
+        "ja": "行き先の下調べ",
+        "en": "Research destinations"
        },
        "actions": [
-        {
-         "set": {
-          "did_send": true
-         }
-        },
         {
          "say": {
           "ja": "下調べ・欧州：米国の強い要請を受けて、引き渡しや入国拒否に応じてきた前例が並ぶ。",
@@ -12761,14 +12756,12 @@
        "if": {
         "all": [
          "clapper_done",
-         "!did_send",
          "!dest_cr"
         ]
        },
        "after": {
         "all": [
          "clapper_done",
-         "!did_send",
          "!dest_cr"
         ]
        }
@@ -13572,7 +13565,7 @@
             {
              "label": {
               "ja": "普段使いのノートPC",
-              "en": "Your everyday laptop"
+              "en": "My everyday laptop"
              },
              "actions": [
               {
@@ -13637,7 +13630,7 @@
                   {
                    "say": {
                     "ja": "接続元が、相手側から丸見えになる。",
-                    "en": "Anyone on the other end sees where you came from."
+                    "en": "Anyone on the other end sees where I connected from."
                    },
                    "speaker": "ed_inner"
                   },
@@ -13680,7 +13673,7 @@
                   {
                    "say": {
                     "ja": "接続元は、いくつもの中継の向こうに隠れる。",
-                    "en": "Your origin hides behind several relays."
+                    "en": "My connection passes through several relays."
                    },
                    "speaker": "ed_inner"
                   },
@@ -13712,13 +13705,13 @@
         {
          "label": {
           "ja": "普段使いのノートPC",
-          "en": "Your everyday laptop"
+          "en": "My everyday laptop"
          },
          "actions": [
           {
            "say": {
             "ja": "普段の自分と、この一通が同じ箱に入る。",
-            "en": "Your everyday life and this message, in the same box."
+            "en": "My everyday life and this message, in the same box."
            },
            "speaker": "ed_inner"
           },
@@ -13771,7 +13764,7 @@
             {
              "label": {
               "ja": "普段使いのノートPC",
-              "en": "Your everyday laptop"
+              "en": "My everyday laptop"
              },
              "actions": [
               {
@@ -13836,7 +13829,7 @@
                   {
                    "say": {
                     "ja": "接続元が、相手側から丸見えになる。",
-                    "en": "Anyone on the other end sees where you came from."
+                    "en": "Anyone on the other end sees where I connected from."
                    },
                    "speaker": "ed_inner"
                   },
@@ -13879,7 +13872,7 @@
                   {
                    "say": {
                     "ja": "接続元は、いくつもの中継の向こうに隠れる。",
-                    "en": "Your origin hides behind several relays."
+                    "en": "My connection passes through several relays."
                    },
                    "speaker": "ed_inner"
                   },
@@ -13944,7 +13937,7 @@
               {
                "say": {
                 "ja": "接続元が、相手側から丸見えになる。",
-                "en": "Anyone on the other end sees where you came from."
+                "en": "Anyone on the other end sees where I connected from."
                },
                "speaker": "ed_inner"
               },
@@ -13987,7 +13980,7 @@
               {
                "say": {
                 "ja": "接続元は、いくつもの中継の向こうに隠れる。",
-                "en": "Your origin hides behind several relays."
+                "en": "My connection passes through several relays."
                },
                "speaker": "ed_inner"
               },
@@ -14560,8 +14553,8 @@
                        "then": [
                         {
                          "say": {
-                          "ja": "（返信）受け取った。ヴェラックス、話を続けよう。",
-                          "en": "(Reply) Received. Let's keep talking, Verax."
+                          "ja": "（返信）ヴェラックス、概要は届いた。特にネット上の通信の件を詳しく知りたい。次は、その根拠になっている資料を読ませてほしい。",
+                          "en": "(Reply) I got your outline, Verax. I’m particularly interested in the online communications. I’d like to see the documents behind that."
                          },
                          "speaker": "gellman"
                         },
@@ -14598,8 +14591,8 @@
                           "id": "COMMS_x8_in",
                           "kind": "fact",
                           "text": {
-                           "ja": "通信の記録｜5/16　ゲルマン：話を続けよう",
-                           "en": "Comms log | May 16: Gellman: let's keep talking"
+                           "ja": "通信の記録｜5/16　ゲルマン：概要の受領を確認",
+                           "en": "Comms log | May 16: Gellman acknowledged my outline"
                           }
                          }
                         }
@@ -14694,7 +14687,7 @@
             {
              "label": {
               "ja": "見たものを、そのまま書いて送る",
-              "en": "Write out what you have seen and send it"
+              "en": "Write out what I have seen and send it"
              },
              "actions": [
               {
@@ -14852,7 +14845,7 @@
                   {
                    "label": {
                     "ja": "返事用に、自分の公開鍵を添える",
-                    "en": "Attach your own public key for her reply"
+                    "en": "Attach my own public key for her reply"
                    },
                    "actions": [
                     {
@@ -15216,7 +15209,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「正式な手続きなら、法に守られて是正される」）",
-                        "en": "(Earlier you decided: \"The proper process protects you and fixes it\")"
+                        "en": "(Earlier I thought: \"The proper process protects me and fixes it\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -15233,7 +15226,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「上層部は知らないのだから、知らせれば止まる」）",
-                        "en": "(Earlier you decided: \"The top doesn't know; tell them and it stops\")"
+                        "en": "(Earlier I thought: \"The top doesn't know; tell them and it stops\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -15250,7 +15243,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「大手のメールなら中身までは読まれない」）",
-                        "en": "(Earlier you decided: \"A big provider keeps the content private\")"
+                        "en": "(Earlier I thought: \"A big provider keeps the content private\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -15267,7 +15260,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「偽名を使えば、中身を読まれても自分とは結びつかない」）",
-                        "en": "(Earlier you decided: \"A pseudonym keeps it from being tied to you\")"
+                        "en": "(Earlier I thought: \"A pseudonym keeps it from being tied to me\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -15284,7 +15277,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「グリーンウォルド。設定してくれるまで待てばいい」）",
-                        "en": "(Earlier you decided: \"Greenwald. Just wait until he sets it up\")"
+                        "en": "(Earlier I thought: \"Greenwald. Just wait until he sets it up\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -15301,7 +15294,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「暗号で返事が来た以上、相手は本人だ」）",
-                        "en": "(Earlier you decided: \"An encrypted reply means it's really her\")"
+                        "en": "(Earlier I thought: \"An encrypted reply means it's really her\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -15318,7 +15311,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「仲介者が鍵をくれたのだから、もう確かめることはない」）",
-                        "en": "(Earlier you decided: \"The intermediary gave you the key; nothing left to check\")"
+                        "en": "(Earlier I thought: \"The intermediary gave me the key; nothing left to check\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -15421,7 +15414,7 @@
                         {
                          "say": {
                           "ja": "（さっき、こう考えた。「出国前に。世論が味方につけば手は出せない」）",
-                          "en": "(Earlier you decided: \"Before you leave. With the public behind you, they can't touch you\")"
+                          "en": "(Earlier I thought: \"Before I leave. With the public behind me, they can't touch me\")"
                          },
                          "speaker": "ed_inner"
                         }
@@ -15438,7 +15431,7 @@
                         {
                          "say": {
                           "ja": "（さっき、こう考えた。「記者に任せる。時期を決めるのは彼らの仕事だ」）",
-                          "en": "(Earlier you decided: \"Leave it to the journalists. Timing is their job\")"
+                          "en": "(Earlier I thought: \"Leave it to the journalists. Timing is their job\")"
                          },
                          "speaker": "ed_inner"
                         }
@@ -15453,7 +15446,7 @@
                         {
                          "label": {
                           "ja": "自分が国を出て、記者と会ってから",
-                          "en": "After you have left the country and met them"
+                          "en": "After I leave the country and meet the journalists"
                          },
                          "actions": [
                           {
@@ -15480,7 +15473,7 @@
                         {
                          "label": {
                           "ja": "出国の前。世論を先に味方につける",
-                          "en": "Before you leave: get the public on side first"
+                          "en": "Before I leave, while I can still get the public on my side"
                          },
                          "actions": [
                           {
@@ -15581,13 +15574,13 @@
                         {
                          "prompt": {
                           "ja": "名前は、いつ明かす？",
-                          "en": "When does my name come out?"
+                          "en": "When should I reveal my name?"
                          },
                          "choice": [
                           {
                            "label": {
                             "ja": "記事がそろってから、自分で決める",
-                            "en": "Later, once the stories are out, and you decide"
+                            "en": "Once the stories are out, I’ll decide when to come forward"
                            },
                            "actions": [
                             {
@@ -15612,7 +15605,7 @@
                              "heat": 5,
                              "reason": {
                               "ja": "名乗る時期を急いだ",
-                              "en": "Planned to name yourself too early"
+                              "en": "Planned to reveal my name too early"
                              },
                              "set": {
                               "hs_early": true
@@ -15694,7 +15687,7 @@
                             "kind": "fact",
                             "text": {
                              "ja": "段取り（名前）：記事がそろってから、自分で決める",
-                             "en": "Plan (name): decide yourself, once the stories are out"
+                             "en": "Plan (name): I’ll decide when to come forward once the stories are out"
                             }
                            }
                           }
@@ -15768,8 +15761,8 @@
                       },
                       {
                        "say": {
-                        "ja": "（送信）確認に時間がかかる件、了解しました。掲載までの手順をもう少し詳しく教えてください。――ヴェラックス",
-                        "en": "(Sent) I understand verification takes time. Could you walk me through what happens before publication? — Verax"
+                        "ja": "（送信）ローラからご紹介いただきました。私が見たのは、通信会社の記録と、ネット上の通信を収集する計画の内部資料です。取材をお願いしたい。まず、この概要が届いたか知らせてください。――ヴェラックス",
+                        "en": "(Sent) Laura put me in touch. I’ve seen internal documents about the collection of phone records and online communications. I’d like you to investigate. Please let me know this outline reached you. — Verax"
                        },
                        "speaker": "ed"
                       },
@@ -15808,15 +15801,10 @@
       {
        "id": "research",
        "label": {
-        "ja": "行き先の下調べ（送信の代わりに）",
-        "en": "Destination research (instead of sending)"
+        "ja": "行き先の下調べ",
+        "en": "Research destinations"
        },
        "actions": [
-        {
-         "set": {
-          "did_send": true
-         }
-        },
         {
          "say": {
           "ja": "下調べ・欧州：米国の強い要請を受けて、引き渡しや入国拒否に応じてきた前例が並ぶ。",
@@ -15945,14 +15933,12 @@
        "if": {
         "all": [
          "clapper_done",
-         "!did_send",
          "!dest_cr"
         ]
        },
        "after": {
         "all": [
          "clapper_done",
-         "!did_send",
          "!dest_cr"
         ]
        }
@@ -16756,7 +16742,7 @@
             {
              "label": {
               "ja": "普段使いのノートPC",
-              "en": "Your everyday laptop"
+              "en": "My everyday laptop"
              },
              "actions": [
               {
@@ -16821,7 +16807,7 @@
                   {
                    "say": {
                     "ja": "接続元が、相手側から丸見えになる。",
-                    "en": "Anyone on the other end sees where you came from."
+                    "en": "Anyone on the other end sees where I connected from."
                    },
                    "speaker": "ed_inner"
                   },
@@ -16864,7 +16850,7 @@
                   {
                    "say": {
                     "ja": "接続元は、いくつもの中継の向こうに隠れる。",
-                    "en": "Your origin hides behind several relays."
+                    "en": "My connection passes through several relays."
                    },
                    "speaker": "ed_inner"
                   },
@@ -16896,13 +16882,13 @@
         {
          "label": {
           "ja": "普段使いのノートPC",
-          "en": "Your everyday laptop"
+          "en": "My everyday laptop"
          },
          "actions": [
           {
            "say": {
             "ja": "普段の自分と、この一通が同じ箱に入る。",
-            "en": "Your everyday life and this message, in the same box."
+            "en": "My everyday life and this message, in the same box."
            },
            "speaker": "ed_inner"
           },
@@ -16955,7 +16941,7 @@
             {
              "label": {
               "ja": "普段使いのノートPC",
-              "en": "Your everyday laptop"
+              "en": "My everyday laptop"
              },
              "actions": [
               {
@@ -17020,7 +17006,7 @@
                   {
                    "say": {
                     "ja": "接続元が、相手側から丸見えになる。",
-                    "en": "Anyone on the other end sees where you came from."
+                    "en": "Anyone on the other end sees where I connected from."
                    },
                    "speaker": "ed_inner"
                   },
@@ -17063,7 +17049,7 @@
                   {
                    "say": {
                     "ja": "接続元は、いくつもの中継の向こうに隠れる。",
-                    "en": "Your origin hides behind several relays."
+                    "en": "My connection passes through several relays."
                    },
                    "speaker": "ed_inner"
                   },
@@ -17128,7 +17114,7 @@
               {
                "say": {
                 "ja": "接続元が、相手側から丸見えになる。",
-                "en": "Anyone on the other end sees where you came from."
+                "en": "Anyone on the other end sees where I connected from."
                },
                "speaker": "ed_inner"
               },
@@ -17171,7 +17157,7 @@
               {
                "say": {
                 "ja": "接続元は、いくつもの中継の向こうに隠れる。",
-                "en": "Your origin hides behind several relays."
+                "en": "My connection passes through several relays."
                },
                "speaker": "ed_inner"
               },
@@ -17730,8 +17716,8 @@
                        "then": [
                         {
                          "say": {
-                          "ja": "（返信）受け取った。ヴェラックス、話を続けよう。",
-                          "en": "(Reply) Received. Let's keep talking, Verax."
+                          "ja": "（返信）ヴェラックス、概要は届いた。特にネット上の通信の件を詳しく知りたい。次は、その根拠になっている資料を読ませてほしい。",
+                          "en": "(Reply) I got your outline, Verax. I’m particularly interested in the online communications. I’d like to see the documents behind that."
                          },
                          "speaker": "gellman"
                         },
@@ -17768,8 +17754,8 @@
                           "id": "COMMS_x8_in",
                           "kind": "fact",
                           "text": {
-                           "ja": "通信の記録｜5/16　ゲルマン：話を続けよう",
-                           "en": "Comms log | May 16: Gellman: let's keep talking"
+                           "ja": "通信の記録｜5/16　ゲルマン：概要の受領を確認",
+                           "en": "Comms log | May 16: Gellman acknowledged my outline"
                           }
                          }
                         }
@@ -17864,7 +17850,7 @@
             {
              "label": {
               "ja": "見たものを、そのまま書いて送る",
-              "en": "Write out what you have seen and send it"
+              "en": "Write out what I have seen and send it"
              },
              "actions": [
               {
@@ -18022,7 +18008,7 @@
                   {
                    "label": {
                     "ja": "返事用に、自分の公開鍵を添える",
-                    "en": "Attach your own public key for her reply"
+                    "en": "Attach my own public key for her reply"
                    },
                    "actions": [
                     {
@@ -18386,7 +18372,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「正式な手続きなら、法に守られて是正される」）",
-                        "en": "(Earlier you decided: \"The proper process protects you and fixes it\")"
+                        "en": "(Earlier I thought: \"The proper process protects me and fixes it\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -18403,7 +18389,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「上層部は知らないのだから、知らせれば止まる」）",
-                        "en": "(Earlier you decided: \"The top doesn't know; tell them and it stops\")"
+                        "en": "(Earlier I thought: \"The top doesn't know; tell them and it stops\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -18420,7 +18406,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「大手のメールなら中身までは読まれない」）",
-                        "en": "(Earlier you decided: \"A big provider keeps the content private\")"
+                        "en": "(Earlier I thought: \"A big provider keeps the content private\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -18437,7 +18423,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「偽名を使えば、中身を読まれても自分とは結びつかない」）",
-                        "en": "(Earlier you decided: \"A pseudonym keeps it from being tied to you\")"
+                        "en": "(Earlier I thought: \"A pseudonym keeps it from being tied to me\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -18454,7 +18440,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「グリーンウォルド。設定してくれるまで待てばいい」）",
-                        "en": "(Earlier you decided: \"Greenwald. Just wait until he sets it up\")"
+                        "en": "(Earlier I thought: \"Greenwald. Just wait until he sets it up\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -18471,7 +18457,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「暗号で返事が来た以上、相手は本人だ」）",
-                        "en": "(Earlier you decided: \"An encrypted reply means it's really her\")"
+                        "en": "(Earlier I thought: \"An encrypted reply means it's really her\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -18488,7 +18474,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「仲介者が鍵をくれたのだから、もう確かめることはない」）",
-                        "en": "(Earlier you decided: \"The intermediary gave you the key; nothing left to check\")"
+                        "en": "(Earlier I thought: \"The intermediary gave me the key; nothing left to check\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -18591,7 +18577,7 @@
                         {
                          "say": {
                           "ja": "（さっき、こう考えた。「出国前に。世論が味方につけば手は出せない」）",
-                          "en": "(Earlier you decided: \"Before you leave. With the public behind you, they can't touch you\")"
+                          "en": "(Earlier I thought: \"Before I leave. With the public behind me, they can't touch me\")"
                          },
                          "speaker": "ed_inner"
                         }
@@ -18608,7 +18594,7 @@
                         {
                          "say": {
                           "ja": "（さっき、こう考えた。「記者に任せる。時期を決めるのは彼らの仕事だ」）",
-                          "en": "(Earlier you decided: \"Leave it to the journalists. Timing is their job\")"
+                          "en": "(Earlier I thought: \"Leave it to the journalists. Timing is their job\")"
                          },
                          "speaker": "ed_inner"
                         }
@@ -18623,7 +18609,7 @@
                         {
                          "label": {
                           "ja": "自分が国を出て、記者と会ってから",
-                          "en": "After you have left the country and met them"
+                          "en": "After I leave the country and meet the journalists"
                          },
                          "actions": [
                           {
@@ -18650,7 +18636,7 @@
                         {
                          "label": {
                           "ja": "出国の前。世論を先に味方につける",
-                          "en": "Before you leave: get the public on side first"
+                          "en": "Before I leave, while I can still get the public on my side"
                          },
                          "actions": [
                           {
@@ -18751,13 +18737,13 @@
                         {
                          "prompt": {
                           "ja": "名前は、いつ明かす？",
-                          "en": "When does my name come out?"
+                          "en": "When should I reveal my name?"
                          },
                          "choice": [
                           {
                            "label": {
                             "ja": "記事がそろってから、自分で決める",
-                            "en": "Later, once the stories are out, and you decide"
+                            "en": "Once the stories are out, I’ll decide when to come forward"
                            },
                            "actions": [
                             {
@@ -18782,7 +18768,7 @@
                              "heat": 5,
                              "reason": {
                               "ja": "名乗る時期を急いだ",
-                              "en": "Planned to name yourself too early"
+                              "en": "Planned to reveal my name too early"
                              },
                              "set": {
                               "hs_early": true
@@ -18864,7 +18850,7 @@
                             "kind": "fact",
                             "text": {
                              "ja": "段取り（名前）：記事がそろってから、自分で決める",
-                             "en": "Plan (name): decide yourself, once the stories are out"
+                             "en": "Plan (name): I’ll decide when to come forward once the stories are out"
                             }
                            }
                           }
@@ -18938,8 +18924,8 @@
                       },
                       {
                        "say": {
-                        "ja": "（送信）確認に時間がかかる件、了解しました。掲載までの手順をもう少し詳しく教えてください。――ヴェラックス",
-                        "en": "(Sent) I understand verification takes time. Could you walk me through what happens before publication? — Verax"
+                        "ja": "（送信）ローラからご紹介いただきました。私が見たのは、通信会社の記録と、ネット上の通信を収集する計画の内部資料です。取材をお願いしたい。まず、この概要が届いたか知らせてください。――ヴェラックス",
+                        "en": "(Sent) Laura put me in touch. I’ve seen internal documents about the collection of phone records and online communications. I’d like you to investigate. Please let me know this outline reached you. — Verax"
                        },
                        "speaker": "ed"
                       },
@@ -18978,15 +18964,10 @@
       {
        "id": "research",
        "label": {
-        "ja": "行き先の下調べ（送信の代わりに）",
-        "en": "Destination research (instead of sending)"
+        "ja": "行き先の下調べ",
+        "en": "Research destinations"
        },
        "actions": [
-        {
-         "set": {
-          "did_send": true
-         }
-        },
         {
          "say": {
           "ja": "下調べ・欧州：米国の強い要請を受けて、引き渡しや入国拒否に応じてきた前例が並ぶ。",
@@ -19115,14 +19096,12 @@
        "if": {
         "all": [
          "clapper_done",
-         "!did_send",
          "!dest_cr"
         ]
        },
        "after": {
         "all": [
          "clapper_done",
-         "!did_send",
          "!dest_cr"
         ]
        }
@@ -19926,7 +19905,7 @@
             {
              "label": {
               "ja": "普段使いのノートPC",
-              "en": "Your everyday laptop"
+              "en": "My everyday laptop"
              },
              "actions": [
               {
@@ -19991,7 +19970,7 @@
                   {
                    "say": {
                     "ja": "接続元が、相手側から丸見えになる。",
-                    "en": "Anyone on the other end sees where you came from."
+                    "en": "Anyone on the other end sees where I connected from."
                    },
                    "speaker": "ed_inner"
                   },
@@ -20034,7 +20013,7 @@
                   {
                    "say": {
                     "ja": "接続元は、いくつもの中継の向こうに隠れる。",
-                    "en": "Your origin hides behind several relays."
+                    "en": "My connection passes through several relays."
                    },
                    "speaker": "ed_inner"
                   },
@@ -20066,13 +20045,13 @@
         {
          "label": {
           "ja": "普段使いのノートPC",
-          "en": "Your everyday laptop"
+          "en": "My everyday laptop"
          },
          "actions": [
           {
            "say": {
             "ja": "普段の自分と、この一通が同じ箱に入る。",
-            "en": "Your everyday life and this message, in the same box."
+            "en": "My everyday life and this message, in the same box."
            },
            "speaker": "ed_inner"
           },
@@ -20125,7 +20104,7 @@
             {
              "label": {
               "ja": "普段使いのノートPC",
-              "en": "Your everyday laptop"
+              "en": "My everyday laptop"
              },
              "actions": [
               {
@@ -20190,7 +20169,7 @@
                   {
                    "say": {
                     "ja": "接続元が、相手側から丸見えになる。",
-                    "en": "Anyone on the other end sees where you came from."
+                    "en": "Anyone on the other end sees where I connected from."
                    },
                    "speaker": "ed_inner"
                   },
@@ -20233,7 +20212,7 @@
                   {
                    "say": {
                     "ja": "接続元は、いくつもの中継の向こうに隠れる。",
-                    "en": "Your origin hides behind several relays."
+                    "en": "My connection passes through several relays."
                    },
                    "speaker": "ed_inner"
                   },
@@ -20298,7 +20277,7 @@
               {
                "say": {
                 "ja": "接続元が、相手側から丸見えになる。",
-                "en": "Anyone on the other end sees where you came from."
+                "en": "Anyone on the other end sees where I connected from."
                },
                "speaker": "ed_inner"
               },
@@ -20341,7 +20320,7 @@
               {
                "say": {
                 "ja": "接続元は、いくつもの中継の向こうに隠れる。",
-                "en": "Your origin hides behind several relays."
+                "en": "My connection passes through several relays."
                },
                "speaker": "ed_inner"
               },
@@ -20900,8 +20879,8 @@
                        "then": [
                         {
                          "say": {
-                          "ja": "（返信）受け取った。ヴェラックス、話を続けよう。",
-                          "en": "(Reply) Received. Let's keep talking, Verax."
+                          "ja": "（返信）ヴェラックス、概要は届いた。特にネット上の通信の件を詳しく知りたい。次は、その根拠になっている資料を読ませてほしい。",
+                          "en": "(Reply) I got your outline, Verax. I’m particularly interested in the online communications. I’d like to see the documents behind that."
                          },
                          "speaker": "gellman"
                         },
@@ -20938,8 +20917,8 @@
                           "id": "COMMS_x8_in",
                           "kind": "fact",
                           "text": {
-                           "ja": "通信の記録｜5/16　ゲルマン：話を続けよう",
-                           "en": "Comms log | May 16: Gellman: let's keep talking"
+                           "ja": "通信の記録｜5/16　ゲルマン：概要の受領を確認",
+                           "en": "Comms log | May 16: Gellman acknowledged my outline"
                           }
                          }
                         }
@@ -21034,7 +21013,7 @@
             {
              "label": {
               "ja": "見たものを、そのまま書いて送る",
-              "en": "Write out what you have seen and send it"
+              "en": "Write out what I have seen and send it"
              },
              "actions": [
               {
@@ -21192,7 +21171,7 @@
                   {
                    "label": {
                     "ja": "返事用に、自分の公開鍵を添える",
-                    "en": "Attach your own public key for her reply"
+                    "en": "Attach my own public key for her reply"
                    },
                    "actions": [
                     {
@@ -21556,7 +21535,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「正式な手続きなら、法に守られて是正される」）",
-                        "en": "(Earlier you decided: \"The proper process protects you and fixes it\")"
+                        "en": "(Earlier I thought: \"The proper process protects me and fixes it\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -21573,7 +21552,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「上層部は知らないのだから、知らせれば止まる」）",
-                        "en": "(Earlier you decided: \"The top doesn't know; tell them and it stops\")"
+                        "en": "(Earlier I thought: \"The top doesn't know; tell them and it stops\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -21590,7 +21569,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「大手のメールなら中身までは読まれない」）",
-                        "en": "(Earlier you decided: \"A big provider keeps the content private\")"
+                        "en": "(Earlier I thought: \"A big provider keeps the content private\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -21607,7 +21586,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「偽名を使えば、中身を読まれても自分とは結びつかない」）",
-                        "en": "(Earlier you decided: \"A pseudonym keeps it from being tied to you\")"
+                        "en": "(Earlier I thought: \"A pseudonym keeps it from being tied to me\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -21624,7 +21603,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「グリーンウォルド。設定してくれるまで待てばいい」）",
-                        "en": "(Earlier you decided: \"Greenwald. Just wait until he sets it up\")"
+                        "en": "(Earlier I thought: \"Greenwald. Just wait until he sets it up\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -21641,7 +21620,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「暗号で返事が来た以上、相手は本人だ」）",
-                        "en": "(Earlier you decided: \"An encrypted reply means it's really her\")"
+                        "en": "(Earlier I thought: \"An encrypted reply means it's really her\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -21658,7 +21637,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「仲介者が鍵をくれたのだから、もう確かめることはない」）",
-                        "en": "(Earlier you decided: \"The intermediary gave you the key; nothing left to check\")"
+                        "en": "(Earlier I thought: \"The intermediary gave me the key; nothing left to check\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -21761,7 +21740,7 @@
                         {
                          "say": {
                           "ja": "（さっき、こう考えた。「出国前に。世論が味方につけば手は出せない」）",
-                          "en": "(Earlier you decided: \"Before you leave. With the public behind you, they can't touch you\")"
+                          "en": "(Earlier I thought: \"Before I leave. With the public behind me, they can't touch me\")"
                          },
                          "speaker": "ed_inner"
                         }
@@ -21778,7 +21757,7 @@
                         {
                          "say": {
                           "ja": "（さっき、こう考えた。「記者に任せる。時期を決めるのは彼らの仕事だ」）",
-                          "en": "(Earlier you decided: \"Leave it to the journalists. Timing is their job\")"
+                          "en": "(Earlier I thought: \"Leave it to the journalists. Timing is their job\")"
                          },
                          "speaker": "ed_inner"
                         }
@@ -21793,7 +21772,7 @@
                         {
                          "label": {
                           "ja": "自分が国を出て、記者と会ってから",
-                          "en": "After you have left the country and met them"
+                          "en": "After I leave the country and meet the journalists"
                          },
                          "actions": [
                           {
@@ -21820,7 +21799,7 @@
                         {
                          "label": {
                           "ja": "出国の前。世論を先に味方につける",
-                          "en": "Before you leave: get the public on side first"
+                          "en": "Before I leave, while I can still get the public on my side"
                          },
                          "actions": [
                           {
@@ -21921,13 +21900,13 @@
                         {
                          "prompt": {
                           "ja": "名前は、いつ明かす？",
-                          "en": "When does my name come out?"
+                          "en": "When should I reveal my name?"
                          },
                          "choice": [
                           {
                            "label": {
                             "ja": "記事がそろってから、自分で決める",
-                            "en": "Later, once the stories are out, and you decide"
+                            "en": "Once the stories are out, I’ll decide when to come forward"
                            },
                            "actions": [
                             {
@@ -21952,7 +21931,7 @@
                              "heat": 5,
                              "reason": {
                               "ja": "名乗る時期を急いだ",
-                              "en": "Planned to name yourself too early"
+                              "en": "Planned to reveal my name too early"
                              },
                              "set": {
                               "hs_early": true
@@ -22034,7 +22013,7 @@
                             "kind": "fact",
                             "text": {
                              "ja": "段取り（名前）：記事がそろってから、自分で決める",
-                             "en": "Plan (name): decide yourself, once the stories are out"
+                             "en": "Plan (name): I’ll decide when to come forward once the stories are out"
                             }
                            }
                           }
@@ -22108,8 +22087,8 @@
                       },
                       {
                        "say": {
-                        "ja": "（送信）確認に時間がかかる件、了解しました。掲載までの手順をもう少し詳しく教えてください。――ヴェラックス",
-                        "en": "(Sent) I understand verification takes time. Could you walk me through what happens before publication? — Verax"
+                        "ja": "（送信）ローラからご紹介いただきました。私が見たのは、通信会社の記録と、ネット上の通信を収集する計画の内部資料です。取材をお願いしたい。まず、この概要が届いたか知らせてください。――ヴェラックス",
+                        "en": "(Sent) Laura put me in touch. I’ve seen internal documents about the collection of phone records and online communications. I’d like you to investigate. Please let me know this outline reached you. — Verax"
                        },
                        "speaker": "ed"
                       },
@@ -22148,15 +22127,10 @@
       {
        "id": "research",
        "label": {
-        "ja": "行き先の下調べ（送信の代わりに）",
-        "en": "Destination research (instead of sending)"
+        "ja": "行き先の下調べ",
+        "en": "Research destinations"
        },
        "actions": [
-        {
-         "set": {
-          "did_send": true
-         }
-        },
         {
          "say": {
           "ja": "下調べ・欧州：米国の強い要請を受けて、引き渡しや入国拒否に応じてきた前例が並ぶ。",
@@ -22285,14 +22259,12 @@
        "if": {
         "all": [
          "clapper_done",
-         "!did_send",
          "!dest_cr"
         ]
        },
        "after": {
         "all": [
          "clapper_done",
-         "!did_send",
          "!dest_cr"
         ]
        }
@@ -23090,7 +23062,7 @@
             {
              "label": {
               "ja": "普段使いのノートPC",
-              "en": "Your everyday laptop"
+              "en": "My everyday laptop"
              },
              "actions": [
               {
@@ -23155,7 +23127,7 @@
                   {
                    "say": {
                     "ja": "接続元が、相手側から丸見えになる。",
-                    "en": "Anyone on the other end sees where you came from."
+                    "en": "Anyone on the other end sees where I connected from."
                    },
                    "speaker": "ed_inner"
                   },
@@ -23198,7 +23170,7 @@
                   {
                    "say": {
                     "ja": "接続元は、いくつもの中継の向こうに隠れる。",
-                    "en": "Your origin hides behind several relays."
+                    "en": "My connection passes through several relays."
                    },
                    "speaker": "ed_inner"
                   },
@@ -23230,13 +23202,13 @@
         {
          "label": {
           "ja": "普段使いのノートPC",
-          "en": "Your everyday laptop"
+          "en": "My everyday laptop"
          },
          "actions": [
           {
            "say": {
             "ja": "普段の自分と、この一通が同じ箱に入る。",
-            "en": "Your everyday life and this message, in the same box."
+            "en": "My everyday life and this message, in the same box."
            },
            "speaker": "ed_inner"
           },
@@ -23289,7 +23261,7 @@
             {
              "label": {
               "ja": "普段使いのノートPC",
-              "en": "Your everyday laptop"
+              "en": "My everyday laptop"
              },
              "actions": [
               {
@@ -23354,7 +23326,7 @@
                   {
                    "say": {
                     "ja": "接続元が、相手側から丸見えになる。",
-                    "en": "Anyone on the other end sees where you came from."
+                    "en": "Anyone on the other end sees where I connected from."
                    },
                    "speaker": "ed_inner"
                   },
@@ -23397,7 +23369,7 @@
                   {
                    "say": {
                     "ja": "接続元は、いくつもの中継の向こうに隠れる。",
-                    "en": "Your origin hides behind several relays."
+                    "en": "My connection passes through several relays."
                    },
                    "speaker": "ed_inner"
                   },
@@ -23462,7 +23434,7 @@
               {
                "say": {
                 "ja": "接続元が、相手側から丸見えになる。",
-                "en": "Anyone on the other end sees where you came from."
+                "en": "Anyone on the other end sees where I connected from."
                },
                "speaker": "ed_inner"
               },
@@ -23505,7 +23477,7 @@
               {
                "say": {
                 "ja": "接続元は、いくつもの中継の向こうに隠れる。",
-                "en": "Your origin hides behind several relays."
+                "en": "My connection passes through several relays."
                },
                "speaker": "ed_inner"
               },
@@ -24064,8 +24036,8 @@
                        "then": [
                         {
                          "say": {
-                          "ja": "（返信）受け取った。ヴェラックス、話を続けよう。",
-                          "en": "(Reply) Received. Let's keep talking, Verax."
+                          "ja": "（返信）ヴェラックス、概要は届いた。特にネット上の通信の件を詳しく知りたい。次は、その根拠になっている資料を読ませてほしい。",
+                          "en": "(Reply) I got your outline, Verax. I’m particularly interested in the online communications. I’d like to see the documents behind that."
                          },
                          "speaker": "gellman"
                         },
@@ -24102,8 +24074,8 @@
                           "id": "COMMS_x8_in",
                           "kind": "fact",
                           "text": {
-                           "ja": "通信の記録｜5/16　ゲルマン：話を続けよう",
-                           "en": "Comms log | May 16: Gellman: let's keep talking"
+                           "ja": "通信の記録｜5/16　ゲルマン：概要の受領を確認",
+                           "en": "Comms log | May 16: Gellman acknowledged my outline"
                           }
                          }
                         }
@@ -24198,7 +24170,7 @@
             {
              "label": {
               "ja": "見たものを、そのまま書いて送る",
-              "en": "Write out what you have seen and send it"
+              "en": "Write out what I have seen and send it"
              },
              "actions": [
               {
@@ -24356,7 +24328,7 @@
                   {
                    "label": {
                     "ja": "返事用に、自分の公開鍵を添える",
-                    "en": "Attach your own public key for her reply"
+                    "en": "Attach my own public key for her reply"
                    },
                    "actions": [
                     {
@@ -24720,7 +24692,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「正式な手続きなら、法に守られて是正される」）",
-                        "en": "(Earlier you decided: \"The proper process protects you and fixes it\")"
+                        "en": "(Earlier I thought: \"The proper process protects me and fixes it\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -24737,7 +24709,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「上層部は知らないのだから、知らせれば止まる」）",
-                        "en": "(Earlier you decided: \"The top doesn't know; tell them and it stops\")"
+                        "en": "(Earlier I thought: \"The top doesn't know; tell them and it stops\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -24754,7 +24726,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「大手のメールなら中身までは読まれない」）",
-                        "en": "(Earlier you decided: \"A big provider keeps the content private\")"
+                        "en": "(Earlier I thought: \"A big provider keeps the content private\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -24771,7 +24743,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「偽名を使えば、中身を読まれても自分とは結びつかない」）",
-                        "en": "(Earlier you decided: \"A pseudonym keeps it from being tied to you\")"
+                        "en": "(Earlier I thought: \"A pseudonym keeps it from being tied to me\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -24788,7 +24760,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「グリーンウォルド。設定してくれるまで待てばいい」）",
-                        "en": "(Earlier you decided: \"Greenwald. Just wait until he sets it up\")"
+                        "en": "(Earlier I thought: \"Greenwald. Just wait until he sets it up\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -24805,7 +24777,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「暗号で返事が来た以上、相手は本人だ」）",
-                        "en": "(Earlier you decided: \"An encrypted reply means it's really her\")"
+                        "en": "(Earlier I thought: \"An encrypted reply means it's really her\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -24822,7 +24794,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「仲介者が鍵をくれたのだから、もう確かめることはない」）",
-                        "en": "(Earlier you decided: \"The intermediary gave you the key; nothing left to check\")"
+                        "en": "(Earlier I thought: \"The intermediary gave me the key; nothing left to check\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -24925,7 +24897,7 @@
                         {
                          "say": {
                           "ja": "（さっき、こう考えた。「出国前に。世論が味方につけば手は出せない」）",
-                          "en": "(Earlier you decided: \"Before you leave. With the public behind you, they can't touch you\")"
+                          "en": "(Earlier I thought: \"Before I leave. With the public behind me, they can't touch me\")"
                          },
                          "speaker": "ed_inner"
                         }
@@ -24942,7 +24914,7 @@
                         {
                          "say": {
                           "ja": "（さっき、こう考えた。「記者に任せる。時期を決めるのは彼らの仕事だ」）",
-                          "en": "(Earlier you decided: \"Leave it to the journalists. Timing is their job\")"
+                          "en": "(Earlier I thought: \"Leave it to the journalists. Timing is their job\")"
                          },
                          "speaker": "ed_inner"
                         }
@@ -24957,7 +24929,7 @@
                         {
                          "label": {
                           "ja": "自分が国を出て、記者と会ってから",
-                          "en": "After you have left the country and met them"
+                          "en": "After I leave the country and meet the journalists"
                          },
                          "actions": [
                           {
@@ -24984,7 +24956,7 @@
                         {
                          "label": {
                           "ja": "出国の前。世論を先に味方につける",
-                          "en": "Before you leave: get the public on side first"
+                          "en": "Before I leave, while I can still get the public on my side"
                          },
                          "actions": [
                           {
@@ -25085,13 +25057,13 @@
                         {
                          "prompt": {
                           "ja": "名前は、いつ明かす？",
-                          "en": "When does my name come out?"
+                          "en": "When should I reveal my name?"
                          },
                          "choice": [
                           {
                            "label": {
                             "ja": "記事がそろってから、自分で決める",
-                            "en": "Later, once the stories are out, and you decide"
+                            "en": "Once the stories are out, I’ll decide when to come forward"
                            },
                            "actions": [
                             {
@@ -25116,7 +25088,7 @@
                              "heat": 5,
                              "reason": {
                               "ja": "名乗る時期を急いだ",
-                              "en": "Planned to name yourself too early"
+                              "en": "Planned to reveal my name too early"
                              },
                              "set": {
                               "hs_early": true
@@ -25198,7 +25170,7 @@
                             "kind": "fact",
                             "text": {
                              "ja": "段取り（名前）：記事がそろってから、自分で決める",
-                             "en": "Plan (name): decide yourself, once the stories are out"
+                             "en": "Plan (name): I’ll decide when to come forward once the stories are out"
                             }
                            }
                           }
@@ -25272,8 +25244,8 @@
                       },
                       {
                        "say": {
-                        "ja": "（送信）確認に時間がかかる件、了解しました。掲載までの手順をもう少し詳しく教えてください。――ヴェラックス",
-                        "en": "(Sent) I understand verification takes time. Could you walk me through what happens before publication? — Verax"
+                        "ja": "（送信）ローラからご紹介いただきました。私が見たのは、通信会社の記録と、ネット上の通信を収集する計画の内部資料です。取材をお願いしたい。まず、この概要が届いたか知らせてください。――ヴェラックス",
+                        "en": "(Sent) Laura put me in touch. I’ve seen internal documents about the collection of phone records and online communications. I’d like you to investigate. Please let me know this outline reached you. — Verax"
                        },
                        "speaker": "ed"
                       },
@@ -25312,15 +25284,10 @@
       {
        "id": "research",
        "label": {
-        "ja": "行き先の下調べ（送信の代わりに）",
-        "en": "Destination research (instead of sending)"
+        "ja": "行き先の下調べ",
+        "en": "Research destinations"
        },
        "actions": [
-        {
-         "set": {
-          "did_send": true
-         }
-        },
         {
          "say": {
           "ja": "下調べ・欧州：米国の強い要請を受けて、引き渡しや入国拒否に応じてきた前例が並ぶ。",
@@ -25449,14 +25416,12 @@
        "if": {
         "all": [
          "clapper_done",
-         "!did_send",
          "!dest_cr"
         ]
        },
        "after": {
         "all": [
          "clapper_done",
-         "!did_send",
          "!dest_cr"
         ]
        }
@@ -26254,7 +26219,7 @@
             {
              "label": {
               "ja": "普段使いのノートPC",
-              "en": "Your everyday laptop"
+              "en": "My everyday laptop"
              },
              "actions": [
               {
@@ -26319,7 +26284,7 @@
                   {
                    "say": {
                     "ja": "接続元が、相手側から丸見えになる。",
-                    "en": "Anyone on the other end sees where you came from."
+                    "en": "Anyone on the other end sees where I connected from."
                    },
                    "speaker": "ed_inner"
                   },
@@ -26362,7 +26327,7 @@
                   {
                    "say": {
                     "ja": "接続元は、いくつもの中継の向こうに隠れる。",
-                    "en": "Your origin hides behind several relays."
+                    "en": "My connection passes through several relays."
                    },
                    "speaker": "ed_inner"
                   },
@@ -26394,13 +26359,13 @@
         {
          "label": {
           "ja": "普段使いのノートPC",
-          "en": "Your everyday laptop"
+          "en": "My everyday laptop"
          },
          "actions": [
           {
            "say": {
             "ja": "普段の自分と、この一通が同じ箱に入る。",
-            "en": "Your everyday life and this message, in the same box."
+            "en": "My everyday life and this message, in the same box."
            },
            "speaker": "ed_inner"
           },
@@ -26453,7 +26418,7 @@
             {
              "label": {
               "ja": "普段使いのノートPC",
-              "en": "Your everyday laptop"
+              "en": "My everyday laptop"
              },
              "actions": [
               {
@@ -26518,7 +26483,7 @@
                   {
                    "say": {
                     "ja": "接続元が、相手側から丸見えになる。",
-                    "en": "Anyone on the other end sees where you came from."
+                    "en": "Anyone on the other end sees where I connected from."
                    },
                    "speaker": "ed_inner"
                   },
@@ -26561,7 +26526,7 @@
                   {
                    "say": {
                     "ja": "接続元は、いくつもの中継の向こうに隠れる。",
-                    "en": "Your origin hides behind several relays."
+                    "en": "My connection passes through several relays."
                    },
                    "speaker": "ed_inner"
                   },
@@ -26626,7 +26591,7 @@
               {
                "say": {
                 "ja": "接続元が、相手側から丸見えになる。",
-                "en": "Anyone on the other end sees where you came from."
+                "en": "Anyone on the other end sees where I connected from."
                },
                "speaker": "ed_inner"
               },
@@ -26669,7 +26634,7 @@
               {
                "say": {
                 "ja": "接続元は、いくつもの中継の向こうに隠れる。",
-                "en": "Your origin hides behind several relays."
+                "en": "My connection passes through several relays."
                },
                "speaker": "ed_inner"
               },
@@ -27228,8 +27193,8 @@
                        "then": [
                         {
                          "say": {
-                          "ja": "（返信）受け取った。ヴェラックス、話を続けよう。",
-                          "en": "(Reply) Received. Let's keep talking, Verax."
+                          "ja": "（返信）ヴェラックス、概要は届いた。特にネット上の通信の件を詳しく知りたい。次は、その根拠になっている資料を読ませてほしい。",
+                          "en": "(Reply) I got your outline, Verax. I’m particularly interested in the online communications. I’d like to see the documents behind that."
                          },
                          "speaker": "gellman"
                         },
@@ -27266,8 +27231,8 @@
                           "id": "COMMS_x8_in",
                           "kind": "fact",
                           "text": {
-                           "ja": "通信の記録｜5/16　ゲルマン：話を続けよう",
-                           "en": "Comms log | May 16: Gellman: let's keep talking"
+                           "ja": "通信の記録｜5/16　ゲルマン：概要の受領を確認",
+                           "en": "Comms log | May 16: Gellman acknowledged my outline"
                           }
                          }
                         }
@@ -27362,7 +27327,7 @@
             {
              "label": {
               "ja": "見たものを、そのまま書いて送る",
-              "en": "Write out what you have seen and send it"
+              "en": "Write out what I have seen and send it"
              },
              "actions": [
               {
@@ -27520,7 +27485,7 @@
                   {
                    "label": {
                     "ja": "返事用に、自分の公開鍵を添える",
-                    "en": "Attach your own public key for her reply"
+                    "en": "Attach my own public key for her reply"
                    },
                    "actions": [
                     {
@@ -27884,7 +27849,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「正式な手続きなら、法に守られて是正される」）",
-                        "en": "(Earlier you decided: \"The proper process protects you and fixes it\")"
+                        "en": "(Earlier I thought: \"The proper process protects me and fixes it\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -27901,7 +27866,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「上層部は知らないのだから、知らせれば止まる」）",
-                        "en": "(Earlier you decided: \"The top doesn't know; tell them and it stops\")"
+                        "en": "(Earlier I thought: \"The top doesn't know; tell them and it stops\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -27918,7 +27883,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「大手のメールなら中身までは読まれない」）",
-                        "en": "(Earlier you decided: \"A big provider keeps the content private\")"
+                        "en": "(Earlier I thought: \"A big provider keeps the content private\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -27935,7 +27900,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「偽名を使えば、中身を読まれても自分とは結びつかない」）",
-                        "en": "(Earlier you decided: \"A pseudonym keeps it from being tied to you\")"
+                        "en": "(Earlier I thought: \"A pseudonym keeps it from being tied to me\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -27952,7 +27917,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「グリーンウォルド。設定してくれるまで待てばいい」）",
-                        "en": "(Earlier you decided: \"Greenwald. Just wait until he sets it up\")"
+                        "en": "(Earlier I thought: \"Greenwald. Just wait until he sets it up\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -27969,7 +27934,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「暗号で返事が来た以上、相手は本人だ」）",
-                        "en": "(Earlier you decided: \"An encrypted reply means it's really her\")"
+                        "en": "(Earlier I thought: \"An encrypted reply means it's really her\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -27986,7 +27951,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「仲介者が鍵をくれたのだから、もう確かめることはない」）",
-                        "en": "(Earlier you decided: \"The intermediary gave you the key; nothing left to check\")"
+                        "en": "(Earlier I thought: \"The intermediary gave me the key; nothing left to check\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -28089,7 +28054,7 @@
                         {
                          "say": {
                           "ja": "（さっき、こう考えた。「出国前に。世論が味方につけば手は出せない」）",
-                          "en": "(Earlier you decided: \"Before you leave. With the public behind you, they can't touch you\")"
+                          "en": "(Earlier I thought: \"Before I leave. With the public behind me, they can't touch me\")"
                          },
                          "speaker": "ed_inner"
                         }
@@ -28106,7 +28071,7 @@
                         {
                          "say": {
                           "ja": "（さっき、こう考えた。「記者に任せる。時期を決めるのは彼らの仕事だ」）",
-                          "en": "(Earlier you decided: \"Leave it to the journalists. Timing is their job\")"
+                          "en": "(Earlier I thought: \"Leave it to the journalists. Timing is their job\")"
                          },
                          "speaker": "ed_inner"
                         }
@@ -28121,7 +28086,7 @@
                         {
                          "label": {
                           "ja": "自分が国を出て、記者と会ってから",
-                          "en": "After you have left the country and met them"
+                          "en": "After I leave the country and meet the journalists"
                          },
                          "actions": [
                           {
@@ -28148,7 +28113,7 @@
                         {
                          "label": {
                           "ja": "出国の前。世論を先に味方につける",
-                          "en": "Before you leave: get the public on side first"
+                          "en": "Before I leave, while I can still get the public on my side"
                          },
                          "actions": [
                           {
@@ -28249,13 +28214,13 @@
                         {
                          "prompt": {
                           "ja": "名前は、いつ明かす？",
-                          "en": "When does my name come out?"
+                          "en": "When should I reveal my name?"
                          },
                          "choice": [
                           {
                            "label": {
                             "ja": "記事がそろってから、自分で決める",
-                            "en": "Later, once the stories are out, and you decide"
+                            "en": "Once the stories are out, I’ll decide when to come forward"
                            },
                            "actions": [
                             {
@@ -28280,7 +28245,7 @@
                              "heat": 5,
                              "reason": {
                               "ja": "名乗る時期を急いだ",
-                              "en": "Planned to name yourself too early"
+                              "en": "Planned to reveal my name too early"
                              },
                              "set": {
                               "hs_early": true
@@ -28362,7 +28327,7 @@
                             "kind": "fact",
                             "text": {
                              "ja": "段取り（名前）：記事がそろってから、自分で決める",
-                             "en": "Plan (name): decide yourself, once the stories are out"
+                             "en": "Plan (name): I’ll decide when to come forward once the stories are out"
                             }
                            }
                           }
@@ -28436,8 +28401,8 @@
                       },
                       {
                        "say": {
-                        "ja": "（送信）確認に時間がかかる件、了解しました。掲載までの手順をもう少し詳しく教えてください。――ヴェラックス",
-                        "en": "(Sent) I understand verification takes time. Could you walk me through what happens before publication? — Verax"
+                        "ja": "（送信）ローラからご紹介いただきました。私が見たのは、通信会社の記録と、ネット上の通信を収集する計画の内部資料です。取材をお願いしたい。まず、この概要が届いたか知らせてください。――ヴェラックス",
+                        "en": "(Sent) Laura put me in touch. I’ve seen internal documents about the collection of phone records and online communications. I’d like you to investigate. Please let me know this outline reached you. — Verax"
                        },
                        "speaker": "ed"
                       },
@@ -28476,15 +28441,10 @@
       {
        "id": "research",
        "label": {
-        "ja": "行き先の下調べ（送信の代わりに）",
-        "en": "Destination research (instead of sending)"
+        "ja": "行き先の下調べ",
+        "en": "Research destinations"
        },
        "actions": [
-        {
-         "set": {
-          "did_send": true
-         }
-        },
         {
          "say": {
           "ja": "下調べ・欧州：米国の強い要請を受けて、引き渡しや入国拒否に応じてきた前例が並ぶ。",
@@ -28613,14 +28573,12 @@
        "if": {
         "all": [
          "clapper_done",
-         "!did_send",
          "!dest_cr"
         ]
        },
        "after": {
         "all": [
          "clapper_done",
-         "!did_send",
          "!dest_cr"
         ]
        }
@@ -29418,7 +29376,7 @@
             {
              "label": {
               "ja": "普段使いのノートPC",
-              "en": "Your everyday laptop"
+              "en": "My everyday laptop"
              },
              "actions": [
               {
@@ -29483,7 +29441,7 @@
                   {
                    "say": {
                     "ja": "接続元が、相手側から丸見えになる。",
-                    "en": "Anyone on the other end sees where you came from."
+                    "en": "Anyone on the other end sees where I connected from."
                    },
                    "speaker": "ed_inner"
                   },
@@ -29526,7 +29484,7 @@
                   {
                    "say": {
                     "ja": "接続元は、いくつもの中継の向こうに隠れる。",
-                    "en": "Your origin hides behind several relays."
+                    "en": "My connection passes through several relays."
                    },
                    "speaker": "ed_inner"
                   },
@@ -29558,13 +29516,13 @@
         {
          "label": {
           "ja": "普段使いのノートPC",
-          "en": "Your everyday laptop"
+          "en": "My everyday laptop"
          },
          "actions": [
           {
            "say": {
             "ja": "普段の自分と、この一通が同じ箱に入る。",
-            "en": "Your everyday life and this message, in the same box."
+            "en": "My everyday life and this message, in the same box."
            },
            "speaker": "ed_inner"
           },
@@ -29617,7 +29575,7 @@
             {
              "label": {
               "ja": "普段使いのノートPC",
-              "en": "Your everyday laptop"
+              "en": "My everyday laptop"
              },
              "actions": [
               {
@@ -29682,7 +29640,7 @@
                   {
                    "say": {
                     "ja": "接続元が、相手側から丸見えになる。",
-                    "en": "Anyone on the other end sees where you came from."
+                    "en": "Anyone on the other end sees where I connected from."
                    },
                    "speaker": "ed_inner"
                   },
@@ -29725,7 +29683,7 @@
                   {
                    "say": {
                     "ja": "接続元は、いくつもの中継の向こうに隠れる。",
-                    "en": "Your origin hides behind several relays."
+                    "en": "My connection passes through several relays."
                    },
                    "speaker": "ed_inner"
                   },
@@ -29790,7 +29748,7 @@
               {
                "say": {
                 "ja": "接続元が、相手側から丸見えになる。",
-                "en": "Anyone on the other end sees where you came from."
+                "en": "Anyone on the other end sees where I connected from."
                },
                "speaker": "ed_inner"
               },
@@ -29833,7 +29791,7 @@
               {
                "say": {
                 "ja": "接続元は、いくつもの中継の向こうに隠れる。",
-                "en": "Your origin hides behind several relays."
+                "en": "My connection passes through several relays."
                },
                "speaker": "ed_inner"
               },
@@ -30392,8 +30350,8 @@
                        "then": [
                         {
                          "say": {
-                          "ja": "（返信）受け取った。ヴェラックス、話を続けよう。",
-                          "en": "(Reply) Received. Let's keep talking, Verax."
+                          "ja": "（返信）ヴェラックス、概要は届いた。特にネット上の通信の件を詳しく知りたい。次は、その根拠になっている資料を読ませてほしい。",
+                          "en": "(Reply) I got your outline, Verax. I’m particularly interested in the online communications. I’d like to see the documents behind that."
                          },
                          "speaker": "gellman"
                         },
@@ -30430,8 +30388,8 @@
                           "id": "COMMS_x8_in",
                           "kind": "fact",
                           "text": {
-                           "ja": "通信の記録｜5/16　ゲルマン：話を続けよう",
-                           "en": "Comms log | May 16: Gellman: let's keep talking"
+                           "ja": "通信の記録｜5/16　ゲルマン：概要の受領を確認",
+                           "en": "Comms log | May 16: Gellman acknowledged my outline"
                           }
                          }
                         }
@@ -30526,7 +30484,7 @@
             {
              "label": {
               "ja": "見たものを、そのまま書いて送る",
-              "en": "Write out what you have seen and send it"
+              "en": "Write out what I have seen and send it"
              },
              "actions": [
               {
@@ -30684,7 +30642,7 @@
                   {
                    "label": {
                     "ja": "返事用に、自分の公開鍵を添える",
-                    "en": "Attach your own public key for her reply"
+                    "en": "Attach my own public key for her reply"
                    },
                    "actions": [
                     {
@@ -31048,7 +31006,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「正式な手続きなら、法に守られて是正される」）",
-                        "en": "(Earlier you decided: \"The proper process protects you and fixes it\")"
+                        "en": "(Earlier I thought: \"The proper process protects me and fixes it\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -31065,7 +31023,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「上層部は知らないのだから、知らせれば止まる」）",
-                        "en": "(Earlier you decided: \"The top doesn't know; tell them and it stops\")"
+                        "en": "(Earlier I thought: \"The top doesn't know; tell them and it stops\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -31082,7 +31040,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「大手のメールなら中身までは読まれない」）",
-                        "en": "(Earlier you decided: \"A big provider keeps the content private\")"
+                        "en": "(Earlier I thought: \"A big provider keeps the content private\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -31099,7 +31057,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「偽名を使えば、中身を読まれても自分とは結びつかない」）",
-                        "en": "(Earlier you decided: \"A pseudonym keeps it from being tied to you\")"
+                        "en": "(Earlier I thought: \"A pseudonym keeps it from being tied to me\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -31116,7 +31074,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「グリーンウォルド。設定してくれるまで待てばいい」）",
-                        "en": "(Earlier you decided: \"Greenwald. Just wait until he sets it up\")"
+                        "en": "(Earlier I thought: \"Greenwald. Just wait until he sets it up\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -31133,7 +31091,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「暗号で返事が来た以上、相手は本人だ」）",
-                        "en": "(Earlier you decided: \"An encrypted reply means it's really her\")"
+                        "en": "(Earlier I thought: \"An encrypted reply means it's really her\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -31150,7 +31108,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「仲介者が鍵をくれたのだから、もう確かめることはない」）",
-                        "en": "(Earlier you decided: \"The intermediary gave you the key; nothing left to check\")"
+                        "en": "(Earlier I thought: \"The intermediary gave me the key; nothing left to check\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -31253,7 +31211,7 @@
                         {
                          "say": {
                           "ja": "（さっき、こう考えた。「出国前に。世論が味方につけば手は出せない」）",
-                          "en": "(Earlier you decided: \"Before you leave. With the public behind you, they can't touch you\")"
+                          "en": "(Earlier I thought: \"Before I leave. With the public behind me, they can't touch me\")"
                          },
                          "speaker": "ed_inner"
                         }
@@ -31270,7 +31228,7 @@
                         {
                          "say": {
                           "ja": "（さっき、こう考えた。「記者に任せる。時期を決めるのは彼らの仕事だ」）",
-                          "en": "(Earlier you decided: \"Leave it to the journalists. Timing is their job\")"
+                          "en": "(Earlier I thought: \"Leave it to the journalists. Timing is their job\")"
                          },
                          "speaker": "ed_inner"
                         }
@@ -31285,7 +31243,7 @@
                         {
                          "label": {
                           "ja": "自分が国を出て、記者と会ってから",
-                          "en": "After you have left the country and met them"
+                          "en": "After I leave the country and meet the journalists"
                          },
                          "actions": [
                           {
@@ -31312,7 +31270,7 @@
                         {
                          "label": {
                           "ja": "出国の前。世論を先に味方につける",
-                          "en": "Before you leave: get the public on side first"
+                          "en": "Before I leave, while I can still get the public on my side"
                          },
                          "actions": [
                           {
@@ -31413,13 +31371,13 @@
                         {
                          "prompt": {
                           "ja": "名前は、いつ明かす？",
-                          "en": "When does my name come out?"
+                          "en": "When should I reveal my name?"
                          },
                          "choice": [
                           {
                            "label": {
                             "ja": "記事がそろってから、自分で決める",
-                            "en": "Later, once the stories are out, and you decide"
+                            "en": "Once the stories are out, I’ll decide when to come forward"
                            },
                            "actions": [
                             {
@@ -31444,7 +31402,7 @@
                              "heat": 5,
                              "reason": {
                               "ja": "名乗る時期を急いだ",
-                              "en": "Planned to name yourself too early"
+                              "en": "Planned to reveal my name too early"
                              },
                              "set": {
                               "hs_early": true
@@ -31526,7 +31484,7 @@
                             "kind": "fact",
                             "text": {
                              "ja": "段取り（名前）：記事がそろってから、自分で決める",
-                             "en": "Plan (name): decide yourself, once the stories are out"
+                             "en": "Plan (name): I’ll decide when to come forward once the stories are out"
                             }
                            }
                           }
@@ -31600,8 +31558,8 @@
                       },
                       {
                        "say": {
-                        "ja": "（送信）確認に時間がかかる件、了解しました。掲載までの手順をもう少し詳しく教えてください。――ヴェラックス",
-                        "en": "(Sent) I understand verification takes time. Could you walk me through what happens before publication? — Verax"
+                        "ja": "（送信）ローラからご紹介いただきました。私が見たのは、通信会社の記録と、ネット上の通信を収集する計画の内部資料です。取材をお願いしたい。まず、この概要が届いたか知らせてください。――ヴェラックス",
+                        "en": "(Sent) Laura put me in touch. I’ve seen internal documents about the collection of phone records and online communications. I’d like you to investigate. Please let me know this outline reached you. — Verax"
                        },
                        "speaker": "ed"
                       },
@@ -31640,15 +31598,10 @@
       {
        "id": "research",
        "label": {
-        "ja": "行き先の下調べ（送信の代わりに）",
-        "en": "Destination research (instead of sending)"
+        "ja": "行き先の下調べ",
+        "en": "Research destinations"
        },
        "actions": [
-        {
-         "set": {
-          "did_send": true
-         }
-        },
         {
          "say": {
           "ja": "下調べ・欧州：米国の強い要請を受けて、引き渡しや入国拒否に応じてきた前例が並ぶ。",
@@ -31777,14 +31730,12 @@
        "if": {
         "all": [
          "clapper_done",
-         "!did_send",
          "!dest_cr"
         ]
        },
        "after": {
         "all": [
          "clapper_done",
-         "!did_send",
          "!dest_cr"
         ]
        }
@@ -32582,7 +32533,7 @@
             {
              "label": {
               "ja": "普段使いのノートPC",
-              "en": "Your everyday laptop"
+              "en": "My everyday laptop"
              },
              "actions": [
               {
@@ -32647,7 +32598,7 @@
                   {
                    "say": {
                     "ja": "接続元が、相手側から丸見えになる。",
-                    "en": "Anyone on the other end sees where you came from."
+                    "en": "Anyone on the other end sees where I connected from."
                    },
                    "speaker": "ed_inner"
                   },
@@ -32690,7 +32641,7 @@
                   {
                    "say": {
                     "ja": "接続元は、いくつもの中継の向こうに隠れる。",
-                    "en": "Your origin hides behind several relays."
+                    "en": "My connection passes through several relays."
                    },
                    "speaker": "ed_inner"
                   },
@@ -32722,13 +32673,13 @@
         {
          "label": {
           "ja": "普段使いのノートPC",
-          "en": "Your everyday laptop"
+          "en": "My everyday laptop"
          },
          "actions": [
           {
            "say": {
             "ja": "普段の自分と、この一通が同じ箱に入る。",
-            "en": "Your everyday life and this message, in the same box."
+            "en": "My everyday life and this message, in the same box."
            },
            "speaker": "ed_inner"
           },
@@ -32781,7 +32732,7 @@
             {
              "label": {
               "ja": "普段使いのノートPC",
-              "en": "Your everyday laptop"
+              "en": "My everyday laptop"
              },
              "actions": [
               {
@@ -32846,7 +32797,7 @@
                   {
                    "say": {
                     "ja": "接続元が、相手側から丸見えになる。",
-                    "en": "Anyone on the other end sees where you came from."
+                    "en": "Anyone on the other end sees where I connected from."
                    },
                    "speaker": "ed_inner"
                   },
@@ -32889,7 +32840,7 @@
                   {
                    "say": {
                     "ja": "接続元は、いくつもの中継の向こうに隠れる。",
-                    "en": "Your origin hides behind several relays."
+                    "en": "My connection passes through several relays."
                    },
                    "speaker": "ed_inner"
                   },
@@ -32954,7 +32905,7 @@
               {
                "say": {
                 "ja": "接続元が、相手側から丸見えになる。",
-                "en": "Anyone on the other end sees where you came from."
+                "en": "Anyone on the other end sees where I connected from."
                },
                "speaker": "ed_inner"
               },
@@ -32997,7 +32948,7 @@
               {
                "say": {
                 "ja": "接続元は、いくつもの中継の向こうに隠れる。",
-                "en": "Your origin hides behind several relays."
+                "en": "My connection passes through several relays."
                },
                "speaker": "ed_inner"
               },
@@ -33556,8 +33507,8 @@
                        "then": [
                         {
                          "say": {
-                          "ja": "（返信）受け取った。ヴェラックス、話を続けよう。",
-                          "en": "(Reply) Received. Let's keep talking, Verax."
+                          "ja": "（返信）ヴェラックス、概要は届いた。特にネット上の通信の件を詳しく知りたい。次は、その根拠になっている資料を読ませてほしい。",
+                          "en": "(Reply) I got your outline, Verax. I’m particularly interested in the online communications. I’d like to see the documents behind that."
                          },
                          "speaker": "gellman"
                         },
@@ -33594,8 +33545,8 @@
                           "id": "COMMS_x8_in",
                           "kind": "fact",
                           "text": {
-                           "ja": "通信の記録｜5/16　ゲルマン：話を続けよう",
-                           "en": "Comms log | May 16: Gellman: let's keep talking"
+                           "ja": "通信の記録｜5/16　ゲルマン：概要の受領を確認",
+                           "en": "Comms log | May 16: Gellman acknowledged my outline"
                           }
                          }
                         }
@@ -33690,7 +33641,7 @@
             {
              "label": {
               "ja": "見たものを、そのまま書いて送る",
-              "en": "Write out what you have seen and send it"
+              "en": "Write out what I have seen and send it"
              },
              "actions": [
               {
@@ -33848,7 +33799,7 @@
                   {
                    "label": {
                     "ja": "返事用に、自分の公開鍵を添える",
-                    "en": "Attach your own public key for her reply"
+                    "en": "Attach my own public key for her reply"
                    },
                    "actions": [
                     {
@@ -34212,7 +34163,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「正式な手続きなら、法に守られて是正される」）",
-                        "en": "(Earlier you decided: \"The proper process protects you and fixes it\")"
+                        "en": "(Earlier I thought: \"The proper process protects me and fixes it\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -34229,7 +34180,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「上層部は知らないのだから、知らせれば止まる」）",
-                        "en": "(Earlier you decided: \"The top doesn't know; tell them and it stops\")"
+                        "en": "(Earlier I thought: \"The top doesn't know; tell them and it stops\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -34246,7 +34197,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「大手のメールなら中身までは読まれない」）",
-                        "en": "(Earlier you decided: \"A big provider keeps the content private\")"
+                        "en": "(Earlier I thought: \"A big provider keeps the content private\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -34263,7 +34214,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「偽名を使えば、中身を読まれても自分とは結びつかない」）",
-                        "en": "(Earlier you decided: \"A pseudonym keeps it from being tied to you\")"
+                        "en": "(Earlier I thought: \"A pseudonym keeps it from being tied to me\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -34280,7 +34231,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「グリーンウォルド。設定してくれるまで待てばいい」）",
-                        "en": "(Earlier you decided: \"Greenwald. Just wait until he sets it up\")"
+                        "en": "(Earlier I thought: \"Greenwald. Just wait until he sets it up\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -34297,7 +34248,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「暗号で返事が来た以上、相手は本人だ」）",
-                        "en": "(Earlier you decided: \"An encrypted reply means it's really her\")"
+                        "en": "(Earlier I thought: \"An encrypted reply means it's really her\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -34314,7 +34265,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「仲介者が鍵をくれたのだから、もう確かめることはない」）",
-                        "en": "(Earlier you decided: \"The intermediary gave you the key; nothing left to check\")"
+                        "en": "(Earlier I thought: \"The intermediary gave me the key; nothing left to check\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -34417,7 +34368,7 @@
                         {
                          "say": {
                           "ja": "（さっき、こう考えた。「出国前に。世論が味方につけば手は出せない」）",
-                          "en": "(Earlier you decided: \"Before you leave. With the public behind you, they can't touch you\")"
+                          "en": "(Earlier I thought: \"Before I leave. With the public behind me, they can't touch me\")"
                          },
                          "speaker": "ed_inner"
                         }
@@ -34434,7 +34385,7 @@
                         {
                          "say": {
                           "ja": "（さっき、こう考えた。「記者に任せる。時期を決めるのは彼らの仕事だ」）",
-                          "en": "(Earlier you decided: \"Leave it to the journalists. Timing is their job\")"
+                          "en": "(Earlier I thought: \"Leave it to the journalists. Timing is their job\")"
                          },
                          "speaker": "ed_inner"
                         }
@@ -34449,7 +34400,7 @@
                         {
                          "label": {
                           "ja": "自分が国を出て、記者と会ってから",
-                          "en": "After you have left the country and met them"
+                          "en": "After I leave the country and meet the journalists"
                          },
                          "actions": [
                           {
@@ -34476,7 +34427,7 @@
                         {
                          "label": {
                           "ja": "出国の前。世論を先に味方につける",
-                          "en": "Before you leave: get the public on side first"
+                          "en": "Before I leave, while I can still get the public on my side"
                          },
                          "actions": [
                           {
@@ -34577,13 +34528,13 @@
                         {
                          "prompt": {
                           "ja": "名前は、いつ明かす？",
-                          "en": "When does my name come out?"
+                          "en": "When should I reveal my name?"
                          },
                          "choice": [
                           {
                            "label": {
                             "ja": "記事がそろってから、自分で決める",
-                            "en": "Later, once the stories are out, and you decide"
+                            "en": "Once the stories are out, I’ll decide when to come forward"
                            },
                            "actions": [
                             {
@@ -34608,7 +34559,7 @@
                              "heat": 5,
                              "reason": {
                               "ja": "名乗る時期を急いだ",
-                              "en": "Planned to name yourself too early"
+                              "en": "Planned to reveal my name too early"
                              },
                              "set": {
                               "hs_early": true
@@ -34690,7 +34641,7 @@
                             "kind": "fact",
                             "text": {
                              "ja": "段取り（名前）：記事がそろってから、自分で決める",
-                             "en": "Plan (name): decide yourself, once the stories are out"
+                             "en": "Plan (name): I’ll decide when to come forward once the stories are out"
                             }
                            }
                           }
@@ -34764,8 +34715,8 @@
                       },
                       {
                        "say": {
-                        "ja": "（送信）確認に時間がかかる件、了解しました。掲載までの手順をもう少し詳しく教えてください。――ヴェラックス",
-                        "en": "(Sent) I understand verification takes time. Could you walk me through what happens before publication? — Verax"
+                        "ja": "（送信）ローラからご紹介いただきました。私が見たのは、通信会社の記録と、ネット上の通信を収集する計画の内部資料です。取材をお願いしたい。まず、この概要が届いたか知らせてください。――ヴェラックス",
+                        "en": "(Sent) Laura put me in touch. I’ve seen internal documents about the collection of phone records and online communications. I’d like you to investigate. Please let me know this outline reached you. — Verax"
                        },
                        "speaker": "ed"
                       },
@@ -34804,15 +34755,10 @@
       {
        "id": "research",
        "label": {
-        "ja": "行き先の下調べ（送信の代わりに）",
-        "en": "Destination research (instead of sending)"
+        "ja": "行き先の下調べ",
+        "en": "Research destinations"
        },
        "actions": [
-        {
-         "set": {
-          "did_send": true
-         }
-        },
         {
          "say": {
           "ja": "下調べ・欧州：米国の強い要請を受けて、引き渡しや入国拒否に応じてきた前例が並ぶ。",
@@ -34941,14 +34887,12 @@
        "if": {
         "all": [
          "clapper_done",
-         "!did_send",
          "!dest_cr"
         ]
        },
        "after": {
         "all": [
          "clapper_done",
-         "!did_send",
          "!dest_cr"
         ]
        }
@@ -35746,7 +35690,7 @@
             {
              "label": {
               "ja": "普段使いのノートPC",
-              "en": "Your everyday laptop"
+              "en": "My everyday laptop"
              },
              "actions": [
               {
@@ -35811,7 +35755,7 @@
                   {
                    "say": {
                     "ja": "接続元が、相手側から丸見えになる。",
-                    "en": "Anyone on the other end sees where you came from."
+                    "en": "Anyone on the other end sees where I connected from."
                    },
                    "speaker": "ed_inner"
                   },
@@ -35854,7 +35798,7 @@
                   {
                    "say": {
                     "ja": "接続元は、いくつもの中継の向こうに隠れる。",
-                    "en": "Your origin hides behind several relays."
+                    "en": "My connection passes through several relays."
                    },
                    "speaker": "ed_inner"
                   },
@@ -35886,13 +35830,13 @@
         {
          "label": {
           "ja": "普段使いのノートPC",
-          "en": "Your everyday laptop"
+          "en": "My everyday laptop"
          },
          "actions": [
           {
            "say": {
             "ja": "普段の自分と、この一通が同じ箱に入る。",
-            "en": "Your everyday life and this message, in the same box."
+            "en": "My everyday life and this message, in the same box."
            },
            "speaker": "ed_inner"
           },
@@ -35945,7 +35889,7 @@
             {
              "label": {
               "ja": "普段使いのノートPC",
-              "en": "Your everyday laptop"
+              "en": "My everyday laptop"
              },
              "actions": [
               {
@@ -36010,7 +35954,7 @@
                   {
                    "say": {
                     "ja": "接続元が、相手側から丸見えになる。",
-                    "en": "Anyone on the other end sees where you came from."
+                    "en": "Anyone on the other end sees where I connected from."
                    },
                    "speaker": "ed_inner"
                   },
@@ -36053,7 +35997,7 @@
                   {
                    "say": {
                     "ja": "接続元は、いくつもの中継の向こうに隠れる。",
-                    "en": "Your origin hides behind several relays."
+                    "en": "My connection passes through several relays."
                    },
                    "speaker": "ed_inner"
                   },
@@ -36118,7 +36062,7 @@
               {
                "say": {
                 "ja": "接続元が、相手側から丸見えになる。",
-                "en": "Anyone on the other end sees where you came from."
+                "en": "Anyone on the other end sees where I connected from."
                },
                "speaker": "ed_inner"
               },
@@ -36161,7 +36105,7 @@
               {
                "say": {
                 "ja": "接続元は、いくつもの中継の向こうに隠れる。",
-                "en": "Your origin hides behind several relays."
+                "en": "My connection passes through several relays."
                },
                "speaker": "ed_inner"
               },
@@ -36720,8 +36664,8 @@
                        "then": [
                         {
                          "say": {
-                          "ja": "（返信）受け取った。ヴェラックス、話を続けよう。",
-                          "en": "(Reply) Received. Let's keep talking, Verax."
+                          "ja": "（返信）ヴェラックス、概要は届いた。特にネット上の通信の件を詳しく知りたい。次は、その根拠になっている資料を読ませてほしい。",
+                          "en": "(Reply) I got your outline, Verax. I’m particularly interested in the online communications. I’d like to see the documents behind that."
                          },
                          "speaker": "gellman"
                         },
@@ -36758,8 +36702,8 @@
                           "id": "COMMS_x8_in",
                           "kind": "fact",
                           "text": {
-                           "ja": "通信の記録｜5/16　ゲルマン：話を続けよう",
-                           "en": "Comms log | May 16: Gellman: let's keep talking"
+                           "ja": "通信の記録｜5/16　ゲルマン：概要の受領を確認",
+                           "en": "Comms log | May 16: Gellman acknowledged my outline"
                           }
                          }
                         }
@@ -36854,7 +36798,7 @@
             {
              "label": {
               "ja": "見たものを、そのまま書いて送る",
-              "en": "Write out what you have seen and send it"
+              "en": "Write out what I have seen and send it"
              },
              "actions": [
               {
@@ -37012,7 +36956,7 @@
                   {
                    "label": {
                     "ja": "返事用に、自分の公開鍵を添える",
-                    "en": "Attach your own public key for her reply"
+                    "en": "Attach my own public key for her reply"
                    },
                    "actions": [
                     {
@@ -37376,7 +37320,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「正式な手続きなら、法に守られて是正される」）",
-                        "en": "(Earlier you decided: \"The proper process protects you and fixes it\")"
+                        "en": "(Earlier I thought: \"The proper process protects me and fixes it\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -37393,7 +37337,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「上層部は知らないのだから、知らせれば止まる」）",
-                        "en": "(Earlier you decided: \"The top doesn't know; tell them and it stops\")"
+                        "en": "(Earlier I thought: \"The top doesn't know; tell them and it stops\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -37410,7 +37354,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「大手のメールなら中身までは読まれない」）",
-                        "en": "(Earlier you decided: \"A big provider keeps the content private\")"
+                        "en": "(Earlier I thought: \"A big provider keeps the content private\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -37427,7 +37371,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「偽名を使えば、中身を読まれても自分とは結びつかない」）",
-                        "en": "(Earlier you decided: \"A pseudonym keeps it from being tied to you\")"
+                        "en": "(Earlier I thought: \"A pseudonym keeps it from being tied to me\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -37444,7 +37388,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「グリーンウォルド。設定してくれるまで待てばいい」）",
-                        "en": "(Earlier you decided: \"Greenwald. Just wait until he sets it up\")"
+                        "en": "(Earlier I thought: \"Greenwald. Just wait until he sets it up\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -37461,7 +37405,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「暗号で返事が来た以上、相手は本人だ」）",
-                        "en": "(Earlier you decided: \"An encrypted reply means it's really her\")"
+                        "en": "(Earlier I thought: \"An encrypted reply means it's really her\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -37478,7 +37422,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「仲介者が鍵をくれたのだから、もう確かめることはない」）",
-                        "en": "(Earlier you decided: \"The intermediary gave you the key; nothing left to check\")"
+                        "en": "(Earlier I thought: \"The intermediary gave me the key; nothing left to check\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -37581,7 +37525,7 @@
                         {
                          "say": {
                           "ja": "（さっき、こう考えた。「出国前に。世論が味方につけば手は出せない」）",
-                          "en": "(Earlier you decided: \"Before you leave. With the public behind you, they can't touch you\")"
+                          "en": "(Earlier I thought: \"Before I leave. With the public behind me, they can't touch me\")"
                          },
                          "speaker": "ed_inner"
                         }
@@ -37598,7 +37542,7 @@
                         {
                          "say": {
                           "ja": "（さっき、こう考えた。「記者に任せる。時期を決めるのは彼らの仕事だ」）",
-                          "en": "(Earlier you decided: \"Leave it to the journalists. Timing is their job\")"
+                          "en": "(Earlier I thought: \"Leave it to the journalists. Timing is their job\")"
                          },
                          "speaker": "ed_inner"
                         }
@@ -37613,7 +37557,7 @@
                         {
                          "label": {
                           "ja": "自分が国を出て、記者と会ってから",
-                          "en": "After you have left the country and met them"
+                          "en": "After I leave the country and meet the journalists"
                          },
                          "actions": [
                           {
@@ -37640,7 +37584,7 @@
                         {
                          "label": {
                           "ja": "出国の前。世論を先に味方につける",
-                          "en": "Before you leave: get the public on side first"
+                          "en": "Before I leave, while I can still get the public on my side"
                          },
                          "actions": [
                           {
@@ -37741,13 +37685,13 @@
                         {
                          "prompt": {
                           "ja": "名前は、いつ明かす？",
-                          "en": "When does my name come out?"
+                          "en": "When should I reveal my name?"
                          },
                          "choice": [
                           {
                            "label": {
                             "ja": "記事がそろってから、自分で決める",
-                            "en": "Later, once the stories are out, and you decide"
+                            "en": "Once the stories are out, I’ll decide when to come forward"
                            },
                            "actions": [
                             {
@@ -37772,7 +37716,7 @@
                              "heat": 5,
                              "reason": {
                               "ja": "名乗る時期を急いだ",
-                              "en": "Planned to name yourself too early"
+                              "en": "Planned to reveal my name too early"
                              },
                              "set": {
                               "hs_early": true
@@ -37854,7 +37798,7 @@
                             "kind": "fact",
                             "text": {
                              "ja": "段取り（名前）：記事がそろってから、自分で決める",
-                             "en": "Plan (name): decide yourself, once the stories are out"
+                             "en": "Plan (name): I’ll decide when to come forward once the stories are out"
                             }
                            }
                           }
@@ -37928,8 +37872,8 @@
                       },
                       {
                        "say": {
-                        "ja": "（送信）確認に時間がかかる件、了解しました。掲載までの手順をもう少し詳しく教えてください。――ヴェラックス",
-                        "en": "(Sent) I understand verification takes time. Could you walk me through what happens before publication? — Verax"
+                        "ja": "（送信）ローラからご紹介いただきました。私が見たのは、通信会社の記録と、ネット上の通信を収集する計画の内部資料です。取材をお願いしたい。まず、この概要が届いたか知らせてください。――ヴェラックス",
+                        "en": "(Sent) Laura put me in touch. I’ve seen internal documents about the collection of phone records and online communications. I’d like you to investigate. Please let me know this outline reached you. — Verax"
                        },
                        "speaker": "ed"
                       },
@@ -37968,15 +37912,10 @@
       {
        "id": "research",
        "label": {
-        "ja": "行き先の下調べ（送信の代わりに）",
-        "en": "Destination research (instead of sending)"
+        "ja": "行き先の下調べ",
+        "en": "Research destinations"
        },
        "actions": [
-        {
-         "set": {
-          "did_send": true
-         }
-        },
         {
          "say": {
           "ja": "下調べ・欧州：米国の強い要請を受けて、引き渡しや入国拒否に応じてきた前例が並ぶ。",
@@ -38105,14 +38044,12 @@
        "if": {
         "all": [
          "clapper_done",
-         "!did_send",
          "!dest_cr"
         ]
        },
        "after": {
         "all": [
          "clapper_done",
-         "!did_send",
          "!dest_cr"
         ]
        }
@@ -38910,7 +38847,7 @@
             {
              "label": {
               "ja": "普段使いのノートPC",
-              "en": "Your everyday laptop"
+              "en": "My everyday laptop"
              },
              "actions": [
               {
@@ -38975,7 +38912,7 @@
                   {
                    "say": {
                     "ja": "接続元が、相手側から丸見えになる。",
-                    "en": "Anyone on the other end sees where you came from."
+                    "en": "Anyone on the other end sees where I connected from."
                    },
                    "speaker": "ed_inner"
                   },
@@ -39018,7 +38955,7 @@
                   {
                    "say": {
                     "ja": "接続元は、いくつもの中継の向こうに隠れる。",
-                    "en": "Your origin hides behind several relays."
+                    "en": "My connection passes through several relays."
                    },
                    "speaker": "ed_inner"
                   },
@@ -39050,13 +38987,13 @@
         {
          "label": {
           "ja": "普段使いのノートPC",
-          "en": "Your everyday laptop"
+          "en": "My everyday laptop"
          },
          "actions": [
           {
            "say": {
             "ja": "普段の自分と、この一通が同じ箱に入る。",
-            "en": "Your everyday life and this message, in the same box."
+            "en": "My everyday life and this message, in the same box."
            },
            "speaker": "ed_inner"
           },
@@ -39109,7 +39046,7 @@
             {
              "label": {
               "ja": "普段使いのノートPC",
-              "en": "Your everyday laptop"
+              "en": "My everyday laptop"
              },
              "actions": [
               {
@@ -39174,7 +39111,7 @@
                   {
                    "say": {
                     "ja": "接続元が、相手側から丸見えになる。",
-                    "en": "Anyone on the other end sees where you came from."
+                    "en": "Anyone on the other end sees where I connected from."
                    },
                    "speaker": "ed_inner"
                   },
@@ -39217,7 +39154,7 @@
                   {
                    "say": {
                     "ja": "接続元は、いくつもの中継の向こうに隠れる。",
-                    "en": "Your origin hides behind several relays."
+                    "en": "My connection passes through several relays."
                    },
                    "speaker": "ed_inner"
                   },
@@ -39282,7 +39219,7 @@
               {
                "say": {
                 "ja": "接続元が、相手側から丸見えになる。",
-                "en": "Anyone on the other end sees where you came from."
+                "en": "Anyone on the other end sees where I connected from."
                },
                "speaker": "ed_inner"
               },
@@ -39325,7 +39262,7 @@
               {
                "say": {
                 "ja": "接続元は、いくつもの中継の向こうに隠れる。",
-                "en": "Your origin hides behind several relays."
+                "en": "My connection passes through several relays."
                },
                "speaker": "ed_inner"
               },
@@ -39884,8 +39821,8 @@
                        "then": [
                         {
                          "say": {
-                          "ja": "（返信）受け取った。ヴェラックス、話を続けよう。",
-                          "en": "(Reply) Received. Let's keep talking, Verax."
+                          "ja": "（返信）ヴェラックス、概要は届いた。特にネット上の通信の件を詳しく知りたい。次は、その根拠になっている資料を読ませてほしい。",
+                          "en": "(Reply) I got your outline, Verax. I’m particularly interested in the online communications. I’d like to see the documents behind that."
                          },
                          "speaker": "gellman"
                         },
@@ -39922,8 +39859,8 @@
                           "id": "COMMS_x8_in",
                           "kind": "fact",
                           "text": {
-                           "ja": "通信の記録｜5/16　ゲルマン：話を続けよう",
-                           "en": "Comms log | May 16: Gellman: let's keep talking"
+                           "ja": "通信の記録｜5/16　ゲルマン：概要の受領を確認",
+                           "en": "Comms log | May 16: Gellman acknowledged my outline"
                           }
                          }
                         }
@@ -40018,7 +39955,7 @@
             {
              "label": {
               "ja": "見たものを、そのまま書いて送る",
-              "en": "Write out what you have seen and send it"
+              "en": "Write out what I have seen and send it"
              },
              "actions": [
               {
@@ -40176,7 +40113,7 @@
                   {
                    "label": {
                     "ja": "返事用に、自分の公開鍵を添える",
-                    "en": "Attach your own public key for her reply"
+                    "en": "Attach my own public key for her reply"
                    },
                    "actions": [
                     {
@@ -40540,7 +40477,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「正式な手続きなら、法に守られて是正される」）",
-                        "en": "(Earlier you decided: \"The proper process protects you and fixes it\")"
+                        "en": "(Earlier I thought: \"The proper process protects me and fixes it\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -40557,7 +40494,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「上層部は知らないのだから、知らせれば止まる」）",
-                        "en": "(Earlier you decided: \"The top doesn't know; tell them and it stops\")"
+                        "en": "(Earlier I thought: \"The top doesn't know; tell them and it stops\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -40574,7 +40511,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「大手のメールなら中身までは読まれない」）",
-                        "en": "(Earlier you decided: \"A big provider keeps the content private\")"
+                        "en": "(Earlier I thought: \"A big provider keeps the content private\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -40591,7 +40528,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「偽名を使えば、中身を読まれても自分とは結びつかない」）",
-                        "en": "(Earlier you decided: \"A pseudonym keeps it from being tied to you\")"
+                        "en": "(Earlier I thought: \"A pseudonym keeps it from being tied to me\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -40608,7 +40545,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「グリーンウォルド。設定してくれるまで待てばいい」）",
-                        "en": "(Earlier you decided: \"Greenwald. Just wait until he sets it up\")"
+                        "en": "(Earlier I thought: \"Greenwald. Just wait until he sets it up\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -40625,7 +40562,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「暗号で返事が来た以上、相手は本人だ」）",
-                        "en": "(Earlier you decided: \"An encrypted reply means it's really her\")"
+                        "en": "(Earlier I thought: \"An encrypted reply means it's really her\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -40642,7 +40579,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「仲介者が鍵をくれたのだから、もう確かめることはない」）",
-                        "en": "(Earlier you decided: \"The intermediary gave you the key; nothing left to check\")"
+                        "en": "(Earlier I thought: \"The intermediary gave me the key; nothing left to check\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -40745,7 +40682,7 @@
                         {
                          "say": {
                           "ja": "（さっき、こう考えた。「出国前に。世論が味方につけば手は出せない」）",
-                          "en": "(Earlier you decided: \"Before you leave. With the public behind you, they can't touch you\")"
+                          "en": "(Earlier I thought: \"Before I leave. With the public behind me, they can't touch me\")"
                          },
                          "speaker": "ed_inner"
                         }
@@ -40762,7 +40699,7 @@
                         {
                          "say": {
                           "ja": "（さっき、こう考えた。「記者に任せる。時期を決めるのは彼らの仕事だ」）",
-                          "en": "(Earlier you decided: \"Leave it to the journalists. Timing is their job\")"
+                          "en": "(Earlier I thought: \"Leave it to the journalists. Timing is their job\")"
                          },
                          "speaker": "ed_inner"
                         }
@@ -40777,7 +40714,7 @@
                         {
                          "label": {
                           "ja": "自分が国を出て、記者と会ってから",
-                          "en": "After you have left the country and met them"
+                          "en": "After I leave the country and meet the journalists"
                          },
                          "actions": [
                           {
@@ -40804,7 +40741,7 @@
                         {
                          "label": {
                           "ja": "出国の前。世論を先に味方につける",
-                          "en": "Before you leave: get the public on side first"
+                          "en": "Before I leave, while I can still get the public on my side"
                          },
                          "actions": [
                           {
@@ -40905,13 +40842,13 @@
                         {
                          "prompt": {
                           "ja": "名前は、いつ明かす？",
-                          "en": "When does my name come out?"
+                          "en": "When should I reveal my name?"
                          },
                          "choice": [
                           {
                            "label": {
                             "ja": "記事がそろってから、自分で決める",
-                            "en": "Later, once the stories are out, and you decide"
+                            "en": "Once the stories are out, I’ll decide when to come forward"
                            },
                            "actions": [
                             {
@@ -40936,7 +40873,7 @@
                              "heat": 5,
                              "reason": {
                               "ja": "名乗る時期を急いだ",
-                              "en": "Planned to name yourself too early"
+                              "en": "Planned to reveal my name too early"
                              },
                              "set": {
                               "hs_early": true
@@ -41018,7 +40955,7 @@
                             "kind": "fact",
                             "text": {
                              "ja": "段取り（名前）：記事がそろってから、自分で決める",
-                             "en": "Plan (name): decide yourself, once the stories are out"
+                             "en": "Plan (name): I’ll decide when to come forward once the stories are out"
                             }
                            }
                           }
@@ -41092,8 +41029,8 @@
                       },
                       {
                        "say": {
-                        "ja": "（送信）確認に時間がかかる件、了解しました。掲載までの手順をもう少し詳しく教えてください。――ヴェラックス",
-                        "en": "(Sent) I understand verification takes time. Could you walk me through what happens before publication? — Verax"
+                        "ja": "（送信）ローラからご紹介いただきました。私が見たのは、通信会社の記録と、ネット上の通信を収集する計画の内部資料です。取材をお願いしたい。まず、この概要が届いたか知らせてください。――ヴェラックス",
+                        "en": "(Sent) Laura put me in touch. I’ve seen internal documents about the collection of phone records and online communications. I’d like you to investigate. Please let me know this outline reached you. — Verax"
                        },
                        "speaker": "ed"
                       },
@@ -41132,15 +41069,10 @@
       {
        "id": "research",
        "label": {
-        "ja": "行き先の下調べ（送信の代わりに）",
-        "en": "Destination research (instead of sending)"
+        "ja": "行き先の下調べ",
+        "en": "Research destinations"
        },
        "actions": [
-        {
-         "set": {
-          "did_send": true
-         }
-        },
         {
          "say": {
           "ja": "下調べ・欧州：米国の強い要請を受けて、引き渡しや入国拒否に応じてきた前例が並ぶ。",
@@ -41269,14 +41201,12 @@
        "if": {
         "all": [
          "clapper_done",
-         "!did_send",
          "!dest_cr"
         ]
        },
        "after": {
         "all": [
          "clapper_done",
-         "!did_send",
          "!dest_cr"
         ]
        }
@@ -42080,7 +42010,7 @@
             {
              "label": {
               "ja": "普段使いのノートPC",
-              "en": "Your everyday laptop"
+              "en": "My everyday laptop"
              },
              "actions": [
               {
@@ -42145,7 +42075,7 @@
                   {
                    "say": {
                     "ja": "接続元が、相手側から丸見えになる。",
-                    "en": "Anyone on the other end sees where you came from."
+                    "en": "Anyone on the other end sees where I connected from."
                    },
                    "speaker": "ed_inner"
                   },
@@ -42188,7 +42118,7 @@
                   {
                    "say": {
                     "ja": "接続元は、いくつもの中継の向こうに隠れる。",
-                    "en": "Your origin hides behind several relays."
+                    "en": "My connection passes through several relays."
                    },
                    "speaker": "ed_inner"
                   },
@@ -42220,13 +42150,13 @@
         {
          "label": {
           "ja": "普段使いのノートPC",
-          "en": "Your everyday laptop"
+          "en": "My everyday laptop"
          },
          "actions": [
           {
            "say": {
             "ja": "普段の自分と、この一通が同じ箱に入る。",
-            "en": "Your everyday life and this message, in the same box."
+            "en": "My everyday life and this message, in the same box."
            },
            "speaker": "ed_inner"
           },
@@ -42279,7 +42209,7 @@
             {
              "label": {
               "ja": "普段使いのノートPC",
-              "en": "Your everyday laptop"
+              "en": "My everyday laptop"
              },
              "actions": [
               {
@@ -42344,7 +42274,7 @@
                   {
                    "say": {
                     "ja": "接続元が、相手側から丸見えになる。",
-                    "en": "Anyone on the other end sees where you came from."
+                    "en": "Anyone on the other end sees where I connected from."
                    },
                    "speaker": "ed_inner"
                   },
@@ -42387,7 +42317,7 @@
                   {
                    "say": {
                     "ja": "接続元は、いくつもの中継の向こうに隠れる。",
-                    "en": "Your origin hides behind several relays."
+                    "en": "My connection passes through several relays."
                    },
                    "speaker": "ed_inner"
                   },
@@ -42452,7 +42382,7 @@
               {
                "say": {
                 "ja": "接続元が、相手側から丸見えになる。",
-                "en": "Anyone on the other end sees where you came from."
+                "en": "Anyone on the other end sees where I connected from."
                },
                "speaker": "ed_inner"
               },
@@ -42495,7 +42425,7 @@
               {
                "say": {
                 "ja": "接続元は、いくつもの中継の向こうに隠れる。",
-                "en": "Your origin hides behind several relays."
+                "en": "My connection passes through several relays."
                },
                "speaker": "ed_inner"
               },
@@ -43054,8 +42984,8 @@
                        "then": [
                         {
                          "say": {
-                          "ja": "（返信）受け取った。ヴェラックス、話を続けよう。",
-                          "en": "(Reply) Received. Let's keep talking, Verax."
+                          "ja": "（返信）ヴェラックス、概要は届いた。特にネット上の通信の件を詳しく知りたい。次は、その根拠になっている資料を読ませてほしい。",
+                          "en": "(Reply) I got your outline, Verax. I’m particularly interested in the online communications. I’d like to see the documents behind that."
                          },
                          "speaker": "gellman"
                         },
@@ -43092,8 +43022,8 @@
                           "id": "COMMS_x8_in",
                           "kind": "fact",
                           "text": {
-                           "ja": "通信の記録｜5/16　ゲルマン：話を続けよう",
-                           "en": "Comms log | May 16: Gellman: let's keep talking"
+                           "ja": "通信の記録｜5/16　ゲルマン：概要の受領を確認",
+                           "en": "Comms log | May 16: Gellman acknowledged my outline"
                           }
                          }
                         }
@@ -43188,7 +43118,7 @@
             {
              "label": {
               "ja": "見たものを、そのまま書いて送る",
-              "en": "Write out what you have seen and send it"
+              "en": "Write out what I have seen and send it"
              },
              "actions": [
               {
@@ -43346,7 +43276,7 @@
                   {
                    "label": {
                     "ja": "返事用に、自分の公開鍵を添える",
-                    "en": "Attach your own public key for her reply"
+                    "en": "Attach my own public key for her reply"
                    },
                    "actions": [
                     {
@@ -43710,7 +43640,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「正式な手続きなら、法に守られて是正される」）",
-                        "en": "(Earlier you decided: \"The proper process protects you and fixes it\")"
+                        "en": "(Earlier I thought: \"The proper process protects me and fixes it\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -43727,7 +43657,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「上層部は知らないのだから、知らせれば止まる」）",
-                        "en": "(Earlier you decided: \"The top doesn't know; tell them and it stops\")"
+                        "en": "(Earlier I thought: \"The top doesn't know; tell them and it stops\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -43744,7 +43674,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「大手のメールなら中身までは読まれない」）",
-                        "en": "(Earlier you decided: \"A big provider keeps the content private\")"
+                        "en": "(Earlier I thought: \"A big provider keeps the content private\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -43761,7 +43691,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「偽名を使えば、中身を読まれても自分とは結びつかない」）",
-                        "en": "(Earlier you decided: \"A pseudonym keeps it from being tied to you\")"
+                        "en": "(Earlier I thought: \"A pseudonym keeps it from being tied to me\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -43778,7 +43708,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「グリーンウォルド。設定してくれるまで待てばいい」）",
-                        "en": "(Earlier you decided: \"Greenwald. Just wait until he sets it up\")"
+                        "en": "(Earlier I thought: \"Greenwald. Just wait until he sets it up\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -43795,7 +43725,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「暗号で返事が来た以上、相手は本人だ」）",
-                        "en": "(Earlier you decided: \"An encrypted reply means it's really her\")"
+                        "en": "(Earlier I thought: \"An encrypted reply means it's really her\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -43812,7 +43742,7 @@
                       {
                        "say": {
                         "ja": "（さっき、こう考えた。「仲介者が鍵をくれたのだから、もう確かめることはない」）",
-                        "en": "(Earlier you decided: \"The intermediary gave you the key; nothing left to check\")"
+                        "en": "(Earlier I thought: \"The intermediary gave me the key; nothing left to check\")"
                        },
                        "speaker": "ed_inner"
                       }
@@ -43915,7 +43845,7 @@
                         {
                          "say": {
                           "ja": "（さっき、こう考えた。「出国前に。世論が味方につけば手は出せない」）",
-                          "en": "(Earlier you decided: \"Before you leave. With the public behind you, they can't touch you\")"
+                          "en": "(Earlier I thought: \"Before I leave. With the public behind me, they can't touch me\")"
                          },
                          "speaker": "ed_inner"
                         }
@@ -43932,7 +43862,7 @@
                         {
                          "say": {
                           "ja": "（さっき、こう考えた。「記者に任せる。時期を決めるのは彼らの仕事だ」）",
-                          "en": "(Earlier you decided: \"Leave it to the journalists. Timing is their job\")"
+                          "en": "(Earlier I thought: \"Leave it to the journalists. Timing is their job\")"
                          },
                          "speaker": "ed_inner"
                         }
@@ -43947,7 +43877,7 @@
                         {
                          "label": {
                           "ja": "自分が国を出て、記者と会ってから",
-                          "en": "After you have left the country and met them"
+                          "en": "After I leave the country and meet the journalists"
                          },
                          "actions": [
                           {
@@ -43974,7 +43904,7 @@
                         {
                          "label": {
                           "ja": "出国の前。世論を先に味方につける",
-                          "en": "Before you leave: get the public on side first"
+                          "en": "Before I leave, while I can still get the public on my side"
                          },
                          "actions": [
                           {
@@ -44075,13 +44005,13 @@
                         {
                          "prompt": {
                           "ja": "名前は、いつ明かす？",
-                          "en": "When does my name come out?"
+                          "en": "When should I reveal my name?"
                          },
                          "choice": [
                           {
                            "label": {
                             "ja": "記事がそろってから、自分で決める",
-                            "en": "Later, once the stories are out, and you decide"
+                            "en": "Once the stories are out, I’ll decide when to come forward"
                            },
                            "actions": [
                             {
@@ -44106,7 +44036,7 @@
                              "heat": 5,
                              "reason": {
                               "ja": "名乗る時期を急いだ",
-                              "en": "Planned to name yourself too early"
+                              "en": "Planned to reveal my name too early"
                              },
                              "set": {
                               "hs_early": true
@@ -44188,7 +44118,7 @@
                             "kind": "fact",
                             "text": {
                              "ja": "段取り（名前）：記事がそろってから、自分で決める",
-                             "en": "Plan (name): decide yourself, once the stories are out"
+                             "en": "Plan (name): I’ll decide when to come forward once the stories are out"
                             }
                            }
                           }
@@ -44262,8 +44192,8 @@
                       },
                       {
                        "say": {
-                        "ja": "（送信）確認に時間がかかる件、了解しました。掲載までの手順をもう少し詳しく教えてください。――ヴェラックス",
-                        "en": "(Sent) I understand verification takes time. Could you walk me through what happens before publication? — Verax"
+                        "ja": "（送信）ローラからご紹介いただきました。私が見たのは、通信会社の記録と、ネット上の通信を収集する計画の内部資料です。取材をお願いしたい。まず、この概要が届いたか知らせてください。――ヴェラックス",
+                        "en": "(Sent) Laura put me in touch. I’ve seen internal documents about the collection of phone records and online communications. I’d like you to investigate. Please let me know this outline reached you. — Verax"
                        },
                        "speaker": "ed"
                       },
@@ -44302,15 +44232,10 @@
       {
        "id": "research",
        "label": {
-        "ja": "行き先の下調べ（送信の代わりに）",
-        "en": "Destination research (instead of sending)"
+        "ja": "行き先の下調べ",
+        "en": "Research destinations"
        },
        "actions": [
-        {
-         "set": {
-          "did_send": true
-         }
-        },
         {
          "say": {
           "ja": "下調べ・欧州：米国の強い要請を受けて、引き渡しや入国拒否に応じてきた前例が並ぶ。",
@@ -44439,14 +44364,12 @@
        "if": {
         "all": [
          "clapper_done",
-         "!did_send",
          "!dest_cr"
         ]
        },
        "after": {
         "all": [
          "clapper_done",
-         "!did_send",
          "!dest_cr"
         ]
        }
@@ -45242,7 +45165,9 @@
          "hearing",
          "television"
         ]
-       }
+       },
+       "if": "!ev_clapper_testimony",
+       "after": "!ev_clapper_testimony"
       }
      ]
     },
@@ -45360,7 +45285,7 @@
        "id": "desk",
        "label": {
         "ja": "自席へ",
-        "en": "To your desk"
+        "en": "To my desk"
        },
        "actions": [
         {
@@ -45919,8 +45844,7 @@
         "en": [
          "screen"
         ]
-       },
-       "once": true
+       }
       },
       {
        "id": "heatmap",
@@ -45983,8 +45907,7 @@
          },
          "speaker": "ed_inner"
         }
-       ],
-       "once": true
+       ]
       },
       {
        "id": "partners",
@@ -46028,7 +45951,6 @@
          ]
         }
        ],
-       "once": true,
        "if": "ev_boundless_informant",
        "after": "ev_boundless_informant"
       }
@@ -46091,13 +46013,13 @@
           {
            "label": {
             "ja": "答弁は、自分が毎日見ているものと矛盾する",
-            "en": "His answer contradicts what you see every day"
+            "en": "His answer contradicts what I see every day"
            },
            "actions": [
             {
              "prompt": {
               "ja": "『答弁は、自分が毎日見ているものと矛盾する』——そう言える決め手は？",
-              "en": "Which clue supports “His answer contradicts what you see every day”?"
+              "en": "Which clue supports “His answer contradicts what I see every day”?"
              },
              "cancel": true,
              "choice": [
@@ -46197,7 +46119,7 @@
                   "id": "R_LIE",
                   "text": {
                    "ja": "答弁は、自分が毎日見ているものと矛盾する",
-                   "en": "His answer contradicts what you see every day"
+                   "en": "His answer contradicts what I see every day"
                   },
                   "kind": "guess"
                  }
@@ -47957,8 +47879,8 @@
     },
     {
      "say": {
-      "ja": "ホノルル国際空港。保安検査の列。前の人が靴を脱ぐ。",
-      "en": "Honolulu International Airport. The security line. The person ahead takes off their shoes."
+      "ja": "ホノルル国際空港。航空会社のカウンターで「ご旅行先は？」と聞かれる。「香港です」。旅券の表紙に親指の跡がついている。",
+      "en": "Honolulu International Airport. At the airline counter the agent asks my destination. “Hong Kong.” There’s a thumbprint on my passport cover."
      }
     },
     {
@@ -47980,13 +47902,19 @@
        "id": "passport",
        "label": {
         "ja": "旅券を出す",
-        "en": "Hand over your passport"
+        "en": "Hand over my passport"
        },
        "actions": [
         {
          "say": {
-          "ja": "係員が旅券を見て、顔を上げ、また旅券を見る。……そして、返した。",
-          "en": "The officer looks at the passport, up at me, at the passport again. …And hands it back."
+          "ja": "係員が旅券を見て、顔を上げ、また旅券を見る。プリンターが動いた。旅券と一緒に、香港行きの搭乗券が戻ってきた。",
+          "en": "The agent looks at my passport, up at me, then down again. The printer starts. My passport comes back with a boarding pass for Hong Kong."
+         }
+        },
+        {
+         "say": {
+          "ja": "保安検査場で搭乗券と旅券を見せる。向こうでは前の客が靴をトレーに置いている。自分の番を終え、靴ひもを結び直して搭乗口へ向かった。",
+          "en": "At security I show my boarding pass and passport. Up ahead a passenger sets his shoes in a bin. Once I’m through, I tie my laces again and walk to the gate."
          }
         },
         {
@@ -48017,10 +47945,16 @@
          "ms": 1200
         },
         {
-         "sfx": "plane"
+         "pause": 2000
         },
         {
          "view": "takeoff"
+        },
+        {
+         "fade": "in"
+        },
+        {
+         "sfx": "plane"
         },
         {
          "say": {
@@ -48036,13 +47970,6 @@
          "speaker": "ed_inner"
         },
         {
-         "say": {
-          "ja": "2013年5月20日。彼はハワイを発った。恋人は、何も知らなかった。",
-          "en": "May 20, 2013. He left Hawaii. The woman he loved knew nothing."
-         },
-         "speaker": "record"
-        },
-        {
          "view": "night"
         },
         {
@@ -48056,7 +47983,13 @@
          "ms": 1200
         },
         {
+         "pause": 2000
+        },
+        {
          "view": "kowloon"
+        },
+        {
+         "fade": "in"
         },
         {
          "say": {

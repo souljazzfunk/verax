@@ -25,7 +25,7 @@ await p.reload();
 await p.click('.se-title .se-btn:has-text("New game")');
 // The last menu button is always a group (Think/Move) that opens a list (R2-03 object-first menu).
 const lastPick = async () => String((await p.$$('#cmds .se-cmds__list > [data-pick]')).length);
-const state = () => p.evaluate(() => ({ scene: __se.engine.state.scene, waiting: __se.waiting, verb: __se.verb, clock: __se.engine.state.clock }));
+const state = () => p.evaluate(() => ({ scene: __se.engine.state.scene, waiting: __se.waiting, verb: __se.verb, stall: __se.engine.state.flags.stall, clock: __se.engine.state.clock }));
 const drain = async () => { for (let i = 0; i < 40 && (await state()).waiting; i++) { await p.keyboard.press('Enter'); await p.keyboard.press('Enter'); } };
 await drain();
 await p.waitForTimeout(500); // input lock after Next (N5)
@@ -325,6 +325,7 @@ await p.evaluate(() => {
   e.state.flags.boarding = true;
   __se.play(e.act('move', 'board'));
 });
+await p.waitForFunction(() => __se.waiting && !__se.holding);
 await p.keyboard.press('s');
 await p.locator('#cmds [data-pick="2"]').filter({hasText: '眠ったふり'}).waitFor();
 assert.equal(await p.locator('#journey svg').count(), 1);
@@ -344,6 +345,22 @@ await p.waitForTimeout(2000);
 const laundry = p.locator('#scene [data-state="laundry"]').last();
 await laundry.waitFor({state: 'attached'});
 assert.ok(!await laundry.isVisible());
+// Considering a phone offer never moves Ed out of the transit room.
+for (const back of ['button', 'escape']) {
+  const before = await state();
+  await p.locator('#cmds button').filter({hasText: 'Offer Russia something'}).click();
+  await p.locator('#cmds button').filter({hasText: 'Reconsider'}).waitFor();
+  await p.waitForFunction(() => performance.now() > (__se.lockUntil || 0));
+  if (back === 'escape') await p.keyboard.press('Escape');
+  else await p.locator('#cmds button').filter({hasText: 'Reconsider'}).click();
+  await p.locator('#cmds button').filter({hasText: 'Open my bag'}).waitFor();
+  assert.equal(await laundry.count(), 1);
+  const after = await state();
+  assert.equal(after.scene, before.scene);
+  assert.equal(after.clock, before.clock);
+  assert.equal(after.stall, before.stall);
+}
+
 await p.evaluate(() => __se.play(__se.engine.act('use','bag')));
 await p.keyboard.press('s');
 await p.locator('#cmds [data-pick="2"]').filter({hasText: 'sink'}).waitFor();

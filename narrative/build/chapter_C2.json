@@ -224,7 +224,7 @@
       "flag": "inf_i_publish_after_exit",
       "text": {
        "ja": "最初の記事は、国を出てから",
-       "en": "The first story runs after you have left the country"
+       "en": "The first story runs after I leave the country"
       }
      }
     },
@@ -1272,20 +1272,61 @@
               "en": "(Greenwald and Poitras. And, apparently, a veteran Guardian reporter is coming too.)"
              },
              "speaker": "ed_inner"
-            }
-           ],
-           "else": [
+            },
             {
-             "say": {
-              "ja": "新着なし。",
-              "en": "No new messages."
+             "set": {
+              "arrival_chat_read": true
              }
             }
            ]
           }
          ]
         }
-       ]
+       ],
+       "if": {
+        "any": [
+         {
+          "all": [
+           {
+            "flag": "mira_days",
+            "gte": 3
+           },
+           "!ev_post_72h_refusal"
+          ]
+         },
+         {
+          "all": [
+           {
+            "flag": "mira_days",
+            "gte": 12
+           },
+           "!arrival_chat_read"
+          ]
+         }
+        ]
+       },
+       "after": {
+        "any": [
+         {
+          "all": [
+           {
+            "flag": "mira_days",
+            "gte": 3
+           },
+           "!ev_post_72h_refusal"
+          ]
+         },
+         {
+          "all": [
+           {
+            "flag": "mira_days",
+            "gte": 12
+           },
+           "!arrival_chat_read"
+          ]
+         }
+        ]
+       }
       },
       {
        "id": "invite",
@@ -1573,7 +1614,7 @@
             {
              "label": {
               "ja": "新聞を脇に挟む",
-              "en": "A newspaper under your arm"
+              "en": "A newspaper under my arm"
              },
              "actions": [
               {
@@ -1612,7 +1653,7 @@
             {
              "label": {
               "ja": "名札を胸につける",
-              "en": "A name badge on your chest"
+              "en": "A name badge on my chest"
              },
              "actions": [
               {
@@ -1651,7 +1692,7 @@
             {
              "label": {
               "ja": "赤いバラを胸に挿す",
-              "en": "A red rose in your lapel"
+              "en": "A red rose in my lapel"
              },
              "actions": [
               {
@@ -1690,7 +1731,7 @@
             {
              "label": {
               "ja": "揃っていないルービックキューブを持つ",
-              "en": "A scrambled Rubik's Cube in your hand"
+              "en": "A scrambled Rubik's Cube in my hand"
              },
              "actions": [
               {
@@ -1951,6 +1992,7 @@
          {
           "all": [
            "invite_done",
+           "arrival_chat_read",
            {
             "flag": "mira_days",
             "gte": 12
@@ -1969,6 +2011,7 @@
          {
           "all": [
            "invite_done",
+           "arrival_chat_read",
            {
             "flag": "mira_days",
             "gte": 12
@@ -2517,19 +2560,6 @@
         },
         {
          "say": {
-          "ja": "携帯に、職場からの着信が三件。どれにも出ていない。",
-          "en": "Three missed calls from work on the phone. None answered."
-         }
-        },
-        {
-         "heat": 5,
-         "reason": {
-          "ja": "休職のまま連絡が途絶えた",
-          "en": "Leave ran on with no word from me"
-         }
-        },
-        {
-         "say": {
           "ja": "日付だけが進んでいく。六月二日の夜、ノートPCに新しい暗号文が届いた。",
           "en": "Only the date moves. On the night of June 2, a new encrypted message reaches the laptop."
          }
@@ -2605,6 +2635,7 @@
          {
           "all": [
            "invite_done",
+           "arrival_chat_read",
            {
             "flag": "mira_days",
             "gte": 12
@@ -2623,6 +2654,7 @@
          {
           "all": [
            "invite_done",
+           "arrival_chat_read",
            {
             "flag": "mira_days",
             "gte": 12
@@ -2667,7 +2699,7 @@
           {
            "say": {
             "ja": "（さっき、こう考えた。「大手紙。組織が大きいほど記者を守れる」）",
-            "en": "(Earlier you decided: \"A big paper. The bigger the outlet, the safer the reporter\")"
+            "en": "(Earlier I thought: \"A big paper. The bigger the outlet, the safer the reporter\")"
            },
            "speaker": "ed_inner"
           }
@@ -2684,7 +2716,7 @@
           {
            "say": {
             "ja": "（さっき、こう考えた。「慎重なだけだ。全部渡せば必ず載せてくれる」）",
-            "en": "(Earlier you decided: \"Just caution. Give them everything and they'll print\")"
+            "en": "(Earlier I thought: \"Just caution. Give them everything and they'll print\")"
            },
            "speaker": "ed_inner"
           }
@@ -3349,7 +3381,7 @@
           {
            "say": {
             "ja": "（さっき、こう考えた。「部屋に電話して名前を確かめる」）",
-            "en": "(Earlier you decided: \"Call their room and confirm names\")"
+            "en": "(Earlier I thought: \"Call their room and confirm names\")"
            },
            "speaker": "ed_inner"
           }
@@ -3366,7 +3398,7 @@
           {
            "say": {
             "ja": "（さっき、こう考えた。「ロビーで顔を見れば分かる」）",
-            "en": "(Earlier you decided: \"You'll know them by sight in the lobby\")"
+            "en": "(Earlier I thought: \"I’ll know them by sight in the lobby\")"
            },
            "speaker": "ed_inner"
           }
@@ -4119,7 +4151,7 @@
     },
     {
      "say": {
-      "ja": "いいよ。その前に、少しだけ。",
+      "ja": "もちろん、回していいよ。まず、いくつか気をつけてほしいことがある。",
       "en": "Sure. First, a few things."
      },
      "speaker": "ed"
@@ -4315,7 +4347,7 @@
           {
            "say": {
             "ja": "（さっき、こう考えた。「電源を切れば問題ない」）",
-            "en": "(Earlier you decided: \"Switched off, they're harmless\")"
+            "en": "(Earlier I thought: \"Switched off, they're harmless\")"
            },
            "speaker": "ed_inner"
           }
@@ -4332,7 +4364,7 @@
           {
            "say": {
             "ja": "（さっき、こう考えた。「記者の携帯までは狙われていない」）",
-            "en": "(Earlier you decided: \"No one is targeting the journalists' phones\")"
+            "en": "(Earlier I thought: \"No one is targeting the journalists' phones\")"
            },
            "speaker": "ed_inner"
           }
@@ -4447,7 +4479,7 @@
           {
            "say": {
             "ja": "（さっき、こう考えた。「部屋に入るのは信頼できる記者だけだ。心配はない」）",
-            "en": "(Earlier you decided: \"Only trusted journalists are in the room. No worry\")"
+            "en": "(Earlier I thought: \"Only trusted journalists are in the room. No worry\")"
            },
            "speaker": "ed_inner"
           }
@@ -4464,7 +4496,7 @@
           {
            "say": {
             "ja": "（さっき、こう考えた。「キー入力は暗号化されるから、見られても意味がない」）",
-            "en": "(Earlier you decided: \"Keystrokes are encrypted; seeing them is useless\")"
+            "en": "(Earlier I thought: \"Keystrokes are encrypted; seeing them is useless\")"
            },
            "speaker": "ed_inner"
           }
@@ -4502,7 +4534,7 @@
           {
            "label": {
             "ja": "赤い布を頭とノートPCにかぶせる",
-            "en": "Pull a red cloth over your head and the laptop"
+            "en": "Pull a red cloth over my head and the laptop"
            },
            "actions": [
             {
@@ -4843,7 +4875,7 @@
        "id": "i_room_is_watched",
        "label": {
         "ja": "推理：パスワードを打つとき、何に気をつける？",
-        "en": "Deduce: What do you guard against when typing a password?"
+        "en": "Deduce: What do I guard against when typing a password?"
        },
        "if": {
         "all": [
@@ -5048,7 +5080,7 @@
          ],
          "prompt": {
           "ja": "パスワードを打つとき、何に気をつける？",
-          "en": "What do you guard against when typing a password?"
+          "en": "What do I guard against when typing a password?"
          },
          "cancel": true
         }
@@ -5649,7 +5681,7 @@
           {
            "label": {
             "ja": "「もっと上の立場だった、と話を大きくする」",
-            "en": "Make your position sound bigger than it was"
+            "en": "Make my position sound bigger than it was"
            },
            "actions": [
             {
@@ -7555,6 +7587,12 @@
        "actions": [
         {
          "say": {
+          "ja": "リンゼイのメールを読む。普段とは違う方法で、ここでも受け取れるようにしてある。そのやり方は僕の胸にしまっておく。",
+          "en": "I read Lindsay’s email. I have my own way of getting her messages here, different from the one I use back home. I’ll keep that part to myself."
+         }
+        },
+        {
+         "say": {
           "ja": "ハワイの家に、捜査員が来たらしい。リンゼイは何も知らない。知らないまま、質問に答えている。",
           "en": "Investigators have reportedly come to the house in Hawaii. Lindsay knows nothing. She's answering their questions anyway."
          }
@@ -7613,7 +7651,7 @@
        "id": "i_plan_holds",
        "label": {
         "ja": "推理：今の報道は、決めた段取りどおりか？",
-        "en": "Deduce: Are the stories running the way you planned?"
+        "en": "Deduce: Are the stories running the way I planned?"
        },
        "if": {
         "all": [
@@ -7635,7 +7673,7 @@
           {
            "label": {
             "ja": "記者が先走った。今すぐ名乗り出るしかない",
-            "en": "The journalists jumped ahead. You have to come forward now"
+            "en": "The journalists jumped ahead. I have to come forward now"
            },
            "actions": [
             {
@@ -7653,7 +7691,7 @@
               "id": "MIS_i_plan_holds",
               "text": {
                "ja": "記者が先走った。今すぐ名乗り出るしかない",
-               "en": "The journalists jumped ahead. You have to come forward now"
+               "en": "The journalists jumped ahead. I have to come forward now"
               },
               "kind": "guess"
              }
@@ -7670,13 +7708,13 @@
           {
            "label": {
             "ja": "段取りどおりだ。まだ名前は出ていない",
-            "en": "It's going to plan. Your name isn't out yet"
+            "en": "It's going to plan. my name isn't out yet"
            },
            "actions": [
             {
              "prompt": {
               "ja": "『段取りどおりだ。まだ名前は出ていない』——そう言える決め手は？",
-              "en": "Which clue supports “It's going to plan. Your name isn't out yet”?"
+              "en": "Which clue supports “It's going to plan. my name isn't out yet”?"
              },
              "cancel": true,
              "choice": [
@@ -7748,7 +7786,7 @@
                   "id": "I_PLAN_HOLDS",
                   "text": {
                    "ja": "段取りどおりだ。まだ名前は出ていない",
-                   "en": "It's going to plan. Your name isn't out yet"
+                   "en": "It's going to plan. my name isn't out yet"
                   },
                   "kind": "guess"
                  }
@@ -7876,7 +7914,7 @@
          ],
          "prompt": {
           "ja": "今の報道は、決めた段取りどおりか？",
-          "en": "Are the stories running the way you planned?"
+          "en": "Are the stories running the way I planned?"
          },
          "cancel": true
         }
@@ -8445,7 +8483,7 @@
       {
        "say": {
         "ja": "（さっき、こう考えた。「自分を部屋から出すための罠だ。すぐ逃げる」）",
-        "en": "(Earlier you decided: \"A trap to flush you out. Run now\")"
+        "en": "(Earlier I thought: \"A trap to flush me out. Run now\")"
        },
        "speaker": "ed_inner"
       }
@@ -8462,7 +8500,7 @@
       {
        "say": {
         "ja": "（さっき、こう考えた。「火事なら死ぬ。考えている場合ではない」）",
-        "en": "(Earlier you decided: \"If it's a fire you die. No time to think\")"
+        "en": "(Earlier I thought: \"If it's a fire I could die. No time to think\")"
        },
        "speaker": "ed_inner"
       }
@@ -8572,7 +8610,7 @@
        "id": "i_verify_before_reacting",
        "label": {
         "ja": "推理：鳴りやまない火災報知器。どう受け止める？",
-        "en": "Deduce: The alarm keeps going. How do you read it?"
+        "en": "Deduce: The alarm keeps going. How do I read it?"
        },
        "if": {
         "all": [
@@ -8586,7 +8624,7 @@
           {
            "label": {
             "ja": "自分を部屋から出すための罠だ。すぐ逃げる",
-            "en": "A trap to flush you out. Run now"
+            "en": "A trap to flush me out. Run now"
            },
            "actions": [
             {
@@ -8604,7 +8642,7 @@
               "id": "MIS_i_verify_before_reacting",
               "text": {
                "ja": "自分を部屋から出すための罠だ。すぐ逃げる",
-               "en": "A trap to flush you out. Run now"
+               "en": "A trap to flush me out. Run now"
               },
               "kind": "guess"
              }
@@ -8621,13 +8659,13 @@
           {
            "label": {
             "ja": "恐怖で動けば、自分で自分を見つけさせる。まず確かめる",
-            "en": "Panic makes you find yourself for them. Check first"
+            "en": "If I panic, I could give myself away. Check first"
            },
            "actions": [
             {
              "prompt": {
               "ja": "『恐怖で動けば、自分で自分を見つけさせる。まず確かめる』——そう言える決め手は？",
-              "en": "Which clue supports “Panic makes you find yourself for them. Check first”?"
+              "en": "Which clue supports “If I panic, I could give myself away. Check first”?"
              },
              "cancel": true,
              "choice": [
@@ -8684,7 +8722,7 @@
                   "id": "I_VERIFY_BEFORE_REACTING",
                   "text": {
                    "ja": "恐怖で動けば、自分で自分を見つけさせる。まず確かめる",
-                   "en": "Panic makes you find yourself for them. Check first"
+                   "en": "If I panic, I could give myself away. Check first"
                   },
                   "kind": "guess"
                  }
@@ -8742,7 +8780,7 @@
           {
            "label": {
             "ja": "火事なら死ぬ。考えている場合ではない",
-            "en": "If it's a fire you die. No time to think"
+            "en": "If it's a fire I could die. No time to think"
            },
            "actions": [
             {
@@ -8760,7 +8798,7 @@
               "id": "MIS_i_verify_before_reacting",
               "text": {
                "ja": "火事なら死ぬ。考えている場合ではない",
-               "en": "If it's a fire you die. No time to think"
+               "en": "If it's a fire I could die. No time to think"
               },
               "kind": "guess"
              }
@@ -8777,7 +8815,7 @@
          ],
          "prompt": {
           "ja": "鳴りやまない火災報知器。どう受け止める？",
-          "en": "The alarm keeps going. How do you read it?"
+          "en": "The alarm keeps going. How do I read it?"
          },
          "cancel": true
         }
@@ -9350,7 +9388,7 @@
       {
        "say": {
         "ja": "（さっき、こう考えた。「誰にも。情報源が匿名なら、局も調べようがない」）",
-        "en": "(Earlier you decided: \"Nobody. With an anonymous source the agency has no leads\")"
+        "en": "(Earlier I thought: \"Nobody. With an anonymous source the agency has no leads\")"
        },
        "speaker": "ed_inner"
       }
@@ -9367,7 +9405,7 @@
       {
        "say": {
         "ja": "（さっき、こう考えた。「記者だけだ。局内にまで捜査は及ばない」）",
-        "en": "(Earlier you decided: \"Only the reporters. The inquiry won’t reach the agency\")"
+        "en": "(Earlier I thought: \"Only the reporters. The inquiry won’t reach the agency\")"
        },
        "speaker": "ed_inner"
       }
@@ -9384,7 +9422,7 @@
       {
        "say": {
         "ja": "（さっき、こう考えた。「否定の声明に追われ、内部はまだ動かない」）",
-        "en": "(Earlier you decided: \"Busy with denials; nothing moves inside yet\")"
+        "en": "(Earlier I thought: \"Busy with denials; nothing moves inside yet\")"
        },
        "speaker": "ed_inner"
       }
@@ -9401,7 +9439,7 @@
       {
        "say": {
         "ja": "（さっき、こう考えた。「新聞社を調べて、記者から情報源を聞き出そうとする」）",
-        "en": "(Earlier you decided: \"Go after the paper and press the reporters for their source\")"
+        "en": "(Earlier I thought: \"Go after the paper and press the reporters for their source\")"
        },
        "speaker": "ed_inner"
       }
@@ -9418,7 +9456,7 @@
       {
        "say": {
         "ja": "（さっき、こう考えた。「記者が先走った。今すぐ名乗り出るしかない」）",
-        "en": "(Earlier you decided: \"The journalists jumped ahead. You have to come forward now\")"
+        "en": "(Earlier I thought: \"The journalists jumped ahead. I have to come forward now\")"
        },
        "speaker": "ed_inner"
       }
@@ -9592,7 +9630,7 @@
                   {
                    "say": {
                     "ja": "見出しは時期を示す。名乗る理由を示すのはどれか",
-                    "en": "Headlines show the timing. What gives you the reason?"
+                    "en": "Headlines show the timing. What gives me the reason?"
                    },
                    "speaker": "ed_inner"
                   }
@@ -9628,7 +9666,7 @@
                   {
                    "say": {
                     "ja": "見出しは時期を示す。名乗る理由を示すのはどれか",
-                    "en": "Headlines show the timing. What gives you the reason?"
+                    "en": "Headlines show the timing. What gives me the reason?"
                    },
                    "speaker": "ed_inner"
                   }
@@ -9792,7 +9830,7 @@
         },
         {
          "say": {
-          "ja": "分かってる。だから、言わせたくないんだ。",
+          "ja": "分かってる。だからって、君たちが僕をかばって取り調べに耐えることはない。",
           "en": "I know. That's why I don't want them to have to try."
          },
          "speaker": "ed"
@@ -9841,7 +9879,7 @@
           {
            "say": {
             "ja": "（さっき、こう考えた。「誰にも。情報源が匿名なら、局も調べようがない」）",
-            "en": "(Earlier you decided: \"Nobody. With an anonymous source the agency has no leads\")"
+            "en": "(Earlier I thought: \"Nobody. With an anonymous source the agency has no leads\")"
            },
            "speaker": "ed_inner"
           }
@@ -9858,7 +9896,7 @@
           {
            "say": {
             "ja": "（さっき、こう考えた。「記者だけだ。局内にまで捜査は及ばない」）",
-            "en": "(Earlier you decided: \"Only the reporters. The inquiry won’t reach the agency\")"
+            "en": "(Earlier I thought: \"Only the reporters. The inquiry won’t reach the agency\")"
            },
            "speaker": "ed_inner"
           }
@@ -9875,7 +9913,7 @@
           {
            "say": {
             "ja": "（さっき、こう考えた。「否定の声明に追われ、内部はまだ動かない」）",
-            "en": "(Earlier you decided: \"Busy with denials; nothing moves inside yet\")"
+            "en": "(Earlier I thought: \"Busy with denials; nothing moves inside yet\")"
            },
            "speaker": "ed_inner"
           }
@@ -9892,7 +9930,7 @@
           {
            "say": {
             "ja": "（さっき、こう考えた。「新聞社を調べて、記者から情報源を聞き出そうとする」）",
-            "en": "(Earlier you decided: \"Go after the paper and press the reporters for their source\")"
+            "en": "(Earlier I thought: \"Go after the paper and press the reporters for their source\")"
            },
            "speaker": "ed_inner"
           }
@@ -9909,7 +9947,7 @@
           {
            "say": {
             "ja": "（さっき、こう考えた。「記者が先走った。今すぐ名乗り出るしかない」）",
-            "en": "(Earlier you decided: \"The journalists jumped ahead. You have to come forward now\")"
+            "en": "(Earlier I thought: \"The journalists jumped ahead. I have to come forward now\")"
            },
            "speaker": "ed_inner"
           }
@@ -9924,7 +9962,7 @@
           {
            "label": {
             "ja": "名乗る",
-            "en": "Give your name"
+            "en": "Give my name"
            },
            "actions": [
             {
@@ -10845,7 +10883,7 @@
       {
        "say": {
         "ja": "（さっき、こう考えた。「部屋から出なければ見つからない」）",
-        "en": "(Earlier you decided: \"Stay in the room and no one finds you\")"
+        "en": "(Earlier I thought: \"Stay in the room and no one finds me\")"
        },
        "speaker": "ed_inner"
       }
@@ -10862,7 +10900,7 @@
       {
        "say": {
         "ja": "（さっき、こう考えた。「堂々と正面から出れば、かえって怪しまれない」）",
-        "en": "(Earlier you decided: \"Walk out the front boldly; no one suspects the obvious\")"
+        "en": "(Earlier I thought: \"Walk out the front boldly; no one suspects the obvious\")"
        },
        "speaker": "ed_inner"
       }
@@ -10879,7 +10917,7 @@
       {
        "say": {
         "ja": "（さっき、こう考えた。「段取りが漏れた。この部屋はもう知られている」）",
-        "en": "(Earlier you decided: \"The plan leaked. They already know this room\")"
+        "en": "(Earlier I thought: \"The plan leaked. They already know this room\")"
        },
        "speaker": "ed_inner"
       }
@@ -11271,7 +11309,7 @@
        "id": "disguise",
        "label": {
         "ja": "見た目を少し変える",
-        "en": "Change your look a little"
+        "en": "Change my appearance a little"
        },
        "actions": [
         {

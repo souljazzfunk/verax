@@ -153,10 +153,7 @@ def flat(p, kind):
     papers=f'''<g data-state="papers"><g transform="rotate(-6 640 440)"><rect x="600" y="420" width="110" height="70" fill="#ECE8DC"/>{lines(610,430,90,4,14,'#4A4A4A',5,.7)}</g><rect x="690" y="430" width="90" height="60" fill="#F2EFE6" transform="rotate(5 735 460)"/></g>'''
     laptop=f'''<g data-state="laptop"><rect x="620" y="378" width="130" height="80" rx="4" fill="#0C0E14"/><rect x="628" y="386" width="114" height="64" fill="#2FA7B6" data-pulse=""/><path d="M600 458 L770 458 L780 470 L590 470Z" fill="#2A2E36"/></g>''' if kind=='ken' else ''
     mapst=f'''<g data-state="map"><rect x="560" y="390" width="170" height="40" fill="#C8D0C0" transform="rotate(-3 640 410)"/><path d="M580 410 C620 395 660 420 710 400" stroke="#E0393E" stroke-width="3" fill="none"/></g>''' if kind=='ken' else ''
-    fam = f'''<g data-state="family">{seated(230 if kind!='ssp' else 560,650,.9,'#1E2420','long')}{seated(400 if kind!='ssp' else 650,650,.95,'#1A1E1C')}</g>''' if kind!='ken' else ''
-    child = f'''<g data-state="child">{seated(560,650,.55,'#22282A')}</g>''' if kind=='ssp' else ''
-    harrison = f'''<g data-state="harrison">{person(1420,720,.75,'#1A1C22','long')}</g>''' if kind=='ken' else ''
-    mid=S(win+furn+tv+papers+laptop+mapst+fam+child+harrison)
+    mid=S(win+furn+tv+papers+laptop+mapst)
     front=S(f'''<path d="M0 900 L0 780 Q300 740 620 800 L660 900Z" fill="#1A1E1C"/><g data-state="cube">{isocube(560,840,11,5)}</g>''' if kind!='ken' else f'<rect x="0" y="820" width="1600" height="80" fill="#14161C"/><g data-state="cube">{isocube(400,850,10,8)}</g>')
     return back,mid,front
 for kind,id_,ti,st,grade in (

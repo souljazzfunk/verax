@@ -127,10 +127,13 @@ export class Engine {
       const targets = (cmd.targets || []).filter(t =>
         check(t.if, st) && !(t.once && st.used[this._tkey(cmd, t)]));
       if (targets.length === 0) continue;
-      result.push({
+      const choices = targets.map(t => ({ id: t.id, label: t.label, aliases: t.aliases, board: t.board }));
+      const group = result.find(r => r.verb === cmd.verb);
+      if (group) group.targets.push(...choices);
+      else result.push({
         verb: cmd.verb,
         label: cmd.label || this.verbs[cmd.verb] || { ja: cmd.verb, en: cmd.verb },
-        targets: targets.map(t => ({ id: t.id, label: t.label, aliases: t.aliases, board: t.board })),
+        targets: choices,
       });
     }
     // "show/use <item>" targets are generated from the inventory when the

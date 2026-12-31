@@ -19,7 +19,6 @@
   "gradeBlend": "multiply",
   "states": [
     "cube",
-    "harrison",
     "laptop",
     "map",
     "packed",

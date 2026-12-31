@@ -449,6 +449,14 @@ function advance() {
 
 // Fast-forward to the next decision or menu (playtest 12/16 #11). Stops at any choice.
 function skipLines() {
+  // The final departure is continuous, with no menu between the knock and the credits.
+  if (app.engine.state.scene === 'c4_07_outside') {
+    if (app.holding) return;
+    if (app.typingFull) app.typingFull();
+    advance();
+    if (app.typingFull) app.typingFull();
+    return;
+  }
   if (app.holdTimer) { clearTimeout(app.holdTimer); app.holdTimer = null; app.holding = false; pump(); }
   for (let i = 0; i < 300 && app.waiting && app.mode === 'play' && !$('#ending'); i++) {
     if (app.typingFull) app.typingFull();
@@ -1113,6 +1121,7 @@ document.addEventListener('focusout', anchorSoon);
 function onKey(e) {
   if (e.target.matches?.('input, textarea')) { if (e.key === 'Escape') e.target.blur(); return; }
   const k = e.key;
+  if (e.repeat && k.toLowerCase() === 's' && app.engine?.state.scene === 'c4_07_outside') return;
   if (app.holding) {
     e.preventDefault();
     if (k === 's' || k === 'S') skipLines();

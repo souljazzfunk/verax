@@ -22,17 +22,17 @@ SC={
  'h_airport':('hi_hnl_airport',[]),
  'c2_01_room':('hk_mira_1014',[]),
  'c2_02_alligator':('hk_mira_alligator',['cube']),
- 'c2_03_rules':('hk_mira_1014',['journalists','pillows']),
- 'c2_04_interview':('hk_mira_1014',['journalists','pillows']),
- 'c2_05_story':('hk_mira_1014',['journalists','pillows','tv_on']),
- 'c2_05b_prism':('hk_mira_1014',['journalists','pillows','tv_on']),
- 'c2_06_alarm':('hk_mira_1014',['journalists','pillows','alarm']),
- 'c2_07_reveal':('hk_mira_1014',['journalists','pillows','camera']),
+ 'c2_03_rules':('hk_mira_1014',['pillows']),
+ 'c2_04_interview':('hk_mira_1014',['pillows']),
+ 'c2_05_story':('hk_mira_1014',['pillows','tv_on']),
+ 'c2_05b_prism':('hk_mira_1014',['pillows','tv_on']),
+ 'c2_06_alarm':('hk_mira_1014',['pillows','alarm']),
+ 'c2_07_reveal':('hk_mira_1014',['pillows','camera']),
  'c2_08_escape':('hk_mira_1014',['day','pillows']),
  'c3_01_lawyer':('hk_nathan_rain',[]),
- 'c3_02_laichikok':('hk_flat_lck',['rain','family']),
- 'c3_03_fight':('hk_flat_lck',['rain','family','tv_on','papers']),
- 'c3_04_shamshuipo':('hk_flat_ssp',['rain','family','child']),
+ 'c3_02_laichikok':('hk_flat_lck',['rain']),
+ 'c3_03_fight':('hk_flat_lck',['rain','tv_on','papers']),
+ 'c3_04_shamshuipo':('hk_flat_ssp',['rain']),
  'c3_05_paperwork':('hk_flat_ssp',['papers','tv_on']),
  'c3_06_thirty':('hk_flat_ken',['papers','laptop']),
  'c3_07_airport':('hk_airport_counter',['lawyer_far']),
@@ -71,7 +71,6 @@ c('h_home/use:mb9',cutin='ci_note',add=['note']); c('h_home/use:home_line',cutin
 for s in ('mall','res','beach','lib','univ','hotel','harbor','airport','roof','town','other'):
     c(f'h_spot_{s}/use:inbox',cutin='ci_mail_encrypted'); c(f'h_spot_{s}/use:send',add=['sending']); c(f'h_spot_{s}/use:research',cutin='ci_flight_search')
     c(f'h_spot_{s}/move:leave',remove=['sending','usb'])
-c('h_depart/think:lindsay',add=['lindsay'])
 c('h_airport/move:board',cutin='ci_departures')
 # Mira
 c('c2_01_room/look:door',cutin='ci_door_gap'); c('c2_01_room/use:phone',cutin='ci_phone_unplug',cutinStates=['unplugged'])
@@ -93,7 +92,7 @@ c('c3_02_laichikok/look:window',cutin='ci_hk_window'); c('c3_02_laichikok/look:p
 c('c3_02_laichikok/move:outside',cutin='ci_newsstand'); c('c3_02_laichikok/call:ownphone',cutin='ci_own_phone')
 c('c3_03_fight/look:paper',cutin='ci_paper_interview'); c('c3_03_fight/look:pundit c3_06_thirty/look:news',cutin='ci_tv_news_us')
 c('c3_04_shamshuipo/look:street',cutin='ci_hk_street'); c('c3_04_shamshuipo/move:outside',cutin='ci_hk_food')
-c('c3_06_thirty/talk:harrison',cutin='ci_safe_conduct',add=['harrison']); c('c3_06_thirty/use:map',cutin='ci_route_map',add=['map'])
+c('c3_06_thirty/talk:harrison',cutin='ci_safe_conduct'); c('c3_06_thirty/use:map',cutin='ci_route_map',add=['map'])
 c('c3_06_thirty/use:laptop',remove=['laptop']); c('c3_06_thirty/move:airport',cutin='ci_cash_pillow',add=['packed'])
 # the two counters (same composition; HK clears, Moscow denies)
 c('c3_07_airport/show:passport',add=['passport','checking'])
@@ -102,7 +101,6 @@ c('c4_01_transfer/show:passport',cutin='ci_passport_screen',add=['passport','den
 # Moscow
 c('c4_03_seat/look:tv',cutin='ci_empty_seat'); c('c4_05_morales/look:map',cutin='ci_airspace')
 c('c4_06b_holder/ask:papers',add=['books'])
-c('c4_04_nowhere/talk:trade',art='ru_svo_lounge',add=['refused'])
 CHOICE={'c2_03_rules/use:laptop#1':{'cutin':'ci_red_hood'},'c4_02_suits/talk:answer#2':{'add':['refused'],'remove':['offer']}}
 out={'version':'0.6.0','owner':'07 Art Director',
  'doc':'scenes: art + base states per scenario scene (overrides scenario art). when: extra states if a scenario condition holds. commands: "scene/verb:target" -> cutin (close-up shown while that command plays, closed when control returns), cutinStates (states applied inside the cut-in), add/remove (scene states that stay for the rest of the visit), art (full scene change until the next scene). choices: "scene/verb:target#index" -> same keys, for a pick inside a choice.',

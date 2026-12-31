@@ -95,5 +95,5 @@ class Deductions:
                 if e and e['gate'] == gate:
                     acts.append({'if': {'all': [c['mis'], '!' + self.inf_flag(i)]}, 'then': [self.say(
                         '（さっき、こう考えた。「' + c['text']['ja'] + '」）',
-                        '(Earlier you decided: "' + c['text']['en'] + '")', 'ed_inner')]})
+                        '(Earlier I thought: "' + c['text']['en'] + '")', 'ed_inner')]})
         return acts

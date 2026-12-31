@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="augSky" x2="0" y2="1"><stop stop-color="#6895aa"/><stop offset="1" stop-color="#e1dcb1"/></linearGradient>
+  <g id="augTaxi">
+    <path d="M0 68l17-29 46-6 31-32h89l42 32 53 9 12 26z" fill="#d5aa62"/>
+    <path d="M124 0l3-8h27l3 8z" fill="#f6d586"/>
+    <path d="M78 32l23-24h33v24zm65 0V8h34l29 24z" fill="#526b70"/>
+    <g fill="#3a4344"><circle cx="55" cy="66" r="16"/><circle cx="235" cy="66" r="16"/></g>
+  </g>
+  </defs>
+  <rect width="1600" height="900" fill="url(#augSky)"/>
+  <g fill="#828f8d">
+    <path d="M612 403l7-149h37l7 149z"/>
+    <path d="M608 255l-15-36h87l-15 36z" fill="#526b74"/>
+    <path d="M587 218l16-10h67l16 10v5h-99z"/>
+    <path d="M630 209v-32h4v32zm15 0v-20h3v20z" fill="#596b70"/>
+    <path d="M602 228h69l-4 11h-61z" fill="#a3bbc0"/>
+  </g>
+  <path d="M250 425l140-43 95 14 118-47 90 29 117-20 107 29 135-52 110 26 145-36 150 33v164H250z" fill="#768765"/>
+  <path d="M210 447l220-27 97 13 180-23 115 17 191-29 141 21 205-13 166 27v80H210z" fill="#506d59"/>
+  <path d="M0 476h1600v424H0z" fill="#a8a598"/>
+  <path d="M0 515h1600v45H0z" fill="#767c78"/>
+  <use href="#augTaxi" transform="translate(454 428) scale(0.5)"/>
+  <use href="#augTaxi" transform="translate(628 429) scale(0.64)"/>
+  <use href="#augTaxi" transform="translate(850 429) scale(0.82)"/>
+  <path d="M0 0h1600v900H0z M315 135h1020v515H315z" fill-rule="evenodd" fill="#525852"/>
+  <path d="M0 0h1600l-265 135H315z" fill="#859084"/>
+  <path d="M0 900l315-250h1020l265 250z" fill="#777b70"/>
+  <path d="M440 650h835l-60 250H145z" fill="#cec598"/>
+  <path d="M315 135h172v515H315zm900 0h120v515h-120z" fill="#aec2ba" opacity=".46"/>
+  <path d="M487 135v515m728-515v515M315 650h1020" fill="none" stroke="#424e4c" stroke-width="10"/>
+</svg>

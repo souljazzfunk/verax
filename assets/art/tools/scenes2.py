@@ -70,7 +70,7 @@ mid=S(f'''<rect x="90" y="140" width="330" height="460" fill="#4A3426"/>{''.join
 <g data-state="cards">{''.join(f'<rect x="{560+i*62}" y="{500-(i%2)*6}" width="50" height="30" fill="#F2F0E6" transform="rotate({R.randint(-12,12)} {585+i*62} 515)"/>' for i in range(7))}</g>
 <g data-state="note"><rect x="1160" y="560" width="300" height="24" fill="#8A6E50"/><rect x="1300" y="536" width="60" height="26" fill="#F7F7F2" transform="rotate(-6 1330 549)"/></g>
 <g data-state="suitcase"><rect x="1150" y="660" width="150" height="200" rx="14" fill="#1F2A44"/><rect x="1205" y="640" width="40" height="24" rx="6" fill="none" stroke="#1F2A44" stroke-width="8"/></g>
-<g data-state="lindsay">{person(1250,900,1.05,'#141A22','long')}</g>''')
+''')
 front=S(f'''<path d="M0 900 L0 700 Q140 650 260 700 L300 900Z" fill="#1A1418"/><rect x="1500" y="0" width="100" height="900" fill="#141014"/>''')
 add('hi_home_night',{'ja':'ワイパフの家・夜','en':'Home in Waipahu, night'},'HI 2013-05','HST',[.45,.5],[back,mid,front],
     dict(motes=20,moteColor='rgba(180,230,255,',moteAlpha=.4),'radial-gradient(ellipse at 45% 55%,rgba(63,200,214,.12),rgba(10,10,30,.4))')
@@ -151,7 +151,7 @@ mid=S(f'''{glow(p,660,520,520,'#5CFF9D',.2)}<path d="{gator}" fill="#2E9C4A"/><p
 {''.join(f'<path d="M{x} {y} l18 -26 l18 26Z" fill="#3FC060"/>' for x,y in ((470,472),(560,452),(650,440),(740,436),(830,420),(900,440)))}
 <circle cx="975" cy="465" r="9" fill="#F7F7F2"/><circle cx="977" cy="465" r="5" fill="#0B0E14"/><path d="M960 500 L1050 500" stroke="#0E3A1A" stroke-width="5"/>
 <path d="M180 640 H1040 Q1080 640 1080 680 V760 H160 V680 Q160 640 180 640Z" fill="#C05878"/><rect x="160" y="700" width="920" height="70" fill="#9A3A5A"/><rect x="190" y="760" width="20" height="60" fill="#140E1E"/><rect x="1030" y="760" width="20" height="60" fill="#140E1E"/>
-<g data-state="journalists">{person(1280,900,.95,'#0E0A14')}{person(1420,900,.85,'#0E0A14','long')}</g>
+
 <g data-state="cleaner">{person(1180,880,.7,'#3A3A4A','cap')}<rect x="1225" y="720" width="30" height="160" fill="#3A3A4A"/></g>''')
 front=S(f'''{seated(560,820,1.15,'#0A0810')}<rect x="420" y="820" width="290" height="80" fill="#0A0810"/>
 <g data-state="cube">{isocube(687,735,12,5)}</g>''')
@@ -176,9 +176,6 @@ mid=S(f'''<defs>{lg(p+'w',[(0,'#7C8A70',1),(1,'#4E5A48',1)])}</defs>
 <g data-state="tv_on">{glow(p,1280,600,240,'#7FB0FF',.5,'data-pulse=""')}{tv_news(1170,520,220,140)}</g><rect x="1150" y="670" width="260" height="60" fill="#3A3028"/>
 <g data-state="papers"><rect x="600" y="534" width="90" height="26" fill="#F2F0E6" transform="rotate(-8 645 547)"/><rect x="700" y="536" width="70" height="22" fill="#E6E2D4"/></g>
 <g data-state="map"><rect x="780" y="528" width="120" height="30" fill="#D8E4E0"/><path d="M790 545 Q830 530 890 540" stroke="#E0393E" stroke-width="3" fill="none"/></g>
-<g data-state="family">{seated(300,700,.95,'#2A2430','long')}{seated(160,700,.9,'#1E1A22')}</g>
-<g data-state="child">{seated(760,720,.55,'#2A2430','bun')}</g>
-<g data-state="harrison">{person(1080,900,1.0,'#1A1C22','long')}</g>
 <g><rect x="1440" y="420" width="60" height="140" rx="30" fill="#3A4436"/><circle cx="1470" cy="400" r="54" fill="none" stroke="#2E3630" stroke-width="10"/><g data-pulse=""><path d="M1470 400 L1470 352 M1470 400 L1512 424 M1470 400 L1428 424" stroke="#5A6650" stroke-width="12"/></g></g>''')
 front=S(f'''<path d="M0 900 L0 760 Q300 720 600 780 L640 900Z" fill="#20262A"/><g data-state="cube">{isocube(502,822,11,9)}</g>''')
 add('hk_tonglau_flat',{'ja':'唐楼の一室','en':'A small tenement flat'},'HK 2013-06','HKT',[.5,.5],[back,mid,front],
@@ -212,18 +209,7 @@ front=S(f'''{seated(160,900,1.3,'#0A0A0E')}<rect x="1380" y="0" width="220" heig
 add('ru_svo_backroom',{'ja':'旅券審査の奥の部屋','en':'Room behind passport control'},'SVO 2013-06-23','MSK',[.5,.5],[back,mid,front],
     dict(motes=40,moteColor='rgba(255,230,190,',moteAlpha=.4),'linear-gradient(180deg,rgba(255,200,140,.1),rgba(30,15,5,.45))','multiply')
 
-# ---------- Leaving the airport (Aug 1) ----------
-p='ex'
-back=S(f'''<defs>{lg(p+'s',[(0,'#C8D8E4',1),(1,'#F4F6F2',1)])}</defs><rect width="1600" height="900" fill="url(#{p}s)"/>
-{glow(p,1000,260,420,'#FFFFFF',.9)}<path d="M0 560 L1600 540 L1600 900 L0 900Z" fill="#C9CCC4"/>
-{''.join(f'<g><rect x="{x}" y="300" width="10" height="260" fill="#E8E8E0"/><rect x="{x}" y="{330+k*30}" width="10" height="6" fill="#2A2A2A"/></g>' for x in range(120,520,70) for k in range(1))}
-<rect x="1100" y="470" width="260" height="90" rx="20" fill="#E8E4D8"/><rect x="1130" y="480" width="200" height="34" rx="10" fill="#6A7A88"/>''')
-mid=S(f'''<path d="M0 0 H1600 V900 H0Z M520 120 H1480 V700 H520Z" fill="#3A3E3C" fill-rule="evenodd"/><rect x="996" y="120" width="10" height="580" fill="#2A2E2C"/>
-<rect y="700" width="1600" height="200" fill="#4A4E4A"/><path d="M520 700 L1480 700 L1600 900 L400 900Z" fill="#F7F7F2" opacity=".35"/>''')
-front=S(f'''{person(760,880,1.05,'#1A1C20')}{person(900,890,.98,'#24282E','long')}''')
-add('ru_svo_exit',{'ja':'空港の外へ','en':'Out of the airport'},'MSK 2013-08-01','MSK',[.55,.5],[back,mid,front],
-    dict(motes=50,moteColor='rgba(255,255,255,',moteAlpha=.6),'linear-gradient(180deg,rgba(255,255,255,.15),rgba(220,230,240,.1))','screen')
-
+# The August 1 exit uses authored summer artwork in scenes/ru_svo_exit.
 for sc in SC:
     d=OUT+sc['id']; os.makedirs(d,exist_ok=True); meta={k:v for k,v in sc.items() if k!='layers'}; meta['layers']=[]
     for L,n in zip(sc['layers'],['back','mid','front']):

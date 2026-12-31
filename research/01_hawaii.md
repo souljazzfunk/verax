@@ -257,3 +257,5 @@ timeline
 
 ### D-037　退勤時のキューブ
 Edward Snowden, Permanent Record (2019) の警備員とキューブを話題にした回想と、[元同僚の証言](https://www.forbes.com/sites/andygreenberg/2013/12/16/an-nsa-coworker-remembers-the-real-edward-snowden-a-genius-among-geniuses/)を参照。HI8 の呼び止め、台詞、夜の疑念は創作。監視された証拠として扱わない。
+
+ゲルマンとの最初の連絡は5月16日、PRISM資料と掲載条件をめぐるやり取りは出国後。[ゲルマン本人の回想](https://www.washingtonpost.com/magazine/2020/05/11/2013-edward-snowden-leaked-top-secret-national-security-agency-documents-showing-how-us-was-spying-its-citizens-heres-what-happened-next/)を参照。ハワイで概要を送り受領を確認するメールはゲーム用の再構成。[ホノルル空港の案内](https://airports.hawaii.gov/hnl/flights/ticketing-check-in/)を参考にチェックインと保安検査を順に描写。係員との会話は創作。
